@@ -6,12 +6,12 @@ export default function Article() {
     <div className="flex flex-col w-full bg-white">
       {/* Article Header */}
       <section className="mx-auto w-full max-w-4xl px-6 pt-16 md:px-10 lg:pt-24">
-        <Link to="/insights" className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition-colors hover:text-[#ff5757]">
+        <Link to="/insights" className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-slate-500 transition-colors hover:text-[#e63946]">
           <ArrowLeft className="h-4 w-4" /> Voltar para Insights
         </Link>
         
         <div className="mb-6 flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider text-slate-500">
-          <span className="rounded-full bg-[#ff5757]/10 px-3 py-1 text-[#ff5757]">Engenharia</span>
+          <span className="rounded-full bg-[#e63946]/10 px-3 py-1 text-[#e63946]">Engenharia</span>
           <span className="flex items-center gap-1"><Calendar className="h-4 w-4" /> 18 Set 2023</span>
           <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> 7 min de leitura</span>
         </div>
@@ -32,7 +32,7 @@ export default function Article() {
               <p className="text-xs text-slate-500">Arquiteto Chefe de Nuvem</p>
             </div>
           </div>
-          <button className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 text-slate-600 transition-colors hover:bg-[#ff5757] hover:text-white">
+          <button aria-label="Compartilhar" className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 text-slate-600 transition-colors hover:bg-[#e63946] hover:text-white">
             <Share2 className="h-5 w-5" />
           </button>
         </div>
@@ -68,7 +68,7 @@ export default function Article() {
             <li>Quando os tempos de implantação se tornam proibitivamente longos.</li>
           </ul>
 
-          <div className="my-10 border-l-4 border-[#ff5757] bg-slate-50 p-6 italic text-slate-700">
+          <div className="my-10 border-l-4 border-[#e63946] bg-slate-50 p-6 italic text-slate-700">
             "A otimização prematura é a raiz de todos os males. Não construa um sistema distribuído até que seu monolito esteja realmente falhando em escalar."
           </div>
 
@@ -111,14 +111,14 @@ export default function Article() {
               />
             </div>
             <div className="flex flex-col justify-center p-8 md:w-1/2 lg:p-12">
-              <span className="mb-4 text-xs font-bold uppercase tracking-wider text-[#ff5757]">Próximo Artigo</span>
-              <h4 className="mb-4 text-2xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <span className="mb-4 text-xs font-bold uppercase tracking-wider text-[#e63946]">Próximo Artigo</span>
+              <h4 className="mb-4 text-2xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                 O Futuro do Design de UI: Além da Tela
               </h4>
               <p className="mb-8 text-base text-slate-600">
                 Explorando a computação espacial, interfaces de voz e como os designers devem se adaptar a um futuro multimodal.
               </p>
-              <div className="mt-auto flex items-center font-bold text-[#ff5757]">
+              <div className="mt-auto flex items-center font-bold text-[#e63946]">
                 Ler artigo <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </div>
             </div>

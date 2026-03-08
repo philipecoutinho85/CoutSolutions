@@ -12,12 +12,12 @@ export default function Home() {
           {/* Left Column: Content */}
           <div className="flex flex-col gap-8 text-left animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="flex flex-col gap-4">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#ff5757]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#ff5757]">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e63946]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e63946]">
                 <Rocket className="h-4 w-4" />
                 Hub de Inovação
               </span>
               <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-                Inovação que Estrutura o <span className="text-[#ff5757]">Futuro Digital</span>
+                Inovação que Estrutura o <span className="text-[#e63946]">Futuro Digital</span>
               </h1>
               <p className="max-w-xl text-lg font-normal leading-relaxed text-slate-500 sm:text-xl">
                 Somos um hub de soluções digitais focado em transformar ideias em realidade através da tecnologia e inovação.
@@ -26,14 +26,14 @@ export default function Home() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 to="/#services"
-                className="group flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-lg bg-[#ff5757] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#ff5757]/25"
+                className="group flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-lg bg-[#e63946] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#e63946]/25"
               >
                 <span>Nossos Serviços</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/#contact"
-                className="flex h-12 min-w-[160px] items-center justify-center rounded-lg border-2 border-[#ff5757] bg-transparent px-6 text-base font-bold text-[#ff5757] transition-all hover:bg-[#ff5757]/5"
+                className="flex h-12 min-w-[160px] items-center justify-center rounded-lg border-2 border-[#e63946] bg-transparent px-6 text-base font-bold text-[#e63946] transition-all hover:bg-[#e63946]/5"
               >
                 <span>Fale Conosco</span>
               </Link>
@@ -71,12 +71,12 @@ export default function Home() {
                 className="absolute inset-0 h-full w-full object-cover opacity-90 mix-blend-overlay"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0-HDrdJvOLpANdC443vkax01G2cKc_72RNKPFmoo7bRxJ7bHNegc_8mMsBifrFgitYCF0dpioHKqBDmT9y3EK4qvh6DGVW9NO4RmtQSYF0zHShVqm5gSjE2hpYfCSy7_YrwM2KHOdDFJMcuyqGXll04xLzElskOB9GTNuK8twy19rlcEZ4KrABoHO9AIFe_d5hciglpMKkeXNsl7evM4V8Q6G6O69Y0baRZ5fqv0JiXNmlJXNGXwy7AioXaZPuX5G_Df2wYKnyyc"
               />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#ff5757]/10 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#e63946]/10 via-transparent to-transparent"></div>
               
               {/* Floating Card */}
               <div className="absolute bottom-8 left-8 right-8 rounded-xl border border-white/50 bg-white/90 p-4 shadow-lg backdrop-blur-sm">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#ff5757]/20 text-[#ff5757]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#e63946]/20 text-[#e63946]">
                     <TrendingUp className="h-5 w-5" />
                   </div>
                   <div className="flex flex-col">
@@ -91,7 +91,7 @@ export default function Home() {
             </div>
             
             {/* Decorative Elements */}
-            <div className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#ff5757]/20 blur-2xl"></div>
+            <div className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#e63946]/20 blur-2xl"></div>
             <div className="absolute -bottom-8 -left-8 -z-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl"></div>
           </div>
         </div>

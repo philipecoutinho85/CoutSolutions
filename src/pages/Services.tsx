@@ -73,12 +73,12 @@ export default function Services() {
       <section className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col gap-4 text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff5757]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#e63946]">
               O que fazemos
             </span>
-            <h1 className="max-w-[800px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight">
+            <h2 className="max-w-[800px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight">
               Serviços digitais abrangentes para acelerar seu crescimento.
-            </h1>
+            </h2>
             <p className="max-w-[720px] text-base font-normal leading-relaxed text-slate-500 md:text-lg">
               Combinamos estratégia, design e tecnologia para construir marcas que importam. Explore nossos principais serviços projetados para o cenário digital moderno.
             </p>
@@ -86,109 +86,109 @@ export default function Services() {
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {/* Service Card 1 */}
-            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#ff5757]/50 hover:shadow-lg hover:shadow-[#ff5757]/5">
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#ff5757] group-hover:text-white">
+            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#e63946]/50 hover:shadow-lg hover:shadow-[#e63946]/5">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#e63946] group-hover:text-white">
                 <Lightbulb className="h-6 w-6" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   Estratégia Digital
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-500">
                   Estratégias baseadas em dados para posicionar sua marca de forma eficaz no cenário digital. Analisamos, planejamos e executamos para o máximo impacto.
                 </p>
               </div>
-              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">
                 Saiba mais <ArrowRight className="h-4 w-4" />
               </a>
             </div>
 
             {/* Service Card 2 */}
-            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#ff5757]/50 hover:shadow-lg hover:shadow-[#ff5757]/5">
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#ff5757] group-hover:text-white">
+            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#e63946]/50 hover:shadow-lg hover:shadow-[#e63946]/5">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#e63946] group-hover:text-white">
                 <Code className="h-6 w-6" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   Desenvolvimento Web
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-500">
                   Sites personalizados e de alta performance adaptados às necessidades específicas do seu negócio. Arquitetura escalável e código limpo.
                 </p>
               </div>
-              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">
                 Saiba mais <ArrowRight className="h-4 w-4" />
               </a>
             </div>
 
             {/* Service Card 3 */}
-            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#ff5757]/50 hover:shadow-lg hover:shadow-[#ff5757]/5">
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#ff5757] group-hover:text-white">
+            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#e63946]/50 hover:shadow-lg hover:shadow-[#e63946]/5">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#e63946] group-hover:text-white">
                 <Palette className="h-6 w-6" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   Design de Produto
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-500">
                   Design centrado no usuário que cria experiências envolventes e intuitivas. De wireframes a protótipos de alta fidelidade.
                 </p>
               </div>
-              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">
                 Saiba mais <ArrowRight className="h-4 w-4" />
               </a>
             </div>
 
             {/* Service Card 4 */}
-            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#ff5757]/50 hover:shadow-lg hover:shadow-[#ff5757]/5">
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#ff5757] group-hover:text-white">
+            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#e63946]/50 hover:shadow-lg hover:shadow-[#e63946]/5">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#e63946] group-hover:text-white">
                 <Megaphone className="h-6 w-6" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   Marketing
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-500">
                   Alcance seu público com precisão. SEO, mídias sociais e campanhas de publicidade paga que convertem.
                 </p>
               </div>
-              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">
                 Saiba mais <ArrowRight className="h-4 w-4" />
               </a>
             </div>
 
             {/* Service Card 5 */}
-            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#ff5757]/50 hover:shadow-lg hover:shadow-[#ff5757]/5">
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#ff5757] group-hover:text-white">
+            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#e63946]/50 hover:shadow-lg hover:shadow-[#e63946]/5">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#e63946] group-hover:text-white">
                 <Smartphone className="h-6 w-6" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   Aplicativos Mobile
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-500">
                   Aplicativos móveis nativos e multiplataforma. Desenvolvemos para iOS e Android com foco em performance.
                 </p>
               </div>
-              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">
                 Saiba mais <ArrowRight className="h-4 w-4" />
               </a>
             </div>
 
             {/* Service Card 6 */}
-            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#ff5757]/50 hover:shadow-lg hover:shadow-[#ff5757]/5">
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#ff5757] group-hover:text-white">
+            <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#e63946]/50 hover:shadow-lg hover:shadow-[#e63946]/5">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#e63946] group-hover:text-white">
                 <Cloud className="h-6 w-6" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   Soluções em Nuvem
                 </h3>
                 <p className="text-sm leading-relaxed text-slate-500">
                   Serviços de infraestrutura em nuvem seguros e escaláveis. Migração, gerenciamento e otimização para o seu negócio.
                 </p>
               </div>
-              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#ff5757]">
+              <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">
                 Saiba mais <ArrowRight className="h-4 w-4" />
               </a>
             </div>
@@ -200,7 +200,7 @@ export default function Services() {
       <section id="contact" className="bg-slate-50 px-4 py-20 md:px-10 lg:px-20 xl:px-40">
         <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:p-12 lg:p-16">
           <div className="mb-10 text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#ff5757]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#e63946]">
               Entre em Contato
             </span>
             <h2 className="mt-2 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
@@ -221,7 +221,7 @@ export default function Services() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="João Silva"
-                  className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#ff5757] focus:ring-[#ff5757]'}`}
+                  className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#e63946] focus:ring-[#e63946]'}`}
                 />
                 {errors.name && <span className="text-xs text-red-500">{errors.name}</span>}
               </label>
@@ -233,7 +233,7 @@ export default function Services() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="+55 (11) 90000-0000"
-                  className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#ff5757] focus:ring-[#ff5757]'}`}
+                  className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#e63946] focus:ring-[#e63946]'}`}
                 />
                 {errors.phone && <span className="text-xs text-red-500">{errors.phone}</span>}
               </label>
@@ -246,7 +246,7 @@ export default function Services() {
                 value={formData.email}
                 onChange={handleChange}
                 placeholder="joao@exemplo.com"
-                className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#ff5757] focus:ring-[#ff5757]'}`}
+                className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#e63946] focus:ring-[#e63946]'}`}
               />
               {errors.email && <span className="text-xs text-red-500">{errors.email}</span>}
             </label>
@@ -258,14 +258,14 @@ export default function Services() {
                 onChange={handleChange}
                 rows={4}
                 placeholder="Conte-nos sobre os requisitos do seu projeto..."
-                className="w-full resize-none rounded-lg border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#ff5757] focus:ring-1 focus:ring-[#ff5757]"
+                className="w-full resize-none rounded-lg border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#e63946] focus:ring-1 focus:ring-[#e63946]"
               ></textarea>
             </label>
             <div className="mt-4 flex justify-center">
               <button
                 type="submit"
                 disabled={isSubmitted}
-                className={`group flex h-12 w-full min-w-[200px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitted ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-[#ff5757] hover:bg-red-600 active:scale-95'}`}
+                className={`group flex h-12 w-full min-w-[200px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitted ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-[#e63946] hover:bg-red-600 active:scale-95'}`}
               >
                 {isSubmitted ? (
                   <>

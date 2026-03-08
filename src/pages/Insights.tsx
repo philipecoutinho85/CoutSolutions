@@ -57,7 +57,7 @@ export default function Insights() {
     <div className="flex flex-col w-full bg-slate-50">
       {/* Header Section */}
       <section className="px-6 py-16 text-center md:px-20 lg:py-24">
-        <span className="mb-4 inline-block text-sm font-bold uppercase tracking-widest text-[#ff5757]">
+        <span className="mb-4 inline-block text-sm font-bold uppercase tracking-widest text-[#e63946]">
           Blog & Notícias
         </span>
         <h1 className="mb-6 text-4xl font-extrabold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
@@ -80,16 +80,16 @@ export default function Insights() {
           </div>
           <div className="flex flex-col justify-center p-8 lg:w-2/5 lg:p-12">
             <div className="mb-4 flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-slate-500">
-              <span className="rounded-full bg-[#ff5757]/10 px-3 py-1 text-[#ff5757]">Destaque</span>
+              <span className="rounded-full bg-[#e63946]/10 px-3 py-1 text-[#e63946]">Destaque</span>
               <span className="flex items-center gap-1"><Calendar className="h-4 w-4" /> 20 Out 2023</span>
             </div>
-            <h2 className="mb-4 text-2xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757] md:text-3xl">
+            <h2 className="mb-4 text-2xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946] md:text-3xl">
               A Evolução da Web3 e o Impacto nos Negócios Tradicionais
             </h2>
             <p className="mb-8 text-base leading-relaxed text-slate-600">
               Descubra como a descentralização e as novas tecnologias blockchain estão redefinindo modelos de negócios e criando novas oportunidades de mercado para empresas de todos os tamanhos.
             </p>
-            <div className="mt-auto flex items-center font-bold text-[#ff5757]">
+            <div className="mt-auto flex items-center font-bold text-[#e63946]">
               Ler artigo completo <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function Insights() {
           <h3 className="text-2xl font-bold text-slate-900">Últimas Publicações</h3>
           <div className="hidden items-center gap-2 md:flex">
             <span className="text-sm font-bold text-slate-500">Filtrar por:</span>
-            <select className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-900 outline-none focus:border-[#ff5757]">
+            <select aria-label="Filtrar artigos por tema" className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-900 outline-none focus:border-[#e63946]">
               <option>Todos os temas</option>
               <option>Tecnologia</option>
               <option>Design</option>
@@ -123,15 +123,15 @@ export default function Insights() {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <div className="mb-4 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-                  <span className="flex items-center gap-1 text-[#ff5757]"><Tag className="h-3 w-3" /> {post.category}</span>
+                  <span className="flex items-center gap-1 text-[#e63946]"><Tag className="h-3 w-3" /> {post.category}</span>
                   <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {post.readTime}</span>
                 </div>
-                <h4 className="mb-4 text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#ff5757]">
+                <h4 className="mb-4 text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#e63946]">
                   {post.title}
                 </h4>
                 <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
                   <span className="text-sm font-medium text-slate-500">{post.date}</span>
-                  <ArrowRight className="h-5 w-5 text-slate-400 transition-colors group-hover:text-[#ff5757]" />
+                  <ArrowRight className="h-5 w-5 text-slate-400 transition-colors group-hover:text-[#e63946]" />
                 </div>
               </div>
             </Link>
@@ -139,7 +139,7 @@ export default function Insights() {
         </div>
 
         <div className="mt-16 flex justify-center">
-          <button className="rounded-lg border-2 border-slate-200 bg-transparent px-8 py-3 text-sm font-bold text-slate-600 transition-colors hover:border-[#ff5757] hover:text-[#ff5757]">
+          <button className="rounded-lg border-2 border-slate-200 bg-transparent px-8 py-3 text-sm font-bold text-slate-600 transition-colors hover:border-[#e63946] hover:text-[#e63946]">
             Carregar mais artigos
           </button>
         </div>

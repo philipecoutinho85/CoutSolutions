@@ -7,7 +7,7 @@ export default function Portfolio() {
       <section className="px-6 py-16 md:px-20 lg:px-40 lg:py-24">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#ff5757]">
+            <span className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#e63946]">
               Portfólio
             </span>
             <h2 className="text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
@@ -17,15 +17,15 @@ export default function Portfolio() {
               Exploramos a fronteira da tecnologia para entregar resultados tangíveis aos nossos parceiros globais.
             </p>
           </div>
-          <button className="flex items-center gap-2 border-b-2 border-[#ff5757] pb-1 font-bold text-slate-900 transition-all hover:gap-4">
+          <button className="flex items-center gap-2 border-b-2 border-[#e63946] pb-1 font-bold text-slate-900 transition-all hover:gap-4">
             Ver todos os projetos <ArrowRight className="h-5 w-5" />
           </button>
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {/* Case Card 1 */}
-          <div className="group relative flex flex-col gap-5 rounded-xl bg-white p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(255,87,87,0.2)] border border-slate-100 hover:border-[#ff5757]/30 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#ff5757]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          <div className="group relative flex flex-col gap-5 rounded-xl bg-white p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(255,87,87,0.2)] border border-slate-100 hover:border-[#e63946]/30 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#e63946]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
             <div
               className="relative aspect-video w-full overflow-hidden rounded-lg bg-cover bg-center bg-no-repeat transition-transform duration-500 group-hover:scale-[1.02]"
               style={{
@@ -36,11 +36,11 @@ export default function Portfolio() {
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-slate-900">Expansão de E-commerce</h3>
-                <span className="rounded bg-[#ff5757]/10 px-2 py-1 text-xs font-bold text-[#ff5757]">
+                <span className="rounded bg-[#e63946]/10 px-2 py-1 text-xs font-bold text-[#e63946]">
                   Escala
                 </span>
               </div>
-              <p className="text-2xl font-extrabold tracking-tight text-[#ff5757]">
+              <p className="text-2xl font-extrabold tracking-tight text-[#e63946]">
                 +150% de crescimento
               </p>
               <p className="text-sm font-medium leading-relaxed text-slate-600">
@@ -50,8 +50,8 @@ export default function Portfolio() {
           </div>
 
           {/* Case Card 2 */}
-          <div className="group relative flex flex-col gap-5 rounded-xl bg-white p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(255,87,87,0.2)] border border-slate-100 hover:border-[#ff5757]/30 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#ff5757]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          <div className="group relative flex flex-col gap-5 rounded-xl bg-white p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(255,87,87,0.2)] border border-slate-100 hover:border-[#e63946]/30 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#e63946]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
             <div
               className="relative aspect-video w-full overflow-hidden rounded-lg bg-cover bg-center bg-no-repeat transition-transform duration-500 group-hover:scale-[1.02]"
               style={{
@@ -62,11 +62,11 @@ export default function Portfolio() {
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-slate-900">Plataforma Fintech</h3>
-                <span className="rounded bg-[#ff5757]/10 px-2 py-1 text-xs font-bold text-[#ff5757]">
+                <span className="rounded bg-[#e63946]/10 px-2 py-1 text-xs font-bold text-[#e63946]">
                   Segurança
                 </span>
               </div>
-              <p className="text-2xl font-extrabold tracking-tight text-[#ff5757]">
+              <p className="text-2xl font-extrabold tracking-tight text-[#e63946]">
                 99.9% de Uptime
               </p>
               <p className="text-sm font-medium leading-relaxed text-slate-600">
@@ -76,8 +76,8 @@ export default function Portfolio() {
           </div>
 
           {/* Case Card 3 */}
-          <div className="group relative flex flex-col gap-5 rounded-xl bg-white p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(255,87,87,0.2)] border border-slate-100 hover:border-[#ff5757]/30 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#ff5757]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+          <div className="group relative flex flex-col gap-5 rounded-xl bg-white p-6 transition-all duration-500 hover:-translate-y-3 hover:shadow-[0_20px_40px_-15px_rgba(255,87,87,0.2)] border border-slate-100 hover:border-[#e63946]/30 overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#e63946]/5 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
             <div
               className="relative aspect-video w-full overflow-hidden rounded-lg bg-cover bg-center bg-no-repeat transition-transform duration-500 group-hover:scale-[1.02]"
               style={{
@@ -88,11 +88,11 @@ export default function Portfolio() {
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <h3 className="text-xl font-bold text-slate-900">Otimização SaaS</h3>
-                <span className="rounded bg-[#ff5757]/10 px-2 py-1 text-xs font-bold text-[#ff5757]">
+                <span className="rounded bg-[#e63946]/10 px-2 py-1 text-xs font-bold text-[#e63946]">
                   Eficiência
                 </span>
               </div>
-              <p className="text-2xl font-extrabold tracking-tight text-[#ff5757]">
+              <p className="text-2xl font-extrabold tracking-tight text-[#e63946]">
                 40% de Redução de Custos
               </p>
               <p className="text-sm font-medium leading-relaxed text-slate-600">
@@ -106,7 +106,7 @@ export default function Portfolio() {
       {/* Testimonials Section */}
       <section className="border-t border-slate-100 bg-slate-50 px-6 py-20 md:px-20 lg:px-40 lg:py-28">
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <span className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#ff5757]">
+          <span className="mb-3 block text-xs font-bold uppercase tracking-widest text-[#e63946]">
             Vozes do Sucesso
           </span>
           <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">
@@ -119,7 +119,7 @@ export default function Portfolio() {
           <div className="flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
             <div className="mb-6 flex gap-1">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-[#ff5757] text-[#ff5757]" />
+                <Star key={i} className="h-5 w-5 fill-[#e63946] text-[#e63946]" />
               ))}
             </div>
             <blockquote className="mb-8 grow text-lg font-medium italic leading-relaxed text-slate-900">
@@ -127,7 +127,7 @@ export default function Portfolio() {
             </blockquote>
             <div className="flex items-center gap-4">
               <div
-                className="h-12 w-12 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-[#ff5757]/20"
+                className="h-12 w-12 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-[#e63946]/20"
                 style={{
                   backgroundImage:
                     'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBJAxEATWAO7blPwggoo33OngQqxEF4srK25DuMB2ucD-_SoxCq8nuZ1SdD9VlMAeaTWGwxsRJcSSVKIp7KkZJ1UnyrEDRLJJZi6fp9FgKyUZoFAwzjvjQc7QZIodutj25gFrcE3BlBFRYJybNp-j-rhO-fPIrosqRJhr_8a2Q9mb8WqJArmMoFX_t26Ytp1o3nvlZR2rjE035aedpi2J-DT27Log2bUUcjfVu_eGZfEw7B_zDNTaYjw2NtvVHukBad0H06cPelgtw")',
@@ -146,7 +146,7 @@ export default function Portfolio() {
           <div className="flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
             <div className="mb-6 flex gap-1">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-[#ff5757] text-[#ff5757]" />
+                <Star key={i} className="h-5 w-5 fill-[#e63946] text-[#e63946]" />
               ))}
             </div>
             <blockquote className="mb-8 grow text-lg font-medium italic leading-relaxed text-slate-900">
@@ -154,7 +154,7 @@ export default function Portfolio() {
             </blockquote>
             <div className="flex items-center gap-4">
               <div
-                className="h-12 w-12 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-[#ff5757]/20"
+                className="h-12 w-12 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-[#e63946]/20"
                 style={{
                   backgroundImage:
                     'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCpZLVGj6yAANUY8uLa56GeC44lwFYXSjpNR9tQ2rqo4mcvWaTwfkz7T2VuuRCI4C8schxXw3J0lwVr3p6KR97RV8L3BD-TZkXQidjBsJyECbCXwKllHCqg3Yk5eI7uYh44p6HgQHxSJyYU2ZYLNTVAK1Xn5Hht42agF0vjUrmRN4CQRD3YzAMlvHTTjzpSnhd-iUek-MSMFXxs7uUGnGT0DvNlZMF1eJoydYADPibI-hLOenm9RUuOI_mL-4_sffPOob-ZUvvoMls")',
@@ -173,7 +173,7 @@ export default function Portfolio() {
           <div className="flex h-full flex-col rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
             <div className="mb-6 flex gap-1">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-[#ff5757] text-[#ff5757]" />
+                <Star key={i} className="h-5 w-5 fill-[#e63946] text-[#e63946]" />
               ))}
             </div>
             <blockquote className="mb-8 grow text-lg font-medium italic leading-relaxed text-slate-900">
@@ -181,7 +181,7 @@ export default function Portfolio() {
             </blockquote>
             <div className="flex items-center gap-4">
               <div
-                className="h-12 w-12 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-[#ff5757]/20"
+                className="h-12 w-12 rounded-full bg-cover bg-center bg-no-repeat ring-2 ring-[#e63946]/20"
                 style={{
                   backgroundImage:
                     'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDUP6q0vgUqhCqpcKCHE4nLDf8ZbcNbiYTAFFrmIG8bbTcViKpXWPNccJJLDY1K1fXCYVasd-8W8xMPJV2bKJXF3fcfNmFbWLBgL7coRaQzUKgS7LphUzOE-FADuppVvAt9ramBtAgyMAUf-C1dW9c4NV90gibsw6rQLZE9JojDinWD1QT8uLfGvTHOMnLGeDIs9jqA0m93B0CPCKX15eQ2WkkWJPCBYes5tyAs0vSmd1o3p-qekArzD1Spw8x6Jl_8k8Kw7Zd6lw")',
