@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import { Hexagon, Menu, Search, Home, User, Settings, Briefcase, Lightbulb, X, ArrowRight, Sun, Moon } from 'lucide-react';
+import { Hexagon, Menu, Search, Home, User, Settings, Briefcase, Lightbulb, X, ArrowRight, Sun, Moon, Facebook, Instagram, Linkedin } from 'lucide-react';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -219,14 +219,14 @@ export default function Layout() {
               <div className="col-span-2 sm:col-span-1">
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Social</h3>
                 <div className="flex gap-4">
+                  <a href="#" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
+                    <Facebook className="h-5 w-5" />
+                  </a>
+                  <a href="#" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
+                    <Instagram className="h-5 w-5" />
+                  </a>
                   <a href="#" aria-label="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
-                    <span className="text-sm font-bold" aria-hidden="true">In</span>
-                  </a>
-                  <a href="#" aria-label="Twitter" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
-                    <span className="text-sm font-bold" aria-hidden="true">Tw</span>
-                  </a>
-                  <a href="#" aria-label="GitHub" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
-                    <span className="text-sm font-bold" aria-hidden="true">Gh</span>
+                    <Linkedin className="h-5 w-5" />
                   </a>
                 </div>
               </div>
