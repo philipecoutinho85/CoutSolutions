@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Palette, Send, Smartphone, CheckCircle2 } from 'lucide-react';
 
 export default function Services() {

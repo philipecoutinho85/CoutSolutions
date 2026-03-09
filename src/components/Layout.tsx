@@ -44,7 +44,7 @@ export default function Layout() {
           <span className="text-xl font-extrabold leading-tight tracking-tight">CoutSolutions</span>
         </Link>
 
-        <div className="hidden flex-1 justify-end gap-8 lg:flex items-center">
+        <div className="hidden flex-1 justify-end gap-8 xl:flex items-center">
           <nav className="flex items-center gap-8">
             {navLinks.map((link) => {
               const Icon = link.icon;
@@ -67,7 +67,7 @@ export default function Layout() {
             })}
           </nav>
           <div className="flex items-center gap-4">
-            <div className="relative hidden lg:block group">
+            <div className="relative hidden xl:block group">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-[#e63946]" />
               <input
                 type="text"
@@ -86,17 +86,16 @@ export default function Layout() {
         </div>
 
         {/* Mobile Header Elements */}
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-4 xl:hidden">
           <button aria-label="Buscar" className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-50 text-slate-700 transition-colors hover:bg-slate-100">
             <Search className="h-5 w-5" />
           </button>
         </div>
       </header>
 
-      {/* Mobile Bottom Navigation (App-like) */}
+      {/* Mobile/Tablet Bottom Navigation (App-like) */}
       <nav 
-        className="fixed bottom-0 left-0 right-0 z-50 flex h-[calc(4rem+env(safe-area-inset-bottom))] items-start justify-around border-t border-slate-100 bg-white/90 px-2 pt-2 backdrop-blur-lg lg:hidden shadow-[0_-10px_40px_rgba(0,0,0,0.05)]"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        className="fixed bottom-4 left-1/2 z-50 flex h-16 w-[92%] -translate-x-1/2 items-center justify-around rounded-2xl border border-white/20 bg-white/80 px-2 backdrop-blur-xl xl:hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:w-[400px]"
       >
         {navLinks.map((link) => {
           const Icon = link.icon;
@@ -109,26 +108,24 @@ export default function Layout() {
               key={link.name}
               to={link.path}
               aria-label={link.name}
-              className="group relative flex flex-col items-center justify-center w-16 h-full gap-1"
+              className="group relative flex flex-col items-center justify-center w-14 h-full gap-1"
             >
-              <div className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-300 ${isActive ? 'bg-[#e63946]/10 text-[#e63946]' : 'text-slate-600 group-hover:text-slate-900 group-hover:bg-slate-50'}`}>
-                <Icon className={`h-6 w-6 transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100 group-hover:scale-110'}`} />
-                {isActive && (
-                  <span className="absolute -bottom-1.5 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#e63946] shadow-[0_0_8px_rgba(255,87,87,0.8)]"></span>
-                )}
+              <div className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${isActive ? 'bg-[#e63946] text-white shadow-lg shadow-[#e63946]/30' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50'}`}>
+                <Icon className={`h-5 w-5 transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100 group-hover:scale-110'}`} />
               </div>
-              {/* Tooltip */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-2 py-1 text-xs font-medium text-white opacity-0 transition-all duration-300 group-hover:-translate-y-1 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-lg">
-                {link.name}
-                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900"></div>
-              </div>
+              {isActive && (
+                <motion.div 
+                  layoutId="activeTab"
+                  className="absolute -bottom-1 h-1 w-1 rounded-full bg-[#e63946]"
+                />
+              )}
             </Link>
           );
         })}
       </nav>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col pt-[73px] pb-16 lg:pb-0">
+      <main className="flex-1 flex flex-col pt-[73px] pb-24 xl:pb-0">
         <Outlet />
       </main>
 
@@ -183,7 +180,10 @@ export default function Layout() {
             </div>
           </div>
           <div className="mt-16 flex flex-col items-center justify-between border-t border-slate-100 pt-8 sm:flex-row">
-            <p className="text-xs text-slate-500">© 2024 CoutSolutions. Todos os direitos reservados.</p>
+            <div className="flex flex-col items-center sm:items-start gap-1">
+              <p className="text-xs text-slate-500">© 2024 CoutSolutions. Todos os direitos reservados.</p>
+              <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">Marca registrada no INPI</p>
+            </div>
             <div className="mt-4 flex gap-8 sm:mt-0">
               <a href="#" className="text-xs text-slate-500 hover:text-[#e63946]">Privacidade</a>
               <a href="#" className="text-xs text-slate-500 hover:text-[#e63946]">Termos</a>

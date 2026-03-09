@@ -1,10 +1,50 @@
-import { ArrowRight, Rocket, TrendingUp } from 'lucide-react';
+import { ArrowRight, Rocket, TrendingUp, Calendar, CheckCircle, Users, BarChart3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import About from './About';
 import Services from './Services';
 import Portfolio from './Portfolio';
+import AnimatedCounter from '../components/AnimatedCounter';
+import { useEffect, useRef } from 'react';
+import Chart from 'chart.js/auto';
 
 export default function Home() {
+  const chartRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (chartRef.current) {
+      const ctx = chartRef.current.getContext('2d');
+      if (ctx) {
+        const chart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+            datasets: [{
+              label: 'Crescimento de Leads',
+              data: [12, 19, 15, 25, 32, 45],
+              borderColor: '#e63946',
+              backgroundColor: 'rgba(230, 57, 70, 0.1)',
+              borderWidth: 3,
+              tension: 0.4,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: { beginAtZero: true, grid: { display: false } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+        return () => chart.destroy();
+      }
+    }
+  }, []);
+
   return (
     <div className="flex flex-col w-full">
       <section id="home" className="flex flex-col justify-center px-6 py-12 lg:px-20 lg:py-20 min-h-[calc(100vh-73px)]">
@@ -38,6 +78,9 @@ export default function Home() {
                 <span>Fale Conosco</span>
               </Link>
             </div>
+            <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400">
+              Cout Solutions® — Marca registrada no INPI
+            </p>
             <div className="flex items-center gap-6 pt-4 text-sm text-slate-500">
               <div className="flex -space-x-3">
                 <img
@@ -93,6 +136,70 @@ export default function Home() {
             {/* Decorative Elements */}
             <div className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#e63946]/20 blur-2xl"></div>
             <div className="absolute -bottom-8 -left-8 -z-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl"></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="relative w-full overflow-hidden bg-slate-900 py-20 text-white">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(230,57,70,0.1),transparent_70%)]"></div>
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+            <div className="flex flex-col items-center justify-center gap-4 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e63946]/20 text-[#e63946]">
+                <Calendar className="h-8 w-8" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-5xl font-black tracking-tighter sm:text-6xl lg:text-7xl">
+                  <AnimatedCounter from={0} to={10} prefix="+" suffix=" anos" />
+                </span>
+                <span className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                  De experiência no mercado
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-4 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e63946]/20 text-[#e63946]">
+                <CheckCircle className="h-8 w-8" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-5xl font-black tracking-tighter sm:text-6xl lg:text-7xl">
+                  <AnimatedCounter from={0} to={800} prefix="+" suffix=" Projetos" />
+                </span>
+                <span className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                  Entregues com excelência
+                </span>
+              </div>
+            </div>
+            <div className="flex flex-col items-center justify-center gap-4 text-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#e63946]/20 text-[#e63946]">
+                <Users className="h-8 w-8" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <span className="text-5xl font-black tracking-tighter sm:text-6xl lg:text-7xl">
+                  <AnimatedCounter from={0} to={40} prefix="+ de " />
+                </span>
+                <span className="text-sm font-bold uppercase tracking-widest text-slate-400">
+                  Clientes Satisfeitos
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Performance Chart */}
+          <div className="mt-20 rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+            <div className="mb-8 flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e63946]/20 text-[#e63946]">
+                <BarChart3 className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-bold">Performance de Crescimento</h3>
+                <p className="text-sm text-slate-400">Métricas de leads gerados para nossos parceiros</p>
+              </div>
+            </div>
+            <div className="h-[300px] w-full">
+              <canvas ref={chartRef}></canvas>
+            </div>
           </div>
         </div>
       </section>
