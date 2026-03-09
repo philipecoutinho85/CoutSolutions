@@ -41,7 +41,7 @@ export default function Article() {
   if (!article) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
-        <h1 className="text-4xl font-bold text-slate-900">Artigo não encontrado</h1>
+        <h1 className="text-4xl font-bold text-slate-900 dark:text-white">Artigo não encontrado</h1>
         <Link to="/insights" className="text-[#e63946] hover:underline">Voltar para Insights</Link>
       </div>
     );
@@ -49,29 +49,29 @@ export default function Article() {
 
   return (
     <article className="mx-auto max-w-4xl px-6 py-24 lg:px-10">
-      <Link to="/insights" className="mb-8 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#e63946]">
+      <Link to="/insights" className="mb-8 flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">
         <ArrowLeft className="h-4 w-4" /> Voltar para Insights
       </Link>
 
       <div className="mb-12 flex flex-col gap-6">
-        <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+        <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
           <span className="flex items-center gap-1"><Tag className="h-3 w-3" /> {article.category}</span>
           <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {article.date}</span>
         </div>
-        <h1 className="text-4xl font-black leading-tight text-slate-900 md:text-6xl">{article.title}</h1>
+        <h1 className="text-4xl font-black leading-tight text-slate-900 md:text-6xl dark:text-white">{article.title}</h1>
         <div className="flex items-center gap-4">
-          <div className="h-10 w-10 rounded-full bg-slate-100"></div>
+          <div className="h-10 w-10 rounded-full bg-slate-100 dark:bg-slate-800"></div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold text-slate-900">Equipe Cout Solutions</span>
-            <span className="text-xs text-slate-500">Especialistas em Niterói</span>
+            <span className="text-sm font-bold text-slate-900 dark:text-white">Equipe Cout Solutions</span>
+            <span className="text-xs text-slate-500 dark:text-slate-400">Especialistas em Niterói</span>
           </div>
-          <button className="ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-[#e63946] hover:text-white transition-colors">
+          <button className="ml-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-[#e63946] hover:text-white transition-colors dark:bg-slate-800 dark:text-slate-300">
             <Share2 className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      <div className="aspect-video overflow-hidden rounded-3xl bg-slate-100 mb-12">
+      <div className="aspect-video overflow-hidden rounded-3xl bg-slate-100 mb-12 dark:bg-slate-800">
         <img 
           src={`https://picsum.photos/seed/${id}/1200/675`} 
           alt={article.title}
@@ -80,7 +80,7 @@ export default function Article() {
         />
       </div>
 
-      <div className="prose prose-lg max-w-none prose-slate prose-headings:font-black prose-a:text-[#e63946]" dangerouslySetInnerHTML={{ __html: article.content }} />
+      <div className="prose prose-lg max-w-none prose-slate prose-headings:font-black prose-a:text-[#e63946] dark:prose-invert" dangerouslySetInnerHTML={{ __html: article.content }} />
     </article>
   );
 }

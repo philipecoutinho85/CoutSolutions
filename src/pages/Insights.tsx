@@ -29,14 +29,14 @@ export default function Insights() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
       <div className="mb-16 text-center">
-        <h1 className="text-4xl font-black text-slate-900 md:text-6xl">Insights & Estratégia</h1>
-        <p className="mt-4 text-lg text-slate-500">O que há de mais novo em tecnologia e marketing digital.</p>
+        <h1 className="text-4xl font-black text-slate-900 md:text-6xl dark:text-white">Insights & Estratégia</h1>
+        <p className="mt-4 text-lg text-slate-500 dark:text-slate-400">O que há de mais novo em tecnologia e marketing digital.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
         {posts.map((post) => (
           <Link key={post.id} to={`/article/${post.id}`} className="group flex flex-col gap-4">
-            <div className="aspect-video overflow-hidden rounded-2xl bg-slate-100">
+            <div className="aspect-video overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
               <img 
                 src={`https://picsum.photos/seed/${post.id}/800/450`} 
                 alt={post.title}
@@ -44,12 +44,12 @@ export default function Insights() {
                 referrerPolicy="no-referrer"
               />
             </div>
-            <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400">
+            <div className="flex items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
               <span className="flex items-center gap-1"><Tag className="h-3 w-3" /> {post.category}</span>
               <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 transition-colors group-hover:text-[#e63946]">{post.title}</h2>
-            <p className="text-slate-500">{post.excerpt}</p>
+            <h2 className="text-2xl font-bold text-slate-900 transition-colors group-hover:text-[#e63946] dark:text-white dark:group-hover:text-[#e63946]">{post.title}</h2>
+            <p className="text-slate-500 dark:text-slate-400">{post.excerpt}</p>
             <div className="mt-2 flex items-center gap-2 text-sm font-bold text-[#e63946]">
               Ler Artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>

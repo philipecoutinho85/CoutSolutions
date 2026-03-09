@@ -23,19 +23,19 @@ const projects = [
 
 export default function Portfolio() {
   return (
-    <section className="w-full bg-slate-50 py-24">
+    <section className="w-full bg-slate-50 py-24 dark:bg-slate-900/30">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mb-16 text-center lg:text-left">
           <span className="text-xs font-bold uppercase tracking-widest text-[#e63946]">Portfólio</span>
-          <h2 className="mt-4 text-3xl font-black text-slate-900 md:text-5xl">Projetos de Impacto</h2>
-          <p className="mt-4 max-w-2xl text-lg text-slate-500">
+          <h2 className="mt-4 text-3xl font-black text-slate-900 md:text-5xl dark:text-white">Projetos de Impacto</h2>
+          <p className="mt-4 max-w-2xl text-lg text-slate-500 dark:text-slate-400">
             Conheça alguns dos resultados que entregamos para empresas que buscam excelência digital.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
-            <div key={index} className="group relative overflow-hidden rounded-2xl bg-white shadow-sm transition-all hover:shadow-xl">
+            <div key={index} className="group relative overflow-hidden rounded-2xl bg-white shadow-sm transition-all hover:shadow-xl dark:bg-slate-900 dark:border dark:border-slate-800">
               <div className="aspect-[4/3] overflow-hidden">
                 <img 
                   src={project.image} 
@@ -46,9 +46,9 @@ export default function Portfolio() {
               </div>
               <div className="p-6">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#e63946]">{project.category}</span>
-                <h3 className="mt-2 text-xl font-bold text-slate-900">{project.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-500">{project.description}</p>
-                <button className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-[#e63946]">
+                <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">{project.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{project.description}</p>
+                <button className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-[#e63946] dark:text-slate-300 dark:hover:text-[#e63946]">
                   Ver Detalhes <ExternalLink className="h-4 w-4" />
                 </button>
               </div>
