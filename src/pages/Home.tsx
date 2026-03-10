@@ -4,67 +4,9 @@ import About from './About';
 import Services from './Services';
 import Portfolio from './Portfolio';
 import AnimatedCounter from '../components/AnimatedCounter';
-import { useEffect, useRef } from 'react';
-import Chart from 'chart.js/auto';
 import { motion } from 'motion/react';
 
 export default function Home() {
-  const chartRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    if (chartRef.current) {
-      const ctx = chartRef.current.getContext('2d');
-      if (ctx) {
-        const chart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
-            datasets: [{
-              label: 'Growth Acceleration',
-              data: [5, 12, 18, 35, 62, 98],
-              borderColor: '#fd3661',
-              backgroundColor: 'rgba(230, 57, 70, 0.2)',
-              borderWidth: 4,
-              pointBackgroundColor: '#fd3661',
-              pointBorderColor: '#fff',
-              pointBorderWidth: 2,
-              pointRadius: 6,
-              pointHoverRadius: 8,
-              tension: 0.4,
-              fill: true
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                backgroundColor: '#1e293b',
-                titleFont: { size: 14, weight: 'bold' },
-                bodyFont: { size: 13 },
-                padding: 12,
-                cornerRadius: 8,
-                displayColors: false
-              }
-            },
-            scales: {
-              y: { 
-                beginAtZero: true, 
-                grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                ticks: { color: '#94a3b8', font: { size: 11 } }
-              },
-              x: { 
-                grid: { display: false },
-                ticks: { color: '#94a3b8', font: { size: 11 } }
-              }
-            }
-          }
-        });
-        return () => chart.destroy();
-      }
-    }
-  }, []);
 
   return (
     <div className="flex flex-col w-full">
@@ -307,28 +249,6 @@ export default function Home() {
                   Clientes Satisfeitos
                 </span>
               </div>
-            </div>
-          </div>
-
-          {/* Performance Chart - Growth Oriented */}
-          <div className="mt-24 rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-md">
-            <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div className="flex items-center gap-5">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/20">
-                  <TrendingUp className="h-7 w-7" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-black tracking-tight">Growth Acceleration</h3>
-                  <p className="text-sm text-slate-400">Escalabilidade digital e ROI para nossos parceiros</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 rounded-full bg-green-500/10 px-4 py-2 text-sm font-bold text-green-400">
-                <ArrowRight className="h-4 w-4 -rotate-45" />
-                <span>+240% YoY Growth</span>
-              </div>
-            </div>
-            <div className="h-[350px] w-full">
-              <canvas ref={chartRef}></canvas>
             </div>
           </div>
         </div>
