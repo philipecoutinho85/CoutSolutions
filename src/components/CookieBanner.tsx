@@ -7,7 +7,7 @@ const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem('cout_cookie_consent');
+    const consent = localStorage.getItem('cout_cookie_consent_v2');
     if (!consent) {
       // Small delay to not show immediately on page load
       const timer = setTimeout(() => {
@@ -18,12 +18,12 @@ const CookieBanner = () => {
   }, []);
 
   const handleAcceptAll = () => {
-    localStorage.setItem('cout_cookie_consent', 'all');
+    localStorage.setItem('cout_cookie_consent_v2', 'all');
     setIsVisible(false);
   };
 
   const handleAcceptEssential = () => {
-    localStorage.setItem('cout_cookie_consent', 'essential');
+    localStorage.setItem('cout_cookie_consent_v2', 'essential');
     setIsVisible(false);
   };
 
