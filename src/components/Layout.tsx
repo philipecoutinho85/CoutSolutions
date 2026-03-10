@@ -192,15 +192,18 @@ export default function Layout() {
               key={link.name}
               to={link.path}
               aria-label={link.name}
-              className="group relative flex flex-col items-center justify-center w-14 h-full gap-1"
+              className="group relative flex flex-col items-center justify-center w-16 h-full gap-0.5"
             >
-              <div className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${isActive ? 'bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/30' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50'}`}>
-                <Icon className={`h-5 w-5 transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100 group-hover:scale-110'}`} />
+              <div className={`relative flex h-8 w-8 items-center justify-center rounded-xl transition-all duration-300 ${isActive ? 'bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/30' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50'}`}>
+                <Icon className={`h-4 w-4 transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100 group-hover:scale-110'}`} />
               </div>
+              <span className={`text-[10px] font-medium transition-colors duration-300 ${isActive ? 'text-[#fd3661]' : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'}`}>
+                {link.name}
+              </span>
               {isActive && (
                 <motion.div 
                   layoutId="activeTab"
-                  className="absolute -bottom-1 h-1 w-1 rounded-full bg-[#fd3661]"
+                  className="absolute bottom-0.5 h-1 w-1 rounded-full bg-[#fd3661]"
                 />
               )}
             </Link>
