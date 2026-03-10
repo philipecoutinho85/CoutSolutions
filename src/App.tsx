@@ -4,6 +4,9 @@ import Home from './pages/Home';
 import Insights from './pages/Insights';
 import Article from './pages/Article';
 import Search from './pages/Search';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
+import Cookies from './pages/Cookies';
 
 function App() {
   return (
@@ -14,6 +17,9 @@ function App() {
           <Route path="insights" element={<Insights />} />
           <Route path="article/:id" element={<Article />} />
           <Route path="search" element={<Search />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="cookies" element={<Cookies />} />
         </Route>
       </Routes>
     </Router>

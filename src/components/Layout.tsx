@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Hexagon, Menu, Search, Home, User, Settings, Briefcase, Lightbulb, X, ArrowRight, Sun, Moon, Facebook, Instagram, Linkedin } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import CookieBanner from './CookieBanner';
 
 export default function Layout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -296,13 +297,14 @@ export default function Layout() {
               <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">Marca registrada no INPI</p>
             </div>
             <div className="mt-4 flex gap-8 sm:mt-0">
-              <a href="#" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Privacidade</a>
-              <a href="#" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Termos</a>
-              <a href="#" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cookies</a>
+              <Link to="/privacy" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Privacidade</Link>
+              <Link to="/terms" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Termos</Link>
+              <Link to="/cookies" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cookies</Link>
             </div>
           </div>
         </div>
       </footer>
+      <CookieBanner />
     </div>
   );
 }
