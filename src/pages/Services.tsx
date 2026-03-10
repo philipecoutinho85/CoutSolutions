@@ -243,7 +243,7 @@ export default function Services() {
               Entre em Contato
             </span>
             <h2 className="mt-2 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">
-              Vamos discutir seu projeto
+              Quanto vale descobrir exatamente o que esta impedindo sua empresa de Crescer?
             </h2>
             <p className="mt-4 text-base text-slate-500 md:text-lg dark:text-slate-400">
               Preencha o formulário abaixo e retornaremos em até 24 horas.
