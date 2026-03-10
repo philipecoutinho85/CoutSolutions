@@ -44,17 +44,34 @@ export default function Services() {
     return isValid;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
-      // Form is valid, proceed with submission
-      console.log('Form submitted:', formData);
-      setIsSubmitted(true);
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setIsSubmitted(false);
-        setFormData({ name: '', phone: '', email: '', message: '' });
-      }, 3000);
+      try {
+        await fetch("https://formsubmit.co/ajax/coutsolutions@gmail.com", {
+          method: "POST",
+          headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            phone: formData.phone,
+            email: formData.email,
+            message: formData.message,
+            _subject: "Novo contato do site coutsolutions.com.br"
+          })
+        });
+        
+        setIsSubmitted(true);
+        setTimeout(() => {
+          setIsSubmitted(false);
+          setFormData({ name: '', phone: '', email: '', message: '' });
+        }, 3000);
+      } catch (error) {
+        console.error("Erro ao enviar formulário:", error);
+        alert("Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.");
+      }
     }
   };
 
