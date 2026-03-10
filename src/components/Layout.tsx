@@ -70,7 +70,7 @@ export default function Layout() {
       {/* Header */}
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-slate-100 bg-white/90 px-6 py-4 backdrop-blur-md lg:px-10 dark:border-slate-800 dark:bg-slate-950/90">
         <Link to="/" className="flex items-center gap-3 text-slate-900 dark:text-white">
-          <img src="/logo.png" alt="CoutSolutions Logo" className="w-[147px] h-[87px] object-contain" onError={(e) => {
+          <img src="/logo.png" alt="CoutSolutions Logo" className="w-[150px] h-[89px] object-contain" onError={(e) => {
             // Fallback se a imagem não carregar
             const target = e.target as HTMLImageElement;
             target.style.display = 'none';
@@ -239,7 +239,7 @@ export default function Layout() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
             <div className="col-span-1 lg:col-span-1">
               <div className="mb-6 flex items-center gap-3">
-                <img src="/logo.png" alt="CoutSolutions Logo" className="w-[147px] h-[87px] object-contain" onError={(e) => {
+                <img src="/logo.png" alt="CoutSolutions Logo" className="w-[150px] h-[89px] object-contain" onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';
                   target.nextElementSibling?.classList.remove('hidden');
