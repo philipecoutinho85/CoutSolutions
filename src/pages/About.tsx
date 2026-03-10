@@ -5,13 +5,13 @@ export default function About() {
     <div className="flex w-full flex-col items-center">
       {/* Hero / About Section */}
       <section className="flex w-full max-w-[960px] flex-col items-center px-6 py-16 text-center md:py-24">
-        <span className="mb-4 text-sm font-bold uppercase tracking-widest text-[#e63946]">
+        <span className="mb-4 text-sm font-bold uppercase tracking-widest text-[#fd3661]">
           Quem Somos
         </span>
         <h2 className="mb-6 text-3xl font-bold leading-tight tracking-tight text-slate-900 md:text-5xl dark:text-white">
-          Sobre a CoutSolutions
+          Sobre a Cout Solutions
         </h2>
-        <div className="mb-8 h-1 w-16 rounded-full bg-[#e63946]"></div>
+        <div className="mb-8 h-1 w-16 rounded-full bg-[#fd3661]"></div>
         <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-600 md:text-xl dark:text-slate-400">
           Somos um hub de inovação e soluções digitais focado em transformar ideias em resultados tangíveis. Nossa missão é entregar tecnologia de ponta com design centrado no usuário, impulsionando o crescimento sustentável de negócios no ambiente digital moderno.
         </p>
@@ -29,7 +29,7 @@ export default function About() {
                 Tecnologia e estratégia unidas para resolver os desafios do seu negócio.
               </p>
             </div>
-            <button className="group flex items-center gap-1 text-sm font-bold text-[#e63946] hover:text-red-600">
+            <button className="group flex items-center gap-1 text-sm font-bold text-[#fd3661] hover:text-red-600">
               Ver todas as soluções
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
@@ -38,8 +38,8 @@ export default function About() {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {/* Card 1 */}
             <div className="group relative flex flex-col gap-4 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-6 transition-all duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50">
-              <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#e63946] transition-all duration-500 ease-out group-hover:w-full"></div>
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-[#e63946]/10 text-[#e63946]">
+              <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#fd3661] transition-all duration-500 ease-out group-hover:w-full"></div>
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-[#fd3661]/10 text-[#fd3661]">
                 <Lightbulb className="h-7 w-7" />
               </div>
               <div className="flex flex-grow flex-col gap-2">
@@ -49,7 +49,7 @@ export default function About() {
                 </p>
               </div>
               <div className="mt-auto pt-4">
-                <button className="flex items-center gap-2 text-sm font-bold text-[#e63946] transition-all group-hover:gap-3">
+                <button className="flex items-center gap-2 text-sm font-bold text-[#fd3661] transition-all group-hover:gap-3">
                   Saiba mais
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -58,8 +58,8 @@ export default function About() {
 
             {/* Card 2 */}
             <div className="group relative flex flex-col gap-4 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-6 transition-all duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50">
-              <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#e63946] transition-all duration-500 ease-out group-hover:w-full"></div>
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-[#e63946]/10 text-[#e63946]">
+              <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#fd3661] transition-all duration-500 ease-out group-hover:w-full"></div>
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-[#fd3661]/10 text-[#fd3661]">
                 <Code className="h-7 w-7" />
               </div>
               <div className="flex flex-grow flex-col gap-2">
@@ -69,7 +69,7 @@ export default function About() {
                 </p>
               </div>
               <div className="mt-auto pt-4">
-                <button className="flex items-center gap-2 text-sm font-bold text-[#e63946] transition-all group-hover:gap-3">
+                <button className="flex items-center gap-2 text-sm font-bold text-[#fd3661] transition-all group-hover:gap-3">
                   Saiba mais
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -78,8 +78,8 @@ export default function About() {
 
             {/* Card 3 */}
             <div className="group relative flex flex-col gap-4 overflow-hidden rounded-xl border border-slate-100 bg-slate-50 p-6 transition-all duration-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50">
-              <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#e63946] transition-all duration-500 ease-out group-hover:w-full"></div>
-              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-[#e63946]/10 text-[#e63946]">
+              <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#fd3661] transition-all duration-500 ease-out group-hover:w-full"></div>
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-[#fd3661]/10 text-[#fd3661]">
                 <Brush className="h-7 w-7" />
               </div>
               <div className="flex flex-grow flex-col gap-2">
@@ -89,7 +89,7 @@ export default function About() {
                 </p>
               </div>
               <div className="mt-auto pt-4">
-                <button className="flex items-center gap-2 text-sm font-bold text-[#e63946] transition-all group-hover:gap-3">
+                <button className="flex items-center gap-2 text-sm font-bold text-[#fd3661] transition-all group-hover:gap-3">
                   Saiba mais
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -110,7 +110,7 @@ export default function About() {
               Nossa equipe de especialistas está pronta para ajudar sua empresa a alcançar novos patamares com tecnologia e inovação.
             </p>
           </div>
-          <button className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#e63946] px-8 text-base font-bold text-white shadow-xl shadow-[#e63946]/20 transition-all hover:bg-red-600 hover:shadow-[#e63946]/40 active:scale-95">
+          <button className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95">
             Fale com um Especialista
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </button>

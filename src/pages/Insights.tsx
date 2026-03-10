@@ -48,9 +48,9 @@ export default function Insights() {
               <span className="flex items-center gap-1"><Tag className="h-3 w-3" /> {post.category}</span>
               <span className="flex items-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
             </div>
-            <h2 className="text-2xl font-bold text-slate-900 transition-colors group-hover:text-[#e63946] dark:text-white dark:group-hover:text-[#e63946]">{post.title}</h2>
+            <h2 className="text-2xl font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">{post.title}</h2>
             <p className="text-slate-500 dark:text-slate-400">{post.excerpt}</p>
-            <div className="mt-2 flex items-center gap-2 text-sm font-bold text-[#e63946]">
+            <div className="mt-2 flex items-center gap-2 text-sm font-bold text-[#fd3661]">
               Ler Artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>

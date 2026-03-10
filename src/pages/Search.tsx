@@ -38,18 +38,18 @@ export default function Search() {
             <Link 
               key={result.id} 
               to={result.path}
-              className="group flex flex-col gap-2 rounded-2xl border border-slate-100 bg-slate-50 p-6 transition-all hover:border-[#e63946]/30 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-[#e63946]/30 dark:hover:bg-slate-900"
+              className="group flex flex-col gap-2 rounded-2xl border border-slate-100 bg-slate-50 p-6 transition-all hover:border-[#fd3661]/30 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-[#fd3661]/30 dark:hover:bg-slate-900"
             >
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#e63946]">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#fd3661]">
                 {result.type}
               </div>
-              <h2 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-[#e63946] dark:text-white dark:group-hover:text-[#e63946]">
+              <h2 className="text-xl font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">
                 {result.title}
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400">
                 {result.content}
               </p>
-              <div className="mt-2 flex items-center gap-2 text-sm font-bold text-[#e63946]">
+              <div className="mt-2 flex items-center gap-2 text-sm font-bold text-[#fd3661]">
                 Acessar <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </div>
             </Link>

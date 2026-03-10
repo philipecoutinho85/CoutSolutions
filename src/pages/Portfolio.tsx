@@ -26,7 +26,7 @@ export default function Portfolio() {
     <section className="w-full bg-slate-50 py-24 dark:bg-slate-900/30">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="mb-16 text-center lg:text-left">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#e63946]">Portfólio</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-[#fd3661]">Portfólio</span>
           <h2 className="mt-4 text-3xl font-black text-slate-900 md:text-5xl dark:text-white">Projetos de Impacto</h2>
           <p className="mt-4 max-w-2xl text-lg text-slate-500 dark:text-slate-400">
             Conheça alguns dos resultados que entregamos para empresas que buscam excelência digital.
@@ -45,10 +45,10 @@ export default function Portfolio() {
                 />
               </div>
               <div className="p-6">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#e63946]">{project.category}</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">{project.category}</span>
                 <h3 className="mt-2 text-xl font-bold text-slate-900 dark:text-white">{project.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{project.description}</p>
-                <button className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-[#e63946] dark:text-slate-300 dark:hover:text-[#e63946]">
+                <button className="mt-4 flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-[#fd3661] dark:text-slate-300 dark:hover:text-[#fd3661]">
                   Ver Detalhes <ExternalLink className="h-4 w-4" />
                 </button>
               </div>

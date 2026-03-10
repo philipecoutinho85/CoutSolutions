@@ -22,10 +22,10 @@ export default function Home() {
             datasets: [{
               label: 'Growth Acceleration',
               data: [5, 12, 18, 35, 62, 98],
-              borderColor: '#e63946',
+              borderColor: '#fd3661',
               backgroundColor: 'rgba(230, 57, 70, 0.2)',
               borderWidth: 4,
-              pointBackgroundColor: '#e63946',
+              pointBackgroundColor: '#fd3661',
               pointBorderColor: '#fff',
               pointBorderWidth: 2,
               pointRadius: 6,
@@ -73,12 +73,12 @@ export default function Home() {
           {/* Left Column: Content */}
           <div className="flex flex-col gap-8 text-left animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="flex flex-col gap-4">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#e63946]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e63946]">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
                 <Rocket className="h-4 w-4" />
                 Hub de Inovação
               </span>
               <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-                Inovação que Estrutura o <span className="text-[#e63946]">Futuro Digital</span>
+                Inovação que Estrutura o <span className="text-[#fd3661]">Futuro Digital</span>
               </h1>
               <p className="max-w-xl text-lg font-normal leading-relaxed text-slate-500 sm:text-xl dark:text-slate-400">
                 Somos um hub de soluções digitais focado em transformar ideias em realidade através da tecnologia e inovação.
@@ -87,14 +87,14 @@ export default function Home() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 to="/#services"
-                className="group flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-lg bg-[#e63946] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#e63946]/25"
+                className="group flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
               >
                 <span>Nossos Serviços</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/#contact"
-                className="flex h-12 min-w-[160px] items-center justify-center rounded-lg border-2 border-[#e63946] bg-transparent px-6 text-base font-bold text-[#e63946] transition-all hover:bg-[#e63946]/5 dark:hover:bg-[#e63946]/10"
+                className="flex h-12 min-w-[160px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#fd3661] transition-all hover:bg-[#fd3661]/5 dark:hover:bg-[#fd3661]/10"
               >
                 <span>Fale Conosco</span>
               </Link>
@@ -171,10 +171,10 @@ export default function Home() {
                 {/* Sidebar Mockup */}
                 <div className="col-span-3 flex flex-col gap-4">
                   <div className="h-8 w-full rounded-lg bg-white/10"></div>
-                  <div className="h-8 w-full rounded-lg bg-[#e63946]/20 border border-[#e63946]/30"></div>
+                  <div className="h-8 w-full rounded-lg bg-[#fd3661]/20 border border-[#fd3661]/30"></div>
                   <div className="h-8 w-full rounded-lg bg-white/5"></div>
                   <div className="h-8 w-full rounded-lg bg-white/5"></div>
-                  <div className="mt-auto h-24 w-full rounded-xl bg-gradient-to-br from-[#e63946]/20 to-transparent p-3">
+                  <div className="mt-auto h-24 w-full rounded-xl bg-gradient-to-br from-[#fd3661]/20 to-transparent p-3">
                     <div className="h-2 w-12 rounded bg-white/20 mb-2"></div>
                     <div className="h-2 w-20 rounded bg-white/10"></div>
                   </div>
@@ -184,7 +184,7 @@ export default function Home() {
                 <div className="col-span-9 flex flex-col gap-4">
                   <div className="grid grid-cols-3 gap-4">
                     <div className="h-20 rounded-xl bg-white/5 border border-white/5 p-3 flex flex-col justify-between">
-                      <Activity className="h-4 w-4 text-[#e63946]" />
+                      <Activity className="h-4 w-4 text-[#fd3661]" />
                       <div className="h-2 w-12 rounded bg-white/20"></div>
                     </div>
                     <div className="h-20 rounded-xl bg-white/5 border border-white/5 p-3 flex flex-col justify-between">
@@ -208,7 +208,7 @@ export default function Home() {
                           initial={{ height: 0 }}
                           animate={{ height: `${h}%` }}
                           transition={{ duration: 1, delay: i * 0.05 + 0.5 }}
-                          className="flex-1 bg-gradient-to-t from-[#e63946] to-[#e63946]/40 rounded-t-sm opacity-60"
+                          className="flex-1 bg-gradient-to-t from-[#fd3661] to-[#fd3661]/40 rounded-t-sm opacity-60"
                         ></motion.div>
                       ))}
                     </div>
@@ -216,7 +216,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#e63946]/5 via-transparent to-transparent pointer-events-none"></div>
+              <div className="absolute inset-0 bg-gradient-to-tr from-[#fd3661]/5 via-transparent to-transparent pointer-events-none"></div>
               
               {/* Floating Card */}
               <motion.div 
@@ -233,7 +233,7 @@ export default function Home() {
                 className="absolute bottom-8 left-8 right-8 rounded-xl border border-white/20 bg-white/10 p-4 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-white/5"
               >
                 <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#e63946] text-white shadow-lg shadow-[#e63946]/40">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/40">
                     <TrendingUp className="h-5 w-5" />
                   </div>
                   <div className="flex flex-col">
@@ -253,7 +253,7 @@ export default function Home() {
             <motion.div 
               animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#e63946]/20 blur-2xl"
+              className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#fd3661]/20 blur-2xl"
             ></motion.div>
             <motion.div 
               animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
@@ -270,7 +270,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-y-16 gap-x-8 md:grid-cols-3 lg:gap-x-16">
             <div className="flex flex-col items-center text-center">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63946]/20 text-[#e63946]">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661]/20 text-[#fd3661]">
                 <Calendar className="h-7 w-7" />
               </div>
               <div className="flex flex-col items-center justify-center">
@@ -283,7 +283,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex flex-col items-center text-center">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63946]/20 text-[#e63946]">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661]/20 text-[#fd3661]">
                 <CheckCircle className="h-7 w-7" />
               </div>
               <div className="flex flex-col items-center justify-center">
@@ -296,7 +296,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex flex-col items-center text-center">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63946]/20 text-[#e63946]">
+              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661]/20 text-[#fd3661]">
                 <Users className="h-7 w-7" />
               </div>
               <div className="flex flex-col items-center justify-center">
@@ -314,7 +314,7 @@ export default function Home() {
           <div className="mt-24 rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-md">
             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="flex items-center gap-5">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e63946] text-white shadow-lg shadow-[#e63946]/20">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/20">
                   <TrendingUp className="h-7 w-7" />
                 </div>
                 <div>

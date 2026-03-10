@@ -70,17 +70,17 @@ export default function Layout() {
       {/* Header */}
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-slate-100 bg-white/90 px-6 py-4 backdrop-blur-md lg:px-10 dark:border-slate-800 dark:bg-slate-950/90">
         <Link to="/" className="flex items-center gap-3 text-slate-900 dark:text-white">
-          <img src="/logo.png" alt="CoutSolutions Logo" className="h-8 w-auto object-contain" onError={(e) => {
+          <img src="/logo.svg" alt="CoutSolutions Logo" className="h-8 w-auto object-contain" onError={(e) => {
             // Fallback se a imagem não carregar
             const target = e.target as HTMLImageElement;
             target.style.display = 'none';
             target.nextElementSibling?.classList.remove('hidden');
           }} />
           <div className="hidden items-center gap-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e63946] text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fd3661] text-white">
               <Hexagon className="h-5 w-5 fill-current" />
             </div>
-            <span className="text-xl font-extrabold leading-tight tracking-tight">CoutSolutions</span>
+            <span className="text-xl font-extrabold leading-tight tracking-tight">Cout Solutions</span>
           </div>
         </Link>
 
@@ -96,8 +96,8 @@ export default function Layout() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#e63946] ${
-                    isActive ? 'text-[#e63946]' : 'text-slate-600 dark:text-slate-400 dark:hover:text-[#e63946]'
+                  className={`group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#fd3661] ${
+                    isActive ? 'text-[#fd3661]' : 'text-slate-600 dark:text-slate-400 dark:hover:text-[#fd3661]'
                   }`}
                 >
                   <Icon className="h-4 w-4 transition-transform group-hover:scale-110" />
@@ -115,19 +115,19 @@ export default function Layout() {
               {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <form onSubmit={handleSearch} className="relative hidden xl:block group">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-[#e63946]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-[#fd3661]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Buscar no site"
                 placeholder="Buscar..."
-                className="h-10 w-48 rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm outline-none transition-all duration-300 focus:w-64 focus:border-[#e63946] focus:bg-white focus:ring-4 focus:ring-[#e63946]/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
+                className="h-10 w-48 rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm outline-none transition-all duration-300 focus:w-64 focus:border-[#fd3661] focus:bg-white focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
               />
             </form>
             <Link
               to="/#contact"
-              className="flex h-10 items-center justify-center rounded-lg bg-[#e63946] px-5 text-sm font-bold text-white shadow-lg shadow-[#e63946]/20 transition-transform hover:scale-105 active:scale-95"
+              className="flex h-10 items-center justify-center rounded-lg bg-[#fd3661] px-5 text-sm font-bold text-white shadow-lg shadow-[#fd3661]/20 transition-transform hover:scale-105 active:scale-95"
             >
               Começar
             </Link>
@@ -171,7 +171,7 @@ export default function Layout() {
                 autoFocus
                 aria-label="Buscar no site"
                 placeholder="Buscar por serviços, artigos..."
-                className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-base outline-none focus:border-[#e63946] focus:bg-white focus:ring-4 focus:ring-[#e63946]/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
+                className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-base outline-none focus:border-[#fd3661] focus:bg-white focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900 dark:text-white dark:focus:bg-slate-950"
               />
             </form>
           </motion.div>
@@ -195,13 +195,13 @@ export default function Layout() {
               aria-label={link.name}
               className="group relative flex flex-col items-center justify-center w-14 h-full gap-1"
             >
-              <div className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${isActive ? 'bg-[#e63946] text-white shadow-lg shadow-[#e63946]/30' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50'}`}>
+              <div className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${isActive ? 'bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/30' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50'}`}>
                 <Icon className={`h-5 w-5 transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100 group-hover:scale-110'}`} />
               </div>
               {isActive && (
                 <motion.div 
                   layoutId="activeTab"
-                  className="absolute -bottom-1 h-1 w-1 rounded-full bg-[#e63946]"
+                  className="absolute -bottom-1 h-1 w-1 rounded-full bg-[#fd3661]"
                 />
               )}
             </Link>
@@ -229,7 +229,7 @@ export default function Layout() {
             </div>
             <Link
               to="/#contact"
-              className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#e63946] px-8 text-base font-bold text-white shadow-xl shadow-[#e63946]/20 transition-all hover:bg-red-600 hover:shadow-[#e63946]/40 active:scale-95"
+              className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95"
             >
               Fale com um Especialista
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -239,16 +239,16 @@ export default function Layout() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-4">
             <div className="col-span-1 lg:col-span-1">
               <div className="mb-6 flex items-center gap-3">
-                <img src="/logo.png" alt="CoutSolutions Logo" className="h-10 w-auto object-contain" onError={(e) => {
+                <img src="/logo.svg" alt="CoutSolutions Logo" className="h-10 w-auto object-contain" onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   target.style.display = 'none';
                   target.nextElementSibling?.classList.remove('hidden');
                 }} />
                 <div className="hidden items-center gap-3">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e63946] text-white">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#fd3661] text-white">
                     <Hexagon className="h-5 w-5 fill-current" />
                   </div>
-                  <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">CoutSolutions</span>
+                  <span className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Cout Solutions</span>
                 </div>
               </div>
               <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -259,31 +259,31 @@ export default function Layout() {
               <div>
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Empresa</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/#about" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Sobre Nós</Link></li>
-                  <li><Link to="/#portfolio" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Portfólio</Link></li>
-                  <li><Link to="/insights" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Insights</Link></li>
-                  <li><Link to="/#contact" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Contato</Link></li>
+                  <li><Link to="/#about" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Sobre Nós</Link></li>
+                  <li><Link to="/#portfolio" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Portfólio</Link></li>
+                  <li><Link to="/insights" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Insights</Link></li>
+                  <li><Link to="/#contact" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Contato</Link></li>
                 </ul>
               </div>
               <div>
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Serviços</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Software sob medida</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Design UI/UX</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">IA e Automação</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Cloud Consulting</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Software sob medida</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Design UI/UX</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">IA e Automação</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cloud Consulting</Link></li>
                 </ul>
               </div>
               <div className="col-span-2 sm:col-span-1">
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Social</h3>
                 <div className="flex gap-4">
-                  <a href="#" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
+                  <a href="https://www.facebook.com/profile.php?id=61567690607538" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#fd3661] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#fd3661] dark:hover:text-white">
                     <Facebook className="h-5 w-5" />
                   </a>
-                  <a href="#" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
+                  <a href="https://www.instagram.com/cout_solutions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#fd3661] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#fd3661] dark:hover:text-white">
                     <Instagram className="h-5 w-5" />
                   </a>
-                  <a href="#" aria-label="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#e63946] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#e63946] dark:hover:text-white">
+                  <a href="https://www.linkedin.com/company/cout-solutions/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100 text-slate-700 transition-all hover:bg-[#fd3661] hover:text-white dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-[#fd3661] dark:hover:text-white">
                     <Linkedin className="h-5 w-5" />
                   </a>
                 </div>
@@ -292,13 +292,13 @@ export default function Layout() {
           </div>
           <div className="mt-16 flex flex-col items-center justify-between border-t border-slate-100 pt-8 sm:flex-row dark:border-slate-800">
             <div className="flex flex-col items-center sm:items-start gap-1">
-              <p className="text-xs text-slate-500 dark:text-slate-400">© 2026 CoutSolutions. Todos os direitos reservados.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">© 2026 Cout Solutions. Todos os direitos reservados.</p>
               <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">Marca registrada no INPI</p>
             </div>
             <div className="mt-4 flex gap-8 sm:mt-0">
-              <a href="#" className="text-xs text-slate-500 hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Privacidade</a>
-              <a href="#" className="text-xs text-slate-500 hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Termos</a>
-              <a href="#" className="text-xs text-slate-500 hover:text-[#e63946] dark:text-slate-400 dark:hover:text-[#e63946]">Cookies</a>
+              <a href="#" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Privacidade</a>
+              <a href="#" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Termos</a>
+              <a href="#" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cookies</a>
             </div>
           </div>
         </div>
