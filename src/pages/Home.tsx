@@ -23,7 +23,7 @@ export default function Home() {
                 Inovação que Estrutura o <span className="text-[#fd3661]">Futuro Digital</span>
               </h1>
               <p className="max-w-xl text-lg font-normal leading-relaxed text-slate-500 sm:text-xl dark:text-slate-400">
-                Somos um hub de soluções digitais focado em transformar ideias em realidade através da tecnologia e inovação.
+                Unimos marketing e inteligência artificial para construir a estrutura digital que posiciona o seu negócio como referência no mercado.
               </p>
             </div>
             <div className="flex flex-wrap gap-4 pt-2">
