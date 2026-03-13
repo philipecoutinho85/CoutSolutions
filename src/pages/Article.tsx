@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Clock, Tag, Share2 } from 'lucide-react';
 
@@ -10,7 +11,10 @@ const articles = {
       <p>Como uma agência digital focada em resultados, a Cout Solutions entende as nuances do mercado de Niterói e como posicionar sua marca no topo.</p>
     `,
     date: '15 Mar, 2024',
-    category: 'SEO'
+    category: 'SEO',
+    image: undefined,
+    metaTitle: undefined,
+    metaDescription: undefined
   },
   'ia-negocios': {
     title: 'IA para Pequenos Negócios',
@@ -20,23 +24,54 @@ const articles = {
       <p>Nossa agência digital em Niterói oferece consultoria especializada para integrar essas tecnologias ao seu dia a dia.</p>
     `,
     date: '10 Mar, 2024',
-    category: 'Inteligência Artificial'
+    category: 'Inteligência Artificial',
+    image: undefined,
+    metaTitle: undefined,
+    metaDescription: undefined
   },
-  'marketing-performance': {
-    title: 'Marketing de Performance',
+  'inteligencia-artificial-negocios': {
+    title: 'Inteligência artificial nos negócios: como usar agora e sair na frente da concorrência',
     content: `
-      <p>Resultados reais exigem tráfego qualificado. Nossa agência digital em Niterói foca em métricas que importam: leads e vendas.</p>
-      <p>Como uma agência digital focada em dados, otimizamos cada centavo investido para garantir o ROI. O mercado de Niterói é competitivo, e o marketing de performance é o que separa os líderes dos seguidores.</p>
-      <p>Confie na agência digital em Niterói que entrega números, não apenas promessas.</p>
+      <p>Se existe um assunto que dominou o mundo dos negócios nos últimos dois anos, é a inteligência artificial. Mas boa parte da conversa ainda gira em torno de expectativas exageradas ou medos igualmente exagerados. A realidade é mais simples, mais acessível e cheia de oportunidade para quem decide agir.</p>
+      <p>Em 2025, a inteligência artificial deixou de ser promessa de futuro e se tornou ferramenta de presente. Empresas que adotaram IA de forma estratégica estão colhendo vantagem competitiva real. As que esperaram estão correndo para recuperar o terreno perdido.</p>
+      <h2>O que realmente mudou</h2>
+      <p>A grande virada não foi tecnológica. Foi cultural. A discussão passou de "a IA vai substituir empregos?" para "como usar IA para fazer mais com o que já temos?". Essa mudança transformou a forma como negócios de todos os tamanhos adotam a tecnologia.</p>
+      <p>Três movimentos merecem atenção. O primeiro é a democratização das ferramentas: plataformas que custavam dezenas de milhares de reais por ano hoje são acessíveis por algumas centenas mensais. O segundo é a integração nativa nos sistemas existentes, o que reduziu drasticamente a barreira de adoção. O terceiro é a personalização em escala, cada cliente recebe comunicação relevante no momento certo sem intervenção manual.</p>
+      <h2>Onde a IA está gerando mais resultado</h2>
+      <p>Marketing e vendas são as áreas de maior impacto imediato. Campanhas de anúncios otimizadas por IA performam em média 40% melhor do que campanhas geridas manualmente. O motivo é direto: a IA processa volumes de dados que nenhuma pessoa conseguiria analisar em tempo real e toma decisões de otimização a cada hora.</p>
+      <p>Atendimento ao cliente é a segunda área de maior transformação. Assistentes virtuais treinados para o negócio resolvem entre 60% e 80% das demandas sem intervenção humana, disponíveis 24 horas por dia com tempo de resposta de segundos.</p>
+      <p>Produção de conteúdo é a terceira. Times de marketing que antes publicavam 4 artigos por mês agora publicam 16. O volume aumentou sem que o custo acompanhasse.</p>
+      <h2>O que sua empresa deve fazer agora</h2>
+      <p>A armadilha mais comum é tentar implementar IA em tudo de uma vez. O caminho certo é identificar onde está o maior gargalo de eficiência e resolver esse problema primeiro.</p>
+      <p>Se o problema é captação de leads, comece pelos anúncios inteligentes. Se é atendimento, comece pelo chatbot. Se é conteúdo, comece pelas ferramentas de geração e revisão de texto. Uma vitória concreta em uma área cria o aprendizado e a confiança para expandir.</p>
+      <p>O que não é mais opção é continuar esperando. As empresas que dominam IA hoje têm entre 12 e 18 meses de vantagem sobre as que ainda estão avaliando. Esse gap só aumenta com o tempo.</p>
     `,
-    date: '05 Mar, 2024',
-    category: 'Marketing'
+    date: '10 Mar, 2026',
+    category: 'Inteligência Artificial',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop',
+    metaTitle: 'Inteligência artificial nos negócios: guia prático para empresas em 2025',
+    metaDescription: 'Saiba como aplicar inteligência artificial no seu negócio agora. Ferramentas acessíveis, resultados reais e por que esperar está custando clientes para sua empresa.'
   }
 };
 
 export default function Article() {
   const { id } = useParams();
   const article = articles[id as keyof typeof articles];
+
+  useEffect(() => {
+    if (article) {
+      document.title = article.metaTitle || `${article.title} | Cout Solutions`;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) {
+        metaDescription.setAttribute('content', article.metaDescription || article.title);
+      } else {
+        const meta = document.createElement('meta');
+        meta.name = 'description';
+        meta.content = article.metaDescription || article.title;
+        document.head.appendChild(meta);
+      }
+    }
+  }, [article]);
 
   if (!article) {
     return (
@@ -73,7 +108,7 @@ export default function Article() {
 
       <div className="aspect-video overflow-hidden rounded-3xl bg-slate-100 mb-12 dark:bg-slate-800">
         <img 
-          src={`https://picsum.photos/seed/${id}/1200/675`} 
+          src={article.image || `https://picsum.photos/seed/${id}/1200/675`} 
           alt={article.title}
           className="h-full w-full object-cover"
           referrerPolicy="no-referrer"

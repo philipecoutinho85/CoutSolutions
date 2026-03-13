@@ -9,7 +9,7 @@ const allContent = [
   { id: 'insights', title: 'Insights', path: '/insights', type: 'Página', content: 'O que há de mais novo em tecnologia e marketing digital.' },
   { id: 'seo-futuro', title: 'O Futuro do SEO em Niterói', path: '/article/seo-futuro', type: 'Artigo', content: 'Como as buscas locais estão mudando e como sua agência digital pode se preparar.' },
   { id: 'ia-negocios', title: 'IA para Pequenos Negócios', path: '/article/ia-negocios', type: 'Artigo', content: 'Descubra como a automação pode reduzir custos na sua agência digital em Niterói.' },
-  { id: 'marketing-performance', title: 'Marketing de Performance', path: '/article/marketing-performance', type: 'Artigo', content: 'Estratégias de tráfego pago para escalar sua agência digital em Niterói.' },
+  { id: 'inteligencia-artificial-negocios', title: 'Inteligência artificial nos negócios: como usar agora e sair na frente da concorrência', path: '/article/inteligencia-artificial-negocios', type: 'Artigo', content: 'Saiba como aplicar inteligência artificial no seu negócio agora. Ferramentas acessíveis, resultados reais e por que esperar está custando clientes para sua empresa.' },
 ];
 
 export default function Search() {

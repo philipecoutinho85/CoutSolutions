@@ -17,11 +17,12 @@ const posts = [
     category: 'Inteligência Artificial'
   },
   {
-    id: 'marketing-performance',
-    title: 'Marketing de Performance',
-    excerpt: 'Estratégias de tráfego pago para escalar sua agência digital em Niterói.',
-    date: '05 Mar, 2024',
-    category: 'Marketing'
+    id: 'inteligencia-artificial-negocios',
+    title: 'Inteligência artificial nos negócios: como usar agora e sair na frente da concorrência',
+    excerpt: 'Saiba como aplicar inteligência artificial no seu negócio agora. Ferramentas acessíveis, resultados reais e por que esperar está custando clientes para sua empresa.',
+    date: '10 Mar, 2026',
+    category: 'Inteligência Artificial',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop'
   }
 ];
 
@@ -38,7 +39,7 @@ export default function Insights() {
           <Link key={post.id} to={`/article/${post.id}`} className="group flex flex-col gap-4">
             <div className="aspect-video overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
               <img 
-                src={`https://picsum.photos/seed/${post.id}/800/450`} 
+                src={post.image || `https://picsum.photos/seed/${post.id}/800/450`} 
                 alt={post.title}
                 className="h-full w-full object-cover transition-transform group-hover:scale-105"
                 referrerPolicy="no-referrer"
