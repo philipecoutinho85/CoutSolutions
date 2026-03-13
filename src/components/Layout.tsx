@@ -268,9 +268,9 @@ export default function Layout() {
               <div>
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Serviços</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Software sob medida</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Design UI/UX</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">IA e Automação</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Estratégia Digital</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Engenharia Digital</Link></li>
+                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Inteligência Artificial</Link></li>
                   <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cloud Consulting</Link></li>
                 </ul>
               </div>
