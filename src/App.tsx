@@ -1,3 +1,9 @@
+// ==========================================
+// REGRA GLOBAL DO PROJETO (AI INSTRUCTION):
+// NUNCA altere os caminhos (src) das imagens, nem modifique os arquivos SVG/PNG/JPG
+// da pasta /public ou qualquer outra imagem do site automaticamente.
+// O usuário gerenciará todas as imagens (incluindo o logotipo) manualmente.
+// ==========================================
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
