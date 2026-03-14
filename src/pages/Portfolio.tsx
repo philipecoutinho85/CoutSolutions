@@ -10,7 +10,7 @@ const projects = [
   {
     title: 'FindBar',
     description: 'Aplicativo de descoberta para bares e restaurantes que une geolocalização, experiência mobile e curadoria digital para transformar a forma como pessoas encontram onde sair.',
-    image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+    image: '/findbar-logo.svg',
     category: 'APP & EXPERIÊNCIA DIGITAL'
   },
   {
