@@ -2,22 +2,22 @@ import { ExternalLink } from 'lucide-react';
 
 const projects = [
   {
-    title: 'E-commerce de Moda',
-    description: 'Aumento de 150% nas vendas orgânicas em Niterói através de SEO estratégico.',
-    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80',
-    category: 'SEO & E-commerce'
+    title: 'Raiz Token',
+    description: 'Startup de crowdfunding com tokenização que transforma apoio a projetos em uma experiência mais transparente, acessível e conectada ao impacto real.',
+    image: 'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=800&q=80',
+    category: 'INOVAÇÃO & IMPACTO'
   },
   {
-    title: 'App de Delivery',
-    description: 'Desenvolvimento de interface UX/UI e integração com IA para otimização de rotas.',
-    image: 'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=800&q=80',
-    category: 'Mobile App'
+    title: 'FindBar',
+    description: 'Aplicativo de descoberta para bares e restaurantes que une geolocalização, experiência mobile e curadoria digital para transformar a forma como pessoas encontram onde sair.',
+    image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80',
+    category: 'APP & EXPERIÊNCIA DIGITAL'
   },
   {
-    title: 'Portal Imobiliário',
-    description: 'Estratégia de tráfego pago que gerou mais de 500 leads qualificados em um mês.',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80',
-    category: 'Tráfego Pago'
+    title: 'Plataforma de Expansão Financeira',
+    description: 'Sistema digital desenvolvido para estruturar crescimento comercial, gestão estratégica e performance operacional em operações do mercado financeiro.',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    category: 'FINTECH & GROWTH PLATFORM'
   }
 ];
 
