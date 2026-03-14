@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const services = [
@@ -69,14 +69,31 @@ export default function Services() {
     name: '',
     phone: '',
     email: '',
-    message: ''
+    message: '',
+    captcha: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  
+  // CAPTCHA State
+  const [captcha, setCaptcha] = useState({ num1: 0, num2: 0 });
+  const [captchaInput, setCaptchaInput] = useState('');
+
+  const generateCaptcha = () => {
+    setCaptcha({
+      num1: Math.floor(Math.random() * 10) + 1,
+      num2: Math.floor(Math.random() * 10) + 1
+    });
+    setCaptchaInput('');
+  };
+
+  useEffect(() => {
+    generateCaptcha();
+  }, []);
 
   const validateForm = () => {
     let isValid = true;
-    const newErrors = { name: '', phone: '', email: '', message: '' };
+    const newErrors = { name: '', phone: '', email: '', message: '', captcha: '' };
 
     if (!formData.name.trim()) {
       newErrors.name = 'Nome é obrigatório';
@@ -102,6 +119,15 @@ export default function Services() {
     if (!formData.message.trim()) {
       newErrors.message = 'Mensagem é obrigatória';
       isValid = false;
+    }
+
+    if (!captchaInput.trim()) {
+      newErrors.captcha = 'Por favor, resolva o desafio de segurança';
+      isValid = false;
+    } else if (parseInt(captchaInput) !== captcha.num1 + captcha.num2) {
+      newErrors.captcha = 'Resposta incorreta. Tente novamente.';
+      isValid = false;
+      generateCaptcha(); // Regenerate on failure to prevent brute force
     }
 
     setErrors(newErrors);
@@ -132,6 +158,7 @@ export default function Services() {
         setTimeout(() => {
           setIsSubmitted(false);
           setFormData({ name: '', phone: '', email: '', message: '' });
+          generateCaptcha();
         }, 3000);
       } catch (error) {
         console.error("Erro ao enviar formulário:", error);
@@ -330,6 +357,29 @@ export default function Services() {
               ></textarea>
               {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
             </label>
+            
+            <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-100/50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-200">
+                <ShieldCheck className="h-4 w-4 text-[#fd3661]" />
+                <span>Verificação de Segurança <span className="text-[#fd3661]">*</span></span>
+              </div>
+              <p className="text-sm text-slate-500 dark:text-slate-400">
+                Para evitar spam, por favor responda: <strong>Quanto é {captcha.num1} + {captcha.num2}?</strong>
+              </p>
+              <input
+                type="number"
+                name="captcha"
+                value={captchaInput}
+                onChange={(e) => {
+                  setCaptchaInput(e.target.value);
+                  if (errors.captcha) setErrors(prev => ({ ...prev, captcha: '' }));
+                }}
+                placeholder="Sua resposta"
+                className={`h-12 w-full sm:w-1/2 rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-900 dark:text-white dark:border-slate-600 ${errors.captcha ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`}
+              />
+              {errors.captcha && <span className="text-xs text-red-500">{errors.captcha}</span>}
+            </div>
+
             <div className="mt-4 flex justify-center">
               <button
                 type="submit"
