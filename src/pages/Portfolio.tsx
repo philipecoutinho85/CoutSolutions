@@ -4,13 +4,13 @@ const projects = [
   {
     title: 'Raiz Token',
     description: 'Startup de crowdfunding com tokenização que transforma apoio a projetos em uma experiência mais transparente, acessível e conectada ao impacto real.',
-    image: 'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&w=800&q=80',
+    image: '/raiz-token.svg',
     category: 'INOVAÇÃO & IMPACTO'
   },
   {
-    title: 'FindBar',
+    title: 'Find Bar',
     description: 'Aplicativo de descoberta para bares e restaurantes que une geolocalização, experiência mobile e curadoria digital para transformar a forma como pessoas encontram onde sair.',
-    image: '/findbar-logo.svg',
+    image: '/find-bar.svg',
     category: 'APP & EXPERIÊNCIA DIGITAL'
   },
   {
