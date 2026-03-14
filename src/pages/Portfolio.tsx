@@ -3,20 +3,20 @@ import { ExternalLink } from 'lucide-react';
 const projects = [
   {
     title: 'Raiz Token',
-    description: 'Startup de crowdfunding com tokenização que transforma apoio a projetos em uma experiência mais transparente, acessível e conectada ao impacto real.',
+    description: 'Plataforma inovadora criada para democratizar acessos, tokenização de ativos e transparência financeira em projetos de crowdfunding.',
     image: '/raiz-token.svg',
     category: 'INOVAÇÃO & IMPACTO'
   },
   {
     title: 'Find Bar',
-    description: 'Aplicativo de descoberta para bares e restaurantes que une geolocalização, experiência mobile e curadoria digital para transformar a forma como pessoas encontram onde sair.',
+    description: 'Aplicativo interativo criado para transformar descobertas, experiência mobile e curadoria digital em bares e restaurantes.',
     image: '/find-bar.svg',
     category: 'APP & EXPERIÊNCIA DIGITAL'
   },
   {
-    title: 'Plataforma de Expansão Financeira',
-    description: 'Sistema digital desenvolvido para estruturar crescimento comercial, gestão estratégica e performance operacional em operações do mercado financeiro.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+    title: 'Axis Growth',
+    description: 'Plataforma estratégica criada para impulsionar crescimento, inteligência comercial e eficiência operacional em assessorias de investimento.',
+    image: '/axis-growth.svg',
     category: 'FINTECH & GROWTH PLATFORM'
   }
 ];
