@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Hexagon, Menu, Search, Home, User, Settings, Briefcase, Lightbulb, X, ArrowRight, Sun, Moon, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Hexagon, Menu, Search, Home, User, Settings, Mail, Lightbulb, X, ArrowRight, Sun, Moon, Facebook, Instagram, Linkedin } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import CookieBanner from './CookieBanner';
@@ -11,8 +11,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('theme') === 'dark' || 
-        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      return localStorage.getItem('theme') === 'dark';
     }
     return false;
   });
@@ -53,8 +52,8 @@ export default function Layout() {
     { name: 'Início', path: '/', icon: Home },
     { name: 'Sobre', path: '/#about', icon: User },
     { name: 'Serviços', path: '/#services', icon: Settings },
-    { name: 'Portfólio', path: '/#portfolio', icon: Briefcase },
     { name: 'Insights', path: '/insights', icon: Lightbulb },
+    { name: 'Contato', path: '/#contact', icon: Mail },
   ], []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -260,7 +259,6 @@ export default function Layout() {
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Empresa</h3>
                 <ul className="space-y-4">
                   <li><Link to="/#about" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Sobre Nós</Link></li>
-                  <li><Link to="/#portfolio" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Portfólio</Link></li>
                   <li><Link to="/insights" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Insights</Link></li>
                   <li><Link to="/#contact" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Contato</Link></li>
                 </ul>
