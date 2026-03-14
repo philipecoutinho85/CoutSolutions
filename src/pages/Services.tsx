@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 const services = [
   {
@@ -68,13 +68,15 @@ export default function Services() {
   const [errors, setErrors] = useState({
     name: '',
     phone: '',
-    email: ''
+    email: '',
+    message: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const validateForm = () => {
     let isValid = true;
-    const newErrors = { name: '', phone: '', email: '' };
+    const newErrors = { name: '', phone: '', email: '', message: '' };
 
     if (!formData.name.trim()) {
       newErrors.name = 'Nome é obrigatório';
@@ -94,6 +96,11 @@ export default function Services() {
       isValid = false;
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'E-mail inválido';
+      isValid = false;
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Mensagem é obrigatória';
       isValid = false;
     }
 
@@ -121,6 +128,7 @@ export default function Services() {
         });
         
         setIsSubmitted(true);
+        setShowSuccessModal(true);
         setTimeout(() => {
           setIsSubmitted(false);
           setFormData({ name: '', phone: '', email: '', message: '' });
@@ -274,7 +282,7 @@ export default function Services() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <label className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Nome</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Nome <span className="text-[#fd3661]">*</span></span>
                 <input
                   type="text"
                   name="name"
@@ -286,7 +294,7 @@ export default function Services() {
                 {errors.name && <span className="text-xs text-red-500">{errors.name}</span>}
               </label>
               <label className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Telefone</span>
+                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Telefone <span className="text-[#fd3661]">*</span></span>
                 <input
                   type="tel"
                   name="phone"
@@ -299,7 +307,7 @@ export default function Services() {
               </label>
             </div>
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">E-mail</span>
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">E-mail <span className="text-[#fd3661]">*</span></span>
               <input
                 type="email"
                 name="email"
@@ -311,15 +319,16 @@ export default function Services() {
               {errors.email && <span className="text-xs text-red-500">{errors.email}</span>}
             </label>
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Mensagem</span>
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Mensagem <span className="text-[#fd3661]">*</span></span>
               <textarea
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
                 rows={4}
                 placeholder="Conte-nos sobre os requisitos do seu projeto..."
-                className="w-full resize-none rounded-lg border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#fd3661] focus:ring-1 focus:ring-[#fd3661] dark:bg-slate-800 dark:text-white dark:border-slate-700"
+                className={`w-full resize-none rounded-lg border bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`}
               ></textarea>
+              {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
             </label>
             <div className="mt-4 flex justify-center">
               <button
@@ -343,6 +352,40 @@ export default function Services() {
           </form>
         </div>
       </section>
+
+      {/* Success Modal */}
+      <AnimatePresence>
+        {showSuccessModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              className="relative flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl bg-white p-8 text-center shadow-2xl dark:bg-slate-900 dark:border dark:border-slate-800"
+            >
+              <button 
+                onClick={() => setShowSuccessModal(false)}
+                className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-500 dark:bg-emerald-500/20">
+                <CheckCircle2 className="h-8 w-8" />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Mensagem Enviada!</h3>
+              <p className="text-slate-500 dark:text-slate-400">
+                Agradecemos o seu contato. Retornaremos em até 24 horas.
+              </p>
+              <button 
+                onClick={() => setShowSuccessModal(false)}
+                className="mt-4 w-full rounded-lg bg-[#fd3661] px-6 py-3 font-bold text-white transition-transform hover:scale-105 active:scale-95"
+              >
+                Fechar
+              </button>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
