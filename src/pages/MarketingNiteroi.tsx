@@ -92,20 +92,20 @@ export default function MarketingNiteroi() {
       setMetaTag('og:type', 'website', true),
       setMetaTag('og:title', 'Agência de Marketing em Niterói | Cout Solutions', true),
       setMetaTag('og:description', pageDescription, true),
-      setMetaTag('og:url', 'https://coutsolutions.com.br/agencia-de-marketing-em-niteroi', true),
+      setMetaTag('og:url', 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi', true),
       setMetaTag('og:site_name', 'Cout Solutions', true),
       setMetaTag('twitter:card', 'summary_large_image'),
       setMetaTag('twitter:title', 'Agência de Marketing em Niterói | Cout Solutions'),
       setMetaTag('twitter:description', pageDescription)
     ];
 
-    const canonical = setLinkTag('canonical', 'https://coutsolutions.com.br/agencia-de-marketing-em-niteroi');
+    const canonical = setLinkTag('canonical', 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi');
 
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Cout Solutions",
-      "url": "https://coutsolutions.com.br/agencia-de-marketing-em-niteroi",
+      "url": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
       "description": pageDescription,
       "areaServed": {
         "@type": "City",
