@@ -21,8 +21,8 @@ const services = [
   },
   {
     icon: TrendingUp,
-    title: 'Tráfego pago e performance',
-    description: 'Campanhas estruturadas para ampliar alcance, gerar demanda e acelerar presença comercial com mais precisão.'
+    title: 'Inteligência Artificial',
+    description: 'IA não é tendência aqui. É método de trabalho. Automações, assistentes e ferramentas inteligentes que reduzem custo operacional.'
   },
   {
     icon: Cpu,
@@ -78,7 +78,7 @@ export default function MarketingNiteroi() {
         <div className="mx-auto max-w-[1000px] text-center relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-[#fd3661] mb-6">
             <MapPin className="h-4 w-4" />
-            Atendimento Estratégico Local
+            Atendimento Estratégico
           </span>
           <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white mb-6">
             Agência de Marketing em Niterói para empresas que querem crescer com <span className="text-[#fd3661]">estratégia</span>
@@ -253,25 +253,6 @@ export default function MarketingNiteroi() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 8. CTA FINAL */}
-      <section className="bg-white px-6 py-24 lg:px-20 lg:py-32 dark:bg-slate-900 text-center">
-        <div className="mx-auto max-w-4xl flex flex-col items-center gap-8">
-          <h2 className="text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-            Pronto para transformar sua presença digital?
-          </h2>
-          <p className="text-xl leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-            Nossa equipe de especialistas está pronta para ajudar sua empresa a alcançar novos patamares com tecnologia e IA.
-          </p>
-          <Link
-            to="/#contact"
-            className="group mt-4 flex h-14 w-full sm:w-auto min-w-[240px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600 hover:shadow-xl hover:shadow-[#fd3661]/25 hover:-translate-y-1"
-          >
-            <span>Fale com um Especialista</span>
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-          </Link>
         </div>
       </section>
     </div>
