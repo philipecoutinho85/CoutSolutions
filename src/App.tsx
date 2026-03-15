@@ -13,6 +13,7 @@ import Search from './pages/Search';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
+import MarketingNiteroi from './pages/MarketingNiteroi';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
+          <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
         </Route>
       </Routes>
     </Router>
