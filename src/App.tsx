@@ -14,6 +14,7 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
 import MarketingNiteroi from './pages/MarketingNiteroi';
+import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
           <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
+          <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
         </Route>
       </Routes>
     </Router>
