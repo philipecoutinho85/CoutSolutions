@@ -89,20 +89,20 @@ export default function MarketingNiteroi() {
       setMetaTag('og:type', 'website', true),
       setMetaTag('og:title', 'Agência de Marketing em Niterói | Cout Solutions', true),
       setMetaTag('og:description', 'Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.', true),
-      setMetaTag('og:url', 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi', true),
+      setMetaTag('og:url', 'https://coutsolutions.com.br/agencia-de-marketing-em-niteroi', true),
       setMetaTag('og:site_name', 'Cout Solutions', true),
       setMetaTag('twitter:card', 'summary_large_image'),
       setMetaTag('twitter:title', 'Agência de Marketing em Niterói | Cout Solutions'),
       setMetaTag('twitter:description', 'Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.')
     ];
 
-    const canonical = setLinkTag('canonical', 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi');
+    const canonical = setLinkTag('canonical', 'https://coutsolutions.com.br/agencia-de-marketing-em-niteroi');
 
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "Cout Solutions",
-      "url": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
+      "url": "https://coutsolutions.com.br/agencia-de-marketing-em-niteroi",
       "description": "Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.",
       "areaServed": "Niterói",
       "foundingDate": "2010",
