@@ -324,25 +324,6 @@ export default function MarketingNiteroi() {
           </div>
         </div>
       </section>
-
-      {/* 8. CTA FINAL */}
-      <section className="bg-white px-6 py-24 lg:px-20 lg:py-32 dark:bg-slate-900 text-center">
-        <div className="mx-auto max-w-4xl flex flex-col items-center gap-8">
-          <h2 className="text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-            Pronto para transformar sua presença digital?
-          </h2>
-          <p className="text-xl leading-relaxed text-slate-600 dark:text-slate-400 max-w-2xl">
-            Nossa equipe de especialistas está pronta para ajudar sua empresa a alcançar novos patamares com tecnologia e IA.
-          </p>
-          <Link
-            to="/#contact"
-            className="group mt-4 flex h-14 w-full sm:w-auto min-w-[240px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600 hover:shadow-xl hover:shadow-[#fd3661]/25 hover:-translate-y-1"
-          >
-            <span>Fale com um Especialista</span>
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-      </section>
     </div>
   );
 }
