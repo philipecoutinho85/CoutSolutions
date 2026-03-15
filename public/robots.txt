@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coutsolutions.com.br/sitemap.xml
+Sitemap: https://www.coutsolutions.com.br/sitemap.xml
