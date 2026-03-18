@@ -15,6 +15,11 @@ import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
 import MarketingNiteroi from './pages/MarketingNiteroi';
 import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
+import MarketingSaoGoncalo from './pages/MarketingSaoGoncalo';
+import MarketingMarica from './pages/MarketingMarica';
+import MarketingRioDeJaneiro from './pages/MarketingRioDeJaneiro';
+import MarketingPetropolis from './pages/MarketingPetropolis';
+import MarketingTeresopolis from './pages/MarketingTeresopolis';
 
 function App() {
   return (
@@ -30,6 +35,11 @@ function App() {
           <Route path="cookies" element={<Cookies />} />
           <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
           <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
+          <Route path="agencia-de-marketing-em-sao-goncalo" element={<MarketingSaoGoncalo />} />
+          <Route path="agencia-de-marketing-em-marica" element={<MarketingMarica />} />
+          <Route path="agencia-de-marketing-no-rio-de-janeiro" element={<MarketingRioDeJaneiro />} />
+          <Route path="agencia-de-marketing-em-petropolis" element={<MarketingPetropolis />} />
+          <Route path="agencia-de-marketing-em-teresopolis" element={<MarketingTeresopolis />} />
         </Route>
       </Routes>
     </Router>
