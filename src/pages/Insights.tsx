@@ -36,9 +36,9 @@ export default function Insights() {
         <p className="mt-4 text-lg text-slate-500 dark:text-slate-400">O que há de mais novo em tecnologia e marketing digital.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 items-stretch">
         {posts.slice(0, 3).map((post) => (
-          <Link key={post.id} to={`/insights/${post.id}`} className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-slate-50 transition-all hover:bg-slate-100 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:bg-slate-900 dark:hover:bg-slate-800">
+          <Link key={post.id} to={`/insights/${post.id}`} className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-slate-50 transition-all hover:bg-slate-100 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:bg-slate-900 dark:hover:bg-slate-800 h-full">
             <div className="flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
                 <img
@@ -50,13 +50,13 @@ export default function Insights() {
               </div>
               
               <div className="flex flex-col p-8">
-                <div className="mb-4 flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                  <span className="inline-flex h-7 items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661] dark:bg-slate-800"><Tag className="h-3 w-3" /> {post.category}</span>
-                  <span className="inline-flex h-7 items-center justify-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
+                <div className="mb-4 flex flex-row items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 flex-nowrap">
+                  <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661] dark:bg-slate-800"><Tag className="h-3 w-3" /> {post.category}</span>
+                  <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
                 </div>
                 
-                <h2 className="line-clamp-2 mb-3 text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">{post.title}</h2>
-                <p className="line-clamp-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{post.excerpt}</p>
+                <h2 className="line-clamp-2 min-h-[3.375rem] mb-3 text-xl font-bold leading-[1.35] text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">{post.title}</h2>
+                <p className="line-clamp-3 min-h-[4.5rem] text-sm leading-relaxed text-slate-500 dark:text-slate-400">{post.excerpt}</p>
               </div>
             </div>
             

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -36,3 +37,11 @@
   from { transform: translateY(1rem); }
   to { transform: translateY(0); }
 }
+
+.manual-prose h1 { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
+.manual-prose h2 { font-size: 1.5rem; font-weight: 600; margin-top: 2.5rem; margin-bottom: 1rem; line-height: 1.3; }
+.manual-prose p { font-size: 1rem; line-height: 1.75; margin-bottom: 1.25rem; }
+.manual-prose ul, .manual-prose ol { margin-bottom: 1.25rem; padding-left: 1.5rem; }
+.manual-prose li { margin-bottom: 0.5rem; }
+.manual-prose a { color: #fd3661; text-decoration: underline; font-weight: 500; }
+
