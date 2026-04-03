@@ -48,7 +48,7 @@ export default function Insights() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
       <div className="mb-16 text-center">
-        <h1 className="text-4xl font-black text-slate-900 md:text-6xl dark:text-white">Insights & Estratégia</h1>
+        <h1 className="text-4xl font-black text-slate-900 md:text-6xl dark:text-white">Insights & Estratégias</h1>
         <p className="mt-4 text-lg text-slate-500 dark:text-slate-400">O que há de mais novo em tecnologia e marketing digital.</p>
       </div>
 
