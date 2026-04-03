@@ -7,14 +7,16 @@ const posts = [
     title: 'O Futuro do SEO em Niterói',
     excerpt: 'Como as buscas locais estão mudando e como sua agência digital pode se preparar.',
     date: '15 Mar, 2024',
-    category: 'SEO'
+    category: 'SEO',
+    image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'ia-negocios',
     title: 'IA para Pequenos Negócios',
     excerpt: 'Descubra como a automação pode reduzir custos na sua agência digital em Niterói.',
     date: '10 Mar, 2024',
-    category: 'Inteligência Artificial'
+    category: 'Inteligência Artificial',
+    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80'
   },
   {
     id: 'inteligencia-artificial-negocios',
@@ -23,6 +25,22 @@ const posts = [
     date: '10 Mar, 2026',
     category: 'Inteligência Artificial',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop'
+  },
+  {
+    id: 'marketing-digital-com-inteligencia-artificial-niteroi',
+    title: 'Marketing Digital com Inteligência Artificial em Niterói: o que mudou para sua empresa em 2025',
+    excerpt: 'Saiba como clínicas, advogados e restaurantes em Niterói estão usando IA para atrair mais clientes. Estratégias práticas da Cout Solutions.',
+    date: '03 Abr, 2026',
+    category: 'Inteligência Artificial',
+    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    id: 'por-que-meu-site-nao-aparece-no-google',
+    title: 'Por que seu site não aparece no Google? Os 5 motivos mais comuns (e como resolver cada um)',
+    excerpt: 'Seu site existe mas ninguém te acha no Google? Veja os 5 motivos mais comuns e o que fazer para mudar isso sem precisar refazer tudo.',
+    date: '03 Abr, 2026',
+    category: 'SEO',
+    image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=800&q=80'
   }
 ];
 
@@ -38,8 +56,8 @@ export default function Insights() {
         {posts.map((post) => (
           <Link key={post.id} to={`/article/${post.id}`} className="group flex flex-col gap-4">
             <div className="aspect-video overflow-hidden rounded-2xl bg-slate-100 dark:bg-slate-800">
-              <img 
-                src={post.image || `https://picsum.photos/seed/${post.id}/800/450`} 
+              <img
+                src={post.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80'}
                 alt={post.title}
                 className="h-full w-full object-cover transition-transform group-hover:scale-105"
                 referrerPolicy="no-referrer"
