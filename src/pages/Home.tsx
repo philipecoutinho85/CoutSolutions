@@ -17,13 +17,13 @@ export default function Home() {
             <div className="flex flex-col gap-4">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
                 <Rocket className="h-4 w-4" />
-                Hub de Inovação
+                Agência de Marketing Digital, Software e IA
               </span>
               <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-                Inovação que Estrutura o <span className="text-[#fd3661]">Futuro Digital</span>
+                Agência de marketing digital para empresas que querem crescer com <span className="text-[#fd3661]">estratégia, tecnologia e IA</span>
               </h1>
               <p className="max-w-xl text-lg font-normal leading-relaxed text-slate-500 sm:text-xl dark:text-slate-400">
-                Unimos marketing e inteligência artificial para construir a estrutura digital que posiciona o seu negócio como referência no mercado.
+                A Cout Solutions une marketing digital, criação de sites profissionais, SEO, automação e inteligência artificial para estruturar a presença digital de empresas em Niterói, Rio de Janeiro e região.
               </p>
             </div>
             <div className="flex flex-wrap gap-4 pt-2">
@@ -47,17 +47,17 @@ export default function Home() {
             <div className="flex items-center gap-6 pt-4 text-sm text-slate-500 dark:text-slate-400">
               <div className="flex -space-x-3">
                 <img
-                  alt="Avatar de Usuário 1"
+                  alt="Profissional representando cliente da Cout Solutions"
                   className="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
                   src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80"
                 />
                 <img
-                  alt="Avatar de Usuário 2"
+                  alt="Empreendedor atendido em projeto digital"
                   className="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
                   src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&h=100&q=80"
                 />
                 <img
-                  alt="Avatar de Usuário 3"
+                  alt="Gestora de empresa com presença digital estruturada"
                   className="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
                   src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80"
                 />
@@ -103,7 +103,7 @@ export default function Home() {
                     <div className="h-3 w-3 rounded-full bg-white/20"></div>
                   </div>
                   <div className="h-7 w-7 rounded-full border border-white/10 bg-slate-800 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&h=40&q=80" alt="User" className="h-full w-full object-cover opacity-80" />
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&h=40&q=80" alt="Painel digital com usuário representativo" className="h-full w-full object-cover opacity-80" />
                   </div>
                 </div>
               </div>
@@ -203,6 +203,34 @@ export default function Home() {
               className="absolute -bottom-8 -left-8 -z-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl"
             ></motion.div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* SEO Local Section */}
+      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="flex flex-col gap-5">
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Presença digital com intenção de busca</span>
+            <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              Marketing digital, SEO e sites profissionais para empresas que precisam ser encontradas
+            </h2>
+            <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              Um site bonito não basta se ele não comunica com clareza, não aparece no Google e não transforma visitantes em oportunidades comerciais. Por isso, a Cout Solutions trabalha a presença digital como estrutura: posicionamento, página, conteúdo, busca orgânica, tráfego, automação e inteligência aplicada ao crescimento.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {[
+              'Agência de marketing digital em Niterói e RJ',
+              'Criação de sites institucionais e landing pages',
+              'SEO local para empresas prestadoras de serviço',
+              'Automações e inteligência artificial para operação comercial'
+            ].map((item, index) => (
+              <div key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950">
+                <CheckCircle className="mb-4 h-6 w-6 text-[#fd3661]" />
+                <p className="font-semibold leading-relaxed text-slate-800 dark:text-slate-200">{item}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
