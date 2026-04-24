@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Target, Globe, Search, TrendingUp, Cpu, CheckCircle2, ChevronDown, ChevronUp, MapPin, Award, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Target, Globe, Search, TrendingUp, Cpu, CheckCircle2, ChevronDown, ChevronUp, MapPin, Award, ShieldCheck, Layers, BarChart3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -7,58 +7,90 @@ const services = [
   {
     icon: Target,
     title: 'Estratégia de marketing digital',
-    description: 'Planejamento com foco em posicionamento, mensagem, canais, direção estratégica e fortalecimento da presença digital da empresa.'
+    description: 'Planejamento para empresas de Niterói que precisam posicionar melhor sua marca, organizar sua comunicação, definir canais e transformar presença digital em oportunidade comercial.'
   },
   {
     icon: Globe,
     title: 'Criação de sites profissionais',
-    description: 'Desenvolvimento de sites institucionais e páginas comerciais com foco em imagem, clareza, performance e geração de oportunidades.'
+    description: 'Sites institucionais, páginas comerciais e landing pages com foco em clareza, autoridade, SEO, velocidade, experiência do usuário e geração de contatos qualificados.'
   },
   {
     icon: Search,
-    title: 'SEO e presença no Google',
-    description: 'Otimização para mecanismos de busca, SEO local e fortalecimento da visibilidade da empresa para ser encontrada com mais facilidade por quem já procura pelo que ela oferece.'
+    title: 'SEO local e presença no Google',
+    description: 'Otimização para que sua empresa seja encontrada por pessoas que pesquisam soluções em Niterói, incluindo estrutura de conteúdo, páginas locais, performance técnica e intenção de busca.'
   },
   {
     icon: TrendingUp,
-    title: 'Inteligência Artificial',
-    description: 'IA não é tendência aqui. É método de trabalho. Automações, assistentes e ferramentas inteligentes que reduzem custo operacional.'
+    title: 'Tráfego pago com visão estratégica',
+    description: 'Campanhas pagas para acelerar geração de demanda, validar mensagens comerciais e atrair oportunidades enquanto a presença orgânica ganha força no Google.'
   },
   {
     icon: Cpu,
-    title: 'Estrutura digital e automações',
-    description: 'Organização de processos, fluxos e soluções digitais que ajudam a empresa a operar melhor e crescer com mais eficiência.'
+    title: 'Inteligência artificial e automações',
+    description: 'Aplicação de IA, fluxos digitais e automações para reduzir tarefas manuais, melhorar atendimento, organizar processos e aumentar eficiência comercial.'
+  },
+  {
+    icon: Layers,
+    title: 'Estrutura digital completa',
+    description: 'Integração entre site, conteúdo, funil, CRM, páginas de conversão e análise de dados para que o marketing deixe de ser peça solta e vire estrutura de crescimento.'
   }
 ];
 
 const faqs = [
   {
     question: 'O que faz uma agência de marketing em Niterói?',
-    answer: 'Uma agência de marketing em Niterói ajuda empresas a melhorar presença digital, posicionamento, comunicação, geração de demanda e performance comercial com estratégias adequadas ao contexto local.'
+    answer: 'Uma agência de marketing em Niterói ajuda empresas locais a melhorar posicionamento, presença digital, comunicação, geração de oportunidades e visibilidade no Google. O trabalho pode envolver estratégia, criação de sites, SEO, tráfego pago, conteúdo, automação e análise de performance.'
   },
   {
     question: 'Vale a pena contratar uma agência de marketing digital em Niterói?',
-    answer: 'Sim. Para empresas que querem crescer com mais consistência, melhorar presença no Google, fortalecer a marca e estruturar melhor sua comunicação, contar com uma agência local pode trazer mais direção e mais eficiência.'
+    answer: 'Sim, principalmente quando a empresa precisa aparecer melhor para clientes da região, organizar sua comunicação e transformar canais digitais em fonte real de oportunidades comerciais. Uma agência local entende melhor o contexto regional e pode criar uma estratégia mais conectada ao público de Niterói.'
   },
   {
-    question: 'Quais serviços a Cout Solutions oferece?',
-    answer: 'A Cout Solutions atua com estratégia de marketing digital, criação de sites, SEO, tráfego pago, estrutura digital, tecnologia e inteligência artificial aplicada ao crescimento das empresas.'
+    question: 'Quanto custa contratar uma agência de marketing em Niterói?',
+    answer: 'O investimento varia conforme o escopo. Uma estratégia simples pode envolver site, SEO básico e presença institucional. Projetos mais completos podem incluir tráfego pago, automações, produção de conteúdo e acompanhamento estratégico. O ideal é avaliar o momento da empresa antes de definir o formato.'
   },
   {
-    question: 'A Cout Solutions atende apenas Niterói?',
-    answer: 'Não. A empresa pode atender outras regiões, mas esta página foi criada com foco no atendimento de empresas em Niterói e na relevância local dessa busca.'
+    question: 'SEO local funciona para empresas de Niterói?',
+    answer: 'Funciona quando há uma estrutura consistente: página otimizada, conteúdo útil, presença técnica correta, Google Business Profile, autoridade local e clareza sobre os serviços oferecidos. O SEO local ajuda sua empresa a ser encontrada por quem já procura uma solução na região.'
   },
   {
-    question: 'A Cout Solutions também desenvolve sites, software e soluções com IA?',
-    answer: 'Sim. Além da atuação como agência de marketing, a Cout Solutions também desenvolve sites, estrutura digital, software e soluções com inteligência artificial como diferenciais estratégicos para projetos que exigem mais profundidade.'
+    question: 'Minha empresa precisa de site ou só redes sociais bastam?',
+    answer: 'Redes sociais ajudam na visibilidade, mas o site é a base de autoridade, busca orgânica e conversão. Para empresas que querem aparecer no Google e transmitir mais confiança, um site profissional é um ativo central.'
+  },
+  {
+    question: 'A Cout Solutions atende apenas empresas de Niterói?',
+    answer: 'Não. A Cout Solutions atende empresas de Niterói, Rio de Janeiro e outras regiões. Esta página foi criada para atender especificamente a intenção de busca de empresas que procuram uma agência de marketing em Niterói.'
+  },
+  {
+    question: 'A Cout Solutions faz criação de sites em Niterói?',
+    answer: 'Sim. A Cout Solutions desenvolve sites institucionais, páginas comerciais e landing pages com foco em posicionamento, clareza, SEO, experiência do usuário e geração de contatos.'
+  },
+  {
+    question: 'A Cout Solutions trabalha com tráfego pago?',
+    answer: 'Sim. O tráfego pago pode ser usado para acelerar resultados, testar ofertas e gerar demanda. A recomendação, porém, é integrar campanhas pagas com site, conteúdo, dados e estratégia comercial.'
+  },
+  {
+    question: 'Em quanto tempo o SEO começa a gerar resultado?',
+    answer: 'SEO é construção. Algumas melhorias técnicas podem ser percebidas em poucas semanas, mas resultados consistentes costumam depender de conteúdo, autoridade, indexação e concorrência. Para buscas locais, um trabalho bem estruturado pode evoluir progressivamente entre 3 e 6 meses.'
+  },
+  {
+    question: 'A Cout Solutions também desenvolve soluções com inteligência artificial?',
+    answer: 'Sim. Além de marketing digital, a Cout Solutions trabalha com tecnologia, automações e inteligência artificial aplicada a processos comerciais, atendimento, produtividade e estrutura digital.'
   }
+];
+
+const localSignals = [
+  'Estratégia para empresas que atuam em Niterói e região metropolitana do Rio',
+  'SEO local para buscas com intenção comercial',
+  'Criação de sites com estrutura para aparecer no Google',
+  'Marketing com visão de negócio, não apenas posts e peças soltas'
 ];
 
 export default function MarketingNiteroi() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    document.title = "Agência de Marketing em Niterói | Cout Solutions";
+    document.title = "Agência de Marketing em Niterói | SEO, Sites e IA | Cout Solutions";
     
     const setMetaTag = (name: string, content: string, isProperty = false) => {
       const attr = isProperty ? 'property' : 'name';
@@ -83,40 +115,60 @@ export default function MarketingNiteroi() {
       return tag;
     };
 
+    const description = 'Agência de marketing em Niterói especializada em estratégia digital, criação de sites, SEO local, tráfego pago, automações e inteligência artificial para empresas.';
+
     const tags = [
-      setMetaTag('description', 'Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.'),
+      setMetaTag('description', description),
       setMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
       setMetaTag('og:type', 'website', true),
-      setMetaTag('og:title', 'Agência de Marketing em Niterói | Cout Solutions', true),
-      setMetaTag('og:description', 'Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.', true),
+      setMetaTag('og:title', 'Agência de Marketing em Niterói | SEO, Sites e IA | Cout Solutions', true),
+      setMetaTag('og:description', description, true),
       setMetaTag('og:url', 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi', true),
       setMetaTag('og:site_name', 'Cout Solutions', true),
+      setMetaTag('og:locale', 'pt_BR', true),
       setMetaTag('twitter:card', 'summary_large_image'),
       setMetaTag('twitter:title', 'Agência de Marketing em Niterói | Cout Solutions'),
-      setMetaTag('twitter:description', 'Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.')
+      setMetaTag('twitter:description', description)
     ];
 
     const canonical = setLinkTag('canonical', 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi');
 
     const jsonLd = {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Cout Solutions",
-      "url": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
-      "description": "Agência de marketing em Niterói com foco em estratégia, sites, SEO, tráfego pago e estrutura digital para empresas que querem crescer.",
-      "areaServed": "Niterói",
-      "foundingDate": "2010",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Niterói",
-        "addressRegion": "RJ",
-        "addressCountry": "BR"
-      },
-      "serviceType": [
-        "Agência de marketing em Niterói",
-        "Marketing digital em Niterói",
-        "SEO local em Niterói",
-        "Criação de sites em Niterói"
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "name": "Cout Solutions",
+          "url": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
+          "description": description,
+          "areaServed": ["Niterói", "Icaraí", "Centro de Niterói", "Santa Rosa", "São Francisco", "Região Oceânica", "Rio de Janeiro"],
+          "foundingDate": "2010",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Niterói",
+            "addressRegion": "RJ",
+            "addressCountry": "BR"
+          },
+          "serviceType": [
+            "Agência de marketing em Niterói",
+            "Marketing digital em Niterói",
+            "SEO local em Niterói",
+            "Criação de sites em Niterói",
+            "Tráfego pago",
+            "Inteligência artificial para empresas"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": faqs.map((faq) => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": faq.answer
+            }
+          }))
+        }
       ]
     };
 
@@ -144,53 +196,79 @@ export default function MarketingNiteroi() {
       {/* 1. HERO */}
       <section className="relative flex flex-col justify-center px-6 py-20 lg:px-20 lg:py-32 min-h-[80vh] overflow-hidden bg-slate-50 dark:bg-slate-950">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(253,54,97,0.08),transparent_50%)]"></div>
-        <div className="mx-auto max-w-[1000px] text-center relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="mx-auto max-w-[1100px] text-center relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-[#fd3661] mb-6">
             <MapPin className="h-4 w-4" />
-            Atendimento Estratégico
+            Agência de Marketing em Niterói
           </span>
           <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white mb-6">
-            Agência de Marketing em Niterói para empresas que querem crescer com <span className="text-[#fd3661]">estratégia</span>
+            Agência de Marketing em Niterói para empresas que querem aparecer no Google e crescer com <span className="text-[#fd3661]">estratégia digital</span>
           </h1>
           <p className="mx-auto max-w-3xl text-lg font-normal leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400 mb-10">
-            Se sua empresa precisa de mais visibilidade, mais clareza comercial e uma presença digital que realmente sustente crescimento, a Cout Solutions pode ajudar. Atuamos com estratégia, marketing digital, websites, SEO e inteligência aplicada para empresas de Niterói que querem evoluir com consistência.
+            A Cout Solutions ajuda empresas de Niterói a estruturar presença digital com marketing, criação de sites, SEO local, tráfego pago, automações e inteligência artificial. O foco é simples: tornar sua empresa mais clara, mais encontrável e mais preparada para gerar oportunidades comerciais.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to="/#contact"
-              className="group flex h-14 w-full sm:w-auto min-w-[220px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
+              className="group flex h-14 w-full sm:w-auto min-w-[240px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
             >
-              <span>Fale com um Especialista</span>
+              <span>Solicitar diagnóstico</span>
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
           <p className="mt-8 text-sm font-medium text-slate-500 dark:text-slate-400">
-            Desde 2010, a Cout Solutions desenvolve presença digital, estratégia e estrutura para empresas que querem crescer com mais direção, mais profissionalismo e mais capacidade de evolução.
+            Estratégia, tecnologia e IA para empresas que precisam de mais presença, autoridade e previsibilidade no digital.
           </p>
         </div>
       </section>
 
-      {/* 2. BLOCO DE CONTEXTO LOCAL */}
+      {/* 2. CONTEXTO LOCAL */}
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
-        <div className="mx-auto max-w-4xl text-center">
+        <div className="mx-auto max-w-5xl text-center">
           <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">
-            Por que contar com uma agência de marketing em Niterói
+            Por que sua empresa precisa de uma estratégia de marketing digital em Niterói
           </h2>
+          <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400 mb-6">
+            Niterói possui um mercado local competitivo, com empresas de serviços, clínicas, escritórios, comércios, negócios premium e prestadores especializados disputando a atenção do mesmo público. Nesse cenário, depender apenas de indicação ou de postagens ocasionais nas redes sociais limita o crescimento. A empresa que aparece com clareza no Google, comunica valor e oferece uma experiência digital profissional tende a conquistar mais confiança antes mesmo do primeiro contato.
+          </p>
           <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            Empresas de Niterói competem por atenção em um ambiente cada vez mais disputado. Ter presença digital hoje é o mínimo. O que realmente diferencia uma empresa é a capacidade de comunicar com clareza, aparecer nos canais certos, fortalecer sua autoridade e transformar visibilidade em oportunidade comercial. Contar com uma agência de marketing em Niterói permite construir estratégias mais conectadas ao contexto local, ao comportamento do público da região e à realidade do mercado em que sua empresa atua.
+            Uma agência de marketing em Niterói precisa entender mais do que design e mídia. É necessário conectar posicionamento, site, SEO, conteúdo, tráfego, dados e processo comercial. A Cout Solutions atua exatamente nessa interseção: marketing com visão de negócio, tecnologia como estrutura e inteligência artificial como vantagem operacional.
           </p>
         </div>
       </section>
 
-      {/* 3. BLOCO DE SERVIÇOS */}
+      {/* 3. SINAIS LOCAIS */}
       <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50">
+        <div className="mx-auto max-w-7xl grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">SEO local e intenção comercial</span>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              O cliente já procura no Google. Sua empresa precisa ser encontrada.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              Quando alguém pesquisa por um serviço em Niterói, a decisão começa antes da conversa com o vendedor. O usuário compara sites, avalia autoridade, observa clareza da mensagem e decide em poucos segundos se confia ou não naquela empresa. Por isso, o marketing digital precisa ser construído para capturar demanda existente e também para educar quem ainda está decidindo.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {localSignals.map((item, index) => (
+              <div key={index} className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+                <CheckCircle2 className="mb-4 h-6 w-6 text-[#fd3661]" />
+                <p className="font-semibold leading-relaxed text-slate-800 dark:text-slate-200">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. SERVIÇOS */}
+      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center max-w-3xl mx-auto">
             <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">
-              O que a Cout Solutions pode fazer pela sua empresa
+              Serviços de marketing digital para empresas em Niterói
             </h2>
             <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              Cada negócio tem um momento, uma necessidade e um nível de maturidade digital. Por isso, nosso trabalho não começa com fórmula pronta. Começa com leitura estratégica. A partir daí, estruturamos ações que fortalecem a presença da sua empresa, aumentam sua capacidade de atrair oportunidades e criam uma base mais consistente para crescer.
+              Cada empresa tem um momento, uma maturidade digital e uma necessidade comercial. Por isso, a Cout Solutions não parte de pacotes prontos. O trabalho começa com leitura estratégica e evolui para uma estrutura que combina posicionamento, tecnologia, busca orgânica, tráfego e automação.
             </p>
           </div>
 
@@ -217,7 +295,37 @@ export default function MarketingNiteroi() {
         </div>
       </section>
 
-      {/* 4. BLOCO DE DIFERENCIAÇÃO & 5. BLOCO DE AUTORIDADE */}
+      {/* 5. MÉTODO */}
+      <section className="bg-slate-900 px-6 py-20 lg:px-20 lg:py-24 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(253,54,97,0.15),transparent_50%)]"></div>
+        <div className="mx-auto max-w-7xl relative z-10">
+          <div className="mb-14 max-w-3xl">
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Como trabalhamos</span>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+              Marketing com método: diagnóstico, estrutura, execução e evolução
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-300">
+              O crescimento digital não depende de uma única ação isolada. Ele nasce da combinação entre clareza estratégica, presença profissional, mensuração e consistência. Por isso, a atuação da Cout Solutions é orientada por etapas.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['01', 'Diagnóstico', 'Mapeamos posicionamento, presença digital, site, canais, concorrência e oportunidades de crescimento.'],
+              ['02', 'Estratégia', 'Definimos prioridades, mensagem, palavras-chave, funil, canais e estrutura necessária para gerar oportunidades.'],
+              ['03', 'Execução', 'Criamos páginas, conteúdos, campanhas, automações e melhorias técnicas alinhadas ao objetivo comercial.'],
+              ['04', 'Otimização', 'Acompanhamos dados, ajustamos rotas e evoluímos a presença digital com base em performance e aprendizado.']
+            ].map(([number, title, description]) => (
+              <div key={number} className="rounded-2xl border border-slate-700 bg-slate-800/50 p-6 backdrop-blur-sm">
+                <div className="mb-5 text-3xl font-black text-[#fd3661]">{number}</div>
+                <h3 className="mb-3 text-xl font-bold">{title}</h3>
+                <p className="leading-relaxed text-slate-300">{description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. DIFERENCIAÇÃO */}
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="flex flex-col gap-6">
@@ -225,10 +333,10 @@ export default function MarketingNiteroi() {
               <ShieldCheck className="h-6 w-6" />
             </div>
             <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-              Mais do que uma agência de marketing
+              Mais do que uma agência de marketing: uma estrutura digital para crescer
             </h2>
             <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              A Cout Solutions não se limita à comunicação. Nossa atuação combina estratégia, marketing, tecnologia e inteligência artificial para dar mais estrutura à presença digital das empresas. Isso significa que, além de atrair atenção, ajudamos a construir uma base mais profissional, mais eficiente e mais preparada para sustentar crescimento. Para empresas que querem mais do que posts, campanhas ou presença visual, essa diferença importa.
+              A Cout Solutions não se limita à criação de posts, anúncios ou peças visuais. Nossa atuação combina marketing, tecnologia e inteligência artificial para organizar a presença digital da empresa como um ativo de crescimento. Isso significa pensar em site, SEO, dados, canais, automações, mensagem e experiência do usuário como partes de um mesmo sistema.
             </p>
           </div>
           <div className="flex flex-col gap-6">
@@ -239,47 +347,34 @@ export default function MarketingNiteroi() {
               Experiência de mercado desde 2010
             </h2>
             <p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              A Cout Solutions atua no mercado desde 2010. Essa trajetória nos dá repertório, visão prática e maturidade para conduzir projetos com mais clareza, mais critério e mais consistência. Ao longo dos anos, aprendemos que crescer no digital exige muito mais do que execução. Exige direção, leitura de cenário, capacidade de adaptação e compromisso com uma estrutura que faça sentido para o momento de cada empresa.
+              A trajetória da Cout Solutions reúne repertório em marketing, performance, comunicação, tecnologia e projetos digitais. Essa maturidade permite conduzir empresas com mais clareza, evitando ações soltas e priorizando decisões que fazem sentido para o momento comercial de cada negócio.
             </p>
           </div>
         </div>
       </section>
 
-      {/* 6. BLOCO DE ATENDIMENTO LOCAL & POR QUE ESCOLHER */}
-      <section className="bg-slate-900 px-6 py-20 lg:px-20 lg:py-24 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(253,54,97,0.15),transparent_50%)]"></div>
-        <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
-          <div className="flex flex-col gap-6">
-            <h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">
-              Atendimento estratégico para empresas de Niterói
-            </h2>
-            <p className="text-lg leading-relaxed text-slate-300">
-              Atendemos empresas de Niterói que querem melhorar sua presença digital, fortalecer seu posicionamento e crescer com mais consistência. Nosso trabalho é construir estrutura, e não apenas entregar peças soltas. Isso faz diferença para negócios que precisam vender mais, ganhar relevância, reforçar autoridade ou organizar melhor sua operação digital. Em uma cidade com perfis empresariais diversos, estratégia bem aplicada deixa de ser diferencial e passa a ser necessidade.
-            </p>
-          </div>
-          <div className="flex flex-col gap-8 bg-slate-800/50 p-8 rounded-2xl border border-slate-700 backdrop-blur-sm">
-            <h3 className="text-2xl font-bold">Por que escolher a Cout Solutions</h3>
-            <ul className="flex flex-col gap-4">
-              {[
-                'Atuação no mercado desde 2010',
-                'Estratégia antes da execução',
-                'Marketing com visão de negócio',
-                'Capacidade de integrar tecnologia e IA',
-                'Estrutura digital mais sólida',
-                'Atendimento profissional e personalizado'
-              ].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-lg text-slate-200">
-                  <CheckCircle2 className="h-6 w-6 text-[#fd3661] flex-shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. FAQ */}
+      {/* 7. CTA */}
       <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50">
+        <div className="mx-auto max-w-5xl rounded-3xl bg-slate-900 p-10 text-center text-white shadow-2xl lg:p-16">
+          <BarChart3 className="mx-auto mb-6 h-12 w-12 text-[#fd3661]" />
+          <h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+            Quer entender como sua empresa pode crescer no digital em Niterói?
+          </h2>
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
+            Solicite uma conversa estratégica para avaliar presença digital, oportunidades de SEO, qualidade do site, posicionamento e possíveis caminhos para gerar mais visibilidade e contatos qualificados.
+          </p>
+          <Link
+            to="/#contact"
+            className="mx-auto mt-8 inline-flex h-14 min-w-[240px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600"
+          >
+            Falar com a Cout Solutions
+            <ArrowRight className="h-5 w-5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* 8. FAQ */}
+      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-3xl">
           <div className="mb-12 text-center">
             <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
