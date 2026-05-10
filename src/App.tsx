@@ -22,6 +22,9 @@ import MarketingPetropolis from './pages/MarketingPetropolis';
 import MarketingTeresopolis from './pages/MarketingTeresopolis';
 import MarketingClinicas from './pages/MarketingClinicas';
 import SeoService from './pages/SeoService';
+import TrafficService from './pages/TrafficService';
+import SitesService from './pages/SitesService';
+import AutomationService from './pages/AutomationService';
 
 function App() {
   return (
@@ -36,6 +39,9 @@ function App() {
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
           <Route path="servicos/seo" element={<SeoService />} />
+          <Route path="servicos/trafego-pago" element={<TrafficService />} />
+          <Route path="servicos/criacao-de-sites" element={<SitesService />} />
+          <Route path="servicos/automacao-com-ia" element={<AutomationService />} />
           <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
           <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
           <Route path="agencia-de-marketing-em-sao-goncalo" element={<MarketingSaoGoncalo />} />
