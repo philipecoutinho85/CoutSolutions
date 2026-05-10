@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -8,37 +7,37 @@ const services = [
     icon: Lightbulb,
     title: 'Estratégia Digital',
     description: 'Estratégias baseadas em dados para posicionar sua marca de forma eficaz no cenário digital. Analisamos, planejamos e executamos para o máximo impacto.',
-    path: '/servicos/seo'
+    url: 'https://www.coutsolutions.com.br/servicos/seo'
   },
   {
     icon: Code,
     title: 'Engenharia Digital',
     description: 'Construímos a estrutura técnica que o seu negócio precisa para crescer sem travar.',
-    path: '/servicos/criacao-de-sites'
+    url: 'https://www.coutsolutions.com.br/servicos/criacao-de-sites'
   },
   {
     icon: Bot,
     title: 'Inteligência Artificial',
     description: 'IA não é tendência aqui. É método de trabalho. Automações, assistentes e ferramentas inteligentes que reduzem custo operacional.',
-    path: '/servicos/automacao-com-ia'
+    url: 'https://www.coutsolutions.com.br/servicos/automacao-com-ia'
   },
   {
     icon: Megaphone,
     title: 'Marketing',
     description: 'Alcance seu público com precisão. SEO, mídias sociais e campanhas de publicidade paga que convertem.',
-    path: '/servicos/trafego-pago'
+    url: 'https://www.coutsolutions.com.br/servicos/trafego-pago'
   },
   {
     icon: Smartphone,
     title: 'Aplicativos Mobile',
     description: 'Aplicativos móveis nativos e multiplataforma. Desenvolvemos para iOS e Android com foco em performance.',
-    path: '/#contact'
+    url: 'https://www.coutsolutions.com.br/#contact'
   },
   {
     icon: Cloud,
     title: 'Soluções em Nuvem',
     description: 'Serviços de infraestrutura em nuvem seguros e escaláveis. Migração, gerenciamento e otimização para o seu negócio.',
-    path: '/#contact'
+    url: 'https://www.coutsolutions.com.br/#contact'
   }
 ];
 
@@ -81,8 +80,6 @@ export default function Services() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  
-  // CAPTCHA State
   const [captcha, setCaptcha] = useState({ num1: 0, num2: 0 });
   const [captchaInput, setCaptchaInput] = useState('');
 
@@ -145,9 +142,9 @@ export default function Services() {
     e.preventDefault();
     if (validateForm()) {
       try {
-        await fetch("https://formsubmit.co/ajax/coutsolutions@gmail.com", {
-          method: "POST",
-          headers: { 
+        await fetch('https://formsubmit.co/ajax/coutsolutions@gmail.com', {
+          method: 'POST',
+          headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
@@ -156,10 +153,10 @@ export default function Services() {
             phone: formData.phone,
             email: formData.email,
             message: formData.message,
-            _subject: "Novo contato do site coutsolutions.com.br"
+            _subject: 'Novo contato do site coutsolutions.com.br'
           })
         });
-        
+
         setIsSubmitted(true);
         setShowSuccessModal(true);
         setTimeout(() => {
@@ -168,19 +165,18 @@ export default function Services() {
           generateCaptcha();
         }, 3000);
       } catch (error) {
-        console.error("Erro ao enviar formulário:", error);
-        alert("Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.");
+        console.error('Erro ao enviar formulário:', error);
+        alert('Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.');
       }
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    
     let formattedValue = value;
+
     if (name === 'phone') {
       const numbers = value.replace(/\D/g, '');
-      
       if (numbers.length <= 11) {
         formattedValue = numbers.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
         if (numbers.length > 2 && numbers.length <= 7) {
@@ -203,7 +199,6 @@ export default function Services() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Nossas Soluções Section */}
       <section className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col gap-4 text-center md:text-left">
@@ -222,7 +217,7 @@ export default function Services() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <Link key={index} to={service.path} className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#fd3661]/50 hover:shadow-lg hover:shadow-[#fd3661]/5 dark:border-slate-800 dark:bg-slate-900/50">
+                <a key={index} href={service.url} className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#fd3661]/50 hover:shadow-lg hover:shadow-[#fd3661]/5 dark:border-slate-800 dark:bg-slate-900/50">
                   <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#fd3661] group-hover:text-white dark:bg-slate-800 dark:text-slate-100">
                     <Icon className="h-6 w-6" />
                   </div>
@@ -237,14 +232,13 @@ export default function Services() {
                   <span className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-slate-300 dark:group-hover:text-[#fd3661]">
                     Saiba mais <ArrowRight className="h-4 w-4" />
                   </span>
-                </Link>
+                </a>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Validation Steps Section */}
       <section className="bg-slate-50 px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-900/30 overflow-hidden">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 flex flex-col gap-4 text-center md:text-left">
@@ -265,11 +259,11 @@ export default function Services() {
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <motion.div 
+                <motion.div
                   key={index}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-100px" }}
+                  viewport={{ once: true, margin: '-100px' }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
                   className="relative flex flex-col gap-6 lg:flex-row lg:gap-12 lg:items-start"
                 >
@@ -281,7 +275,7 @@ export default function Services() {
                       {step.title}
                     </h3>
                   </div>
-                  
+
                   <div className="flex flex-col gap-4 lg:w-2/3 lg:pt-3">
                     <h3 className="hidden text-2xl font-bold leading-tight text-slate-900 dark:text-white lg:block">
                       {step.title}
@@ -297,7 +291,6 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Contact Section */}
       <section id="contact" className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-950">
         <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:p-12 lg:p-16 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="mb-10 text-center">
@@ -363,7 +356,7 @@ export default function Services() {
               ></textarea>
               {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
             </label>
-            
+
             <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-100/50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-200">
                 <ShieldCheck className="h-4 w-4 text-[#fd3661]" />
@@ -409,17 +402,16 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Success Modal */}
       <AnimatePresence>
         {showSuccessModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               className="relative flex w-full max-w-sm flex-col items-center gap-4 rounded-2xl bg-white p-8 text-center shadow-2xl dark:bg-slate-900 dark:border dark:border-slate-800"
             >
-              <button 
+              <button
                 onClick={() => setShowSuccessModal(false)}
                 className="absolute right-4 top-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
               >
@@ -432,7 +424,7 @@ export default function Services() {
               <p className="text-slate-500 dark:text-slate-400">
                 Agradecemos o seu contato. Retornaremos em até 24 horas.
               </p>
-              <button 
+              <button
                 onClick={() => setShowSuccessModal(false)}
                 className="mt-4 w-full rounded-lg bg-[#fd3661] px-6 py-3 font-bold text-white transition-transform hover:scale-105 active:scale-95"
               >
