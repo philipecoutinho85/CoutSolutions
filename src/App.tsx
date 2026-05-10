@@ -20,6 +20,7 @@ import MarketingMarica from './pages/MarketingMarica';
 import MarketingRioDeJaneiro from './pages/MarketingRioDeJaneiro';
 import MarketingPetropolis from './pages/MarketingPetropolis';
 import MarketingTeresopolis from './pages/MarketingTeresopolis';
+import MarketingClinicas from './pages/MarketingClinicas';
 
 function App() {
   return (
@@ -40,6 +41,7 @@ function App() {
           <Route path="agencia-de-marketing-no-rio-de-janeiro" element={<MarketingRioDeJaneiro />} />
           <Route path="agencia-de-marketing-em-petropolis" element={<MarketingPetropolis />} />
           <Route path="agencia-de-marketing-em-teresopolis" element={<MarketingTeresopolis />} />
+          <Route path="nichos/marketing-para-clinicas" element={<MarketingClinicas />} />
         </Route>
       </Routes>
     </Router>
