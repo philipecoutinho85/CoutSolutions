@@ -52,9 +52,16 @@ export default function Layout() {
   const navLinks = useMemo(() => [
     { name: 'Início', path: '/', icon: Home },
     { name: 'Sobre', path: '/#about', icon: User },
-    { name: 'Serviços', path: '/#services', icon: Settings },
+    { name: 'Serviços', path: '/servicos/seo', icon: Settings },
     { name: 'Insights', path: '/insights', icon: Lightbulb },
     { name: 'Contato', path: '/#contact', icon: Mail },
+  ], []);
+
+  const serviceLinks = useMemo(() => [
+    { name: 'SEO Local', path: '/servicos/seo' },
+    { name: 'Tráfego Pago', path: '/servicos/trafego-pago' },
+    { name: 'Criação de Sites', path: '/servicos/criacao-de-sites' },
+    { name: 'Automação com IA', path: '/servicos/automacao-com-ia' },
   ], []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -252,10 +259,13 @@ export default function Layout() {
               <div>
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Serviços</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Estratégia Digital</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Engenharia Digital</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Inteligência Artificial</Link></li>
-                  <li><Link to="/#services" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cloud Consulting</Link></li>
+                  {serviceLinks.map((service) => (
+                    <li key={service.path}>
+                      <Link to={service.path} className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="col-span-2 sm:col-span-1">
