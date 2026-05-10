@@ -25,6 +25,8 @@ import SeoService from './pages/SeoService';
 import TrafficService from './pages/TrafficService';
 import SitesService from './pages/SitesService';
 import AutomationService from './pages/AutomationService';
+import MobileAppsService from './pages/MobileAppsService';
+import CloudService from './pages/CloudService';
 
 function App() {
   return (
@@ -42,6 +44,8 @@ function App() {
           <Route path="servicos/trafego-pago" element={<TrafficService />} />
           <Route path="servicos/criacao-de-sites" element={<SitesService />} />
           <Route path="servicos/automacao-com-ia" element={<AutomationService />} />
+          <Route path="servicos/aplicativos-mobile" element={<MobileAppsService />} />
+          <Route path="servicos/solucoes-em-nuvem" element={<CloudService />} />
           <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
           <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
           <Route path="agencia-de-marketing-em-sao-goncalo" element={<MarketingSaoGoncalo />} />
