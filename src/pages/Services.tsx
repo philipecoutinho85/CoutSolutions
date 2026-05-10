@@ -1,42 +1,42 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Cloud, Code, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const services = [
   {
-    icon: Lightbulb,
-    title: 'Estratégia Digital',
-    description: 'Estratégias baseadas em dados para posicionar sua marca de forma eficaz no cenário digital. Analisamos, planejamos e executamos para o máximo impacto.',
+    icon: Search,
+    title: 'SEO e Estratégia Digital',
+    description: 'Otimização técnica, conteúdo e estrutura de páginas para sua empresa ser encontrada no Google por quem já está buscando uma solução.',
     url: 'https://www.coutsolutions.com.br/servicos/seo'
   },
   {
-    icon: Code,
-    title: 'Engenharia Digital',
-    description: 'Construímos a estrutura técnica que o seu negócio precisa para crescer sem travar.',
+    icon: Globe,
+    title: 'Criação de Sites',
+    description: 'Sites profissionais e landing pages com design, SEO, copy e experiência mobile para gerar confiança e oportunidades comerciais.',
     url: 'https://www.coutsolutions.com.br/servicos/criacao-de-sites'
   },
   {
     icon: Bot,
-    title: 'Inteligência Artificial',
-    description: 'IA não é tendência aqui. É método de trabalho. Automações, assistentes e ferramentas inteligentes que reduzem custo operacional.',
+    title: 'Automação com IA',
+    description: 'Automações, assistentes e fluxos inteligentes para reduzir tarefas repetitivas e melhorar atendimento, marketing e vendas.',
     url: 'https://www.coutsolutions.com.br/servicos/automacao-com-ia'
   },
   {
     icon: Megaphone,
-    title: 'Marketing',
-    description: 'Alcance seu público com precisão. SEO, mídias sociais e campanhas de publicidade paga que convertem.',
+    title: 'Tráfego Pago',
+    description: 'Campanhas em Google Ads e Meta Ads com foco em geração de leads, conversão, mensuração e performance comercial.',
     url: 'https://www.coutsolutions.com.br/servicos/trafego-pago'
   },
   {
     icon: Smartphone,
     title: 'Aplicativos Mobile',
-    description: 'Aplicativos móveis nativos e multiplataforma. Desenvolvemos para iOS e Android com foco em performance.',
+    description: 'Projetos sob demanda para empresas que precisam transformar ideias, processos ou serviços em experiências digitais para celular.',
     url: 'https://www.coutsolutions.com.br/#contact'
   },
   {
     icon: Cloud,
     title: 'Soluções em Nuvem',
-    description: 'Serviços de infraestrutura em nuvem seguros e escaláveis. Migração, gerenciamento e otimização para o seu negócio.',
+    description: 'Consultoria para estruturar soluções digitais, integrações e infraestrutura em nuvem conforme a necessidade operacional do negócio.',
     url: 'https://www.coutsolutions.com.br/#contact'
   }
 ];
@@ -45,22 +45,22 @@ const steps = [
   {
     icon: Search,
     title: '1. Descoberta e Entendimento',
-    description: 'Mergulhamos no seu negócio para entender a fundo sua ideia, seus desafios e seus objetivos. Não começamos nada sem antes ter clareza absoluta do cenário.',
+    description: 'Mergulhamos no seu negócio para entender sua ideia, seus desafios e seus objetivos antes de propor qualquer solução.',
   },
   {
     icon: Target,
     title: '2. Planejamento Estratégico',
-    description: 'Desenhamos a arquitetura da solução. Definimos as tecnologias, o escopo e o plano de ação necessário para transformar sua ideia em um projeto viável e escalável.',
+    description: 'Desenhamos a arquitetura da solução, definimos prioridades e organizamos o plano de ação para transformar intenção em execução.',
   },
   {
     icon: CheckSquare,
     title: '3. Validação e Prototipagem',
-    description: 'Criamos protótipos e validamos hipóteses rapidamente. Garantimos que a solução resolve o problema real antes de investir em desenvolvimento pesado.',
+    description: 'Validamos hipóteses rapidamente para garantir que a solução resolve um problema real antes de avançar para execução pesada.',
   },
   {
     icon: Rocket,
     title: '4. Execução Profissional',
-    description: 'Com a ideia validada, nossa equipe de engenharia e design entra em ação para construir e entregar um produto digital robusto, seguro e de alta performance.',
+    description: 'Com a estratégia validada, construímos e entregamos a solução com foco em clareza, performance e crescimento.',
   }
 ];
 
@@ -206,10 +206,10 @@ export default function Services() {
               Nossas Soluções
             </span>
             <h2 className="max-w-[800px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight dark:text-white">
-              Serviços digitais abrangentes para acelerar seu crescimento.
+              Serviços digitais com páginas próprias, intenção clara e foco em crescimento.
             </h2>
             <p className="max-w-[720px] text-base font-normal leading-relaxed text-slate-500 md:text-lg dark:text-slate-400">
-              Combinamos estratégia, design e tecnologia para construir marcas que importam. Explore nossos principais serviços projetados para o cenário digital moderno.
+              Cada serviço da Cout Solutions possui uma proposta específica: SEO, criação de sites, automação com IA, tráfego pago e soluções digitais sob demanda.
             </p>
           </div>
 
