@@ -1,12 +1,11 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Hexagon, Menu, Search, Home, User, Settings, Mail, Lightbulb, X, ArrowRight, Sun, Moon, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { Search, Home, User, Settings, Mail, Lightbulb, X, ArrowRight, Sun, Moon, Facebook, Instagram, Linkedin } from 'lucide-react';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import CookieBanner from './CookieBanner';
 import Logo from './Logo';
 
 export default function Layout() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const navigate = useNavigate();
@@ -59,9 +58,11 @@ export default function Layout() {
 
   const serviceLinks = useMemo(() => [
     { name: 'SEO Local', path: '/servicos/seo' },
-    { name: 'Tráfego Pago', path: '/servicos/trafego-pago' },
     { name: 'Criação de Sites', path: '/servicos/criacao-de-sites' },
+    { name: 'Tráfego Pago', path: '/servicos/trafego-pago' },
     { name: 'Automação com IA', path: '/servicos/automacao-com-ia' },
+    { name: 'Aplicativos Mobile', path: '/servicos/aplicativos-mobile' },
+    { name: 'Soluções em Nuvem', path: '/servicos/solucoes-em-nuvem' },
   ], []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -75,7 +76,6 @@ export default function Layout() {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-900 font-sans transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
-      {/* Header */}
       <header ref={headerRef} className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-slate-100 bg-white/90 px-6 py-4 backdrop-blur-md lg:px-10 dark:border-slate-800 dark:bg-slate-950/90">
         <Link to="/" className="flex items-center gap-3 text-slate-900 dark:text-white">
           <Logo className="h-8 w-8 object-contain" />
@@ -132,7 +132,6 @@ export default function Layout() {
           </div>
         </div>
 
-        {/* Mobile Header Elements */}
         <div className="flex items-center gap-4 xl:hidden">
           <button
             onClick={toggleDarkMode}
@@ -151,7 +150,6 @@ export default function Layout() {
         </div>
       </header>
 
-      {/* Mobile Search Bar */}
       <AnimatePresence>
         {isMobileSearchOpen && (
           <motion.div 
@@ -176,7 +174,6 @@ export default function Layout() {
         )}
       </AnimatePresence>
 
-      {/* Mobile/Tablet Bottom Navigation (App-like) */}
       <nav 
         className="fixed bottom-4 left-1/2 z-50 flex h-16 w-[92%] -translate-x-1/2 items-center justify-around rounded-2xl border border-white/20 bg-white/80 px-2 backdrop-blur-xl xl:hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)] md:w-[400px] dark:border-slate-800 dark:bg-slate-900/80"
       >
@@ -210,15 +207,12 @@ export default function Layout() {
         })}
       </nav>
 
-      {/* Main Content */}
       <main className="flex-1 flex flex-col pt-[73px] pb-24 xl:pb-0">
         <Outlet />
       </main>
 
-      {/* Footer */}
       <footer className="mt-auto border-t border-slate-100 bg-white pt-16 pb-12 dark:border-slate-800 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          {/* Footer CTA */}
           <div className="mb-20 flex flex-col items-center justify-between gap-8 rounded-3xl bg-slate-900 p-8 text-center md:flex-row md:p-12 md:text-left dark:bg-slate-900/50 dark:border dark:border-slate-800">
             <div className="flex flex-col gap-3">
               <h2 className="text-2xl font-black tracking-tight text-white md:text-3xl">
