@@ -21,7 +21,6 @@ import MarketingRioDeJaneiro from './pages/MarketingRioDeJaneiro';
 import MarketingPetropolis from './pages/MarketingPetropolis';
 import MarketingTeresopolis from './pages/MarketingTeresopolis';
 import MarketingClinicas from './pages/MarketingClinicas';
-import SeoService from './pages/SeoService';
 
 function App() {
   return (
@@ -35,7 +34,7 @@ function App() {
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
-          <Route path="servicos/seo" element={<SeoService />} />
+          <Route path="servicos/seo" element={<MarketingNiteroi />} />
           <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
           <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
           <Route path="agencia-de-marketing-em-sao-goncalo" element={<MarketingSaoGoncalo />} />
