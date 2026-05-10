@@ -1,120 +1,77 @@
-import { useEffect } from 'react';
-import { ArrowRight, BarChart3, CheckCircle2, Target, TrendingUp } from 'lucide-react';
-
-const items = [
-  'Planejamento de campanhas em Google Ads e Meta Ads',
-  'Estruturação de funil, públicos, criativos e páginas de destino',
-  'Mensuração de conversões e leitura de dados comerciais',
-  'Otimização de CPL, CPA, CTR e qualidade dos leads',
-  'Integração entre tráfego pago, site, landing page e atendimento',
-  'Relatórios objetivos para tomada de decisão'
-];
+import { BarChart3, Target, TrendingUp } from 'lucide-react';
+import ServicePageTemplate from '../components/ServicePageTemplate';
 
 export default function TrafficService() {
-  useEffect(() => {
-    const title = 'Tráfego Pago para Empresas | Google Ads e Meta Ads — Cout Solutions';
-    const description = 'Gestão de tráfego pago para empresas que precisam gerar leads, vendas e oportunidades com campanhas estruturadas em Google Ads e Meta Ads.';
-    const canonicalUrl = 'https://www.coutsolutions.com.br/servicos/trafego-pago';
-    document.title = title;
-
-    const setMetaTag = (name: string, content: string, isProperty = false) => {
-      const attr = isProperty ? 'property' : 'name';
-      let tag = document.querySelector(`meta[${attr}="${name}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute(attr, name);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-      return tag;
-    };
-
-    const setLinkTag = (rel: string, href: string) => {
-      let tag = document.querySelector(`link[rel="${rel}"]`);
-      if (!tag) {
-        tag = document.createElement('link');
-        tag.setAttribute('rel', rel);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('href', href);
-      return tag;
-    };
-
-    const tags = [
-      setMetaTag('description', description),
-      setMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
-      setMetaTag('og:type', 'website', true),
-      setMetaTag('og:title', title, true),
-      setMetaTag('og:description', description, true),
-      setMetaTag('og:url', canonicalUrl, true),
-      setMetaTag('og:site_name', 'Cout Solutions', true),
-      setMetaTag('twitter:card', 'summary_large_image'),
-      setMetaTag('twitter:title', title),
-      setMetaTag('twitter:description', description)
-    ];
-    const canonical = setLinkTag('canonical', canonicalUrl);
-
-    return () => {
-      tags.forEach((tag) => tag?.remove());
-      canonical?.remove();
-    };
-  }, []);
-
   return (
-    <div className="flex flex-col w-full">
-      <section className="relative flex flex-col justify-center px-6 py-20 lg:px-20 lg:py-32 min-h-[75vh] overflow-hidden bg-slate-50 dark:bg-slate-950">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(253,54,97,0.08),transparent_50%)]"></div>
-        <div className="mx-auto max-w-[1050px] text-center relative z-10">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-[#fd3661] mb-6">
-            <Target className="h-4 w-4" />
-            Performance e mídia paga
-          </span>
-          <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white mb-6">
-            Tráfego pago para empresas que precisam vender com previsibilidade
-          </h1>
-          <p className="mx-auto max-w-3xl text-lg font-normal leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400 mb-10">
-            Planejamos campanhas com estratégia, segmentação, criativos, landing pages e leitura de dados para reduzir desperdício e aumentar conversão.
-          </p>
-          <a href="/#contact" className="inline-flex h-14 min-w-[240px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600">
-            Solicitar diagnóstico de mídia
-            <ArrowRight className="h-5 w-5" />
-          </a>
-        </div>
-      </section>
-
-      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
-        <div className="mx-auto max-w-7xl grid grid-cols-1 gap-6 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
-            <Target className="mb-5 h-10 w-10 text-[#fd3661]" />
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Campanhas com objetivo</h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Cada campanha precisa de público, oferta, mensagem e métrica de decisão.</p>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
-            <TrendingUp className="mb-5 h-10 w-10 text-[#fd3661]" />
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Otimização contínua</h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Acompanhamos dados para ajustar verba, públicos, criativos e páginas.</p>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
-            <BarChart3 className="mb-5 h-10 w-10 text-[#fd3661]" />
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Leitura comercial</h2>
-            <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Não olhamos só cliques. O foco é oportunidade qualificada e retorno comercial.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">O que está incluído</h2>
-          <div className="grid gap-4 md:grid-cols-2">
-            {items.map((item) => (
-              <div key={item} className="flex items-start rounded-xl bg-white p-5 shadow-sm dark:bg-slate-900">
-                <CheckCircle2 className="mr-4 mt-1 h-6 w-6 flex-shrink-0 text-[#fd3661]" />
-                <p className="font-semibold leading-relaxed text-slate-700 dark:text-slate-300">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+    <ServicePageTemplate
+      eyebrow="Performance e mídia paga"
+      icon={Target}
+      title="Tráfego pago para empresas que precisam vender com previsibilidade"
+      description="Planejamos campanhas com estratégia, segmentação, criativos, landing pages e leitura de dados para reduzir desperdício e aumentar conversão."
+      canonicalUrl="https://www.coutsolutions.com.br/servicos/trafego-pago"
+      metaTitle="Tráfego Pago para Empresas | Google Ads e Meta Ads — Cout Solutions"
+      metaDescription="Gestão de tráfego pago para empresas que precisam gerar leads, vendas e oportunidades com campanhas estruturadas em Google Ads e Meta Ads."
+      ctaLabel="Solicitar diagnóstico de mídia"
+      features={[
+        {
+          icon: Target,
+          title: 'Campanhas com objetivo',
+          description: 'Cada campanha precisa de público, oferta, mensagem, página de destino e métrica de decisão.'
+        },
+        {
+          icon: TrendingUp,
+          title: 'Otimização contínua',
+          description: 'Acompanhamos dados para ajustar verba, públicos, criativos, posicionamentos e páginas de conversão.'
+        },
+        {
+          icon: BarChart3,
+          title: 'Leitura comercial',
+          description: 'Não olhamos só cliques. O foco é oportunidade qualificada, custo por lead, conversão e retorno comercial.'
+        }
+      ]}
+      included={[
+        'Planejamento de campanhas em Google Ads e Meta Ads',
+        'Estruturação de funil, públicos, criativos e páginas de destino',
+        'Mensuração de conversões e leitura de dados comerciais',
+        'Otimização de CPL, CPA, CTR e qualidade dos leads',
+        'Integração entre tráfego pago, site, landing page e atendimento',
+        'Relatórios objetivos para tomada de decisão'
+      ]}
+      audience={[
+        'Empresas que precisam gerar leads com previsibilidade e mensuração',
+        'Negócios que já anunciam, mas não sabem onde estão desperdiçando verba',
+        'Empresas que precisam integrar campanhas com landing pages e atendimento',
+        'Times comerciais que precisam de oportunidades mais qualificadas'
+      ]}
+      problems={[
+        'Campanhas com cliques, mas sem conversão comercial relevante',
+        'Ausência de rastreamento claro de leads, formulários, WhatsApp e eventos',
+        'Criativos, públicos e páginas desalinhados com a intenção do cliente',
+        'Decisões tomadas por achismo em vez de dados de campanha e funil'
+      ]}
+      faq={[
+        {
+          question: 'Tráfego pago gera resultado rápido?',
+          answer: 'Pode gerar sinais mais rápidos do que SEO, mas depende da oferta, página, criativos, segmentação, verba e acompanhamento. Campanha sem estrutura tende a desperdiçar investimento.'
+        },
+        {
+          question: 'A Cout Solutions trabalha com Google Ads e Meta Ads?',
+          answer: 'Sim. A gestão pode considerar Google Ads, Meta Ads, páginas de destino, mensuração de conversões, leitura de funil e ajustes contínuos.'
+        },
+        {
+          question: 'Preciso de landing page para anunciar?',
+          answer: 'Na maioria dos casos, sim. Uma página alinhada à campanha aumenta clareza, reduz dispersão e melhora a chance de conversão.'
+        },
+        {
+          question: 'Como saber se a campanha está dando certo?',
+          answer: 'É necessário acompanhar métricas como custo por lead, taxa de conversão, qualidade dos contatos, origem das oportunidades e impacto no processo comercial.'
+        }
+      ]}
+      relatedLinks={[
+        { label: 'Criação de Sites', path: '/servicos/criacao-de-sites' },
+        { label: 'SEO Local', path: '/servicos/seo' },
+        { label: 'Automação com IA', path: '/servicos/automacao-com-ia' }
+      ]}
+    />
   );
 }
