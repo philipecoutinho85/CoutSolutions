@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.coutsolutions.com.br/servicos/seo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://www.coutsolutions.com.br/insights</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -53,12 +58,17 @@
   <url>
     <loc>https://www.coutsolutions.com.br/agencia-de-marketing-em-petropolis</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://www.coutsolutions.com.br/agencia-de-marketing-em-teresopolis</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://www.coutsolutions.com.br/nichos/marketing-para-clinicas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.coutsolutions.com.br/privacy</loc>
