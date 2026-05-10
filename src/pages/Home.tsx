@@ -4,6 +4,7 @@ import About from './About';
 import Services from './Services';
 import Portfolio from './Portfolio';
 import AnimatedCounter from '../components/AnimatedCounter';
+import ServiceHighlights from '../components/ServiceHighlights';
 import { motion } from 'motion/react';
 
 export default function Home() {
@@ -28,10 +29,10 @@ export default function Home() {
             </div>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                to="/#services"
+                to="/servicos/seo"
                 className="group flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
               >
-                <span>Nossos Serviços</span>
+                <span>Ver Serviços</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
@@ -205,6 +206,8 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+
+      <ServiceHighlights />
 
       {/* SEO Local Section */}
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
