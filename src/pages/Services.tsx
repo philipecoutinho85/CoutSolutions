@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Cloud, Code, Lightbulb, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -6,32 +7,38 @@ const services = [
   {
     icon: Lightbulb,
     title: 'Estratégia Digital',
-    description: 'Estratégias baseadas em dados para posicionar sua marca de forma eficaz no cenário digital. Analisamos, planejamos e executamos para o máximo impacto.'
+    description: 'Estratégias baseadas em dados para posicionar sua marca de forma eficaz no cenário digital. Analisamos, planejamos e executamos para o máximo impacto.',
+    path: '/servicos/seo'
   },
   {
     icon: Code,
     title: 'Engenharia Digital',
-    description: 'Construímos a estrutura técnica que o seu negócio precisa para crescer sem travar.'
+    description: 'Construímos a estrutura técnica que o seu negócio precisa para crescer sem travar.',
+    path: '/servicos/criacao-de-sites'
   },
   {
     icon: Bot,
     title: 'Inteligência Artificial',
-    description: 'IA não é tendência aqui. É método de trabalho. Automações, assistentes e ferramentas inteligentes que reduzem custo operacional.'
+    description: 'IA não é tendência aqui. É método de trabalho. Automações, assistentes e ferramentas inteligentes que reduzem custo operacional.',
+    path: '/servicos/automacao-com-ia'
   },
   {
     icon: Megaphone,
     title: 'Marketing',
-    description: 'Alcance seu público com precisão. SEO, mídias sociais e campanhas de publicidade paga que convertem.'
+    description: 'Alcance seu público com precisão. SEO, mídias sociais e campanhas de publicidade paga que convertem.',
+    path: '/servicos/trafego-pago'
   },
   {
     icon: Smartphone,
     title: 'Aplicativos Mobile',
-    description: 'Aplicativos móveis nativos e multiplataforma. Desenvolvemos para iOS e Android com foco em performance.'
+    description: 'Aplicativos móveis nativos e multiplataforma. Desenvolvemos para iOS e Android com foco em performance.',
+    path: '/#contact'
   },
   {
     icon: Cloud,
     title: 'Soluções em Nuvem',
-    description: 'Serviços de infraestrutura em nuvem seguros e escaláveis. Migração, gerenciamento e otimização para o seu negócio.'
+    description: 'Serviços de infraestrutura em nuvem seguros e escaláveis. Migração, gerenciamento e otimização para o seu negócio.',
+    path: '/#contact'
   }
 ];
 
@@ -127,7 +134,7 @@ export default function Services() {
     } else if (parseInt(captchaInput) !== captcha.num1 + captcha.num2) {
       newErrors.captcha = 'Resposta incorreta. Tente novamente.';
       isValid = false;
-      generateCaptcha(); // Regenerate on failure to prevent brute force
+      generateCaptcha();
     }
 
     setErrors(newErrors);
@@ -215,7 +222,7 @@ export default function Services() {
             {services.map((service, index) => {
               const Icon = service.icon;
               return (
-                <div key={index} className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#fd3661]/50 hover:shadow-lg hover:shadow-[#fd3661]/5 dark:border-slate-800 dark:bg-slate-900/50">
+                <Link key={index} to={service.path} className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#fd3661]/50 hover:shadow-lg hover:shadow-[#fd3661]/5 dark:border-slate-800 dark:bg-slate-900/50">
                   <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#fd3661] group-hover:text-white dark:bg-slate-800 dark:text-slate-100">
                     <Icon className="h-6 w-6" />
                   </div>
@@ -227,10 +234,10 @@ export default function Services() {
                       {service.description}
                     </p>
                   </div>
-                  <a href="#" className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-slate-300 dark:group-hover:text-[#fd3661]">
+                  <span className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-slate-300 dark:group-hover:text-[#fd3661]">
                     Saiba mais <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
+                  </span>
+                </Link>
               );
             })}
           </div>
@@ -253,7 +260,6 @@ export default function Services() {
           </div>
 
           <div className="relative flex flex-col gap-12 lg:gap-20">
-            {/* Connecting Line for Desktop */}
             <div className="absolute left-[27px] top-8 bottom-8 hidden w-0.5 bg-slate-200 lg:block dark:bg-slate-800"></div>
 
             {steps.map((step, index) => {
