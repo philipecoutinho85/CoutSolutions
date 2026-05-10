@@ -52,7 +52,7 @@ export default function Layout() {
   const navLinks = useMemo(() => [
     { name: 'Início', path: '/', icon: Home },
     { name: 'Sobre', path: '/#about', icon: User },
-    { name: 'Serviços', path: '/servicos/seo', icon: Settings },
+    { name: 'Serviços', path: '/#services', icon: Settings },
     { name: 'Insights', path: '/insights', icon: Lightbulb },
     { name: 'Contato', path: '/#contact', icon: Mail },
   ], []);
