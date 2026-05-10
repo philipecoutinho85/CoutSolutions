@@ -31,13 +31,13 @@ const services = [
     icon: Smartphone,
     title: 'Aplicativos Mobile',
     description: 'Projetos sob demanda para empresas que precisam transformar ideias, processos ou serviços em experiências digitais para celular.',
-    url: 'https://www.coutsolutions.com.br/#contact'
+    url: 'https://www.coutsolutions.com.br/servicos/aplicativos-mobile'
   },
   {
     icon: Cloud,
     title: 'Soluções em Nuvem',
     description: 'Consultoria para estruturar soluções digitais, integrações e infraestrutura em nuvem conforme a necessidade operacional do negócio.',
-    url: 'https://www.coutsolutions.com.br/#contact'
+    url: 'https://www.coutsolutions.com.br/servicos/solucoes-em-nuvem'
   }
 ];
 
@@ -209,7 +209,7 @@ export default function Services() {
               Serviços digitais com páginas próprias, intenção clara e foco em crescimento.
             </h2>
             <p className="max-w-[720px] text-base font-normal leading-relaxed text-slate-500 md:text-lg dark:text-slate-400">
-              Cada serviço da Cout Solutions possui uma proposta específica: SEO, criação de sites, automação com IA, tráfego pago e soluções digitais sob demanda.
+              Cada serviço da Cout Solutions possui uma proposta específica: SEO, criação de sites, automação com IA, tráfego pago, aplicativos mobile e soluções em nuvem.
             </p>
           </div>
 
