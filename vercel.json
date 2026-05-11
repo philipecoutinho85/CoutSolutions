@@ -6,6 +6,16 @@
       "permanent": true
     },
     {
+      "source": "/seo-local-niteroi/",
+      "destination": "https://www.coutsolutions.com.br/servicos/seo",
+      "permanent": true
+    },
+    {
+      "source": "/category/marketing/",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
       "source": "/potencialize-seu-negocio-e-atraia-mais-clientes-com-marketing-digital/",
       "destination": "https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital",
       "permanent": true
