@@ -1,6 +1,26 @@
 {
   "redirects": [
     {
+      "source": "/blog",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/blog/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia/",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/o-poder-do-marketing-digital/",
+      "destination": "https://www.coutsolutions.com.br/servicos/trafego-pago",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
