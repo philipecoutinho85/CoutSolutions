@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "https://www.coutsolutions.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/potencialize-seu-negocio-e-atraia-mais-clientes-com-marketing-digital/",
+      "destination": "https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "https://www.coutsolutions.com.br/insights",
       "permanent": true
