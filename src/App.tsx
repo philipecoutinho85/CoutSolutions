@@ -27,6 +27,8 @@ import SitesService from './pages/SitesService';
 import AutomationService from './pages/AutomationService';
 import MobileAppsService from './pages/MobileAppsService';
 import CloudService from './pages/CloudService';
+import MarketingReferenciaArticle from './pages/MarketingReferenciaArticle';
+import PoderMarketingDigitalArticle from './pages/PoderMarketingDigitalArticle';
 
 function App() {
   return (
@@ -35,6 +37,8 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="insights" element={<Insights />} />
+          <Route path="insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia" element={<MarketingReferenciaArticle />} />
+          <Route path="insights/o-poder-do-marketing-digital" element={<PoderMarketingDigitalArticle />} />
           <Route path="insights/:id" element={<Article />} />
           <Route path="search" element={<Search />} />
           <Route path="privacy" element={<Privacy />} />
