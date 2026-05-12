@@ -142,8 +142,20 @@ export default function Services() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (validateForm()) {
+      trackEvent('generate_lead', {
+        form_name: 'contact_form',
+        form_location: 'home_contact_section',
+        lead_source: 'website',
+        service_interest: 'not_informed'
+      });
+
+      trackEvent('form_submit_attempt', {
+        form_name: 'contact_form',
+        form_location: 'home_contact_section'
+      });
+
       try {
-        await fetch('https://formsubmit.co/ajax/coutsolutions@gmail.com', {
+        const response = await fetch('https://formsubmit.co/ajax/coutsolutions@gmail.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -158,12 +170,9 @@ export default function Services() {
           })
         });
 
-        trackEvent('generate_lead', {
-          form_name: 'contact_form',
-          form_location: 'home_contact_section',
-          lead_source: 'website',
-          service_interest: 'not_informed'
-        });
+        if (!response.ok) {
+          throw new Error('FormSubmit response was not ok');
+        }
 
         trackEvent('form_submit_success', {
           form_name: 'contact_form',
