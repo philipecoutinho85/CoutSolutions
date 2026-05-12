@@ -7,6 +7,25 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import ServiceHighlights from '../components/ServiceHighlights';
 import { motion } from 'motion/react';
 
+const localSeoLinks = [
+  {
+    label: 'Agência de marketing digital em Niterói e RJ',
+    path: '/agencia-de-marketing-em-niteroi'
+  },
+  {
+    label: 'Criação de sites institucionais e landing pages',
+    path: '/servicos/criacao-de-sites'
+  },
+  {
+    label: 'SEO em Niterói para empresas prestadoras de serviço',
+    path: '/seo-em-niteroi'
+  },
+  {
+    label: 'Tráfego pago em Niterói com Google Ads e Meta Ads',
+    path: '/trafego-pago-em-niteroi'
+  }
+];
+
 export default function Home() {
 
   return (
@@ -222,16 +241,11 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {[
-              'Agência de marketing digital em Niterói e RJ',
-              'Criação de sites institucionais e landing pages',
-              'SEO local para empresas prestadoras de serviço',
-              'Automações e inteligência artificial para operação comercial'
-            ].map((item, index) => (
-              <div key={index} className="rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950">
+            {localSeoLinks.map((item) => (
+              <Link key={item.path} to={item.path} className="group rounded-xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[#fd3661]/60 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900">
                 <CheckCircle className="mb-4 h-6 w-6 text-[#fd3661]" />
-                <p className="font-semibold leading-relaxed text-slate-800 dark:text-slate-200">{item}</p>
-              </div>
+                <p className="font-semibold leading-relaxed text-slate-800 transition-colors group-hover:text-[#fd3661] dark:text-slate-200">{item.label}</p>
+              </Link>
             ))}
           </div>
         </div>
