@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Cloud, Code, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, X, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { trackEvent } from '../lib/analytics';
 
 const services = [
   {
@@ -157,6 +158,18 @@ export default function Services() {
           })
         });
 
+        trackEvent('generate_lead', {
+          form_name: 'contact_form',
+          form_location: 'home_contact_section',
+          lead_source: 'website',
+          service_interest: 'not_informed'
+        });
+
+        trackEvent('form_submit_success', {
+          form_name: 'contact_form',
+          form_location: 'home_contact_section'
+        });
+
         setIsSubmitted(true);
         setShowSuccessModal(true);
         setTimeout(() => {
@@ -165,6 +178,10 @@ export default function Services() {
           generateCaptcha();
         }, 3000);
       } catch (error) {
+        trackEvent('form_submit_error', {
+          form_name: 'contact_form',
+          form_location: 'home_contact_section'
+        });
         console.error('Erro ao enviar formulário:', error);
         alert('Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.');
       }
