@@ -1,0 +1,107 @@
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-24Z7DQ8Z9Z';
+const COOKIE_CONSENT_KEY = 'cout_cookie_consent_v2';
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+let isAnalyticsLoaded = false;
+let hasConfiguredAnalytics = false;
+
+export function getCookieConsent() {
+  if (typeof window === 'undefined') return null;
+  return window.localStorage.getItem(COOKIE_CONSENT_KEY);
+}
+
+export function hasAnalyticsConsent() {
+  return getCookieConsent() === 'all';
+}
+
+function ensureDataLayer() {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function gtagFallback(...args: unknown[]) {
+    window.dataLayer?.push(args);
+  };
+}
+
+export function setDefaultConsent() {
+  if (typeof window === 'undefined') return;
+  ensureDataLayer();
+  window.gtag?.('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted'
+  });
+}
+
+export function updateAnalyticsConsent(granted: boolean) {
+  if (typeof window === 'undefined') return;
+  ensureDataLayer();
+  window.gtag?.('consent', 'update', {
+    ad_storage: granted ? 'granted' : 'denied',
+    ad_user_data: granted ? 'granted' : 'denied',
+    ad_personalization: granted ? 'granted' : 'denied',
+    analytics_storage: granted ? 'granted' : 'denied'
+  });
+}
+
+export function loadAnalytics() {
+  if (typeof window === 'undefined' || isAnalyticsLoaded || !GA_MEASUREMENT_ID) return;
+
+  ensureDataLayer();
+  window.gtag?.('js', new Date());
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  script.dataset.analytics = 'ga4';
+  document.head.appendChild(script);
+
+  isAnalyticsLoaded = true;
+}
+
+export function configureAnalytics() {
+  if (typeof window === 'undefined' || hasConfiguredAnalytics || !hasAnalyticsConsent()) return;
+
+  loadAnalytics();
+  updateAnalyticsConsent(true);
+  window.gtag?.('config', GA_MEASUREMENT_ID, {
+    send_page_view: false,
+    anonymize_ip: true
+  });
+  hasConfiguredAnalytics = true;
+}
+
+export function trackPageView(path: string, title?: string) {
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
+
+  configureAnalytics();
+  window.gtag?.('event', 'page_view', {
+    page_title: title || document.title,
+    page_location: window.location.href,
+    page_path: path
+  });
+}
+
+type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
+
+export function trackEvent(eventName: string, params: AnalyticsEventParams = {}) {
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
+
+  configureAnalytics();
+  window.gtag?.('event', eventName, params);
+}
+
+export function resetAnalyticsConsent() {
+  if (typeof window === 'undefined') return;
+  window.localStorage.removeItem(COOKIE_CONSENT_KEY);
+  updateAnalyticsConsent(false);
+}
+
+export { COOKIE_CONSENT_KEY, GA_MEASUREMENT_ID };
