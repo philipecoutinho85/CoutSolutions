@@ -17,6 +17,8 @@ import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
 import MarketingNiteroi from './pages/MarketingNiteroi';
 import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
+import SeoNiteroi from './pages/SeoNiteroi';
+import TrafegoPagoNiteroi from './pages/TrafegoPagoNiteroi';
 import MarketingSaoGoncalo from './pages/MarketingSaoGoncalo';
 import MarketingMarica from './pages/MarketingMarica';
 import MarketingRioDeJaneiro from './pages/MarketingRioDeJaneiro';
@@ -56,6 +58,8 @@ function App() {
           <Route path="servicos/solucoes-em-nuvem" element={<CloudService />} />
           <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
           <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
+          <Route path="seo-em-niteroi" element={<SeoNiteroi />} />
+          <Route path="trafego-pago-em-niteroi" element={<TrafegoPagoNiteroi />} />
           <Route path="agencia-de-marketing-em-sao-goncalo" element={<MarketingSaoGoncalo />} />
           <Route path="agencia-de-marketing-em-marica" element={<MarketingMarica />} />
           <Route path="agencia-de-marketing-no-rio-de-janeiro" element={<MarketingRioDeJaneiro />} />
