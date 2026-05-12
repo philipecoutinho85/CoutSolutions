@@ -24,23 +24,80 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Cout Solutions",
-        "url": "https://www.coutsolutions.com.br/",
-        "description": "Agência de marketing digital, tecnologia e inteligência artificial para empresas que querem crescer com estratégia, sites profissionais, SEO e automação.",
-        "areaServed": ["Niterói", "Rio de Janeiro", "São Gonçalo", "Maricá", "Petrópolis", "Teresópolis"],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Niterói",
-          "addressRegion": "RJ",
-          "addressCountry": "BR"
-        },
-        "serviceType": [
-          "Marketing digital",
-          "Criação de sites profissionais",
-          "SEO",
-          "Inteligência artificial para empresas",
-          "Automação de processos"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.coutsolutions.com.br/#organization",
+            "name": "Cout Solutions",
+            "url": "https://www.coutsolutions.com.br/",
+            "description": "Agência de marketing digital, tecnologia e inteligência artificial para empresas que querem crescer com estratégia, sites profissionais, SEO e automação.",
+            "areaServed": ["Niterói", "Rio de Janeiro", "São Gonçalo", "Maricá", "Petrópolis", "Teresópolis", "Brasil"],
+            "sameAs": [
+              "https://www.facebook.com/profile.php?id=61567690607538",
+              "https://www.instagram.com/cout_solutions/",
+              "https://www.linkedin.com/company/cout-solutions/"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "email": "coutsolutions@gmail.com",
+              "availableLanguage": ["pt-BR"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.coutsolutions.com.br/#website",
+            "url": "https://www.coutsolutions.com.br/",
+            "name": "Cout Solutions",
+            "publisher": {
+              "@id": "https://www.coutsolutions.com.br/#organization"
+            },
+            "inLanguage": "pt-BR",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://www.coutsolutions.com.br/search?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://www.coutsolutions.com.br/#professional-service",
+            "name": "Cout Solutions",
+            "url": "https://www.coutsolutions.com.br/",
+            "description": "Agência de marketing digital, tecnologia e inteligência artificial para empresas que querem crescer com estratégia, sites profissionais, SEO e automação.",
+            "parentOrganization": {
+              "@id": "https://www.coutsolutions.com.br/#organization"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Niterói",
+              "addressRegion": "RJ",
+              "addressCountry": "BR"
+            },
+            "areaServed": ["Niterói", "Rio de Janeiro", "São Gonçalo", "Maricá", "Petrópolis", "Teresópolis", "Brasil"],
+            "serviceType": [
+              "Marketing digital",
+              "Criação de sites profissionais",
+              "SEO local",
+              "Tráfego pago",
+              "Inteligência artificial para empresas",
+              "Automação de processos",
+              "Aplicativos mobile",
+              "Soluções em nuvem"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Serviços digitais da Cout Solutions",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO local", "url": "https://www.coutsolutions.com.br/servicos/seo" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Criação de sites", "url": "https://www.coutsolutions.com.br/servicos/criacao-de-sites" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tráfego pago", "url": "https://www.coutsolutions.com.br/servicos/trafego-pago" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação com IA", "url": "https://www.coutsolutions.com.br/servicos/automacao-com-ia" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aplicativos mobile", "url": "https://www.coutsolutions.com.br/servicos/aplicativos-mobile" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soluções em nuvem", "url": "https://www.coutsolutions.com.br/servicos/solucoes-em-nuvem" } }
+              ]
+            }
+          }
         ]
       }
     </script>
