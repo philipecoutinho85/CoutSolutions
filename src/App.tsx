@@ -5,6 +5,7 @@
 // O usuário gerenciará todas as imagens (incluindo o logotipo) manualmente.
 // ==========================================
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Insights from './pages/Insights';
@@ -33,6 +34,7 @@ import PoderMarketingDigitalArticle from './pages/PoderMarketingDigitalArticle';
 function App() {
   return (
     <Router>
+      <AnalyticsRouteTracker />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
