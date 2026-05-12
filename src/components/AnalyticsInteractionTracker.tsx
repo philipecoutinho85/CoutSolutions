@@ -33,6 +33,15 @@ function getClickCategory(url: string, text: string) {
   return 'site_click';
 }
 
+function getFormType(form: HTMLFormElement) {
+  const hasSearchInput = Boolean(form.querySelector('input[placeholder*="Buscar"], input[aria-label*="Buscar"]'));
+  const hasMessageField = Boolean(form.querySelector('textarea[name="message"]'));
+
+  if (hasSearchInput) return 'site_search';
+  if (hasMessageField) return 'generate_lead';
+  return 'form_submit';
+}
+
 export default function AnalyticsInteractionTracker() {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -53,8 +62,27 @@ export default function AnalyticsInteractionTracker() {
       });
     };
 
+    const handleSubmit = (event: SubmitEvent) => {
+      const target = event.target;
+      if (!(target instanceof HTMLFormElement)) return;
+
+      const eventName = getFormType(target);
+      const searchInput = target.querySelector('input[placeholder*="Buscar"], input[aria-label*="Buscar"]');
+      const searchTerm = searchInput instanceof HTMLInputElement ? searchInput.value : undefined;
+
+      trackEvent(eventName, {
+        form_location: window.location.pathname,
+        search_term: searchTerm || undefined
+      });
+    };
+
     document.addEventListener('click', handleClick, true);
-    return () => document.removeEventListener('click', handleClick, true);
+    document.addEventListener('submit', handleSubmit, true);
+
+    return () => {
+      document.removeEventListener('click', handleClick, true);
+      document.removeEventListener('submit', handleSubmit, true);
+    };
   }, []);
 
   return null;
