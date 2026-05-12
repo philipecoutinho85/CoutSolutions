@@ -36,7 +36,8 @@ export function setDefaultConsent() {
     ad_personalization: 'denied',
     analytics_storage: 'denied',
     functionality_storage: 'granted',
-    security_storage: 'granted'
+    security_storage: 'granted',
+    wait_for_update: 500
   });
 }
 
@@ -56,12 +57,19 @@ export function loadAnalytics() {
 
   ensureDataLayer();
   window.gtag?.('js', new Date());
+  window.gtag?.('config', GA_MEASUREMENT_ID, {
+    send_page_view: false,
+    anonymize_ip: true
+  });
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-  script.dataset.analytics = 'ga4';
-  document.head.appendChild(script);
+  const existingScript = document.querySelector(`script[src*="${GA_MEASUREMENT_ID}"]`);
+  if (!existingScript) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    script.dataset.analytics = 'ga4';
+    document.head.appendChild(script);
+  }
 
   isAnalyticsLoaded = true;
 }
@@ -71,11 +79,19 @@ export function configureAnalytics() {
 
   loadAnalytics();
   updateAnalyticsConsent(true);
-  window.gtag?.('config', GA_MEASUREMENT_ID, {
-    send_page_view: false,
-    anonymize_ip: true
-  });
   hasConfiguredAnalytics = true;
+}
+
+export function initializeAnalytics() {
+  if (typeof window === 'undefined') return;
+
+  setDefaultConsent();
+  loadAnalytics();
+
+  if (hasAnalyticsConsent()) {
+    updateAnalyticsConsent(true);
+    configureAnalytics();
+  }
 }
 
 export function trackPageView(path: string, title?: string) {
