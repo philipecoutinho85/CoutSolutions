@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { configureAnalytics, COOKIE_CONSENT_KEY, updateAnalyticsConsent } from '../lib/analytics';
 
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem('cout_cookie_consent_v2');
+    const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
     if (!consent) {
-      // Small delay to not show immediately on page load
       const timer = setTimeout(() => {
         setIsVisible(true);
       }, 1000);
@@ -18,12 +18,15 @@ const CookieBanner = () => {
   }, []);
 
   const handleAcceptAll = () => {
-    localStorage.setItem('cout_cookie_consent_v2', 'all');
+    localStorage.setItem(COOKIE_CONSENT_KEY, 'all');
+    updateAnalyticsConsent(true);
+    configureAnalytics();
     setIsVisible(false);
   };
 
   const handleAcceptEssential = () => {
-    localStorage.setItem('cout_cookie_consent_v2', 'essential');
+    localStorage.setItem(COOKIE_CONSENT_KEY, 'essential');
+    updateAnalyticsConsent(false);
     setIsVisible(false);
   };
 
@@ -52,8 +55,8 @@ const CookieBanner = () => {
                 </button>
               </div>
               <p className="text-sm text-slate-600 dark:text-slate-400">
-                Utilizamos cookies para melhorar sua experiência, analisar o tráfego do site e personalizar o conteúdo. 
-                Ao clicar em "Aceitar todos", você concorda com o uso de todos os cookies. 
+                Utilizamos cookies essenciais para funcionamento do site e, com sua autorização, cookies de análise para entender navegação, páginas acessadas e conversões. 
+                Ao clicar em "Aceitar todos", você autoriza o uso de cookies analíticos. 
                 Para mais informações, consulte nossa <Link to="/cookies" className="font-medium text-[#fd3661] hover:underline">Política de Cookies</Link> e <Link to="/privacy" className="font-medium text-[#fd3661] hover:underline">Política de Privacidade</Link>.
               </p>
             </div>
