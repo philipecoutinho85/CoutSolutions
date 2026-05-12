@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
-import { configureAnalytics, COOKIE_CONSENT_KEY, updateAnalyticsConsent } from '../lib/analytics';
+import { configureAnalytics, COOKIE_CONSENT_KEY, trackEvent, trackPageView, updateAnalyticsConsent } from '../lib/analytics';
 
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -21,6 +21,11 @@ const CookieBanner = () => {
     localStorage.setItem(COOKIE_CONSENT_KEY, 'all');
     updateAnalyticsConsent(true);
     configureAnalytics();
+    trackPageView(`${window.location.pathname}${window.location.search}${window.location.hash}`, document.title);
+    trackEvent('cookie_consent_update', {
+      consent_type: 'all',
+      analytics_storage: true
+    });
     setIsVisible(false);
   };
 
