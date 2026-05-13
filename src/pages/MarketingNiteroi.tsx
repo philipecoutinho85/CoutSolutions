@@ -86,6 +86,37 @@ const localSignals = [
   'Marketing com visão de negócio, não apenas posts e peças soltas'
 ];
 
+const localClusterLinks = [
+  {
+    icon: Search,
+    title: 'SEO em Niterói',
+    description: 'Estrutura técnica, conteúdo, páginas locais e linkagem interna para sua empresa aparecer melhor nas buscas orgânicas.',
+    path: '/seo-em-niteroi',
+    cta: 'Ver SEO em Niterói'
+  },
+  {
+    icon: TrendingUp,
+    title: 'Tráfego pago em Niterói',
+    description: 'Campanhas em Google Ads e Meta Ads com foco em leads, dados, página de destino e mensuração de oportunidades.',
+    path: '/trafego-pago-em-niteroi',
+    cta: 'Ver tráfego pago em Niterói'
+  },
+  {
+    icon: Globe,
+    title: 'Criação de sites em Niterói',
+    description: 'Sites profissionais e landing pages com clareza, velocidade, SEO, copy e experiência mobile para gerar confiança.',
+    path: '/criacao-de-sites-em-niteroi',
+    cta: 'Ver criação de sites em Niterói'
+  },
+  {
+    icon: Cpu,
+    title: 'Automação com IA',
+    description: 'Automações, assistentes e fluxos inteligentes para organizar atendimento, marketing, vendas e operação comercial.',
+    path: '/servicos/automacao-com-ia',
+    cta: 'Ver automação com IA'
+  }
+];
+
 export default function MarketingNiteroi() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -295,7 +326,41 @@ export default function MarketingNiteroi() {
         </div>
       </section>
 
-      {/* 5. MÉTODO */}
+      {/* 5. CLUSTER LOCAL */}
+      <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-12 max-w-3xl">
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Soluções digitais em Niterói</span>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              Escolha o ponto certo para fortalecer sua presença digital
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              Uma estratégia de marketing digital em Niterói pode começar por SEO, tráfego pago, site profissional ou automação. O importante é construir uma estrutura conectada, com páginas específicas, mensuração e caminhos claros para geração de leads.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {localClusterLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link key={item.path} to={item.path} className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-[#fd3661]/60 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900">
+                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661] transition-colors group-hover:bg-[#fd3661] group-hover:text-white">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-xl font-black leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{item.title}</h3>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#fd3661]">
+                    {item.cta}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. MÉTODO */}
       <section className="bg-slate-900 px-6 py-20 lg:px-20 lg:py-24 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(253,54,97,0.15),transparent_50%)]"></div>
         <div className="mx-auto max-w-7xl relative z-10">
@@ -325,7 +390,7 @@ export default function MarketingNiteroi() {
         </div>
       </section>
 
-      {/* 6. DIFERENCIAÇÃO */}
+      {/* 7. DIFERENCIAÇÃO */}
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="flex flex-col gap-6">
@@ -353,7 +418,7 @@ export default function MarketingNiteroi() {
         </div>
       </section>
 
-      {/* 7. CTA */}
+      {/* 8. CTA */}
       <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50">
         <div className="mx-auto max-w-5xl rounded-3xl bg-slate-900 p-10 text-center text-white shadow-2xl lg:p-16">
           <BarChart3 className="mx-auto mb-6 h-12 w-12 text-[#fd3661]" />
@@ -373,7 +438,7 @@ export default function MarketingNiteroi() {
         </div>
       </section>
 
-      {/* 8. FAQ */}
+      {/* 9. FAQ */}
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-3xl">
           <div className="mb-12 text-center">
