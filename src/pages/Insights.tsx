@@ -5,26 +5,42 @@ const posts = [
   {
     id: 'futuro-do-seo-em-niteroi',
     title: 'O Futuro do SEO em Niterói',
-    excerpt: 'Como as buscas locais estão mudando e o que sua agência digital precisa fazer agora para continuar aparecendo na primeira página do Google.',
-    date: '15 MAR, 2024',
+    excerpt: 'Como as buscas locais estão mudando e por que empresas de Niterói precisam estruturar site, conteúdo e presença orgânica com mais estratégia.',
+    date: '15 MAR, 2026',
     category: 'SEO',
-    image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1432821596592-e2c18b78144f?auto=format&fit=crop&w=1200&q=80'
   },
   {
     id: 'ia-para-pequenos-negocios',
     title: 'IA para Pequenos Negócios',
-    excerpt: 'Descubra como a automação com inteligência artificial pode reduzir custos e atrair mais clientes para o seu negócio em Niterói.',
-    date: '10 MAR, 2024',
+    excerpt: 'Como pequenas empresas podem usar inteligência artificial para ganhar produtividade, organizar atendimento e melhorar a geração de oportunidades.',
+    date: '12 MAR, 2026',
     category: 'INTELIGÊNCIA ARTIFICIAL',
-    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=800&q=80'
+    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80'
   },
   {
     id: 'inteligencia-artificial-nos-negocios',
     title: 'Inteligência artificial nos negócios: como usar agora e sair na frente da concorrência',
-    excerpt: 'Saiba como aplicar inteligência artificial no seu negócio. Ferramentas acessíveis, resultados reais e por que esperar está custando clientes para sua empresa.',
+    excerpt: 'Entenda onde a IA gera impacto real em marketing, atendimento, conteúdo, dados e processos comerciais, sem cair no uso superficial de ferramentas.',
     date: '10 MAR, 2026',
     category: 'INTELIGÊNCIA ARTIFICIAL',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop'
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop'
+  },
+  {
+    id: 'marketing-de-referencia-saiba-como-planejar-a-sua-estrategia',
+    title: 'Marketing de referência: como planejar uma estratégia que gera indicações qualificadas',
+    excerpt: 'Como transformar recomendações, reputação e relacionamento em uma fonte mais previsível de oportunidades comerciais.',
+    date: '08 MAR, 2026',
+    category: 'MARKETING ESTRATÉGICO',
+    image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80'
+  },
+  {
+    id: 'o-poder-do-marketing-digital',
+    title: 'O poder do marketing digital para empresas que querem crescer com estratégia',
+    excerpt: 'Por que presença digital precisa unir posicionamento, site, SEO, tráfego, automação e dados para gerar oportunidades reais.',
+    date: '05 MAR, 2026',
+    category: 'MARKETING DIGITAL',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80'
   }
 ];
 
@@ -32,18 +48,21 @@ export default function Insights() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
       <div className="mb-16 text-center">
-        <h1 className="text-4xl font-black text-slate-900 md:text-6xl dark:text-white">Insights & Estratégias</h1>
-        <p className="mt-4 text-lg text-slate-500 dark:text-slate-400">O que há de mais novo em tecnologia e marketing digital.</p>
+        <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#fd3661]">Conteúdo estratégico</span>
+        <h1 className="mt-4 text-4xl font-black text-slate-900 md:text-6xl dark:text-white">Insights & Estratégias</h1>
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-500 dark:text-slate-400">
+          Conteúdos sobre marketing digital, SEO, inteligência artificial e presença digital para empresas que querem crescer com mais estrutura.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 items-stretch">
-        {posts.slice(0, 3).map((post) => (
+        {posts.map((post) => (
           <Link key={post.id} to={`/insights/${post.id}`} className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-slate-50 transition-all hover:bg-slate-100 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:bg-slate-900 dark:hover:bg-slate-800 h-full">
             <div className="flex flex-col">
               <div className="aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
                 <img
-                  src={post.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80'}
-                  alt={post.title}
+                  src={post.image}
+                  alt={`Capa do artigo ${post.title}`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                 />
@@ -61,7 +80,7 @@ export default function Insights() {
             </div>
             
             <div className="mt-auto flex items-center gap-2 px-8 pb-8 text-sm font-bold text-[#fd3661]">
-              Ler Artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              Ler artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>
         ))}
