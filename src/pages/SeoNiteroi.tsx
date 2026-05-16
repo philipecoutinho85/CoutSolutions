@@ -37,8 +37,8 @@ const faq = [
 
 export default function SeoNiteroi() {
   useEffect(() => {
-    const title = 'SEO em Niterói | Apareça no Google e Gere Leads Locais';
-    const description = 'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença local e gerar oportunidades orgânicas.';
+    const title = 'SEO em Niterói | Apareça no Google e Gere Leads Qualificados';
+    const description = 'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença digital e gerar oportunidades qualificadas.';
     const canonicalUrl = 'https://www.coutsolutions.com.br/seo-em-niteroi';
 
     document.title = title;
