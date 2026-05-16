@@ -42,6 +42,16 @@ const services = [
   }
 ];
 
+const serviceOptions = [
+  'SEO e Estratégia Digital',
+  'Criação de Sites',
+  'Automação com IA',
+  'Tráfego Pago',
+  'Aplicativos Mobile',
+  'Soluções em Nuvem',
+  'Ainda não sei qual serviço preciso'
+];
+
 const steps = [
   {
     icon: Search,
@@ -70,13 +80,17 @@ export default function Services() {
     name: '',
     phone: '',
     email: '',
-    message: ''
+    serviceInterest: '',
+    message: '',
+    communicationConsent: false
   });
   const [errors, setErrors] = useState({
     name: '',
     phone: '',
     email: '',
+    serviceInterest: '',
     message: '',
+    communicationConsent: '',
     captcha: ''
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -98,7 +112,15 @@ export default function Services() {
 
   const validateForm = () => {
     let isValid = true;
-    const newErrors = { name: '', phone: '', email: '', message: '', captcha: '' };
+    const newErrors = {
+      name: '',
+      phone: '',
+      email: '',
+      serviceInterest: '',
+      message: '',
+      communicationConsent: '',
+      captcha: ''
+    };
 
     if (!formData.name.trim()) {
       newErrors.name = 'Nome é obrigatório';
@@ -121,8 +143,18 @@ export default function Services() {
       isValid = false;
     }
 
+    if (!formData.serviceInterest.trim()) {
+      newErrors.serviceInterest = 'Selecione o serviço de interesse';
+      isValid = false;
+    }
+
     if (!formData.message.trim()) {
       newErrors.message = 'Mensagem é obrigatória';
+      isValid = false;
+    }
+
+    if (!formData.communicationConsent) {
+      newErrors.communicationConsent = 'É necessário concordar para receber comunicações relacionadas ao contato';
       isValid = false;
     }
 
@@ -146,12 +178,14 @@ export default function Services() {
         form_name: 'contact_form',
         form_location: 'home_contact_section',
         lead_source: 'website',
-        service_interest: 'not_informed'
+        service_interest: formData.serviceInterest,
+        communication_consent: formData.communicationConsent ? 'accepted' : 'not_accepted'
       });
 
       trackEvent('form_submit_attempt', {
         form_name: 'contact_form',
-        form_location: 'home_contact_section'
+        form_location: 'home_contact_section',
+        service_interest: formData.serviceInterest
       });
 
       try {
@@ -165,8 +199,10 @@ export default function Services() {
             name: formData.name,
             phone: formData.phone,
             email: formData.email,
+            service_interest: formData.serviceInterest,
             message: formData.message,
-            _subject: 'Novo contato do site coutsolutions.com.br'
+            communication_consent: formData.communicationConsent ? 'Sim, concordou em receber comunicações' : 'Não concordou',
+            _subject: `Novo contato do site - ${formData.serviceInterest}`
           })
         });
 
@@ -176,20 +212,29 @@ export default function Services() {
 
         trackEvent('form_submit_success', {
           form_name: 'contact_form',
-          form_location: 'home_contact_section'
+          form_location: 'home_contact_section',
+          service_interest: formData.serviceInterest
         });
 
         setIsSubmitted(true);
         setShowSuccessModal(true);
         setTimeout(() => {
           setIsSubmitted(false);
-          setFormData({ name: '', phone: '', email: '', message: '' });
+          setFormData({
+            name: '',
+            phone: '',
+            email: '',
+            serviceInterest: '',
+            message: '',
+            communicationConsent: false
+          });
           generateCaptcha();
         }, 3000);
       } catch (error) {
         trackEvent('form_submit_error', {
           form_name: 'contact_form',
-          form_location: 'home_contact_section'
+          form_location: 'home_contact_section',
+          service_interest: formData.serviceInterest
         });
         console.error('Erro ao enviar formulário:', error);
         alert('Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente.');
@@ -197,9 +242,18 @@ export default function Services() {
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     let formattedValue = value;
+
+    if (e.target instanceof HTMLInputElement && e.target.type === 'checkbox') {
+      const checked = e.target.checked;
+      setFormData(prev => ({ ...prev, [name]: checked }));
+      if (errors[name as keyof typeof errors]) {
+        setErrors(prev => ({ ...prev, [name]: '' }));
+      }
+      return;
+    }
 
     if (name === 'phone') {
       const numbers = value.replace(/\D/g, '');
@@ -370,6 +424,23 @@ export default function Services() {
               />
               {errors.email && <span className="text-xs text-red-500">{errors.email}</span>}
             </label>
+
+            <label className="flex flex-col gap-2">
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Serviço de interesse <span className="text-[#fd3661]">*</span></span>
+              <select
+                name="serviceInterest"
+                value={formData.serviceInterest}
+                onChange={handleChange}
+                className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.serviceInterest ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`}
+              >
+                <option value="">Selecione o serviço mais próximo da sua necessidade</option>
+                {serviceOptions.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+              {errors.serviceInterest && <span className="text-xs text-red-500">{errors.serviceInterest}</span>}
+            </label>
+
             <label className="flex flex-col gap-2">
               <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Mensagem <span className="text-[#fd3661]">*</span></span>
               <textarea
@@ -381,6 +452,20 @@ export default function Services() {
                 className={`w-full resize-none rounded-lg border bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`}
               ></textarea>
               {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
+            </label>
+
+            <label className={`flex items-start gap-3 rounded-xl border bg-white p-4 dark:bg-slate-800 ${errors.communicationConsent ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'}`}>
+              <input
+                type="checkbox"
+                name="communicationConsent"
+                checked={formData.communicationConsent}
+                onChange={handleChange}
+                className="mt-1 h-4 w-4 flex-shrink-0 rounded border-slate-300 text-[#fd3661] focus:ring-[#fd3661]"
+              />
+              <span className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Concordo em receber comunicações da Cout Solutions relacionadas ao meu contato, diagnóstico, serviços e conteúdos estratégicos. Estou ciente de que posso solicitar o descadastramento a qualquer momento. <a href="/privacy" className="font-bold text-[#fd3661] hover:underline">Política de Privacidade</a>.
+                {errors.communicationConsent && <span className="mt-1 block text-xs text-red-500">{errors.communicationConsent}</span>}
+              </span>
             </label>
 
             <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-100/50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
