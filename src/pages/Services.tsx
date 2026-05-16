@@ -254,8 +254,10 @@ export default function Services() {
         service_interest: formData.serviceInterest,
         submit_method: 'internal_api'
       });
+
+      const errorMessage = error instanceof Error ? error.message : '';
       setSubmitStatus('error');
-      setSubmitMessage('Não foi possível enviar sua mensagem agora. Verifique os dados e tente novamente em alguns minutos.');
+      setSubmitMessage(errorMessage || 'Não foi possível enviar sua mensagem agora. Tente novamente em alguns minutos.');
     } finally {
       setIsSubmitting(false);
     }
