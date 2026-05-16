@@ -25,6 +25,12 @@ const seoOverrides: Record<string, SeoOverride> = {
     description:
       'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença digital e gerar oportunidades qualificadas.',
     canonical: 'https://www.coutsolutions.com.br/seo-em-niteroi'
+  },
+  '/trafego-pago-em-niteroi': {
+    title: 'Tráfego Pago em Niterói | Google Ads, Meta Ads e Leads',
+    description:
+      'Tráfego pago em Niterói para empresas que querem campanhas estratégicas no Google Ads e Meta Ads, com página, mensuração e foco em leads qualificados.',
+    canonical: 'https://www.coutsolutions.com.br/trafego-pago-em-niteroi'
   }
 };
 
