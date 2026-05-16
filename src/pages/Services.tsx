@@ -182,11 +182,28 @@ export default function Services() {
     return isValid;
   };
 
+  const buildMailtoLink = () => {
+    const subject = `Novo contato do site - ${formData.serviceInterest}`;
+    const body = [
+      'Novo contato enviado pelo site da Cout Solutions',
+      '',
+      `Nome: ${formData.name}`,
+      `Telefone: ${formData.phone}`,
+      `E-mail: ${formData.email}`,
+      `Serviço de interesse: ${formData.serviceInterest}`,
+      `Consentimento para comunicações: ${formData.communicationConsent ? 'Sim' : 'Não'}`,
+      '',
+      'Mensagem:',
+      formData.message
+    ].join('\n');
+
+    return `mailto:coutsolutions@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    if (!validateForm()) {
-      e.preventDefault();
-      return;
-    }
+    e.preventDefault();
+
+    if (!validateForm()) return;
 
     trackEvent('generate_lead', {
       form_name: 'contact_form',
@@ -199,10 +216,16 @@ export default function Services() {
     trackEvent('form_submit_attempt', {
       form_name: 'contact_form',
       form_location: 'home_contact_section',
-      service_interest: formData.serviceInterest
+      service_interest: formData.serviceInterest,
+      fallback_method: 'mailto'
     });
 
     setIsSubmitted(true);
+    window.location.href = buildMailtoLink();
+
+    window.setTimeout(() => {
+      setIsSubmitted(false);
+    }, 2500);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -311,18 +334,10 @@ export default function Services() {
             <p className="mt-4 text-base text-slate-500 md:text-lg dark:text-slate-400">Preencha o formulário abaixo e retornaremos em até 24 horas.</p>
           </div>
 
-          <form
-            action="https://formsubmit.co/coutsolutions@gmail.com"
-            method="POST"
-            onSubmit={handleSubmit}
-            className="flex flex-col gap-6"
-          >
-            <input type="hidden" name="_subject" value={`Novo contato do site - ${formData.serviceInterest || 'Cout Solutions'}`} />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_next" value="https://www.coutsolutions.com.br/?form=success#contact" />
-            <input type="hidden" name="service_interest" value={formData.serviceInterest} />
-            <input type="hidden" name="communication_consent" value={formData.communicationConsent ? 'Sim, concordou em receber comunicações' : 'Não concordou'} />
+          <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+              O envio será aberto no seu aplicativo de e-mail com os dados preenchidos. Essa configuração evita perda de contato enquanto substituímos o serviço externo de formulário por uma integração própria.
+            </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <label className="flex flex-col gap-2">
@@ -377,15 +392,15 @@ export default function Services() {
             </div>
 
             <div className="mt-4 flex justify-center">
-              <button type="submit" disabled={isSubmitted} className={`group flex h-12 w-full min-w-[200px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitted ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-[#fd3661] hover:bg-red-600 active:scale-95'}`}>
+              <button type="submit" disabled={isSubmitted} className={`group flex h-12 w-full min-w-[220px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitted ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-[#fd3661] hover:bg-red-600 active:scale-95'}`}>
                 {isSubmitted ? (
                   <>
-                    Enviando...
+                    Abrindo e-mail...
                     <CheckCircle2 className="h-5 w-5" />
                   </>
                 ) : (
                   <>
-                    Enviar Mensagem
+                    Enviar por E-mail
                     <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </>
                 )}
