@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Cloud, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Cloud, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, ShieldCheck, AlertCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { trackEvent } from '../lib/analytics';
 
@@ -105,7 +105,9 @@ export default function Services() {
     captcha: ''
   });
 
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [submitMessage, setSubmitMessage] = useState('');
   const [captcha, setCaptcha] = useState({ num1: 0, num2: 0 });
   const [captchaInput, setCaptchaInput] = useState('');
 
@@ -182,50 +184,81 @@ export default function Services() {
     return isValid;
   };
 
-  const buildMailtoLink = () => {
-    const subject = `Novo contato do site - ${formData.serviceInterest}`;
-    const body = [
-      'Novo contato enviado pelo site da Cout Solutions',
-      '',
-      `Nome: ${formData.name}`,
-      `Telefone: ${formData.phone}`,
-      `E-mail: ${formData.email}`,
-      `Serviço de interesse: ${formData.serviceInterest}`,
-      `Consentimento para comunicações: ${formData.communicationConsent ? 'Sim' : 'Não'}`,
-      '',
-      'Mensagem:',
-      formData.message
-    ].join('\n');
-
-    return `mailto:coutsolutions@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const resetForm = () => {
+    setFormData({
+      name: '',
+      phone: '',
+      email: '',
+      serviceInterest: '',
+      message: '',
+      communicationConsent: false
+    });
+    generateCaptcha();
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmitStatus('idle');
+    setSubmitMessage('');
 
     if (!validateForm()) return;
 
-    trackEvent('generate_lead', {
-      form_name: 'contact_form',
-      form_location: 'home_contact_section',
-      lead_source: 'website',
-      service_interest: formData.serviceInterest,
-      communication_consent: formData.communicationConsent ? 'accepted' : 'not_accepted'
-    });
+    setIsSubmitting(true);
 
     trackEvent('form_submit_attempt', {
       form_name: 'contact_form',
       form_location: 'home_contact_section',
       service_interest: formData.serviceInterest,
-      fallback_method: 'mailto'
+      submit_method: 'internal_api'
     });
 
-    setIsSubmitted(true);
-    window.location.href = buildMailtoLink();
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
 
-    window.setTimeout(() => {
-      setIsSubmitted(false);
-    }, 2500);
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.ok) {
+        throw new Error(result?.error || 'Falha ao enviar mensagem.');
+      }
+
+      trackEvent('generate_lead', {
+        form_name: 'contact_form',
+        form_location: 'home_contact_section',
+        lead_source: 'website',
+        service_interest: formData.serviceInterest,
+        communication_consent: 'accepted',
+        submit_method: 'internal_api'
+      });
+
+      trackEvent('form_submit_success', {
+        form_name: 'contact_form',
+        form_location: 'home_contact_section',
+        service_interest: formData.serviceInterest,
+        submit_method: 'internal_api'
+      });
+
+      setSubmitStatus('success');
+      setSubmitMessage('Mensagem enviada com sucesso. Retornaremos em até 24 horas.');
+      resetForm();
+    } catch (error) {
+      console.error('CONTACT_FORM_ERROR', error);
+      trackEvent('form_submit_error', {
+        form_name: 'contact_form',
+        form_location: 'home_contact_section',
+        service_interest: formData.serviceInterest,
+        submit_method: 'internal_api'
+      });
+      setSubmitStatus('error');
+      setSubmitMessage('Não foi possível enviar sua mensagem agora. Verifique os dados e tente novamente em alguns minutos.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -335,10 +368,6 @@ export default function Services() {
           </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-            <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
-              O envio será aberto no seu aplicativo de e-mail com os dados preenchidos. Essa configuração evita perda de contato enquanto substituímos o serviço externo de formulário por uma integração própria.
-            </div>
-
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <label className="flex flex-col gap-2">
                 <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Nome <span className="text-[#fd3661]">*</span></span>
@@ -391,16 +420,23 @@ export default function Services() {
               {errors.captcha && <span className="text-xs text-red-500">{errors.captcha}</span>}
             </div>
 
+            {submitStatus !== 'idle' && (
+              <div className={`flex items-start gap-3 rounded-xl border p-4 text-sm leading-relaxed ${submitStatus === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-red-200 bg-red-50 text-red-900'}`}>
+                {submitStatus === 'success' ? <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0" /> : <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />}
+                <span>{submitMessage}</span>
+              </div>
+            )}
+
             <div className="mt-4 flex justify-center">
-              <button type="submit" disabled={isSubmitted} className={`group flex h-12 w-full min-w-[220px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitted ? 'bg-emerald-500 hover:bg-emerald-600' : 'bg-[#fd3661] hover:bg-red-600 active:scale-95'}`}>
-                {isSubmitted ? (
+              <button type="submit" disabled={isSubmitting} className={`group flex h-12 w-full min-w-[220px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitting ? 'cursor-not-allowed bg-slate-400' : 'bg-[#fd3661] hover:bg-red-600 active:scale-95'}`}>
+                {isSubmitting ? (
                   <>
-                    Abrindo e-mail...
+                    Enviando...
                     <CheckCircle2 className="h-5 w-5" />
                   </>
                 ) : (
                   <>
-                    Enviar por E-mail
+                    Enviar Mensagem
                     <Send className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </>
                 )}
