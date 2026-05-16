@@ -7,6 +7,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
+import SeoRouteOverrides from './components/SeoRouteOverrides';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Insights from './pages/Insights';
@@ -39,6 +40,7 @@ function App() {
     <Router>
       <AnalyticsRouteTracker />
       <AnalyticsInteractionTracker />
+      <SeoRouteOverrides />
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
