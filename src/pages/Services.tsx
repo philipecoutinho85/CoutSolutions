@@ -189,25 +189,28 @@ export default function Services() {
       });
 
       try {
+        const submissionData = new FormData();
+        submissionData.append('name', formData.name);
+        submissionData.append('phone', formData.phone);
+        submissionData.append('email', formData.email);
+        submissionData.append('service_interest', formData.serviceInterest);
+        submissionData.append('message', formData.message);
+        submissionData.append('communication_consent', formData.communicationConsent ? 'Sim, concordou em receber comunicações' : 'Não concordou');
+        submissionData.append('_subject', `Novo contato do site - ${formData.serviceInterest}`);
+        submissionData.append('_captcha', 'false');
+        submissionData.append('_template', 'table');
+
         const response = await fetch('https://formsubmit.co/ajax/coutsolutions@gmail.com', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
+            Accept: 'application/json'
           },
-          body: JSON.stringify({
-            name: formData.name,
-            phone: formData.phone,
-            email: formData.email,
-            service_interest: formData.serviceInterest,
-            message: formData.message,
-            communication_consent: formData.communicationConsent ? 'Sim, concordou em receber comunicações' : 'Não concordou',
-            _subject: `Novo contato do site - ${formData.serviceInterest}`
-          })
+          body: submissionData
         });
 
         if (!response.ok) {
-          throw new Error('FormSubmit response was not ok');
+          const errorText = await response.text();
+          throw new Error(`FormSubmit response was not ok. Status: ${response.status}. Body: ${errorText}`);
         }
 
         trackEvent('form_submit_success', {
