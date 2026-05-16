@@ -97,8 +97,8 @@ export default function CriacaoDeSitesNiteroi() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    const title = 'Criação de Sites em Niterói | Sites Profissionais e SEO | Cout Solutions';
-    const description = 'Criação de sites em Niterói para empresas que precisam de site profissional, landing page, SEO, performance, copy e estrutura para gerar leads.';
+    const title = 'Criação de Sites em Niterói | Site Profissional que Gera Leads';
+    const description = 'Criação de sites em Niterói para empresas que querem um site profissional, rápido, estratégico e preparado para SEO, tráfego pago e geração de leads.';
     const canonicalUrl = 'https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi';
 
     document.title = title;
