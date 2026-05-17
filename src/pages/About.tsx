@@ -1,6 +1,27 @@
 import { ArrowRight, Brush, Code, Lightbulb, Bot, Target, Layers, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
+import GrowthScanModal from '../components/GrowthScanModal';
+import { trackEvent } from '../lib/analytics';
 
 export default function About() {
+  const [isGrowthScanOpen, setIsGrowthScanOpen] = useState(false);
+
+  const openGrowthScan = () => {
+    setIsGrowthScanOpen(true);
+    trackEvent('growthscan_open', {
+      source: 'about_cta'
+    });
+  };
+
+  const scrollToContact = () => {
+    setIsGrowthScanOpen(false);
+
+    window.setTimeout(() => {
+      const contactSection = document.getElementById('contact');
+      contactSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
+
   return (
     <div className="flex w-full flex-col items-center">
       {/* Hero / About Section */}
@@ -78,12 +99,22 @@ export default function About() {
               Nossa equipe de especialistas esta pronta para ajudar sua empresa a inovar mais, crescer mais com tecnologia e inovação.
             </p>
           </div>
-          <button className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95">
+          <button
+            type="button"
+            onClick={openGrowthScan}
+            className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95"
+          >
             Quero Minha Analise Gratuita
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
           </button>
         </div>
       </section>
+
+      <GrowthScanModal
+        isOpen={isGrowthScanOpen}
+        onClose={() => setIsGrowthScanOpen(false)}
+        onRequestContact={scrollToContact}
+      />
     </div>
   );
 }
