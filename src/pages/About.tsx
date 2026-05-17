@@ -1,4 +1,4 @@
-import { ArrowRight, Bot, Target, Layers, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Bot, Target, Layers, ShieldCheck, TrendingUp, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import GrowthScanModal from '../components/GrowthScanModal';
 import { trackEvent } from '../lib/analytics';
@@ -27,27 +27,70 @@ export default function About() {
       {/* Hero / About Section */}
       <section className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-12 flex flex-col gap-4 text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">
-              Sobre a Cout Solutions
-            </span>
-            <h2 className="max-w-[900px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight dark:text-white">
-              Desde 2015, ajudando pequenas e médias empresas a crescer com marketing digital, tecnologia e inteligência artificial
-            </h2>
-            <div className="max-w-[860px] space-y-5 text-base font-normal leading-relaxed text-slate-500 md:text-lg dark:text-slate-400">
-              <p>
-                A Cout Solutions nasceu em 2015, em Niterói, com um propósito claro: ajudar pequenas e médias empresas a competirem melhor no digital. Naquele momento, muitas empresas ainda tratavam presença online como algo secundário. Ter um site, aparecer no Google, comunicar valor e transformar visitantes em contatos qualificados parecia distante para negócios que não tinham grandes estruturas de marketing.
-              </p>
-              <p>
-                Com o tempo, o mercado mudou. O marketing deixou de ser apenas divulgação e passou a exigir estratégia, dados, SEO, criação de sites profissionais, tráfego pago, automação e inteligência artificial aplicada aos processos comerciais. A Cout Solutions evoluiu junto com esse movimento para se tornar mais do que uma agência de marketing digital em Niterói: uma estrutura de crescimento digital para empresas que precisam sair do improviso e operar com mais clareza.
-              </p>
-              <p>
-                Hoje, unimos marketing, tecnologia e IA para diagnosticar gargalos, organizar a presença digital e construir caminhos mais inteligentes de aquisição. Antes de recomendar um site, uma campanha ou uma automação, buscamos entender o que realmente está impedindo a empresa de crescer. É dessa leitura estratégica que nasce o Cout Growth Scan, nosso diagnóstico proprietário para identificar onde sua presença digital está travando oportunidades.
-              </p>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div className="flex flex-col gap-4 text-center md:text-left">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">
+                Sobre a Cout Solutions
+              </span>
+              <h2 className="max-w-[900px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight dark:text-white">
+                Desde 2015, ajudando pequenas e médias empresas a crescer com marketing digital, tecnologia e inteligência artificial
+              </h2>
+              <div className="max-w-[860px] space-y-5 text-base font-normal leading-relaxed text-slate-500 md:text-lg dark:text-slate-400">
+                <p>
+                  A Cout Solutions nasceu em 2015, em Niterói, com um propósito claro: ajudar pequenas e médias empresas a competirem melhor no digital. Naquele momento, muitas empresas ainda tratavam presença online como algo secundário. Ter um site, aparecer no Google, comunicar valor e transformar visitantes em contatos qualificados parecia distante para negócios que não tinham grandes estruturas de marketing.
+                </p>
+                <p>
+                  Com o tempo, o mercado mudou. O marketing deixou de ser apenas divulgação e passou a exigir estratégia, dados, SEO, criação de sites profissionais, tráfego pago, automação e inteligência artificial aplicada aos processos comerciais. A Cout Solutions evoluiu junto com esse movimento para se tornar mais do que uma agência de marketing digital em Niterói: uma estrutura de crescimento digital para empresas que precisam sair do improviso e operar com mais clareza.
+                </p>
+                <p>
+                  Hoje, unimos marketing, tecnologia e IA para diagnosticar gargalos, organizar a presença digital e construir caminhos mais inteligentes de aquisição. Antes de recomendar um site, uma campanha ou uma automação, buscamos entender o que realmente está impedindo a empresa de crescer. É dessa leitura estratégica que nasce o Cout Growth Scan, nosso diagnóstico proprietário para identificar onde sua presença digital está travando oportunidades.
+                </p>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
+              <div className="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-[#fd3661]/20 blur-3xl" />
+              <div className="absolute -bottom-10 -right-8 h-40 w-40 rounded-full bg-slate-900/10 blur-3xl dark:bg-white/10" />
+
+              <div className="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-950 shadow-2xl shadow-slate-900/15 dark:border-slate-800">
+                <img
+                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85"
+                  alt="Cout Solutions em Niterói, empresa de marketing digital, tecnologia e inteligência artificial para pequenas e médias empresas"
+                  className="h-[520px] w-full object-cover opacity-80 mix-blend-luminosity transition-transform duration-700 hover:scale-105 sm:h-[580px] lg:h-[620px]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                />
+
+                <div className="absolute inset-0 bg-gradient-to-br from-slate-950/90 via-slate-950/50 to-[#fd3661]/35" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(253,54,97,0.35),transparent_35%)]" />
+
+                <div className="absolute left-5 top-5 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white shadow-xl backdrop-blur-md sm:left-6 sm:top-6">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/70">
+                    <MapPin className="h-4 w-4 text-[#fd3661]" />
+                    Niterói, RJ
+                  </div>
+                  <p className="mt-1 text-2xl font-black leading-none">Desde 2015</p>
+                </div>
+
+                <div className="absolute bottom-5 left-5 right-5 rounded-3xl border border-white/15 bg-slate-950/75 p-5 text-white shadow-2xl backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-6 sm:p-6">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#fd3661]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
+                    <TrendingUp className="h-4 w-4" />
+                    Estrutura de crescimento digital
+                  </div>
+                  <h3 className="text-2xl font-black leading-tight sm:text-3xl">
+                    Marketing, tecnologia e IA conectados ao crescimento da sua empresa.
+                  </h3>
+                  <div className="mt-5 grid grid-cols-3 gap-3 text-center text-xs font-bold uppercase tracking-wider text-white/75">
+                    <div className="rounded-xl border border-white/10 bg-white/10 px-3 py-3">SEO</div>
+                    <div className="rounded-xl border border-white/10 bg-white/10 px-3 py-3">Sites</div>
+                    <div className="rounded-xl border border-white/10 bg-white/10 px-3 py-3">IA</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div className="pt-8">
+          <div className="pt-16">
             <h3 className="mb-8 text-2xl font-bold text-slate-900 dark:text-white">O que torna nossa atuação diferente:</h3>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <div className="group relative flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-8 transition-all duration-300 hover:border-[#fd3661]/50 hover:shadow-lg hover:shadow-[#fd3661]/5 dark:border-slate-800 dark:bg-slate-900/50">
