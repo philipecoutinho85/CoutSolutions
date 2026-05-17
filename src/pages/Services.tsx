@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, Cloud, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, ShieldCheck, AlertCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { trackEvent } from '../lib/analytics';
+import GrowthScanCTA from '../components/GrowthScanCTA';
 
 const services = [
   {
@@ -221,7 +222,10 @@ export default function Services() {
         body: JSON.stringify(formData)
       });
 
-      const result = await response.json().catch(() => null);
+      const result = await response.json().catch(() => ({
+        ok: false,
+        error: 'Resposta inesperada do servidor.'
+      }));
 
       if (!response.ok || !result?.ok) {
         throw new Error(result?.error || 'Falha ao enviar mensagem.');
@@ -358,6 +362,8 @@ export default function Services() {
           </div>
         </div>
       </section>
+
+      <GrowthScanCTA />
 
       <section id="contact" className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-950">
         <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:p-12 lg:p-16 dark:border-slate-800 dark:bg-slate-900/50">
