@@ -1,8 +1,16 @@
 import React, { useEffect } from 'react';
+import { applySeoMeta } from '../lib/seoMeta';
 
 const Privacy = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    return applySeoMeta({
+      title: 'Política de Privacidade | Cout Solutions',
+      description: 'Política de privacidade da Cout Solutions com informações sobre coleta, uso, segurança e direitos de titulares de dados pessoais.',
+      canonicalUrl: 'https://www.coutsolutions.com.br/privacy',
+      robots: 'noindex, follow'
+    });
   }, []);
 
   return (
