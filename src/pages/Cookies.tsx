@@ -1,8 +1,16 @@
 import React, { useEffect } from 'react';
+import { applySeoMeta } from '../lib/seoMeta';
 
 const Cookies = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    return applySeoMeta({
+      title: 'Política de Cookies | Cout Solutions',
+      description: 'Política de cookies da Cout Solutions com informações sobre cookies essenciais, analíticos, preferências e formas de gerenciamento.',
+      canonicalUrl: 'https://www.coutsolutions.com.br/cookies',
+      robots: 'noindex, follow'
+    });
   }, []);
 
   return (
