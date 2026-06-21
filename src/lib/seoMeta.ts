@@ -2,6 +2,7 @@ export const DEFAULT_SEO_TITLE = 'Cout Solutions | Agência de Marketing Digital
 export const DEFAULT_SEO_DESCRIPTION = 'Cout Solutions é uma agência de marketing digital, tecnologia e inteligência artificial para empresas que querem crescer com estratégia, sites profissionais, SEO e automação.';
 export const DEFAULT_CANONICAL_URL = 'https://www.coutsolutions.com.br/';
 export const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+export const DEFAULT_OG_IMAGE = 'https://www.coutsolutions.com.br/logo.svg';
 
 export type ManagedElement = {
   element: Element;
@@ -87,7 +88,7 @@ export function applySeoMeta({
   description,
   canonicalUrl,
   robots = DEFAULT_ROBOTS,
-  ogImage
+  ogImage = DEFAULT_OG_IMAGE
 }: SeoMetaInput): () => void {
   document.title = title;
 
@@ -169,6 +170,8 @@ export function restoreDefaultSeoMeta() {
   ensureMeta('og:title', DEFAULT_SEO_TITLE, true);
   ensureMeta('og:description', DEFAULT_SEO_DESCRIPTION, true);
   ensureMeta('og:url', DEFAULT_CANONICAL_URL, true);
+  ensureMeta('og:image', DEFAULT_OG_IMAGE, true);
   ensureMeta('twitter:title', DEFAULT_SEO_TITLE);
   ensureMeta('twitter:description', DEFAULT_SEO_DESCRIPTION);
+  ensureMeta('twitter:image', DEFAULT_OG_IMAGE);
 }
