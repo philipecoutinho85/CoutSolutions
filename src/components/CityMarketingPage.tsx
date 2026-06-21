@@ -19,6 +19,7 @@ export type CityMarketingPageProps = {
   heroVisual?: ReactNode;
   contextTitle: string;
   contextText: string;
+  decisionSection?: ReactNode;
   servicesIntro: string;
   differentiationTitle: string;
   differentiationText: string;
@@ -55,7 +56,7 @@ function getBreadcrumbName(cityName: string) {
   return cityName === 'Rio de Janeiro' ? 'Agência de Marketing no Rio de Janeiro' : `Agência de Marketing em ${cityName}`;
 }
 
-export default function CityMarketingPage({ cityName, routePath, metaTitle, metaDescription, badge, heroTitle, heroDescription, heroNote, heroVisual, contextTitle, contextText, servicesIntro, differentiationTitle, differentiationText, authorityTitle, authorityText, localTitle, localText, areaServed, serviceTypes, reasons, services = defaultServices, faqs = buildFaqs(cityName) }: CityMarketingPageProps) {
+export default function CityMarketingPage({ cityName, routePath, metaTitle, metaDescription, badge, heroTitle, heroDescription, heroNote, heroVisual, contextTitle, contextText, decisionSection, servicesIntro, differentiationTitle, differentiationText, authorityTitle, authorityText, localTitle, localText, areaServed, serviceTypes, reasons, services = defaultServices, faqs = buildFaqs(cityName) }: CityMarketingPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
   const breadcrumbName = getBreadcrumbName(cityName);
@@ -96,6 +97,8 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
       </section>
 
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto max-w-4xl text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">{contextTitle}</h2><p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{contextText}</p></div></section>
+
+      {decisionSection}
 
       <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50"><div className="mx-auto max-w-7xl"><div className="mb-16 text-center max-w-3xl mx-auto"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">O que a Cout Solutions pode fazer pela sua empresa</h2><p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{servicesIntro}</p></div><div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{services.map((service) => { const Icon = service.icon; return <div key={service.title} className="group relative flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:border-[#fd3661]/50 hover:shadow-lg hover:shadow-[#fd3661]/5 dark:border-slate-800 dark:bg-slate-900"><div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-slate-50 text-slate-900 transition-colors group-hover:bg-[#fd3661] group-hover:text-white dark:bg-slate-800 dark:text-slate-100"><Icon className="h-6 w-6" /></div><h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{service.title}</h3><p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">{service.description}</p></div>; })}</div></div></section>
 
