@@ -1,4 +1,4 @@
-import { ArrowRight, Rocket, TrendingUp, Calendar, CheckCircle, Users, BarChart3, PieChart, Activity, Globe, Zap } from 'lucide-react';
+import { ArrowRight, Rocket, TrendingUp, Calendar, CheckCircle, Users, BarChart3, PieChart, Activity, Globe, Zap, Search, MessageCircle, MousePointerClick } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import About from './About';
 import Services from './Services';
@@ -30,185 +30,140 @@ export default function Home() {
 
   return (
     <div className="flex flex-col w-full">
-      <section id="home" className="flex flex-col justify-center px-6 py-12 lg:px-20 lg:py-20 min-h-[calc(100vh-73px)]">
+      <section id="home" className="relative flex flex-col justify-center overflow-hidden px-6 py-12 lg:px-20 lg:py-20 min-h-[calc(100vh-73px)]">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_15%,rgba(253,54,97,0.10),transparent_32%),radial-gradient(circle_at_15%_85%,rgba(15,23,42,0.08),transparent_34%)] dark:bg-[radial-gradient(circle_at_85%_15%,rgba(253,54,97,0.16),transparent_32%),radial-gradient(circle_at_15%_85%,rgba(255,255,255,0.06),transparent_34%)]" />
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left Column: Content */}
           <div className="flex flex-col gap-8 text-left animate-in fade-in slide-in-from-bottom-4 duration-700">
             <div className="flex flex-col gap-4">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
                 <Rocket className="h-4 w-4" />
-                Agência de Marketing Digital, Software e IA
+                Marketing Digital, Sites e IA em Niterói
               </span>
               <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-                Agência de marketing digital para empresas que querem crescer com <span className="text-[#fd3661]">estratégia, tecnologia e IA</span>
+                Marketing digital em Niterói para transformar <span className="text-[#fd3661]">buscas no Google em clientes</span>
               </h1>
               <p className="max-w-xl text-lg font-normal leading-relaxed text-slate-500 sm:text-xl dark:text-slate-400">
-                A Cout Solutions une marketing digital, criação de sites profissionais, SEO, automação e inteligência artificial para estruturar a presença digital de empresas em Niterói, Rio de Janeiro e região.
+                A Cout Solutions estrutura site profissional, SEO local, tráfego pago, automação e inteligência artificial para empresas que precisam ser encontradas, gerar confiança e receber contatos mais qualificados.
               </p>
             </div>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                to="/servicos/seo"
-                className="group flex h-12 min-w-[160px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
+                to="/#contact"
+                className="group flex h-12 min-w-[210px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
               >
-                <span>Ver Serviços</span>
+                <span>Solicitar Diagnóstico</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/#contact"
-                className="flex h-12 min-w-[160px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#fd3661] transition-all hover:bg-[#fd3661]/5 dark:hover:bg-[#fd3661]/10"
+                to="/agencia-de-marketing-em-niteroi"
+                className="flex h-12 min-w-[190px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#fd3661] transition-all hover:bg-[#fd3661]/5 dark:hover:bg-[#fd3661]/10"
               >
-                <span>Fale Conosco</span>
+                <span>Ver estratégia local</span>
               </Link>
             </div>
             <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">
               Cout Solutions® — Marca registrada no INPI
             </p>
-            <div className="flex items-center gap-6 pt-4 text-sm text-slate-500 dark:text-slate-400">
-              <div className="flex -space-x-3">
-                <img
-                  alt="Profissional representando cliente da Cout Solutions"
-                  className="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80"
-                />
-                <img
-                  alt="Empreendedor atendido em projeto digital"
-                  className="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
-                  src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&h=100&q=80"
-                />
-                <img
-                  alt="Gestora de empresa com presença digital estruturada"
-                  className="h-10 w-10 rounded-full border-2 border-white object-cover dark:border-slate-900"
-                  src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&h=100&q=80"
-                />
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-slate-100 text-xs font-bold text-slate-600 dark:border-slate-900 dark:bg-slate-800 dark:text-slate-300">
-                  +2k
-                </div>
+            <div className="grid max-w-xl grid-cols-1 gap-3 pt-2 text-sm text-slate-600 sm:grid-cols-3 dark:text-slate-400">
+              <div className="rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+                <Search className="mb-2 h-4 w-4 text-[#fd3661]" />
+                <strong className="block text-slate-900 dark:text-white">Aparecer</strong>
+                <span>Busca local e SEO</span>
               </div>
-              <p>Confiam em nossas soluções</p>
+              <div className="rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+                <MousePointerClick className="mb-2 h-4 w-4 text-[#fd3661]" />
+                <strong className="block text-slate-900 dark:text-white">Convencer</strong>
+                <span>Site e mensagem</span>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+                <MessageCircle className="mb-2 h-4 w-4 text-[#fd3661]" />
+                <strong className="block text-slate-900 dark:text-white">Converter</strong>
+                <span>Contato comercial</span>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Image/Mockup */}
+          {/* Right Column: Strategic Visual */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative flex w-full items-center justify-center lg:h-full"
           >
             <motion.div 
               animate={{ 
-                y: [0, -15, 0],
+                y: [0, -12, 0],
               }}
               transition={{ 
                 duration: 6, 
                 repeat: Infinity, 
                 ease: "easeInOut" 
               }}
-              className="relative aspect-square w-full max-w-[600px] overflow-hidden rounded-3xl bg-slate-900 shadow-2xl lg:aspect-[4/3] dark:bg-slate-950"
+              className="relative w-full max-w-[620px] overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-950"
             >
-              {/* Dashboard Header Mockup */}
-              <div className="absolute top-0 left-0 right-0 h-12 border-b border-white/10 bg-white/5 px-6 flex items-center justify-between backdrop-blur-md z-10">
-                <div className="flex gap-1.5">
-                  <div className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]"></div>
-                  <div className="h-2.5 w-2.5 rounded-full bg-[#febc2e]"></div>
-                  <div className="h-2.5 w-2.5 rounded-full bg-[#28c840]"></div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                  <div className="h-4 w-24 rounded-full bg-white/10"></div>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="h-6 w-6 rounded-full bg-white/10 flex items-center justify-center">
-                    <div className="h-3 w-3 rounded-full bg-white/20"></div>
+              <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#fd3661]/20 blur-3xl" />
+              <div className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-blue-500/10 blur-3xl" />
+
+              <div className="relative flex flex-col gap-5">
+                <div className="rounded-2xl bg-slate-950 p-5 text-white shadow-xl dark:bg-slate-900">
+                  <div className="mb-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-[#fd3661]">
+                      <Search className="h-4 w-4" />
+                      Busca com intenção
+                    </div>
+                    <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">Niterói</span>
                   </div>
-                  <div className="h-7 w-7 rounded-full border border-white/10 bg-slate-800 overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&h=40&q=80" alt="Painel digital com usuário representativo" className="h-full w-full object-cover opacity-80" />
+                  <div className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur">
+                    “marketing digital para aparecer no Google”
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  {[
+                    { icon: Globe, title: 'Site claro', text: 'Oferta, prova e contato em poucos segundos.' },
+                    { icon: BarChart3, title: 'SEO local', text: 'Conteúdo orientado por intenção de busca.' },
+                    { icon: MessageCircle, title: 'Lead pronto', text: 'Caminho curto até WhatsApp ou formulário.' }
+                  ].map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
+                        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661]">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <h3 className="text-sm font-black text-slate-900 dark:text-white">{item.title}</h3>
+                        <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{item.text}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Funil digital</p>
+                      <h3 className="mt-1 text-xl font-black text-slate-900 dark:text-white">Da busca ao contato</h3>
+                    </div>
+                    <PieChart className="h-7 w-7 text-[#fd3661]" />
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    {[
+                      ['Google', 'cliente encontra a empresa'],
+                      ['Página', 'entende valor e diferenciais'],
+                      ['Contato', 'envia pedido de orçamento']
+                    ].map(([step, description], index) => (
+                      <div key={step} className="flex items-center gap-3">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fd3661] text-xs font-black text-white">{index + 1}</div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-sm font-bold text-slate-900 dark:text-white">{step}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">{description}</div>
+                        </div>
+                        <Activity className="h-4 w-4 text-slate-300 dark:text-slate-700" />
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
-
-              {/* Dashboard Content Mockup */}
-              <div className="absolute inset-0 pt-16 px-6 pb-6 grid grid-cols-12 gap-4">
-                {/* Sidebar Mockup */}
-                <div className="col-span-3 flex flex-col gap-4">
-                  <div className="h-8 w-full rounded-lg bg-white/10"></div>
-                  <div className="h-8 w-full rounded-lg bg-[#fd3661]/20 border border-[#fd3661]/30"></div>
-                  <div className="h-8 w-full rounded-lg bg-white/5"></div>
-                  <div className="h-8 w-full rounded-lg bg-white/5"></div>
-                  <div className="mt-auto h-24 w-full rounded-xl bg-gradient-to-br from-[#fd3661]/20 to-transparent p-3">
-                    <div className="h-2 w-12 rounded bg-white/20 mb-2"></div>
-                    <div className="h-2 w-20 rounded bg-white/10"></div>
-                  </div>
-                </div>
-
-                {/* Main View Mockup */}
-                <div className="col-span-9 flex flex-col gap-4">
-                  <div className="grid grid-cols-3 gap-4">
-                    <div className="h-20 rounded-xl bg-white/5 border border-white/5 p-3 flex flex-col justify-between">
-                      <Activity className="h-4 w-4 text-[#fd3661]" />
-                      <div className="h-2 w-12 rounded bg-white/20"></div>
-                    </div>
-                    <div className="h-20 rounded-xl bg-white/5 border border-white/5 p-3 flex flex-col justify-between">
-                      <Globe className="h-4 w-4 text-blue-400" />
-                      <div className="h-2 w-12 rounded bg-white/20"></div>
-                    </div>
-                    <div className="h-20 rounded-xl bg-white/5 border border-white/5 p-3 flex flex-col justify-between">
-                      <Zap className="h-4 w-4 text-amber-400" />
-                      <div className="h-2 w-12 rounded bg-white/20"></div>
-                    </div>
-                  </div>
-                  <div className="flex-1 rounded-2xl bg-white/5 border border-white/5 p-4 relative overflow-hidden">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="h-3 w-24 rounded bg-white/20"></div>
-                      <div className="h-3 w-16 rounded bg-white/10"></div>
-                    </div>
-                    <div className="absolute bottom-0 left-0 right-0 h-32 flex items-end gap-1 px-4">
-                      {[40, 70, 45, 90, 65, 80, 55, 75, 60, 85, 50, 95].map((h, i) => (
-                        <motion.div 
-                          key={i}
-                          initial={{ height: 0 }}
-                          animate={{ height: `${h}%` }}
-                          transition={{ duration: 1, delay: i * 0.05 + 0.5 }}
-                          className="flex-1 bg-gradient-to-t from-[#fd3661] to-[#fd3661]/40 rounded-t-sm opacity-60"
-                        ></motion.div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#fd3661]/5 via-transparent to-transparent pointer-events-none"></div>
-              
-              {/* Floating Card */}
-              <motion.div 
-                animate={{ 
-                  y: [0, 10, 0],
-                  x: [0, 5, 0]
-                }}
-                transition={{ 
-                  duration: 4, 
-                  repeat: Infinity, 
-                  ease: "easeInOut",
-                  delay: 1
-                }}
-                className="absolute bottom-8 left-8 right-8 rounded-xl border border-white/20 bg-white/10 p-4 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-white/5"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/40">
-                    <TrendingUp className="h-5 w-5" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-sm font-bold text-white">Crescimento Digital</span>
-                    <span className="text-xs text-slate-400">+127% em performance</span>
-                  </div>
-                  <div className="ml-auto">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
-                      <ArrowRight className="h-4 w-4 -rotate-45" />
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
             </motion.div>
             
             {/* Decorative Elements */}
