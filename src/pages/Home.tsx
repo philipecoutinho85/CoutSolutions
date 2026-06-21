@@ -38,10 +38,10 @@ export default function Home() {
             <div className="flex flex-col gap-4">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
                 <Rocket className="h-4 w-4" />
-                Marketing Digital, Sites e IA em Niterói
+                Marketing Digital, Sites e IA para Empresas
               </span>
               <h1 className="text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-                Marketing digital em Niterói para transformar <span className="text-[#fd3661]">buscas no Google em clientes</span>
+                Marketing digital para transformar <span className="text-[#fd3661]">buscas no Google em clientes</span>
               </h1>
               <p className="max-w-xl text-lg font-normal leading-relaxed text-slate-500 sm:text-xl dark:text-slate-400">
                 A Cout Solutions estrutura site profissional, SEO local, tráfego pago, automação e inteligência artificial para empresas que precisam ser encontradas, gerar confiança e receber contatos mais qualificados.
@@ -59,7 +59,7 @@ export default function Home() {
                 to="/agencia-de-marketing-em-niteroi"
                 className="flex h-12 min-w-[190px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#fd3661] transition-all hover:bg-[#fd3661]/5 dark:hover:bg-[#fd3661]/10"
               >
-                <span>Ver estratégia local</span>
+                <span>Ver solução completa</span>
               </Link>
             </div>
             <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">
@@ -112,7 +112,7 @@ export default function Home() {
                       <Search className="h-4 w-4" />
                       Busca com intenção
                     </div>
-                    <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">Niterói</span>
+                    <span className="rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-300">multilocal</span>
                   </div>
                   <div className="rounded-xl border border-white/10 bg-white/10 px-4 py-3 text-sm font-semibold text-white backdrop-blur">
                     “marketing digital para aparecer no Google”
