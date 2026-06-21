@@ -54,6 +54,14 @@
   ],
   "rewrites": [
     {
+      "source": "/agencia-de-marketing-em-niteroi",
+      "destination": "/agencia-de-marketing-em-niteroi/index.html"
+    },
+    {
+      "source": "/agencia-de-marketing-em-niteroi/",
+      "destination": "/agencia-de-marketing-em-niteroi/index.html"
+    },
+    {
       "source": "/:path((?!api/).*)",
       "destination": "/index.html"
     }
