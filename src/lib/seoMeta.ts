@@ -1,5 +1,5 @@
-export const DEFAULT_SEO_TITLE = 'Cout Solutions | Agência de Marketing Digital, Software e IA';
-export const DEFAULT_SEO_DESCRIPTION = 'Cout Solutions é uma agência de marketing digital, tecnologia e inteligência artificial para empresas que querem crescer com estratégia, sites profissionais, SEO e automação.';
+export const DEFAULT_SEO_TITLE = 'Cout Solutions - Marketing Digital, Sites e IA em Niterói';
+export const DEFAULT_SEO_DESCRIPTION = 'Cout Solutions é uma agência de marketing digital em Niterói para empresas que precisam de sites profissionais, SEO local, tráfego pago, automação e inteligência artificial.';
 export const DEFAULT_CANONICAL_URL = 'https://www.coutsolutions.com.br/';
 export const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 export const DEFAULT_OG_IMAGE = 'https://www.coutsolutions.com.br/logo.svg';
