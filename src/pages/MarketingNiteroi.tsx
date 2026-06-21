@@ -1,5 +1,5 @@
 import CityMarketingPage from '../components/CityMarketingPage';
-import { Target, Globe, Search, TrendingUp, Cpu } from 'lucide-react';
+import { Target, Globe, Search, TrendingUp, Cpu, CheckCircle2 } from 'lucide-react';
 
 export default function MarketingNiteroi() {
   return (
@@ -49,6 +49,33 @@ export default function MarketingNiteroi() {
       }
       contextTitle="Por que contar com uma agência de marketing em Niterói"
       contextText="Niterói tem uma lógica comercial própria: serviços premium em Icaraí e São Francisco, clínicas e escritórios em Santa Rosa, comércio consolidado no Centro, expansão residencial na Região Oceânica e negócios que atendem também Rio e São Gonçalo. Nesse cenário, quem procura uma agência de marketing em Niterói ou uma agência de marketing digital em Niterói normalmente compara localização, reputação, clareza e rapidez de contato antes de chamar no WhatsApp."
+      decisionSection={
+        <section className="bg-white px-6 pb-20 lg:px-20 lg:pb-24 dark:bg-slate-900">
+          <div className="mx-auto max-w-7xl rounded-[2rem] border border-slate-200 bg-slate-50 p-8 lg:p-10 dark:border-slate-800 dark:bg-slate-950/60">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+              <div>
+                <span className="mb-4 inline-flex rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#fd3661]">critério de escolha</span>
+                <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">Como escolher uma agência de marketing digital em Niterói sem cair em promessa genérica</h2>
+                <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">A decisão não deve depender apenas de quem aparece primeiro no Google. Para uma empresa local, o parceiro certo precisa entender bairro, intenção de busca, página de destino, velocidade de contato e capacidade real de transformar visita em conversa comercial.</p>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {[
+                  ['Leitura de bairro', 'Icaraí, Centro, Santa Rosa e Região Oceânica têm jornadas de compra diferentes.'],
+                  ['Página de conversão', 'O usuário precisa entender oferta, confiança e próximo passo sem depender de navegação confusa.'],
+                  ['SEO com intenção', 'A página deve responder à busca local sem parecer uma lista repetida de palavras-chave.'],
+                  ['Atendimento mensurável', 'Tráfego, formulário e WhatsApp precisam mostrar quais contatos vieram de cada ação.']
+                ].map(([title, text]) => (
+                  <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                    <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661]"><CheckCircle2 className="h-5 w-5" /></div>
+                    <h3 className="text-lg font-black text-slate-900 dark:text-white">{title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      }
       servicesIntro="O trabalho começa pela leitura do momento da empresa: se ela precisa aparecer melhor nas buscas locais, converter melhor no site, organizar campanhas pagas ou automatizar atendimento. A partir disso, estruturamos uma presença digital que conversa com o público de Niterói sem depender de texto genérico."
       differentiationTitle="Mais do que uma agência de marketing: uma estrutura digital para crescer em Niterói"
       differentiationText="Em Niterói, reputação local, indicação e presença digital caminham juntas. Por isso, a Cout Solutions não trata marketing como uma sequência de posts ou anúncios isolados. A estratégia conecta site, SEO local, páginas por serviço, tráfego pago, WhatsApp, dados e automações para que a jornada seja coerente desde a busca no Google até o primeiro contato comercial."
@@ -57,18 +84,18 @@ export default function MarketingNiteroi() {
       localTitle="Atendimento estratégico para empresas de Niterói"
       localText="Uma clínica em Icaraí, um escritório no Centro, um restaurante em São Francisco, um comércio em Santa Rosa ou um serviço na Região Oceânica não precisam da mesma abordagem. A estratégia considera bairro, tipo de serviço, intenção de busca, reputação local e facilidade de contato para criar páginas, campanhas e mensagens mais aderentes ao comportamento do cliente niteroiense."
       areaServed={["Niterói", "Icaraí", "Centro de Niterói", "Santa Rosa", "São Francisco", "Região Oceânica", "Pendotiba", "Rio de Janeiro"]}
-      serviceTypes={["Agência de marketing em Niterói", "Agência de marketing em niteroi", "Agencia de marketing Niteroi", "Agencia de marketing digital Niterói", "Agencia de marketing digital em Niterói", "Marketing digital em Niterói", "SEO local em Niterói", "Criação de sites em Niterói", "Tráfego pago", "Inteligência artificial para empresas"]}
+      serviceTypes={["Agência de marketing em Niterói", "Agencia de marketing Niteroi", "Agencia de marketing digital Niterói", "Agencia de marketing digital em Niterói", "Marketing digital em Niterói", "SEO local em Niterói", "Criação de sites em Niterói", "Tráfego pago", "Inteligência artificial para empresas"]}
       reasons={["Leitura específica de Icaraí, Centro, Santa Rosa e Região Oceânica", "Estratégia antes da execução de posts ou anúncios", "SEO, site e tráfego conectados à jornada comercial", "Capacidade de integrar tecnologia, dados e IA", "Conteúdo pensado para intenção de busca local", "Atendimento consultivo para empresas de Niterói e RJ"]}
       services={[
         { icon: Target, title: 'Posicionamento para serviços premium de Niterói', description: 'Planejamento de mensagem para clínicas, escritórios, restaurantes e negócios de Icaraí, São Francisco e Santa Rosa que dependem de confiança antes do contato.' },
         { icon: Globe, title: 'Sites comerciais para bairros de alta decisão', description: 'Páginas institucionais e landing pages pensadas para explicar diferenciais, localização e canais de atendimento para clientes que pesquisam em Icaraí, Centro e Região Oceânica.' },
-        { icon: Search, title: 'SEO local para agência de marketing em Niterói', description: 'Arquitetura de conteúdo voltada a buscas como agência de marketing em Niterói, agencia de marketing Niteroi e agencia de marketing digital em Niterói, evitando páginas genéricas e fortalecendo a presença orgânica de empresas niteroienses.' },
+        { icon: Search, title: 'SEO local para agência de marketing em Niterói', description: 'Arquitetura de conteúdo voltada a buscas locais por serviço, bairro e intenção de contratação, evitando páginas genéricas e fortalecendo a presença orgânica de empresas niteroienses.' },
         { icon: TrendingUp, title: 'Tráfego pago com leitura de intenção local', description: 'Campanhas segmentadas para quem busca atendimento próximo, agenda rápida, reserva ou orçamento em Niterói, com mensuração do caminho até WhatsApp e formulário.' },
         { icon: Cpu, title: 'Automações para atendimento consultivo', description: 'Fluxos de organização de leads, respostas iniciais e qualificação para negócios que recebem contatos de Niterói, Rio e São Gonçalo pelo mesmo canal comercial.' }
       ]}
       faqs={[
         { question: 'Uma clínica em Icaraí precisa de uma estratégia diferente de um comércio no Centro?', answer: 'Sim. Em Icaraí, o peso da confiança, da especialidade e da apresentação profissional costuma ser maior. No Centro, muitas vezes a decisão passa por localização, conveniência e comparação rápida. O site, o SEO e a campanha precisam refletir essas diferenças.' },
-        { question: 'Como aparecer para buscas como agência de marketing em Niterói?', answer: 'O caminho envolve página local bem estruturada, título claro, conteúdo útil, SEO técnico, autoridade, velocidade, dados estruturados e conexão entre site, Google e canais de contato. Também consideramos variações comuns de digitação, como agencia de marketing Niteroi, agencia de marketing digital Niterói e agencia de marketing digital em Niterói.' },
+        { question: 'Como aparecer para buscas como agência de marketing em Niterói?', answer: 'O caminho envolve página local bem estruturada, título claro, conteúdo útil, SEO técnico, autoridade, velocidade, dados estruturados e conexão entre site, Google e canais de contato. O objetivo é responder à intenção real de quem procura apoio de marketing na cidade, não apenas repetir termos.' },
         { question: 'Como o SEO local ajuda empresas da Região Oceânica?', answer: 'A Região Oceânica tem buscas muito ligadas a proximidade e deslocamento. Trabalhamos páginas e conteúdos que deixam claro onde a empresa atende, quais serviços oferece e como o cliente pode entrar em contato sem precisar procurar informações em vários lugares.' },
         { question: 'A Cout Solutions atende negócios de São Francisco, Santa Rosa e Pendotiba?', answer: 'Sim. O planejamento pode considerar cada bairro separadamente, principalmente quando o serviço depende de reputação local, indicação, agenda ou atendimento presencial.' },
         { question: 'Quais serviços costumam fazer mais sentido para empresas de Niterói?', answer: 'Para Niterói, normalmente avaliamos site profissional, SEO local, páginas por serviço, tráfego pago, melhoria de conversão e automações de atendimento. A prioridade muda conforme o negócio depende mais de busca no Google, indicação ou relacionamento recorrente.' },
