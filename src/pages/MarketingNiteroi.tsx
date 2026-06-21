@@ -12,6 +12,41 @@ export default function MarketingNiteroi() {
       heroTitle={'Agência de Marketing em Niterói para empresas que precisam <span class="text-[#fd3661]">aparecer no Google antes dos concorrentes</span>'}
       heroDescription="Se a sua empresa disputa clientes em Icaraí, Centro, Santa Rosa, São Francisco ou Região Oceânica, a Cout Solutions estrutura site, SEO local, tráfego pago e automações para transformar busca em contato comercial."
       heroNote="Estratégia, tecnologia e IA para quem pesquisa por agência de marketing em Niterói, agencia de marketing Niteroi, agencia de marketing digital Niterói ou agencia de marketing digital em Niterói."
+      heroVisual={
+        <div className="relative mx-auto max-w-xl rounded-[2rem] border border-slate-200 bg-white/90 p-6 shadow-2xl shadow-[#fd3661]/10 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+          <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#fd3661]/20 blur-2xl" />
+          <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-slate-900/10 blur-2xl dark:bg-white/10" />
+          <div className="relative flex flex-col gap-5">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950">
+              <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400"><Search className="h-4 w-4 text-[#fd3661]" /> Busca local no Google</div>
+              <div className="rounded-xl bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm dark:bg-slate-900 dark:text-slate-100">agência de marketing digital em Niterói</div>
+            </div>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-2xl bg-[#fd3661] p-4 text-white shadow-lg shadow-[#fd3661]/20">
+                <div className="text-2xl font-black">1º</div>
+                <div className="text-xs font-semibold uppercase tracking-wide opacity-90">ser encontrado</div>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+                <Globe className="mb-2 h-5 w-5 text-[#fd3661]" />
+                <div className="text-sm font-bold text-slate-900 dark:text-white">página que convence</div>
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-950">
+                <TrendingUp className="mb-2 h-5 w-5 text-[#fd3661]" />
+                <div className="text-sm font-bold text-slate-900 dark:text-white">contato comercial</div>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-slate-900 p-5 text-white dark:bg-white dark:text-slate-900">
+              <div className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#fd3661]">Mapa de relevância local</div>
+              <div className="flex flex-wrap gap-2 text-sm font-semibold">
+                <span className="rounded-full bg-white/10 px-3 py-1 dark:bg-slate-900/10">Icaraí</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 dark:bg-slate-900/10">Centro</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 dark:bg-slate-900/10">Santa Rosa</span>
+                <span className="rounded-full bg-white/10 px-3 py-1 dark:bg-slate-900/10">Região Oceânica</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
       contextTitle="Por que contar com uma agência de marketing em Niterói"
       contextText="Niterói tem uma lógica comercial própria: serviços premium em Icaraí e São Francisco, clínicas e escritórios em Santa Rosa, comércio consolidado no Centro, expansão residencial na Região Oceânica e negócios que atendem também Rio e São Gonçalo. Nesse cenário, o cliente costuma pesquisar pelo celular antes de decidir. Seja digitando agência de marketing em Niterói, agencia de marketing Niteroi, agencia de marketing digital Niterói ou agencia de marketing digital em Niterói, a empresa precisa aparecer bem no Google, explicar seus diferenciais com clareza e conduzir o visitante para um contato objetivo."
       servicesIntro="O trabalho começa pela leitura do momento da empresa: se ela precisa aparecer melhor nas buscas locais, converter melhor no site, organizar campanhas pagas ou automatizar atendimento. A partir disso, estruturamos uma presença digital que conversa com o público de Niterói sem depender de texto genérico."
