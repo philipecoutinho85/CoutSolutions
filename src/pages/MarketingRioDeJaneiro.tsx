@@ -1,4 +1,5 @@
 import CityMarketingPage from '../components/CityMarketingPage';
+import { Target, Globe, Search, TrendingUp, Cpu } from 'lucide-react';
 
 export default function MarketingRioDeJaneiro() {
   return (
@@ -23,6 +24,20 @@ export default function MarketingRioDeJaneiro() {
       areaServed={["Rio de Janeiro", "Zona Sul", "Centro", "Barra da Tijuca", "Tijuca", "Jacarepaguá", "Recreio", "Niterói"]}
       serviceTypes={["Agência de marketing no Rio de Janeiro", "Marketing digital no Rio de Janeiro", "SEO no Rio de Janeiro", "Criação de sites no Rio de Janeiro", "Tráfego pago", "Automação com IA"]}
       reasons={["Segmentação por Zona Sul, Centro, Barra, Tijuca e Jacarepaguá", "Sites preparados para mercados com alta concorrência", "SEO e tráfego trabalhando por intenção de busca", "Campanhas com leitura comercial e regional", "Automação para atendimento e qualificação", "Estratégia para B2B, serviços, varejo, turismo e tecnologia"]}
+      services={[
+        { icon: Target, title: 'Segmentação para mercados cariocas distintos', description: 'Planejamento que separa linguagem, oferta e prioridade para Zona Sul, Centro, Barra, Tijuca, Jacarepaguá e Recreio, sem tratar o Rio como uma busca única.' },
+        { icon: Globe, title: 'Landing pages para concorrência alta', description: 'Páginas comerciais para serviços profissionais, educação, varejo, turismo, gastronomia e B2B que precisam explicar valor rapidamente.' },
+        { icon: Search, title: 'SEO por intenção, bairro e categoria', description: 'Estrutura de conteúdo para buscas com alto volume e alta disputa, combinando localização, especialidade e etapa de decisão do usuário.' },
+        { icon: TrendingUp, title: 'Performance para tráfego caro e competitivo', description: 'Campanhas com controle de desperdício, leitura de conversão e separação de públicos por região, serviço e ticket esperado.' },
+        { icon: Cpu, title: 'Automação para qualificação em grande volume', description: 'Fluxos para filtrar contatos, organizar leads e apoiar equipes comerciais quando a demanda vem de múltiplas regiões da cidade.' }
+      ]}
+      faqs={[
+        { question: 'Por que uma estratégia única para todo o Rio pode ser fraca?', answer: 'Porque a intenção de quem pesquisa na Zona Sul, no Centro ou na Barra pode ser completamente diferente. Uma empresa B2B no Centro não precisa da mesma abordagem de um serviço premium na Zona Sul ou de um negócio em expansão na Barra.' },
+        { question: 'Como o SEO deve trabalhar bairros como Tijuca e Jacarepaguá?', answer: 'O conteúdo precisa unir localização, categoria do serviço e clareza de oferta. Em bairros grandes, o usuário compara opções por proximidade, confiança, preço percebido e facilidade de contato.' },
+        { question: 'Tráfego pago no Rio exige mais cuidado com verba?', answer: 'Sim. A disputa tende a ser maior, então campanhas sem página adequada, rastreamento e segmentação regional podem desperdiçar investimento. O ideal é ligar anúncio, página e canal de atendimento em uma jornada mensurável.' },
+        { question: 'Quais serviços a Cout Solutions costuma estruturar para empresas cariocas?', answer: 'No Rio, geralmente trabalhamos com diagnóstico de posicionamento, páginas de conversão, SEO, mídia paga, melhoria de atendimento e automações. O pacote final depende do mercado, da região e da maturidade digital da empresa.' },
+        { question: 'Empresas B2B do Centro precisam de conteúdo local?', answer: 'Muitas vezes precisam, mas de um jeito diferente do varejo. O conteúdo pode reforçar autoridade, especialidade, localização estratégica e facilidade de reunião ou atendimento para clientes corporativos.' }
+      ]}
     />
   );
 }
