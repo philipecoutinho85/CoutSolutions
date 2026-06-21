@@ -50,18 +50,23 @@ function buildFaqs(cityName: string): Faq[] {
   ];
 }
 
+function getBreadcrumbName(cityName: string) {
+  return cityName === 'Rio de Janeiro' ? 'Agência de Marketing no Rio de Janeiro' : `Agência de Marketing em ${cityName}`;
+}
+
 export default function CityMarketingPage({ cityName, routePath, metaTitle, metaDescription, badge, heroTitle, heroDescription, heroNote, contextTitle, contextText, servicesIntro, differentiationTitle, differentiationText, authorityTitle, authorityText, localTitle, localText, areaServed, serviceTypes, reasons, services = defaultServices, faqs = buildFaqs(cityName) }: CityMarketingPageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
+  const breadcrumbName = getBreadcrumbName(cityName);
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
     const cleanupJsonLd = createJsonLdScript(`json-ld-marketing-${routePath.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`, {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'ProfessionalService', name: 'Cout Solutions', url: canonicalUrl, description: metaDescription, areaServed, foundingDate: '2010', address: { '@type': 'PostalAddress', addressRegion: 'RJ', addressCountry: 'BR' }, serviceType: serviceTypes },
+        { '@type': 'ProfessionalService', name: 'Cout Solutions', url: canonicalUrl, description: metaDescription, areaServed, foundingDate: '2015', address: { '@type': 'PostalAddress', addressRegion: 'RJ', addressCountry: 'BR' }, serviceType: serviceTypes },
         { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
-        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: cityName, item: canonicalUrl }] }
+        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: breadcrumbName, item: canonicalUrl }] }
       ]
     });
 
@@ -70,7 +75,7 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
       cleanupSeo();
       restoreDefaultSeoMeta();
     };
-  }, [areaServed, canonicalUrl, cityName, faqs, metaDescription, metaTitle, routePath, serviceTypes]);
+  }, [areaServed, breadcrumbName, canonicalUrl, faqs, metaDescription, metaTitle, routePath, serviceTypes]);
 
   return (
     <div className="flex flex-col w-full">
