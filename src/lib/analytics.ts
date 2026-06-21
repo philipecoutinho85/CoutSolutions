@@ -56,11 +56,6 @@ export function loadAnalytics() {
   if (typeof window === 'undefined' || isAnalyticsLoaded || !GA_MEASUREMENT_ID) return;
 
   ensureDataLayer();
-  window.gtag?.('js', new Date());
-  window.gtag?.('config', GA_MEASUREMENT_ID, {
-    send_page_view: false,
-    anonymize_ip: true
-  });
 
   const existingScript = document.querySelector(`script[src*="${GA_MEASUREMENT_ID}"]`);
   if (!existingScript) {
