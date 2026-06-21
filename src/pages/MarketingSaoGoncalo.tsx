@@ -1,4 +1,5 @@
 import CityMarketingPage from '../components/CityMarketingPage';
+import { Target, Globe, Search, TrendingUp, Cpu } from 'lucide-react';
 
 export default function MarketingSaoGoncalo() {
   return (
@@ -23,6 +24,20 @@ export default function MarketingSaoGoncalo() {
       areaServed={["São Gonçalo", "Alcântara", "Centro de São Gonçalo", "Neves", "Mutondo", "Trindade", "Colubandê", "Niterói", "Rio de Janeiro"]}
       serviceTypes={["Agência de marketing em São Gonçalo", "Marketing digital em São Gonçalo", "SEO local em São Gonçalo", "Criação de sites em São Gonçalo", "Tráfego pago", "Automação com IA"]}
       reasons={["Conteúdo e SEO pensados para Alcântara, Centro, Neves e Trindade", "Sites com clareza para negócios locais e prestadores de serviço", "Campanhas conectadas ao WhatsApp e ao atendimento", "Leitura de mercado entre São Gonçalo, Niterói e Rio", "Automação com IA para responder e qualificar contatos", "Comunicação profissional para marcas locais que querem crescer"]}
+      services={[
+        { icon: Target, title: 'Organização de demanda para negócios gonçalenses', description: 'Estratégia para empresas que recebem contatos de Alcântara, Centro, Neves e Trindade e precisam transformar procura local em orçamento claro.' },
+        { icon: Globe, title: 'Páginas objetivas para prestadores e escolas', description: 'Sites com apresentação direta de serviços, localização, prova de confiança e botão de WhatsApp para reduzir dúvidas antes do primeiro contato.' },
+        { icon: Search, title: 'SEO por bairro e tipo de serviço', description: 'Conteúdo planejado para buscas de clientes que procuram solução próxima em Alcântara, Mutondo, Colubandê ou regiões conectadas a Niterói.' },
+        { icon: TrendingUp, title: 'Campanhas para captação com verba controlada', description: 'Tráfego pago voltado a pedidos de orçamento, ligações e mensagens, com leitura de bairro, serviço anunciado e capacidade real de atendimento.' },
+        { icon: Cpu, title: 'IA para triagem de contatos locais', description: 'Automações simples para separar dúvidas, pedidos urgentes, orçamentos e contatos vindos de diferentes bairros pelo mesmo canal de atendimento.' }
+      ]}
+      faqs={[
+        { question: 'Marketing em Alcântara exige a mesma abordagem do Centro de São Gonçalo?', answer: 'Não necessariamente. Alcântara concentra muito fluxo e comparação rápida, enquanto o Centro pode exigir uma comunicação mais institucional ou ligada a localização. A campanha precisa considerar a forma como o cliente procura e decide em cada região.' },
+        { question: 'Como uma escola ou clínica em Trindade pode melhorar presença digital?', answer: 'O primeiro passo costuma ser organizar informações essenciais: serviços, localização, diferenciais, formas de contato e páginas que respondam dúvidas comuns. Depois, SEO local e campanhas podem direcionar pessoas com intenção real de matrícula, consulta ou orçamento.' },
+        { question: 'Vale criar páginas específicas para bairros como Neves, Mutondo e Colubandê?', answer: 'Quando a empresa realmente atende ou está posicionada nessas regiões, sim. Páginas específicas ajudam o cliente a entender proximidade e reduzem o risco de uma comunicação genérica demais para São Gonçalo inteiro.' },
+        { question: 'Quais serviços digitais costumam ser prioridade em São Gonçalo?', answer: 'Em muitos casos, a prioridade está em site simples e convincente, SEO local, campanha conectada ao WhatsApp e organização de atendimento. Para empresas com volume maior de contatos, automações também passam a fazer sentido.' },
+        { question: 'A Cout Solutions considera a relação de São Gonçalo com Niterói e Rio?', answer: 'Sim. Muitos consumidores circulam entre essas cidades, então a estratégia pode destacar área de atendimento, acesso, diferenciais e argumentos que façam sentido para quem compara opções fora do próprio bairro.' }
+      ]}
     />
   );
 }
