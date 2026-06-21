@@ -6,12 +6,12 @@ export default function MarketingNiteroi() {
     <CityMarketingPage
       cityName="Niterói"
       routePath="/agencia-de-marketing-em-niteroi"
-      metaTitle="Agência de Marketing em Niterói | Agência de Marketing Digital em Niterói"
-      metaDescription="Agência de marketing em Niterói e agência de marketing digital em Niterói para empresas que precisam de SEO local, criação de sites, tráfego pago, automações e IA."
+      metaTitle="Cout Solutions - Agência de Marketing Digital em Niterói"
+      metaDescription="Agência de marketing digital em Niterói para empresas que querem aparecer no Google, gerar contatos qualificados e crescer com SEO local, sites, tráfego pago e IA."
       badge="Agência de Marketing Digital em Niterói"
       heroTitle={'Agência de Marketing em Niterói para empresas que precisam <span class="text-[#fd3661]">aparecer no Google antes dos concorrentes</span>'}
       heroDescription="Se a sua empresa disputa clientes em Icaraí, Centro, Santa Rosa, São Francisco ou Região Oceânica, a Cout Solutions estrutura site, SEO local, tráfego pago e automações para transformar busca em contato comercial."
-      heroNote="Estratégia, tecnologia e IA para quem pesquisa por agência de marketing em Niterói, agencia de marketing Niteroi, agencia de marketing digital Niterói ou agencia de marketing digital em Niterói."
+      heroNote="Estratégia local para empresas de Icaraí, Centro, Santa Rosa, São Francisco e Região Oceânica que precisam transformar presença digital em contatos reais."
       heroVisual={
         <div className="relative mx-auto max-w-xl rounded-[2rem] border border-slate-200 bg-white/90 p-6 shadow-2xl shadow-[#fd3661]/10 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
           <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-[#fd3661]/20 blur-2xl" />
@@ -48,7 +48,7 @@ export default function MarketingNiteroi() {
         </div>
       }
       contextTitle="Por que contar com uma agência de marketing em Niterói"
-      contextText="Niterói tem uma lógica comercial própria: serviços premium em Icaraí e São Francisco, clínicas e escritórios em Santa Rosa, comércio consolidado no Centro, expansão residencial na Região Oceânica e negócios que atendem também Rio e São Gonçalo. Nesse cenário, o cliente costuma pesquisar pelo celular antes de decidir. Seja digitando agência de marketing em Niterói, agencia de marketing Niteroi, agencia de marketing digital Niterói ou agencia de marketing digital em Niterói, a empresa precisa aparecer bem no Google, explicar seus diferenciais com clareza e conduzir o visitante para um contato objetivo."
+      contextText="Niterói tem uma lógica comercial própria: serviços premium em Icaraí e São Francisco, clínicas e escritórios em Santa Rosa, comércio consolidado no Centro, expansão residencial na Região Oceânica e negócios que atendem também Rio e São Gonçalo. Nesse cenário, quem procura uma agência de marketing em Niterói ou uma agência de marketing digital em Niterói normalmente compara localização, reputação, clareza e rapidez de contato antes de chamar no WhatsApp."
       servicesIntro="O trabalho começa pela leitura do momento da empresa: se ela precisa aparecer melhor nas buscas locais, converter melhor no site, organizar campanhas pagas ou automatizar atendimento. A partir disso, estruturamos uma presença digital que conversa com o público de Niterói sem depender de texto genérico."
       differentiationTitle="Mais do que uma agência de marketing: uma estrutura digital para crescer em Niterói"
       differentiationText="Em Niterói, reputação local, indicação e presença digital caminham juntas. Por isso, a Cout Solutions não trata marketing como uma sequência de posts ou anúncios isolados. A estratégia conecta site, SEO local, páginas por serviço, tráfego pago, WhatsApp, dados e automações para que a jornada seja coerente desde a busca no Google até o primeiro contato comercial."
