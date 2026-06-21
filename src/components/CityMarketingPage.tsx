@@ -42,11 +42,11 @@ const defaultServices: Service[] = [
 
 function buildFaqs(cityName: string): Faq[] {
   return [
-    { question: `O que faz uma agência de marketing em ${cityName}?`, answer: `Uma agência de marketing em ${cityName} ajuda empresas a estruturar posicionamento, site, SEO, conteúdo, campanhas, automações e canais digitais para gerar mais visibilidade e oportunidades comerciais.` },
-    { question: `Vale a pena contratar uma agência de marketing digital em ${cityName}?`, answer: `Sim, especialmente quando a empresa precisa competir com mais clareza no Google, melhorar a comunicação e transformar presença digital em processo de aquisição. A estratégia precisa considerar o contexto local e o comportamento de compra da região.` },
-    { question: 'Quais serviços a Cout Solutions oferece?', answer: 'A Cout Solutions atua com estratégia de marketing digital, criação de sites, SEO, tráfego pago, estrutura digital, tecnologia e inteligência artificial aplicada ao crescimento das empresas.' },
-    { question: `A Cout Solutions atende apenas ${cityName}?`, answer: `Não. A Cout Solutions atende empresas de diferentes regiões, mas esta página foi criada para responder com mais precisão à busca de empresas que procuram apoio de marketing em ${cityName}.` },
-    { question: 'A Cout Solutions também desenvolve sites, software e soluções com IA?', answer: 'Sim. Além de marketing digital, a Cout Solutions desenvolve sites, estrutura digital, automações e soluções com inteligência artificial para projetos que exigem mais profundidade técnica.' }
+    { question: `Como a Cout Solutions adapta marketing digital para empresas em ${cityName}?`, answer: `Quando nenhuma lista específica de perguntas é informada, a página usa este FAQ base para explicar que a estratégia considera localização, serviço oferecido, intenção de busca e capacidade de atendimento da empresa em ${cityName}.` },
+    { question: `Quais frentes digitais costumam ser avaliadas em ${cityName}?`, answer: `A análise passa por site, SEO local, páginas comerciais, mídia paga, conteúdo, canais de contato, dados e possíveis automações para melhorar a jornada entre pesquisa, confiança e solicitação de orçamento.` },
+    { question: `O atendimento fica restrito a negócios localizados em ${cityName}?`, answer: `Não. A Cout Solutions pode atender empresas de outras regiões, mas esta estrutura foi criada para organizar uma comunicação mais próxima de quem procura apoio de marketing relacionado a ${cityName}.` },
+    { question: `Quando uma empresa de ${cityName} deve rever site, SEO e campanhas?`, answer: `O momento costuma chegar quando a empresa depende de indicação, recebe contatos pouco qualificados, aparece mal no Google ou não consegue medir quais canais realmente trazem oportunidades comerciais.` },
+    { question: `A inteligência artificial pode entrar no projeto digital em ${cityName}?`, answer: `Sim. A IA pode apoiar organização de atendimento, qualificação de leads, rotinas de conteúdo e leitura de dados, sempre conectada ao objetivo comercial e não como recurso isolado.` }
   ];
 }
 
