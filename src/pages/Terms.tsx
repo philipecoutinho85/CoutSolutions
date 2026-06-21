@@ -1,8 +1,16 @@
 import React, { useEffect } from 'react';
+import { applySeoMeta } from '../lib/seoMeta';
 
 const Terms = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    return applySeoMeta({
+      title: 'Termos de Uso | Cout Solutions',
+      description: 'Termos de uso do site da Cout Solutions, incluindo regras de navegação, contato, assistente de IA, propriedade intelectual e responsabilidades.',
+      canonicalUrl: 'https://www.coutsolutions.com.br/terms',
+      robots: 'noindex, follow'
+    });
   }, []);
 
   return (
