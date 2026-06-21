@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { ArrowRight, Search as SearchIcon } from 'lucide-react';
+import { applySeoMeta } from '../lib/seoMeta';
 
 const allContent = [
   { id: 'home', title: 'Início', path: '/', type: 'Página', content: 'Inovação que Estrutura o Futuro Digital. Hub de soluções digitais.' },
@@ -7,14 +9,23 @@ const allContent = [
   { id: 'services', title: 'Serviços', path: '/#services', type: 'Página', content: 'Desenvolvimento Web, Design UX/UI, IA e Automação, Consultoria Digital.' },
   { id: 'portfolio', title: 'Portfólio', path: '/#portfolio', type: 'Página', content: 'Projetos de sucesso, casos de estudo e clientes satisfeitos.' },
   { id: 'insights', title: 'Insights', path: '/insights', type: 'Página', content: 'O que há de mais novo em tecnologia e marketing digital.' },
-  { id: 'seo-futuro', title: 'O Futuro do SEO em Niterói', path: '/article/seo-futuro', type: 'Artigo', content: 'Como as buscas locais estão mudando e como sua agência digital pode se preparar.' },
-  { id: 'ia-negocios', title: 'IA para Pequenos Negócios', path: '/article/ia-negocios', type: 'Artigo', content: 'Descubra como a automação pode reduzir custos na sua agência digital em Niterói.' },
-  { id: 'inteligencia-artificial-negocios', title: 'Inteligência artificial nos negócios: como usar agora e sair na frente da concorrência', path: '/article/inteligencia-artificial-negocios', type: 'Artigo', content: 'Saiba como aplicar inteligência artificial no seu negócio agora. Ferramentas acessíveis, resultados reais e por que esperar está custando clientes para sua empresa.' },
+  { id: 'seo-futuro', title: 'O Futuro do SEO em Niterói', path: '/insights/futuro-do-seo-em-niteroi', type: 'Artigo', content: 'Como as buscas locais estão mudando e como sua agência digital pode se preparar.' },
+  { id: 'ia-negocios', title: 'IA para Pequenos Negócios', path: '/insights/ia-para-pequenos-negocios', type: 'Artigo', content: 'Descubra como a automação pode reduzir custos na sua agência digital em Niterói.' },
+  { id: 'inteligencia-artificial-negocios', title: 'Inteligência artificial nos negócios: como usar agora e sair na frente da concorrência', path: '/insights/inteligencia-artificial-nos-negocios', type: 'Artigo', content: 'Saiba como aplicar inteligência artificial no seu negócio agora. Ferramentas acessíveis, resultados reais e por que esperar está custando clientes para sua empresa.' },
 ];
 
 export default function Search() {
   const [searchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
+
+  useEffect(() => {
+    return applySeoMeta({
+      title: query ? `Busca por ${query} | Cout Solutions` : 'Busca | Cout Solutions',
+      description: 'Página de resultados de busca interna da Cout Solutions.',
+      canonicalUrl: 'https://www.coutsolutions.com.br/search',
+      robots: 'noindex, follow'
+    });
+  }, [query]);
 
   const results = allContent.filter(item => 
     item.title.toLowerCase().includes(query.toLowerCase()) || 
