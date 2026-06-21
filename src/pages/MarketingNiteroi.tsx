@@ -1,4 +1,5 @@
 import CityMarketingPage from '../components/CityMarketingPage';
+import { Target, Globe, Search, TrendingUp, Cpu } from 'lucide-react';
 
 export default function MarketingNiteroi() {
   return (
@@ -23,6 +24,20 @@ export default function MarketingNiteroi() {
       areaServed={["Niterói", "Icaraí", "Centro de Niterói", "Santa Rosa", "São Francisco", "Região Oceânica", "Pendotiba", "Rio de Janeiro"]}
       serviceTypes={["Agência de marketing em Niterói", "Marketing digital em Niterói", "SEO local em Niterói", "Criação de sites em Niterói", "Tráfego pago", "Inteligência artificial para empresas"]}
       reasons={["Leitura específica de Icaraí, Centro, Santa Rosa e Região Oceânica", "Estratégia antes da execução de posts ou anúncios", "SEO, site e tráfego conectados à jornada comercial", "Capacidade de integrar tecnologia, dados e IA", "Conteúdo pensado para intenção de busca local", "Atendimento consultivo para empresas de Niterói e RJ"]}
+      services={[
+        { icon: Target, title: 'Posicionamento para serviços premium de Niterói', description: 'Planejamento de mensagem para clínicas, escritórios, restaurantes e negócios de Icaraí, São Francisco e Santa Rosa que dependem de confiança antes do contato.' },
+        { icon: Globe, title: 'Sites comerciais para bairros de alta decisão', description: 'Páginas institucionais e landing pages pensadas para explicar diferenciais, localização e canais de atendimento para clientes que pesquisam em Icaraí, Centro e Região Oceânica.' },
+        { icon: Search, title: 'SEO local para Icaraí, Centro e Região Oceânica', description: 'Arquitetura de conteúdo voltada a buscas por serviço e bairro, evitando páginas genéricas e fortalecendo a presença orgânica de empresas niteroienses.' },
+        { icon: TrendingUp, title: 'Tráfego pago com leitura de intenção local', description: 'Campanhas segmentadas para quem busca atendimento próximo, agenda rápida, reserva ou orçamento em Niterói, com mensuração do caminho até WhatsApp e formulário.' },
+        { icon: Cpu, title: 'Automações para atendimento consultivo', description: 'Fluxos de organização de leads, respostas iniciais e qualificação para negócios que recebem contatos de Niterói, Rio e São Gonçalo pelo mesmo canal comercial.' }
+      ]}
+      faqs={[
+        { question: 'Uma clínica em Icaraí precisa de uma estratégia diferente de um comércio no Centro?', answer: 'Sim. Em Icaraí, o peso da confiança, da especialidade e da apresentação profissional costuma ser maior. No Centro, muitas vezes a decisão passa por localização, conveniência e comparação rápida. O site, o SEO e a campanha precisam refletir essas diferenças.' },
+        { question: 'Como o SEO local ajuda empresas da Região Oceânica?', answer: 'A Região Oceânica tem buscas muito ligadas a proximidade e deslocamento. Trabalhamos páginas e conteúdos que deixam claro onde a empresa atende, quais serviços oferece e como o cliente pode entrar em contato sem precisar procurar informações em vários lugares.' },
+        { question: 'A Cout Solutions atende negócios de São Francisco, Santa Rosa e Pendotiba?', answer: 'Sim. O planejamento pode considerar cada bairro separadamente, principalmente quando o serviço depende de reputação local, indicação, agenda ou atendimento presencial.' },
+        { question: 'Quais serviços costumam fazer mais sentido para empresas de Niterói?', answer: 'Para Niterói, normalmente avaliamos site profissional, SEO local, páginas por serviço, tráfego pago, melhoria de conversão e automações de atendimento. A prioridade muda conforme o negócio depende mais de busca no Google, indicação ou relacionamento recorrente.' },
+        { question: 'A estratégia também considera clientes que vêm do Rio ou de São Gonçalo?', answer: 'Quando isso é relevante para a empresa, sim. Muitos negócios em Niterói recebem demanda de cidades próximas, então a comunicação precisa explicar área de atendimento, diferenciais e facilidade de contato sem perder foco local.' }
+      ]}
     />
   );
 }
