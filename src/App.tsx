@@ -1,13 +1,8 @@
-// ==========================================
-// REGRA GLOBAL DO PROJETO (AI INSTRUCTION):
-// NUNCA altere os caminhos (src) das imagens, nem modifique os arquivos SVG/PNG/JPG
-// da pasta /public ou qualquer outra imagem do site automaticamente.
-// O usuário gerenciará todas as imagens (incluindo o logotipo) manualmente.
-// ==========================================
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
+import MarianaSalesChat from './components/MarianaSalesChat';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Insights from './pages/Insights';
@@ -70,6 +65,7 @@ function App() {
           <Route path="nichos/marketing-para-clinicas" element={<MarketingClinicas />} />
         </Route>
       </Routes>
+      <MarianaSalesChat />
     </Router>
   );
 }
