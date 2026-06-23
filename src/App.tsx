@@ -12,6 +12,7 @@ import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
 import MarianaCRM from './pages/MarianaCRM';
+import MarianaControl from './pages/MarianaControl';
 import MarketingNiteroi from './pages/MarketingNiteroi';
 import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
 import SeoNiteroi from './pages/SeoNiteroi';
@@ -49,6 +50,7 @@ function App() {
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
           <Route path="mariana-crm" element={<MarianaCRM />} />
+          <Route path="mariana-control" element={<MarianaControl />} />
           <Route path="servicos/seo" element={<SeoService />} />
           <Route path="servicos/trafego-pago" element={<TrafficService />} />
           <Route path="servicos/criacao-de-sites" element={<SitesService />} />
