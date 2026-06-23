@@ -1,0 +1,388 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { Clock3, MessageCircle, Minimize2, Send, Sparkles, X } from 'lucide-react';
+
+type Role = 'assistant' | 'user';
+type LeadTemperature = 'Frio' | 'Morno' | 'Quente';
+type ConversationStage = 'opening' | 'diagnosis' | 'qualification' | 'urgency' | 'contact' | 'finished';
+
+type LeadProfile = {
+  name?: string;
+  whatsapp?: string;
+  segment?: string;
+  mainPain?: string;
+  intent?: string;
+  urgency?: string;
+  bestTime?: string;
+  score: number;
+  temperature: LeadTemperature;
+  summary: string;
+};
+
+type ChatMessage = {
+  id: string;
+  role: Role;
+  text: string;
+  createdAt: string;
+};
+
+type IntentDefinition = {
+  id: string;
+  label: string;
+  keywords: string[];
+  score: number;
+  firstQuestion: string;
+  followUpOptions: string[];
+};
+
+const MARIA_AVATAR_PATH = '/mariana-avatar.png';
+const STORAGE_KEY = 'cout-mariana-leads';
+
+const intents: IntentDefinition[] = [
+  {
+    id: 'automacao_whatsapp',
+    label: 'Automação de WhatsApp',
+    keywords: ['whatsapp', 'zap', 'mensagem', 'responder', 'resposta', 'atendimento pelo whats'],
+    score: 24,
+    firstQuestion: 'Entendi. Hoje você usa o WhatsApp mais para vender, atender clientes ou as duas coisas?',
+    followUpOptions: ['Vender', 'Atender clientes', 'As duas coisas', 'Ainda não sei ao certo'],
+  },
+  {
+    id: 'automacao_atendimento',
+    label: 'Automação de atendimento',
+    keywords: ['atendimento', 'automatizar atendimento', 'cliente', 'fora do horário', 'equipe não dá conta'],
+    score: 22,
+    firstQuestion: 'Certo. Hoje o atendimento está mais pesado por volume, demora nas respostas ou falta de organização?',
+    followUpOptions: ['Volume alto', 'Demora para responder', 'Falta de organização', 'Faço tudo sozinho'],
+  },
+  {
+    id: 'site_profissional',
+    label: 'Site profissional',
+    keywords: ['site', 'landing page', 'página', 'google', 'presença digital', 'criação de sites', 'website'],
+    score: 18,
+    firstQuestion: 'Certo. Você já tem algum site hoje ou está começando do zero?',
+    followUpOptions: ['Não tenho site', 'Tenho, mas está desatualizado', 'Tenho, mas não gera contatos', 'Quero melhorar presença no Google'],
+  },
+  {
+    id: 'sistema_empresa',
+    label: 'Sistema para empresa',
+    keywords: ['sistema', 'software', 'plataforma', 'gestão', 'controle', 'dashboard', 'processo', 'contrato', 'clientes'],
+    score: 24,
+    firstQuestion: 'Entendi. Que tipo de processo você quer organizar com esse sistema?',
+    followUpOptions: ['Clientes e contratos', 'Agendamentos', 'Financeiro', 'Equipe', 'Processo interno específico'],
+  },
+  {
+    id: 'ia_negocios',
+    label: 'IA para negócios',
+    keywords: ['ia', 'inteligência artificial', 'chat inteligente', 'agente', 'assistente', 'automação com ia'],
+    score: 20,
+    firstQuestion: 'Faz sentido. Você pensa em usar IA para atendimento, vendas, organização interna ou análise de informações?',
+    followUpOptions: ['Atendimento', 'Vendas', 'Organização interna', 'Análise de documentos ou dados'],
+  },
+  {
+    id: 'preco_orcamento',
+    label: 'Preço ou orçamento',
+    keywords: ['preço', 'valor', 'custa', 'orçamento', 'quanto fica', 'quanto custa', 'investimento'],
+    score: 14,
+    firstQuestion: 'Posso te ajudar com isso. Antes de falar em valores, preciso entender rapidamente o que você quer construir para não te passar uma referência fora da realidade.',
+    followUpOptions: ['Automação', 'Site', 'Sistema', 'Ainda estou comparando opções'],
+  },
+];
+
+const quickSuggestions = [
+  'Quero automatizar meu WhatsApp',
+  'Preciso de um site profissional',
+  'Quero um sistema para minha empresa',
+  'Quero entender o que vocês fazem',
+  'Quanto custa um projeto?',
+];
+
+const urgencyOptions = ['Quero resolver o quanto antes', 'Estou avaliando opções', 'Só quero entender melhor'];
+const contactTimeOptions = ['Agora pode', 'Depois do almoço', 'No final do dia', 'Amanhã de manhã'];
+
+function createId() {
+  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 12) return 'Bom dia';
+  if (hour >= 12 && hour < 18) return 'Boa tarde';
+  if (hour >= 18 && hour <= 23) return 'Boa noite';
+  return 'Olá';
+}
+
+function isCommercialHours() {
+  const now = new Date();
+  const day = now.getDay();
+  const hour = now.getHours();
+  return day >= 1 && day <= 6 && hour >= 8 && hour < 18;
+}
+
+function normalizeText(value: string) {
+  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function detectIntent(message: string) {
+  const normalized = normalizeText(message);
+  const ranked = intents
+    .map((intent) => {
+      const hits = intent.keywords.filter((keyword) => normalized.includes(normalizeText(keyword))).length;
+      return { intent, hits };
+    })
+    .filter((item) => item.hits > 0)
+    .sort((a, b) => b.hits - a.hits || b.intent.score - a.intent.score);
+
+  return ranked[0]?.intent;
+}
+
+function getTemperature(score: number): LeadTemperature {
+  if (score >= 70) return 'Quente';
+  if (score >= 40) return 'Morno';
+  return 'Frio';
+}
+
+function buildLeadSummary(lead: LeadProfile) {
+  return [
+    lead.name ? `Lead: ${lead.name}` : 'Lead ainda sem nome',
+    lead.intent ? `Interesse: ${lead.intent}` : undefined,
+    lead.mainPain ? `Dor principal: ${lead.mainPain}` : undefined,
+    lead.urgency ? `Urgência: ${lead.urgency}` : undefined,
+    lead.bestTime ? `Melhor horário: ${lead.bestTime}` : undefined,
+    `Temperatura: ${lead.temperature}`,
+  ].filter(Boolean).join(' | ');
+}
+
+function saveLead(lead: LeadProfile, messages: ChatMessage[]) {
+  if (typeof window === 'undefined') return;
+  const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: createId(), createdAt: new Date().toISOString(), lead, messages }, ...current].slice(0, 100)));
+}
+
+function TypingDots() {
+  return (
+    <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" />
+      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" />
+      <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" />
+    </div>
+  );
+}
+
+export default function MarianaSalesChat() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [input, setInput] = useState('');
+  const [stage, setStage] = useState<ConversationStage>('opening');
+  const [isTyping, setIsTyping] = useState(false);
+  const [activeIntent, setActiveIntent] = useState<IntentDefinition | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [lead, setLead] = useState<LeadProfile>({ score: 0, temperature: 'Frio', summary: '' });
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  const filteredSuggestions = useMemo(() => {
+    const query = normalizeText(input);
+    if (!query) return quickSuggestions;
+    return quickSuggestions.filter((item) => normalizeText(item).includes(query)).slice(0, 5);
+  }, [input]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, isTyping, isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || messages.length > 0) return;
+    const greeting = getGreeting();
+    const openingMessages = isCommercialHours()
+      ? [`${greeting}!`, 'Meu nome é Mariana, sou assistente digital da Cout Solutions.', 'Posso te ajudar com alguma coisa?']
+      : [`${greeting}!`, 'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.', 'Me conta o que você está buscando e alguém da Cout Solutions retoma no próximo horário comercial.'];
+    void pushAssistantSequence(openingMessages, 700);
+  }, [isOpen, messages.length]);
+
+  function addMessage(role: Role, text: string) {
+    setMessages((current) => [...current, { id: createId(), role, text, createdAt: new Date().toISOString() }]);
+  }
+
+  async function pushAssistantSequence(sequence: string[], baseDelay = 900) {
+    for (const text of sequence) {
+      setIsTyping(true);
+      await new Promise((resolve) => setTimeout(resolve, baseDelay + Math.min(text.length * 18, 1300)));
+      setIsTyping(false);
+      addMessage('assistant', text);
+      await new Promise((resolve) => setTimeout(resolve, 300));
+    }
+  }
+
+  function updateLead(partial: Partial<LeadProfile>, bonus = 0) {
+    setLead((current) => {
+      const score = Math.min(100, Math.max(0, current.score + bonus));
+      const next = { ...current, ...partial, score, temperature: getTemperature(score) };
+      return { ...next, summary: buildLeadSummary(next) };
+    });
+  }
+
+  async function handleUserMessage(rawMessage?: string) {
+    const text = (rawMessage || input).trim();
+    if (!text) return;
+    setInput('');
+    addMessage('user', text);
+
+    if (stage === 'contact') {
+      const phoneLike = text.replace(/\D/g, '');
+      if (phoneLike.length >= 10) {
+        const finalLead = { ...lead, whatsapp: text, score: Math.min(100, lead.score + 14), temperature: getTemperature(lead.score + 14) };
+        finalLead.summary = buildLeadSummary(finalLead);
+        setLead(finalLead);
+        setStage('finished');
+        await pushAssistantSequence(['Registrei seu contato.', 'Qual horário costuma ser melhor para você?']);
+        return;
+      }
+      updateLead({ name: text }, 8);
+      await pushAssistantSequence(['Prazer. Agora me passa seu WhatsApp, por favor?']);
+      return;
+    }
+
+    if (stage === 'qualification') {
+      updateLead({ name: text }, 8);
+      setStage('urgency');
+      await pushAssistantSequence([`Prazer, ${text}.`, 'Você está buscando resolver isso agora ou ainda está pesquisando opções?']);
+      return;
+    }
+
+    const detected = detectIntent(text);
+    if (detected) {
+      setActiveIntent(detected);
+      setStage('diagnosis');
+      updateLead({ intent: detected.label }, detected.score);
+      await pushAssistantSequence([detected.firstQuestion]);
+      return;
+    }
+
+    if (stage === 'diagnosis' || activeIntent) {
+      updateLead({ mainPain: text }, 18);
+      setStage('qualification');
+      await pushAssistantSequence(['Entendi melhor o cenário.', 'Antes de sugerir qualquer caminho, preciso saber com quem estou falando.', 'Qual é o seu nome?']);
+      return;
+    }
+
+    await pushAssistantSequence(['Quero evitar te passar uma orientação errada.', 'Você pode me explicar um pouco melhor o que precisa resolver hoje?']);
+  }
+
+  async function handleOption(option: string) {
+    addMessage('user', option);
+
+    if (activeIntent && stage === 'diagnosis') {
+      updateLead({ mainPain: option }, 18);
+      setStage('qualification');
+      await pushAssistantSequence(['Entendi.', 'Pelo que você me contou, já dá para pensar em um caminho mais objetivo.', 'Com quem eu estou falando?']);
+      return;
+    }
+
+    if (stage === 'urgency') {
+      updateLead({ urgency: option }, option.includes('quanto antes') ? 24 : option.includes('avaliando') ? 12 : 4);
+      if (option.includes('quanto antes') || option.includes('avaliando')) {
+        setStage('contact');
+        await pushAssistantSequence(['Com base no que você me contou, faz sentido alguém do time avaliar seu caso com mais atenção.', 'Posso registrar seu WhatsApp para a equipe entrar em contato?']);
+        return;
+      }
+      const finalLead = { ...lead, urgency: option, score: Math.min(100, lead.score + 4), temperature: getTemperature(lead.score + 4) };
+      finalLead.summary = buildLeadSummary(finalLead);
+      setStage('finished');
+      saveLead(finalLead, messages);
+      await pushAssistantSequence(['Claro, sem pressão.', 'A Cout Solutions trabalha com sites, automações, sistemas e soluções digitais para reduzir tarefas manuais e melhorar captação de clientes.', 'Quando quiser avançar, é só chamar por aqui.']);
+      return;
+    }
+
+    if (contactTimeOptions.includes(option)) {
+      const finalLead = { ...lead, bestTime: option, score: Math.min(100, lead.score + 10), temperature: getTemperature(lead.score + 10) };
+      finalLead.summary = buildLeadSummary(finalLead);
+      setLead(finalLead);
+      saveLead(finalLead, messages);
+      await pushAssistantSequence(['Registrei tudo aqui.', 'A equipe da Cout Solutions vai usar essas informações para te chamar com mais contexto.', 'Obrigada por explicar seu cenário.']);
+      return;
+    }
+
+    const detected = detectIntent(option) || intents.find((intent) => option.includes(intent.label));
+    if (detected) {
+      setActiveIntent(detected);
+      setStage('diagnosis');
+      updateLead({ intent: detected.label }, detected.score);
+      await pushAssistantSequence([detected.firstQuestion]);
+    }
+  }
+
+  const currentOptions = useMemo(() => {
+    if (activeIntent && stage === 'diagnosis') return activeIntent.followUpOptions;
+    if (stage === 'urgency') return urgencyOptions;
+    if (stage === 'finished' && lead.whatsapp && !lead.bestTime) return contactTimeOptions;
+    if (messages.length <= 3) return quickSuggestions;
+    return [];
+  }, [activeIntent, stage, messages.length, lead.whatsapp, lead.bestTime]);
+
+  return (
+    <>
+      <AnimatePresence>
+        {isOpen && !isMinimized && (
+          <motion.section initial={{ opacity: 0, y: 24, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.96 }} transition={{ duration: 0.22 }} className="fixed bottom-24 right-4 z-[70] flex h-[620px] w-[calc(100vw-2rem)] max-w-[410px] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-2xl shadow-slate-950/20 dark:border-slate-800 dark:bg-slate-950 sm:bottom-6 sm:right-6" aria-label="Atendimento Cout Solutions">
+            <header className="relative overflow-hidden bg-slate-950 px-5 py-4 text-white">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,54,97,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.12),transparent_30%)]" />
+              <div className="relative flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="relative h-12 w-12 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-white/20">
+                    <img src={MARIA_AVATAR_PATH} alt="Mariana, assistente digital da Cout Solutions" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
+                    <div className="absolute inset-0 -z-10 flex items-center justify-center bg-gradient-to-br from-slate-700 to-slate-950 text-sm font-black text-white">M</div>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h2 className="text-sm font-black leading-tight">Mariana</h2>
+                      <span className="flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Online</span>
+                    </div>
+                    <p className="text-xs text-slate-300">Assistente digital da Cout Solutions</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button type="button" onClick={() => setIsMinimized(true)} className="rounded-xl p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Minimizar atendimento"><Minimize2 className="h-4 w-4" /></button>
+                  <button type="button" onClick={() => setIsOpen(false)} className="rounded-xl p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Fechar atendimento"><X className="h-4 w-4" /></button>
+                </div>
+              </div>
+            </header>
+
+            <div className="border-b border-slate-200 bg-white px-5 py-2 text-[11px] font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"><div className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5" />Segunda a sábado, 8h às 18h</div></div>
+
+            <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+              {messages.map((message) => (
+                <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${message.role === 'user' ? 'rounded-br-md bg-[#fd3661] text-white' : 'rounded-bl-md bg-white text-slate-800 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800'}`}>{message.text}</div>
+                </div>
+              ))}
+              {isTyping && <div className="flex justify-start"><TypingDots /></div>}
+              <div ref={bottomRef} />
+            </div>
+
+            {currentOptions.length > 0 && (
+              <div className="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-400"><Sparkles className="h-3.5 w-3.5" />Sugestões rápidas</div>
+                <div className="flex flex-wrap gap-2">{currentOptions.map((option) => <button key={option} type="button" onClick={() => void handleOption(option)} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-[#fd3661]/40 hover:bg-[#fd3661]/10 hover:text-[#fd3661] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">{option}</button>)}</div>
+              </div>
+            )}
+
+            <form onSubmit={(event) => { event.preventDefault(); void handleUserMessage(); }} className="relative border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+              {input && filteredSuggestions.length > 0 && (
+                <div className="absolute bottom-[76px] left-4 right-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950">{filteredSuggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => void handleUserMessage(suggestion)} className="block w-full px-4 py-3 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#fd3661] dark:text-slate-300 dark:hover:bg-slate-900">{suggestion}</button>)}</div>
+              )}
+              <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 focus-within:border-[#fd3661]/60 focus-within:ring-4 focus-within:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-950">
+                <textarea value={input} onChange={(event) => setInput(event.target.value)} rows={1} placeholder="Digite sua dúvida..." className="max-h-24 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white" onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void handleUserMessage(); } }} />
+                <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/20 transition hover:scale-105 active:scale-95" aria-label="Enviar mensagem"><Send className="h-4 w-4" /></button>
+              </div>
+            </form>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }} className="fixed bottom-24 right-4 z-[69] flex items-center gap-3 rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-2xl shadow-slate-950/25 transition hover:-translate-y-0.5 hover:bg-slate-900 active:scale-95 dark:bg-white dark:text-slate-950 sm:bottom-6 sm:right-6" aria-label="Falar com Mariana">
+        <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-slate-800 dark:bg-slate-100"><img src={MARIA_AVATAR_PATH} alt="Mariana" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = 'none'; }} /><MessageCircle className="absolute h-5 w-5 text-white dark:text-slate-950" /></span>
+        <span className="hidden text-left sm:block"><span className="block text-sm font-black leading-tight">Falar com Mariana</span><span className="flex items-center gap-1 text-xs text-slate-300 dark:text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Assistente digital</span></span>
+      </button>
+    </>
+  );
+}
