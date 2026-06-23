@@ -1,5 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Download, RefreshCw, Search, Thermometer, Trash2 } from 'lucide-react';
+import { Download, Eye, RefreshCw, Search, Thermometer, Trash2 } from 'lucide-react';
+
+type PageVisit = {
+  path: string;
+  title: string;
+  startedAt: string;
+  durationMs: number;
+  category: string;
+};
+
+type VisitorContext = {
+  currentPath: string;
+  currentTitle: string;
+  currentCategory: string;
+  startedAt: string;
+  lastSeenAt: string;
+  pageHistory: PageVisit[];
+  interestSignals: string[];
+};
 
 type StoredLead = {
   id: string;
@@ -16,6 +34,7 @@ type StoredLead = {
     summary: string;
   };
   messages: Array<{ role: 'assistant' | 'user'; text: string; createdAt: string }>;
+  visitorContext?: VisitorContext;
 };
 
 const STORAGE_KEY = 'cout-mariana-leads';
@@ -29,13 +48,23 @@ function loadLeads(): StoredLead[] {
   }
 }
 
+function formatDuration(durationMs: number) {
+  const seconds = Math.round(durationMs / 1000);
+  if (seconds < 60) return `${seconds}s`;
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+  return `${minutes}min ${remainingSeconds}s`;
+}
+
 function exportCsv(leads: StoredLead[]) {
-  const headers = ['Data', 'Nome', 'WhatsApp', 'Interesse', 'Dor', 'Urgência', 'Melhor horário', 'Score', 'Temperatura', 'Resumo'];
+  const headers = ['Data', 'Nome', 'WhatsApp', 'Interesse declarado', 'Interesse por navegação', 'Página atual', 'Dor', 'Urgência', 'Melhor horário', 'Score', 'Temperatura', 'Resumo'];
   const rows = leads.map((item) => [
     new Date(item.createdAt).toLocaleString('pt-BR'),
     item.lead.name || '',
     item.lead.whatsapp || '',
     item.lead.intent || '',
+    item.visitorContext?.interestSignals?.join(' | ') || '',
+    item.visitorContext?.currentTitle || '',
     item.lead.mainPain || '',
     item.lead.urgency || '',
     item.lead.bestTime || '',
@@ -76,6 +105,7 @@ export default function MarianaCRM() {
     hot: leads.filter((item) => item.lead.temperature === 'Quente').length,
     warm: leads.filter((item) => item.lead.temperature === 'Morno').length,
     cold: leads.filter((item) => item.lead.temperature === 'Frio').length,
+    withJourney: leads.filter((item) => item.visitorContext?.pageHistory?.length).length,
   }), [leads]);
 
   function refresh() {
@@ -95,7 +125,7 @@ export default function MarianaCRM() {
             <p className="mb-2 text-sm font-bold uppercase tracking-[0.28em] text-[#fd3661]">Cout Smart Sales</p>
             <h1 className="text-3xl font-black tracking-tight md:text-5xl">CRM da Mariana</h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Primeira versão local para visualizar leads capturados pelo atendimento inteligente. Os dados ficam salvos no navegador até a integração com banco/API própria.
+              Visualização local de leads, conversas e jornada de páginas acessadas. Na próxima etapa, esses dados devem ir para uma API e banco próprio da Cout Solutions.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -111,8 +141,8 @@ export default function MarianaCRM() {
           </div>
         </div>
 
-        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-4">
-          {[['Total', totals.total], ['Quentes', totals.hot], ['Mornos', totals.warm], ['Frios', totals.cold]].map(([label, value]) => (
+        <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-5">
+          {[['Total', totals.total], ['Quentes', totals.hot], ['Mornos', totals.warm], ['Frios', totals.cold], ['Com jornada', totals.withJourney]].map(([label, value]) => (
             <div key={label} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <p className="text-xs font-bold uppercase tracking-widest text-slate-400">{label}</p>
               <p className="mt-3 text-3xl font-black">{value}</p>
@@ -123,7 +153,7 @@ export default function MarianaCRM() {
         <div className="mb-6 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 dark:bg-slate-950">
             <Search className="h-5 w-5 text-slate-400" />
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por nome, interesse, dor ou telefone..." className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400" />
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por nome, interesse, página, dor ou telefone..." className="w-full bg-transparent text-sm outline-none placeholder:text-slate-400" />
           </div>
         </div>
 
@@ -141,6 +171,11 @@ export default function MarianaCRM() {
                         <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                           <Thermometer className="h-3.5 w-3.5" /> {item.lead.temperature} • {item.lead.score || 0}
                         </span>
+                        {item.visitorContext?.interestSignals?.length ? (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold text-[#fd3661]">
+                            <Eye className="h-3.5 w-3.5" /> {item.visitorContext.interestSignals.slice(0, 2).join(' • ')}
+                          </span>
+                        ) : null}
                       </div>
                       <p className="text-sm text-slate-500 dark:text-slate-400">{new Date(item.createdAt).toLocaleString('pt-BR')}</p>
                       <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">{item.lead.summary}</p>
@@ -151,6 +186,25 @@ export default function MarianaCRM() {
                       </a>
                     )}
                   </div>
+
+                  {item.visitorContext?.pageHistory?.length ? (
+                    <details className="mt-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950">
+                      <summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-300">Ver páginas acessadas</summary>
+                      <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                        {item.visitorContext.pageHistory.map((page, index) => (
+                          <div key={`${item.id}-page-${index}`} className="grid gap-2 border-b border-slate-100 p-3 text-sm last:border-b-0 dark:border-slate-800 md:grid-cols-[1.5fr_1fr_0.5fr]">
+                            <div>
+                              <strong className="block text-slate-800 dark:text-slate-200">{page.title}</strong>
+                              <span className="text-xs text-slate-500">{page.path}</span>
+                            </div>
+                            <div className="text-slate-600 dark:text-slate-400">{page.category}</div>
+                            <div className="font-bold text-slate-700 dark:text-slate-300">{formatDuration(page.durationMs)}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  ) : null}
+
                   <details className="mt-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950">
                     <summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-300">Ver conversa</summary>
                     <div className="mt-4 space-y-2">
