@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Clock3, MessageCircle, Minimize2, Send, Sparkles, X } from 'lucide-react';
+import { Clock3, Minimize2, Send, Sparkles, X } from 'lucide-react';
+import { MARIANA_AVATAR_DATA_URI } from '../data/marianaAvatar';
 
 type Role = 'assistant' | 'user';
 type LeadTemperature = 'Frio' | 'Morno' | 'Quente';
@@ -35,7 +36,6 @@ type IntentDefinition = {
   followUpOptions: string[];
 };
 
-const MARIA_AVATAR_PATH = '/mariana-avatar.png';
 const STORAGE_KEY = 'cout-mariana-leads';
 
 const intents: IntentDefinition[] = [
@@ -119,6 +119,23 @@ function isCommercialHours() {
   return day >= 1 && day <= 6 && hour >= 8 && hour < 18;
 }
 
+function getIntroMessages() {
+  const greeting = getGreeting();
+
+  if (!isCommercialHours()) {
+    return [
+      `${greeting}!`,
+      'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.',
+      'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.',
+    ];
+  }
+
+  return [
+    `${greeting}!`,
+    'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.',
+  ];
+}
+
 function normalizeText(value: string) {
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 }
@@ -190,15 +207,6 @@ export default function MarianaSalesChat() {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping, isOpen]);
 
-  useEffect(() => {
-    if (!isOpen || messages.length > 0) return;
-    const greeting = getGreeting();
-    const openingMessages = isCommercialHours()
-      ? [`${greeting}!`, 'Meu nome é Mariana, sou assistente digital da Cout Solutions.', 'Posso te ajudar com alguma coisa?']
-      : [`${greeting}!`, 'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.', 'Me conta o que você está buscando e alguém da Cout Solutions retoma no próximo horário comercial.'];
-    void pushAssistantSequence(openingMessages, 700);
-  }, [isOpen, messages.length]);
-
   function addMessage(role: Role, text: string) {
     setMessages((current) => [...current, { id: createId(), role, text, createdAt: new Date().toISOString() }]);
   }
@@ -221,11 +229,38 @@ export default function MarianaSalesChat() {
     });
   }
 
+  async function answerFirstMessage(text: string, detected?: IntentDefinition) {
+    const intro = getIntroMessages();
+
+    if (detected) {
+      setActiveIntent(detected);
+      setStage('diagnosis');
+      updateLead({ intent: detected.label }, detected.score);
+      await pushAssistantSequence([...intro, detected.firstQuestion]);
+      return;
+    }
+
+    await pushAssistantSequence([
+      ...intro,
+      'Quero entender melhor para te orientar do jeito certo.',
+      'Você pode me contar o que precisa resolver hoje?',
+    ]);
+  }
+
   async function handleUserMessage(rawMessage?: string) {
     const text = (rawMessage || input).trim();
     if (!text) return;
+
+    const isFirstMessage = messages.length === 0;
     setInput('');
     addMessage('user', text);
+
+    const detected = detectIntent(text);
+
+    if (isFirstMessage) {
+      await answerFirstMessage(text, detected);
+      return;
+    }
 
     if (stage === 'contact') {
       const phoneLike = text.replace(/\D/g, '');
@@ -249,7 +284,6 @@ export default function MarianaSalesChat() {
       return;
     }
 
-    const detected = detectIntent(text);
     if (detected) {
       setActiveIntent(detected);
       setStage('diagnosis');
@@ -269,7 +303,15 @@ export default function MarianaSalesChat() {
   }
 
   async function handleOption(option: string) {
+    const isFirstMessage = messages.length === 0;
     addMessage('user', option);
+
+    const detectedByOption = detectIntent(option) || intents.find((intent) => option.includes(intent.label));
+
+    if (isFirstMessage) {
+      await answerFirstMessage(option, detectedByOption);
+      return;
+    }
 
     if (activeIntent && stage === 'diagnosis') {
       updateLead({ mainPain: option }, 18);
@@ -302,12 +344,11 @@ export default function MarianaSalesChat() {
       return;
     }
 
-    const detected = detectIntent(option) || intents.find((intent) => option.includes(intent.label));
-    if (detected) {
-      setActiveIntent(detected);
+    if (detectedByOption) {
+      setActiveIntent(detectedByOption);
       setStage('diagnosis');
-      updateLead({ intent: detected.label }, detected.score);
-      await pushAssistantSequence([detected.firstQuestion]);
+      updateLead({ intent: detectedByOption.label }, detectedByOption.score);
+      await pushAssistantSequence([detectedByOption.firstQuestion]);
     }
   }
 
@@ -315,7 +356,7 @@ export default function MarianaSalesChat() {
     if (activeIntent && stage === 'diagnosis') return activeIntent.followUpOptions;
     if (stage === 'urgency') return urgencyOptions;
     if (stage === 'finished' && lead.whatsapp && !lead.bestTime) return contactTimeOptions;
-    if (messages.length <= 3) return quickSuggestions;
+    if (messages.length === 0) return quickSuggestions;
     return [];
   }, [activeIntent, stage, messages.length, lead.whatsapp, lead.bestTime]);
 
@@ -328,16 +369,15 @@ export default function MarianaSalesChat() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,54,97,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.12),transparent_30%)]" />
               <div className="relative flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="relative h-12 w-12 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-white/20">
-                    <img src={MARIA_AVATAR_PATH} alt="Mariana, assistente digital da Cout Solutions" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
-                    <div className="absolute inset-0 -z-10 flex items-center justify-center bg-gradient-to-br from-slate-700 to-slate-950 text-sm font-black text-white">M</div>
+                  <div className="h-12 w-12 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-white/20">
+                    <img src={MARIANA_AVATAR_DATA_URI} alt="Mariana, atendimento da Cout Solutions" className="h-full w-full object-cover" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
                       <h2 className="text-sm font-black leading-tight">Mariana</h2>
                       <span className="flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Online</span>
                     </div>
-                    <p className="text-xs text-slate-300">Assistente digital da Cout Solutions</p>
+                    <p className="text-xs text-slate-300">Atendimento Cout Solutions</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -350,6 +390,14 @@ export default function MarianaSalesChat() {
             <div className="border-b border-slate-200 bg-white px-5 py-2 text-[11px] font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"><div className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5" />Segunda a sábado, 8h às 18h</div></div>
 
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+              {messages.length === 0 && (
+                <div className="mx-auto mt-6 max-w-[280px] text-center">
+                  <img src={MARIANA_AVATAR_DATA_URI} alt="Mariana" className="mx-auto mb-4 h-20 w-20 rounded-3xl object-cover shadow-lg" />
+                  <p className="text-sm font-black text-slate-900 dark:text-white">Mariana</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Digite sua dúvida ou escolha uma sugestão abaixo para iniciar o atendimento.</p>
+                </div>
+              )}
+
               {messages.map((message) => (
                 <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${message.role === 'user' ? 'rounded-br-md bg-[#fd3661] text-white' : 'rounded-bl-md bg-white text-slate-800 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800'}`}>{message.text}</div>
@@ -380,8 +428,8 @@ export default function MarianaSalesChat() {
       </AnimatePresence>
 
       <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }} className="fixed bottom-24 right-4 z-[69] flex items-center gap-3 rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-2xl shadow-slate-950/25 transition hover:-translate-y-0.5 hover:bg-slate-900 active:scale-95 dark:bg-white dark:text-slate-950 sm:bottom-6 sm:right-6" aria-label="Falar com Mariana">
-        <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-slate-800 dark:bg-slate-100"><img src={MARIA_AVATAR_PATH} alt="Mariana" className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = 'none'; }} /><MessageCircle className="absolute h-5 w-5 text-white dark:text-slate-950" /></span>
-        <span className="hidden text-left sm:block"><span className="block text-sm font-black leading-tight">Falar com Mariana</span><span className="flex items-center gap-1 text-xs text-slate-300 dark:text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Assistente digital</span></span>
+        <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-slate-800 dark:bg-slate-100"><img src={MARIANA_AVATAR_DATA_URI} alt="Mariana" className="h-full w-full object-cover" /></span>
+        <span className="hidden text-left sm:block"><span className="block text-sm font-black leading-tight">Falar com Mariana</span><span className="flex items-center gap-1 text-xs text-slate-300 dark:text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Online agora</span></span>
       </button>
     </>
   );
