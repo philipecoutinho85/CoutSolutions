@@ -133,8 +133,8 @@ export default function CriacaoDeSitesNiteroi() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    const title = 'Criação de Sites em Niterói | Site Profissional que Gera Leads';
-    const description = 'Criação de sites em Niterói para empresas que querem um site profissional, rápido, estratégico e preparado para SEO, tráfego pago e geração de leads.';
+    const title = 'Criação de Sites em Niterói | Cout Solutions';
+    const description = 'Agência de criação de sites em Niterói especializada em resultado. Sites profissionais, rápidos e com suporte local. Solicite seu orçamento.';
     const canonicalUrl = 'https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi';
 
     document.title = title;
@@ -225,12 +225,14 @@ export default function CriacaoDeSitesNiteroi() {
     scriptTag.textContent = JSON.stringify(jsonLd);
 
     return () => {
-      tags.forEach(tag => tag?.remove());
       canonical?.remove();
       scriptTag?.remove();
-      
-      document.title = 'Cout Solutions | Agência de Marketing, Software e IA';
-      setMetaTag('description', 'Agência de marketing, tecnologia e inteligência artificial para empresas que querem crescer com mais estratégia, estrutura e consistência.');
+
+      document.title = 'Agência de Marketing Digital em Niterói | Cout Solutions';
+      setMetaTag('description', 'Cout Solutions é uma agência de marketing digital em Niterói especializada em estratégia, SEO, tráfego pago, automação e tecnologia para empresas que querem crescer com estrutura.');
+      setMetaTag('og:title', 'Agência de Marketing Digital em Niterói | Cout Solutions', true);
+      setMetaTag('og:description', 'Cout Solutions é uma agência de marketing digital em Niterói especializada em estratégia, SEO, tráfego pago, automação e tecnologia para empresas que querem crescer com estrutura.', true);
+      setMetaTag('og:url', 'https://www.coutsolutions.com.br/', true);
     };
   }, []);
 
