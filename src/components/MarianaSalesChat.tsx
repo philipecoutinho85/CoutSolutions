@@ -1,4 +1,5 @@
 import React, { useMemo, useRef, useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Clock3, Minimize2, Send, Sparkles, X } from 'lucide-react';
 import { MARIANA_AVATAR_DATA_URI } from '../data/marianaAvatar';
@@ -6,6 +7,24 @@ import { MARIANA_AVATAR_DATA_URI } from '../data/marianaAvatar';
 type Role = 'assistant' | 'user';
 type LeadTemperature = 'Frio' | 'Morno' | 'Quente';
 type ConversationStage = 'opening' | 'diagnosis' | 'qualification' | 'urgency' | 'contact' | 'finished';
+
+type PageVisit = {
+  path: string;
+  title: string;
+  startedAt: string;
+  durationMs: number;
+  category: string;
+};
+
+type VisitorContext = {
+  currentPath: string;
+  currentTitle: string;
+  currentCategory: string;
+  startedAt: string;
+  lastSeenAt: string;
+  pageHistory: PageVisit[];
+  interestSignals: string[];
+};
 
 type LeadProfile = {
   name?: string;
@@ -37,6 +56,7 @@ type IntentDefinition = {
 };
 
 const STORAGE_KEY = 'cout-mariana-leads';
+const VISITOR_CONTEXT_KEY = 'cout-mariana-visitor-context';
 
 const intents: IntentDefinition[] = [
   {
@@ -119,33 +139,81 @@ function isCommercialHours() {
   return day >= 1 && day <= 6 && hour >= 8 && hour < 18;
 }
 
-function getIntroMessages() {
-  const greeting = getGreeting();
-
-  if (!isCommercialHours()) {
-    return [
-      `${greeting}!`,
-      'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.',
-      'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.',
-    ];
-  }
-
-  return [
-    `${greeting}!`,
-    'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.',
-  ];
-}
-
 function normalizeText(value: string) {
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 }
 
-function detectIntent(message: string) {
+function getPageTitle(path: string) {
+  const map: Record<string, string> = {
+    '/': 'Página inicial',
+    '/servicos/criacao-de-sites': 'Criação de Sites',
+    '/servicos/automacao-com-ia': 'Automação com IA',
+    '/servicos/trafego-pago': 'Tráfego Pago',
+    '/servicos/seo': 'SEO Local',
+    '/servicos/aplicativos-mobile': 'Aplicativos Mobile',
+    '/servicos/solucoes-em-nuvem': 'Soluções em Nuvem',
+    '/criacao-de-sites-em-niteroi': 'Criação de Sites em Niterói',
+    '/seo-em-niteroi': 'SEO em Niterói',
+    '/trafego-pago-em-niteroi': 'Tráfego Pago em Niterói',
+    '/nichos/marketing-para-clinicas': 'Marketing para Clínicas',
+    '/insights': 'Insights',
+  };
+
+  return map[path] || path.replace(/\//g, ' ').replace(/-/g, ' ').trim() || 'Página do site';
+}
+
+function getPageCategory(path: string) {
+  if (path.includes('criacao-de-sites') || path.includes('sites')) return 'Sites profissionais';
+  if (path.includes('automacao') || path.includes('ia')) return 'Automação e IA';
+  if (path.includes('trafego-pago')) return 'Tráfego pago';
+  if (path.includes('seo')) return 'SEO';
+  if (path.includes('aplicativos')) return 'Aplicativos';
+  if (path.includes('nuvem')) return 'Soluções em nuvem';
+  if (path.includes('clinicas')) return 'Clínicas';
+  if (path.includes('insights')) return 'Conteúdo e pesquisa';
+  return 'Institucional';
+}
+
+function getContextScore(context: VisitorContext) {
+  const uniquePages = new Set(context.pageHistory.map((page) => page.path)).size;
+  const longPageViews = context.pageHistory.filter((page) => page.durationMs >= 20000).length;
+  return Math.min(18, uniquePages * 4 + longPageViews * 3);
+}
+
+function getInterestSignals(context: VisitorContext) {
+  const categories = context.pageHistory.map((page) => page.category);
+  const counts = categories.reduce<Record<string, number>>((acc, category) => {
+    acc[category] = (acc[category] || 0) + 1;
+    return acc;
+  }, {});
+
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([category]) => category)
+    .slice(0, 4);
+}
+
+function getStoredContext(): VisitorContext | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return JSON.parse(localStorage.getItem(VISITOR_CONTEXT_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+
+function saveVisitorContext(context: VisitorContext) {
+  if (typeof window === 'undefined') return;
+  localStorage.setItem(VISITOR_CONTEXT_KEY, JSON.stringify(context));
+}
+
+function detectIntent(message: string, context?: VisitorContext | null) {
   const normalized = normalizeText(message);
   const ranked = intents
     .map((intent) => {
-      const hits = intent.keywords.filter((keyword) => normalized.includes(normalizeText(keyword))).length;
-      return { intent, hits };
+      const keywordHits = intent.keywords.filter((keyword) => normalized.includes(normalizeText(keyword))).length;
+      const contextHits = context?.interestSignals?.some((signal) => normalizeText(signal).includes(normalizeText(intent.label.split(' ')[0]))) ? 1 : 0;
+      return { intent, hits: keywordHits + contextHits };
     })
     .filter((item) => item.hits > 0)
     .sort((a, b) => b.hits - a.hits || b.intent.score - a.intent.score);
@@ -159,10 +227,15 @@ function getTemperature(score: number): LeadTemperature {
   return 'Frio';
 }
 
-function buildLeadSummary(lead: LeadProfile) {
+function buildLeadSummary(lead: LeadProfile, context?: VisitorContext | null) {
+  const navigation = context?.interestSignals?.length ? `Interesse por navegação: ${context.interestSignals.join(', ')}` : undefined;
+  const currentPage = context?.currentTitle ? `Página atual: ${context.currentTitle}` : undefined;
+
   return [
     lead.name ? `Lead: ${lead.name}` : 'Lead ainda sem nome',
-    lead.intent ? `Interesse: ${lead.intent}` : undefined,
+    lead.intent ? `Interesse declarado: ${lead.intent}` : undefined,
+    navigation,
+    currentPage,
     lead.mainPain ? `Dor principal: ${lead.mainPain}` : undefined,
     lead.urgency ? `Urgência: ${lead.urgency}` : undefined,
     lead.bestTime ? `Melhor horário: ${lead.bestTime}` : undefined,
@@ -170,10 +243,10 @@ function buildLeadSummary(lead: LeadProfile) {
   ].filter(Boolean).join(' | ');
 }
 
-function saveLead(lead: LeadProfile, messages: ChatMessage[]) {
+function saveLead(lead: LeadProfile, messages: ChatMessage[], visitorContext: VisitorContext | null) {
   if (typeof window === 'undefined') return;
   const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: createId(), createdAt: new Date().toISOString(), lead, messages }, ...current].slice(0, 100)));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: createId(), createdAt: new Date().toISOString(), lead, messages, visitorContext }, ...current].slice(0, 100)));
 }
 
 function TypingDots() {
@@ -187,6 +260,7 @@ function TypingDots() {
 }
 
 export default function MarianaSalesChat() {
+  const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [input, setInput] = useState('');
@@ -194,8 +268,11 @@ export default function MarianaSalesChat() {
   const [isTyping, setIsTyping] = useState(false);
   const [activeIntent, setActiveIntent] = useState<IntentDefinition | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [visitorContext, setVisitorContext] = useState<VisitorContext | null>(null);
   const [lead, setLead] = useState<LeadProfile>({ score: 0, temperature: 'Frio', summary: '' });
   const bottomRef = useRef<HTMLDivElement>(null);
+  const routeStartedAt = useRef(Date.now());
+  const lastPath = useRef(location.pathname);
 
   const filteredSuggestions = useMemo(() => {
     const query = normalizeText(input);
@@ -206,6 +283,78 @@ export default function MarianaSalesChat() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping, isOpen]);
+
+  useEffect(() => {
+    const now = new Date().toISOString();
+    const previous = getStoredContext();
+    const path = location.pathname;
+    const title = getPageTitle(path);
+    const category = getPageCategory(path);
+
+    if (!previous) {
+      const freshContext: VisitorContext = {
+        currentPath: path,
+        currentTitle: title,
+        currentCategory: category,
+        startedAt: now,
+        lastSeenAt: now,
+        pageHistory: [{ path, title, category, startedAt: now, durationMs: 0 }],
+        interestSignals: [category],
+      };
+      setVisitorContext(freshContext);
+      saveVisitorContext(freshContext);
+      routeStartedAt.current = Date.now();
+      lastPath.current = path;
+      return;
+    }
+
+    const updatedHistory = previous.pageHistory.map((page, index) => {
+      const isLastVisit = index === previous.pageHistory.length - 1 && page.path === lastPath.current;
+      if (!isLastVisit) return page;
+      return { ...page, durationMs: page.durationMs + Math.max(0, Date.now() - routeStartedAt.current) };
+    });
+
+    const shouldAddNewVisit = previous.currentPath !== path;
+    const nextHistory = shouldAddNewVisit
+      ? [...updatedHistory, { path, title, category, startedAt: now, durationMs: 0 }]
+      : updatedHistory;
+
+    const nextContext: VisitorContext = {
+      ...previous,
+      currentPath: path,
+      currentTitle: title,
+      currentCategory: category,
+      lastSeenAt: now,
+      pageHistory: nextHistory.slice(-20),
+      interestSignals: getInterestSignals({ ...previous, pageHistory: nextHistory }),
+    };
+
+    setVisitorContext(nextContext);
+    saveVisitorContext(nextContext);
+    routeStartedAt.current = Date.now();
+    lastPath.current = path;
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const syncDuration = () => {
+      const current = getStoredContext();
+      if (!current) return;
+      const elapsed = Math.max(0, Date.now() - routeStartedAt.current);
+      const nextHistory = current.pageHistory.map((page, index) => index === current.pageHistory.length - 1 ? { ...page, durationMs: page.durationMs + elapsed } : page);
+      const nextContext = { ...current, lastSeenAt: new Date().toISOString(), pageHistory: nextHistory, interestSignals: getInterestSignals({ ...current, pageHistory: nextHistory }) };
+      setVisitorContext(nextContext);
+      saveVisitorContext(nextContext);
+      routeStartedAt.current = Date.now();
+    };
+
+    const interval = window.setInterval(syncDuration, 15000);
+    window.addEventListener('beforeunload', syncDuration);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('beforeunload', syncDuration);
+      syncDuration();
+    };
+  }, []);
 
   function addMessage(role: Role, text: string) {
     setMessages((current) => [...current, { id: createId(), role, text, createdAt: new Date().toISOString() }]);
@@ -223,13 +372,37 @@ export default function MarianaSalesChat() {
 
   function updateLead(partial: Partial<LeadProfile>, bonus = 0) {
     setLead((current) => {
-      const score = Math.min(100, Math.max(0, current.score + bonus));
+      const contextBonus = current.score === 0 ? getContextScore(visitorContext || getStoredContext() as VisitorContext) : 0;
+      const score = Math.min(100, Math.max(0, current.score + bonus + contextBonus));
       const next = { ...current, ...partial, score, temperature: getTemperature(score) };
-      return { ...next, summary: buildLeadSummary(next) };
+      return { ...next, summary: buildLeadSummary(next, visitorContext) };
     });
   }
 
-  async function answerFirstMessage(text: string, detected?: IntentDefinition) {
+  function getIntroMessages() {
+    const greeting = getGreeting();
+    const current = visitorContext || getStoredContext();
+    const contextLine = current?.currentCategory && current.currentCategory !== 'Institucional'
+      ? `Vi que você está olhando informações sobre ${current.currentCategory.toLowerCase()}. Posso te ajudar por esse caminho também.`
+      : undefined;
+
+    if (!isCommercialHours()) {
+      return [
+        `${greeting}!`,
+        'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.',
+        'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.',
+        contextLine,
+      ].filter(Boolean) as string[];
+    }
+
+    return [
+      `${greeting}!`,
+      'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.',
+      contextLine,
+    ].filter(Boolean) as string[];
+  }
+
+  async function answerFirstMessage(detected?: IntentDefinition) {
     const intro = getIntroMessages();
 
     if (detected) {
@@ -255,10 +428,11 @@ export default function MarianaSalesChat() {
     setInput('');
     addMessage('user', text);
 
-    const detected = detectIntent(text);
+    const context = visitorContext || getStoredContext();
+    const detected = detectIntent(text, context);
 
     if (isFirstMessage) {
-      await answerFirstMessage(text, detected);
+      await answerFirstMessage(detected);
       return;
     }
 
@@ -266,7 +440,7 @@ export default function MarianaSalesChat() {
       const phoneLike = text.replace(/\D/g, '');
       if (phoneLike.length >= 10) {
         const finalLead = { ...lead, whatsapp: text, score: Math.min(100, lead.score + 14), temperature: getTemperature(lead.score + 14) };
-        finalLead.summary = buildLeadSummary(finalLead);
+        finalLead.summary = buildLeadSummary(finalLead, context);
         setLead(finalLead);
         setStage('finished');
         await pushAssistantSequence(['Registrei seu contato.', 'Qual horário costuma ser melhor para você?']);
@@ -306,10 +480,11 @@ export default function MarianaSalesChat() {
     const isFirstMessage = messages.length === 0;
     addMessage('user', option);
 
-    const detectedByOption = detectIntent(option) || intents.find((intent) => option.includes(intent.label));
+    const context = visitorContext || getStoredContext();
+    const detectedByOption = detectIntent(option, context) || intents.find((intent) => option.includes(intent.label));
 
     if (isFirstMessage) {
-      await answerFirstMessage(option, detectedByOption);
+      await answerFirstMessage(detectedByOption);
       return;
     }
 
@@ -328,18 +503,18 @@ export default function MarianaSalesChat() {
         return;
       }
       const finalLead = { ...lead, urgency: option, score: Math.min(100, lead.score + 4), temperature: getTemperature(lead.score + 4) };
-      finalLead.summary = buildLeadSummary(finalLead);
+      finalLead.summary = buildLeadSummary(finalLead, context);
       setStage('finished');
-      saveLead(finalLead, messages);
+      saveLead(finalLead, messages, context);
       await pushAssistantSequence(['Claro, sem pressão.', 'A Cout Solutions trabalha com sites, automações, sistemas e soluções digitais para reduzir tarefas manuais e melhorar captação de clientes.', 'Quando quiser avançar, é só chamar por aqui.']);
       return;
     }
 
     if (contactTimeOptions.includes(option)) {
       const finalLead = { ...lead, bestTime: option, score: Math.min(100, lead.score + 10), temperature: getTemperature(lead.score + 10) };
-      finalLead.summary = buildLeadSummary(finalLead);
+      finalLead.summary = buildLeadSummary(finalLead, context);
       setLead(finalLead);
-      saveLead(finalLead, messages);
+      saveLead(finalLead, messages, context);
       await pushAssistantSequence(['Registrei tudo aqui.', 'A equipe da Cout Solutions vai usar essas informações para te chamar com mais contexto.', 'Obrigada por explicar seu cenário.']);
       return;
     }
@@ -369,68 +544,36 @@ export default function MarianaSalesChat() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(253,54,97,0.35),transparent_35%),radial-gradient(circle_at_bottom_left,rgba(255,255,255,0.12),transparent_30%)]" />
               <div className="relative flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-white/20">
-                    <img src={MARIANA_AVATAR_DATA_URI} alt="Mariana, atendimento da Cout Solutions" className="h-full w-full object-cover" />
-                  </div>
+                  <div className="h-12 w-12 overflow-hidden rounded-2xl bg-slate-800 ring-2 ring-white/20"><img src={MARIANA_AVATAR_DATA_URI} alt="Mariana, atendimento da Cout Solutions" className="h-full w-full object-cover" /></div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h2 className="text-sm font-black leading-tight">Mariana</h2>
-                      <span className="flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Online</span>
-                    </div>
+                    <div className="flex items-center gap-2"><h2 className="text-sm font-black leading-tight">Mariana</h2><span className="flex items-center gap-1 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />Online</span></div>
                     <p className="text-xs text-slate-300">Atendimento Cout Solutions</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button type="button" onClick={() => setIsMinimized(true)} className="rounded-xl p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Minimizar atendimento"><Minimize2 className="h-4 w-4" /></button>
-                  <button type="button" onClick={() => setIsOpen(false)} className="rounded-xl p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Fechar atendimento"><X className="h-4 w-4" /></button>
-                </div>
+                <div className="flex items-center gap-2"><button type="button" onClick={() => setIsMinimized(true)} className="rounded-xl p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Minimizar atendimento"><Minimize2 className="h-4 w-4" /></button><button type="button" onClick={() => setIsOpen(false)} className="rounded-xl p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Fechar atendimento"><X className="h-4 w-4" /></button></div>
               </div>
             </header>
 
             <div className="border-b border-slate-200 bg-white px-5 py-2 text-[11px] font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"><div className="flex items-center gap-2"><Clock3 className="h-3.5 w-3.5" />Segunda a sábado, 8h às 18h</div></div>
 
             <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-              {messages.length === 0 && (
-                <div className="mx-auto mt-6 max-w-[280px] text-center">
-                  <img src={MARIANA_AVATAR_DATA_URI} alt="Mariana" className="mx-auto mb-4 h-20 w-20 rounded-3xl object-cover shadow-lg" />
-                  <p className="text-sm font-black text-slate-900 dark:text-white">Mariana</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Digite sua dúvida ou escolha uma sugestão abaixo para iniciar o atendimento.</p>
-                </div>
-              )}
-
-              {messages.map((message) => (
-                <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${message.role === 'user' ? 'rounded-br-md bg-[#fd3661] text-white' : 'rounded-bl-md bg-white text-slate-800 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800'}`}>{message.text}</div>
-                </div>
-              ))}
+              {messages.length === 0 && <div className="mx-auto mt-6 max-w-[280px] text-center"><img src={MARIANA_AVATAR_DATA_URI} alt="Mariana" className="mx-auto mb-4 h-20 w-20 rounded-3xl object-cover shadow-lg" /><p className="text-sm font-black text-slate-900 dark:text-white">Mariana</p><p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Digite sua dúvida ou escolha uma sugestão abaixo para iniciar o atendimento.</p>{visitorContext?.interestSignals?.length ? <p className="mt-3 rounded-2xl bg-slate-100 px-3 py-2 text-[11px] font-semibold text-slate-500 dark:bg-slate-900 dark:text-slate-400">Interesse provável: {visitorContext.interestSignals.slice(0, 2).join(' e ')}</p> : null}</div>}
+              {messages.map((message) => <div key={message.id} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}><div className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${message.role === 'user' ? 'rounded-br-md bg-[#fd3661] text-white' : 'rounded-bl-md bg-white text-slate-800 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800'}`}>{message.text}</div></div>)}
               {isTyping && <div className="flex justify-start"><TypingDots /></div>}
               <div ref={bottomRef} />
             </div>
 
-            {currentOptions.length > 0 && (
-              <div className="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
-                <div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-400"><Sparkles className="h-3.5 w-3.5" />Sugestões rápidas</div>
-                <div className="flex flex-wrap gap-2">{currentOptions.map((option) => <button key={option} type="button" onClick={() => void handleOption(option)} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-[#fd3661]/40 hover:bg-[#fd3661]/10 hover:text-[#fd3661] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">{option}</button>)}</div>
-              </div>
-            )}
+            {currentOptions.length > 0 && <div className="border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900"><div className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-400"><Sparkles className="h-3.5 w-3.5" />Sugestões rápidas</div><div className="flex flex-wrap gap-2">{currentOptions.map((option) => <button key={option} type="button" onClick={() => void handleOption(option)} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:border-[#fd3661]/40 hover:bg-[#fd3661]/10 hover:text-[#fd3661] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">{option}</button>)}</div></div>}
 
             <form onSubmit={(event) => { event.preventDefault(); void handleUserMessage(); }} className="relative border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
-              {input && filteredSuggestions.length > 0 && (
-                <div className="absolute bottom-[76px] left-4 right-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950">{filteredSuggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => void handleUserMessage(suggestion)} className="block w-full px-4 py-3 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#fd3661] dark:text-slate-300 dark:hover:bg-slate-900">{suggestion}</button>)}</div>
-              )}
-              <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 focus-within:border-[#fd3661]/60 focus-within:ring-4 focus-within:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-950">
-                <textarea value={input} onChange={(event) => setInput(event.target.value)} rows={1} placeholder="Digite sua dúvida..." className="max-h-24 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white" onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void handleUserMessage(); } }} />
-                <button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/20 transition hover:scale-105 active:scale-95" aria-label="Enviar mensagem"><Send className="h-4 w-4" /></button>
-              </div>
+              {input && filteredSuggestions.length > 0 && <div className="absolute bottom-[76px] left-4 right-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-800 dark:bg-slate-950">{filteredSuggestions.map((suggestion) => <button type="button" key={suggestion} onClick={() => void handleUserMessage(suggestion)} className="block w-full px-4 py-3 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#fd3661] dark:text-slate-300 dark:hover:bg-slate-900">{suggestion}</button>)}</div>}
+              <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-slate-50 p-2 focus-within:border-[#fd3661]/60 focus-within:ring-4 focus-within:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-950"><textarea value={input} onChange={(event) => setInput(event.target.value)} rows={1} placeholder="Digite sua dúvida..." className="max-h-24 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-white" onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void handleUserMessage(); } }} /><button type="submit" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/20 transition hover:scale-105 active:scale-95" aria-label="Enviar mensagem"><Send className="h-4 w-4" /></button></div>
             </form>
           </motion.section>
         )}
       </AnimatePresence>
 
-      <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }} className="fixed bottom-24 right-4 z-[69] flex items-center gap-3 rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-2xl shadow-slate-950/25 transition hover:-translate-y-0.5 hover:bg-slate-900 active:scale-95 dark:bg-white dark:text-slate-950 sm:bottom-6 sm:right-6" aria-label="Falar com Mariana">
-        <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-slate-800 dark:bg-slate-100"><img src={MARIANA_AVATAR_DATA_URI} alt="Mariana" className="h-full w-full object-cover" /></span>
-        <span className="hidden text-left sm:block"><span className="block text-sm font-black leading-tight">Falar com Mariana</span><span className="flex items-center gap-1 text-xs text-slate-300 dark:text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Online agora</span></span>
-      </button>
+      <button type="button" onClick={() => { setIsOpen(true); setIsMinimized(false); }} className="fixed bottom-24 right-4 z-[69] flex items-center gap-3 rounded-2xl bg-slate-950 px-4 py-3 text-white shadow-2xl shadow-slate-950/25 transition hover:-translate-y-0.5 hover:bg-slate-900 active:scale-95 dark:bg-white dark:text-slate-950 sm:bottom-6 sm:right-6" aria-label="Fale com o nosso time"><span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-slate-800 dark:bg-slate-100"><img src={MARIANA_AVATAR_DATA_URI} alt="Mariana" className="h-full w-full object-cover" /></span><span className="hidden text-left sm:block"><span className="block text-sm font-black leading-tight">Fale com o nosso time</span><span className="flex items-center gap-1 text-xs text-slate-300 dark:text-slate-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />Online agora</span></span></button>
     </>
   );
 }
