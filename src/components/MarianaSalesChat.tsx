@@ -39,19 +39,22 @@ const intents: IntentDefinition[] = [
   { id: 'site_profissional', label: 'Site profissional', keywords: ['site', 'landing page', 'página', 'google', 'presença digital', 'criação de sites', 'website'], score: 18, firstQuestion: 'Certo. Você já tem algum site hoje ou está começando do zero?', followUpOptions: ['Não tenho site', 'Tenho, mas está desatualizado', 'Tenho, mas não gera contatos', 'Quero melhorar presença no Google'] },
   { id: 'sistema_empresa', label: 'Sistema para empresa', keywords: ['sistema', 'software', 'plataforma', 'gestão', 'controle', 'dashboard', 'processo', 'contrato', 'clientes'], score: 24, firstQuestion: 'Entendi. Que tipo de processo você quer organizar com esse sistema?', followUpOptions: ['Clientes e contratos', 'Agendamentos', 'Financeiro', 'Equipe', 'Processo interno específico'] },
   { id: 'ia_negocios', label: 'IA para negócios', keywords: ['ia', 'inteligência artificial', 'chat inteligente', 'agente', 'assistente', 'automação com ia'], score: 20, firstQuestion: 'Faz sentido. Você pensa em usar IA para atendimento, vendas, organização interna ou análise de informações?', followUpOptions: ['Atendimento', 'Vendas', 'Organização interna', 'Análise de documentos ou dados'] },
-  { id: 'preco_orcamento', label: 'Preço ou orçamento', keywords: ['preço', 'valor', 'custa', 'orçamento', 'quanto fica', 'quanto custa', 'investimento'], score: 14, firstQuestion: 'Perfeito. Não se preocupe se você ainda não souber exatamente o escopo. Nosso time consegue te ajudar a entender o melhor caminho. Você pretende iniciar quando?', followUpOptions: ['O quanto antes', 'Ainda este mês', 'Nos próximos meses', 'Ainda não sei'] },
+  { id: 'preco_orcamento', label: 'Preço ou orçamento', keywords: ['preço', 'valor', 'custa', 'orçamento', 'quanto fica', 'quanto custa', 'investimento'], score: 14, firstQuestion: 'Faz sentido pensar no investimento. Antes de olhar só para preço, o ideal é entender o que precisa gerar retorno ou reduzir trabalho manual. Hoje você busca algo mais simples para começar ou uma solução mais completa?', followUpOptions: ['Algo simples para começar', 'Uma solução mais completa', 'Quero entender o melhor caminho', 'Depende do valor'] },
 ];
 
 const quickSuggestions = ['Quero automatizar meu WhatsApp', 'Preciso de um site profissional', 'Quero um sistema para minha empresa', 'Quero entender o que vocês fazem', 'Quanto custa um projeto?'];
-const urgencyOptions = ['Quero resolver o quanto antes', 'Estou avaliando opções', 'Só quero entender melhor'];
+const urgencyOptions = ['Começar com algo enxuto', 'Entender o retorno esperado', 'Ver o escopo recomendado', 'Preciso de orientação'];
 const contactTimeOptions = ['Agora pode', 'Depois do almoço', 'No final do dia', 'Amanhã de manhã'];
-const uncertainAnswers = ['nao sei', 'não sei', 'n sei', 'ainda nao sei', 'ainda não sei', 'nao tenho certeza', 'não tenho certeza', 'talvez', 'depende'];
+const uncertainAnswers = ['nao sei', 'não sei', 'n sei', 'ainda nao sei', 'ainda não sei', 'nao tenho certeza', 'não tenho certeza', 'talvez'];
+const priceConcernTerms = ['depende do valor', 'depende do preço', 'depende do preco', 'se for caro', 'valor', 'preço', 'preco', 'orçamento', 'orcamento', 'investimento', 'custo', 'quanto custa'];
 
 function createId() { return `${Date.now()}-${Math.random().toString(16).slice(2)}`; }
 function getGreeting() { const hour = new Date().getHours(); if (hour >= 5 && hour < 12) return 'Bom dia'; if (hour >= 12 && hour < 18) return 'Boa tarde'; if (hour >= 18 && hour <= 23) return 'Boa noite'; return 'Olá'; }
 function isCommercialHours() { const now = new Date(); const day = now.getDay(); const hour = now.getHours(); return day >= 1 && day <= 6 && hour >= 8 && hour < 18; }
 function normalizeText(value: string) { return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
 function isUncertainAnswer(value: string) { const normalized = normalizeText(value); return uncertainAnswers.some((answer) => normalized.includes(normalizeText(answer))); }
+function isPriceConcern(value: string) { const normalized = normalizeText(value); return priceConcernTerms.some((term) => normalized.includes(normalizeText(term))); }
+function mentionsMari(value: string) { return /\bmari\b/.test(normalizeText(value)); }
 function isLikelyEmail(value: string) { return /\S+@\S+\.\S+/.test(value.trim()); }
 
 function getPageTitle(path: string) {
@@ -84,7 +87,7 @@ function detectIntent(message: string, context?: VisitorContext | null) {
 
 function getTemperature(score: number): LeadTemperature { if (score >= 70) return 'Quente'; if (score >= 40) return 'Morno'; return 'Frio'; }
 function getTimelineScore(timeline: string) { const value = normalizeText(timeline); if (['agora', 'urgente', 'hoje', 'amanha', 'amanhã', 'quanto antes', 'essa semana'].some((item) => value.includes(normalizeText(item)))) return 24; if (['mes', 'mês', '30 dias', 'proximos dias', 'próximos dias'].some((item) => value.includes(normalizeText(item)))) return 16; if (['nao sei', 'não sei', 'sem pressa', 'futuro', 'proximos meses', 'próximos meses'].some((item) => value.includes(normalizeText(item)))) return 8; return 12; }
-function buildLeadSummary(lead: LeadProfile, context?: VisitorContext | null) { const navigation = context?.interestSignals?.length ? `Interesse por navegação: ${context.interestSignals.join(', ')}` : undefined; const currentPage = context?.currentTitle ? `Página atual: ${context.currentTitle}` : undefined; return [lead.name ? `Lead: ${lead.name}` : 'Lead ainda sem nome', lead.whatsapp ? `Telefone: ${lead.whatsapp}` : undefined, lead.email ? `E-mail: ${lead.email}` : undefined, lead.intent ? `Interesse declarado: ${lead.intent}` : undefined, navigation, currentPage, lead.mainPain ? `Dor principal: ${lead.mainPain}` : undefined, lead.startTimeline ? `Pretende iniciar: ${lead.startTimeline}` : undefined, lead.urgency ? `Urgência: ${lead.urgency}` : undefined, lead.bestTime ? `Melhor horário: ${lead.bestTime}` : undefined, `Temperatura: ${lead.temperature}`].filter(Boolean).join(' | '); }
+function buildLeadSummary(lead: LeadProfile, context?: VisitorContext | null) { const navigation = context?.interestSignals?.length ? `Interesse por navegação: ${context.interestSignals.join(', ')}` : undefined; const currentPage = context?.currentTitle ? `Página atual: ${context.currentTitle}` : undefined; return [lead.name ? `Lead: ${lead.name}` : 'Lead ainda sem nome', lead.whatsapp ? `Telefone: ${lead.whatsapp}` : undefined, lead.email ? `E-mail: ${lead.email}` : undefined, lead.intent ? `Interesse declarado: ${lead.intent}` : undefined, navigation, currentPage, lead.mainPain ? `Dor principal: ${lead.mainPain}` : undefined, lead.startTimeline ? `Pretende iniciar: ${lead.startTimeline}` : undefined, lead.urgency ? `Fator de decisão: ${lead.urgency}` : undefined, lead.bestTime ? `Melhor horário: ${lead.bestTime}` : undefined, `Temperatura: ${lead.temperature}`].filter(Boolean).join(' | '); }
 function saveLead(lead: LeadProfile, messages: ChatMessage[], visitorContext: VisitorContext | null) { if (typeof window === 'undefined') return; const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); localStorage.setItem(STORAGE_KEY, JSON.stringify([{ id: createId(), createdAt: new Date().toISOString(), lead, messages, visitorContext }, ...current].slice(0, 100))); }
 function TypingDots() { return <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-4 py-3 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800"><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.2s]" /><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400 [animation-delay:-0.1s]" /><span className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400" /></div>; }
 
@@ -129,14 +132,15 @@ export default function MarianaSalesChat() {
 
   function updateLead(partial: Partial<LeadProfile>, bonus = 0) { setLead((current) => { const contextBonus = current.score === 0 ? getContextScore(visitorContext || getStoredContext()) : 0; const score = Math.min(100, Math.max(0, current.score + bonus + contextBonus)); const next = { ...current, ...partial, score, temperature: getTemperature(score) }; return { ...next, summary: buildLeadSummary(next, visitorContext) }; }); }
 
-  function getIntroMessages() {
+  function getIntroMessages(firstMessage = '') {
     const greeting = getGreeting(); const current = visitorContext || getStoredContext(); const contextLine = current?.currentCategory && current.currentCategory !== 'Institucional' ? `Vi que você está olhando informações sobre ${current.currentCategory.toLowerCase()}. Posso te ajudar por esse caminho também.` : undefined;
-    if (!withinCommercialHours) return [`${greeting}!`, 'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.', 'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.', contextLine].filter(Boolean) as string[];
-    return [`${greeting}!`, 'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.', contextLine].filter(Boolean) as string[];
+    const intro = mentionsMari(firstMessage) ? [`${greeting}!`, 'Claro, pode me falar. Vou te ajudar a organizar isso da melhor forma.'] : [`${greeting}!`, 'Meu nome é Mariana, faço parte do atendimento da Cout Solutions.'];
+    if (!withinCommercialHours) return [...intro, 'Nosso time está fora do horário comercial agora, mas consigo registrar o que você precisa.', contextLine].filter(Boolean) as string[];
+    return [...intro, contextLine].filter(Boolean) as string[];
   }
 
-  async function startQualification(detected?: IntentDefinition) {
-    const intro = getIntroMessages();
+  async function startQualification(detected?: IntentDefinition, firstMessage = '') {
+    const intro = getIntroMessages(firstMessage);
     setPendingIntent(detected || null);
     if (detected) updateLead({ intent: detected.label }, detected.score);
     setStage('collect_name');
@@ -145,56 +149,64 @@ export default function MarianaSalesChat() {
 
   async function continueAfterContactData() {
     const intentToUse = pendingIntent;
-    if (intentToUse?.id === 'preco_orcamento') {
-      setActiveIntent(intentToUse);
-      setStage('timeline');
-      await pushAssistantSequence([intentToUse.firstQuestion]);
-      return;
-    }
-    if (intentToUse) {
-      setActiveIntent(intentToUse);
-      setStage('diagnosis');
-      await pushAssistantSequence([intentToUse.firstQuestion]);
-      return;
-    }
+    if (intentToUse?.id === 'preco_orcamento') { setActiveIntent(intentToUse); setStage('diagnosis'); await pushAssistantSequence([intentToUse.firstQuestion]); return; }
+    if (intentToUse) { setActiveIntent(intentToUse); setStage('diagnosis'); await pushAssistantSequence([intentToUse.firstQuestion]); return; }
     setStage('diagnosis');
-    await pushAssistantSequence(['Perfeito. Agora me conta com calma: o que você gostaria de melhorar ou construir na empresa?']);
+    await pushAssistantSequence(['Perfeito. Agora me conta: o que você gostaria de melhorar ou construir na empresa?']);
+  }
+
+  async function handlePriceConcern() {
+    updateLead({ urgency: 'Depende do valor/investimento' }, 10);
+    setStage('urgency');
+    await pushAssistantSequence([
+      'Entendo totalmente. O investimento importa, mas o ideal é olhar junto com o que a solução precisa resolver. Às vezes faz sentido começar com algo mais enxuto; em outros casos, vale estruturar melhor para evitar retrabalho.',
+      'O que mais pesaria na sua decisão: começar com algo enxuto, entender o retorno esperado ou ver primeiro o escopo recomendado?',
+    ]);
   }
 
   async function finishWithTimeline(text: string, context: VisitorContext | null) {
+    if (isUncertainAnswer(text)) {
+      updateLead({ startTimeline: 'Ainda não sabe quando iniciar' }, 6);
+      setStage('urgency');
+      await pushAssistantSequence([
+        'Sem problema. Mesmo sem uma data definida, dá para organizar o cenário e entender o que faria sentido para a sua empresa.',
+        'O que ajudaria você a decidir: entender o investimento, começar por algo menor ou receber uma análise do melhor caminho?',
+      ]);
+      return;
+    }
     const scoreBonus = getTimelineScore(text);
     const score = Math.min(100, lead.score + scoreBonus);
     const finalLead = { ...lead, startTimeline: text, urgency: text, score, temperature: getTemperature(score) };
     finalLead.summary = buildLeadSummary(finalLead, context);
-    setLead(finalLead);
-    setStage('finished');
-    saveLead(finalLead, messages, context);
-    const urgent = scoreBonus >= 16;
-    await pushAssistantSequence(urgent ? ['Perfeito. Pelo prazo, faz sentido nosso time olhar isso com atenção.', 'Vamos entrar em contato pelos dados que você deixou para entender melhor o cenário.'] : ['Perfeito. Vamos manter seu contato registrado.', 'Nosso time entra em contato para te orientar melhor e entender o momento certo de avançar.']);
+    setLead(finalLead); setStage('finished'); saveLead(finalLead, messages, context);
+    await pushAssistantSequence(['Perfeito. Obrigado pelas informações. O time da Cout Solutions vai usar esse contexto para entrar em contato de forma mais objetiva. Fico à disposição por aqui se quiser complementar algo.']);
   }
 
   async function handleUserMessage(rawMessage?: string) {
     const text = (rawMessage || input).trim(); if (!text) return;
     const isFirstMessage = messages.length === 0; setInput(''); addMessage('user', text); const context = visitorContext || getStoredContext(); const detected = detectIntent(text, context);
-    if (isFirstMessage) { await startQualification(detected); return; }
-    if (stage === 'collect_name') { if (!isUncertainAnswer(text)) updateLead({ name: text }, 8); setStage('collect_phone'); await pushAssistantSequence([isUncertainAnswer(text) ? 'Sem problema.' : `Prazer, ${text}.`, 'Qual telefone com DDD podemos usar para contato?']); return; }
+    if (isFirstMessage) { await startQualification(detected, text); return; }
+    if (stage !== 'collect_name' && stage !== 'collect_phone' && stage !== 'collect_email' && isPriceConcern(text)) { await handlePriceConcern(); return; }
+    if (stage === 'collect_name') { if (!isUncertainAnswer(text) && !mentionsMari(text)) updateLead({ name: text }, 8); setStage('collect_phone'); await pushAssistantSequence([isUncertainAnswer(text) || mentionsMari(text) ? 'Sem problema.' : `Prazer, ${text}.`, 'Qual telefone com DDD podemos usar para contato?']); return; }
     if (stage === 'collect_phone') { const phoneLike = text.replace(/\D/g, ''); if (phoneLike.length >= 10) updateLead({ whatsapp: text }, 12); setStage('collect_email'); await pushAssistantSequence([phoneLike.length >= 10 ? 'Obrigado.' : 'Certo, sigo por aqui.', 'E qual e-mail podemos usar para retorno?']); return; }
     if (stage === 'collect_email') { if (isLikelyEmail(text)) updateLead({ email: text }, 8); await continueAfterContactData(); return; }
     if (stage === 'timeline') { await finishWithTimeline(text, context); return; }
     if (stage === 'contact') { const phoneLike = text.replace(/\D/g, ''); if (phoneLike.length >= 10) { updateLead({ whatsapp: text }, 14); setStage('timeline'); await pushAssistantSequence(['Registrei seu contato.', 'Você pretende iniciar quando?']); return; } await pushAssistantSequence(['Certo. Vou seguir com as informações que já tenho.', 'Você pretende iniciar quando?']); setStage('timeline'); return; }
-    if (stage === 'diagnosis' || activeIntent) { if (!isUncertainAnswer(text)) updateLead({ mainPain: text }, 18); setStage('timeline'); await pushAssistantSequence(isUncertainAnswer(text) ? ['Perfeito, não se preocupe. Nosso time pode te auxiliar melhor.', 'Você pretende iniciar quando?'] : ['Entendi melhor o cenário.', 'Você pretende iniciar quando?']); return; }
-    if (detected) { setActiveIntent(detected); updateLead({ intent: detected.label }, detected.score); setStage(detected.id === 'preco_orcamento' ? 'timeline' : 'diagnosis'); await pushAssistantSequence([detected.firstQuestion]); return; }
-    await pushAssistantSequence(['Perfeito. Para não te prender em perguntas repetidas, vou encaminhar seu caso com o contexto que já tenho.', 'Você pretende iniciar quando?']); setStage('timeline');
+    if (stage === 'urgency') { updateLead({ urgency: text }, 12); setStage('timeline'); await pushAssistantSequence(['Perfeito, isso ajuda bastante.', 'Com esse ponto em mente, você imagina iniciar agora, ainda este mês, nos próximos meses ou ainda está avaliando?']); return; }
+    if (stage === 'diagnosis' || activeIntent) { if (!isUncertainAnswer(text)) updateLead({ mainPain: text }, 18); if (isUncertainAnswer(text)) { setStage('urgency'); await pushAssistantSequence(['Perfeito, não tem problema. Muita gente chega sem saber exatamente o que precisa, e o nosso time consegue ajudar a organizar o melhor caminho.', 'Pensando em resultado, o que seria mais importante para você: gerar mais contatos, ganhar tempo, organizar processos ou melhorar o atendimento?']); return; } setStage('timeline'); await pushAssistantSequence(['Entendi melhor o cenário.', 'Você pretende iniciar quando?']); return; }
+    if (detected) { setActiveIntent(detected); updateLead({ intent: detected.label }, detected.score); setStage('diagnosis'); await pushAssistantSequence([detected.firstQuestion]); return; }
+    await pushAssistantSequence(['Entendi. Para não ficar te fazendo perguntas repetidas, vou por outro caminho: qual resultado você gostaria de melhorar com essa solução?']); setStage('urgency');
   }
 
   async function handleOption(option: string) {
     const isFirstMessage = messages.length === 0; addMessage('user', option); const context = visitorContext || getStoredContext(); const detectedByOption = detectIntent(option, context) || intents.find((intent) => option.includes(intent.label));
-    if (isFirstMessage) { await startQualification(detectedByOption); return; }
-    if (stage === 'diagnosis' || activeIntent) { if (!isUncertainAnswer(option)) updateLead({ mainPain: option }, 18); setStage('timeline'); await pushAssistantSequence(isUncertainAnswer(option) ? ['Perfeito, não se preocupe. Nosso time pode te auxiliar melhor.', 'Você pretende iniciar quando?'] : ['Entendi.', 'Você pretende iniciar quando?']); return; }
+    if (isFirstMessage) { await startQualification(detectedByOption, option); return; }
+    if (isPriceConcern(option)) { await handlePriceConcern(); return; }
+    if (stage === 'diagnosis' || activeIntent) { if (!isUncertainAnswer(option)) updateLead({ mainPain: option }, 18); if (isUncertainAnswer(option)) { setStage('urgency'); await pushAssistantSequence(['Perfeito, não tem problema. Nosso time pode te ajudar a organizar isso melhor.', 'O que seria mais importante para você: gerar mais contatos, ganhar tempo, organizar processos ou melhorar o atendimento?']); return; } setStage('timeline'); await pushAssistantSequence(['Entendi.', 'Você pretende iniciar quando?']); return; }
     if (stage === 'timeline') { await finishWithTimeline(option, context); return; }
-    if (stage === 'urgency') { updateLead({ urgency: option }, option.includes('quanto antes') ? 24 : option.includes('avaliando') ? 12 : 4); setStage('timeline'); await pushAssistantSequence(['Perfeito.', 'Você pretende iniciar quando?']); return; }
+    if (stage === 'urgency') { updateLead({ urgency: option }, 12); setStage('timeline'); await pushAssistantSequence(['Perfeito.', 'Você pretende iniciar quando?']); return; }
     if (contactTimeOptions.includes(option)) { await finishWithTimeline(option, context); return; }
-    if (detectedByOption) { setPendingIntent(detectedByOption); setActiveIntent(detectedByOption); updateLead({ intent: detectedByOption.label }, detectedByOption.score); setStage(detectedByOption.id === 'preco_orcamento' ? 'timeline' : 'diagnosis'); await pushAssistantSequence([detectedByOption.firstQuestion]); }
+    if (detectedByOption) { setPendingIntent(detectedByOption); setActiveIntent(detectedByOption); updateLead({ intent: detectedByOption.label }, detectedByOption.score); setStage('diagnosis'); await pushAssistantSequence([detectedByOption.firstQuestion]); }
   }
 
   function updateContactForm(field: keyof ContactForm, value: string) { setContactForm((current) => ({ ...current, [field]: value })); }
@@ -204,7 +216,7 @@ export default function MarianaSalesChat() {
     const formLead: LeadProfile = { name: contactForm.name.trim() || undefined, whatsapp: contactForm.whatsapp.trim() || undefined, email: contactForm.email.trim() || undefined, mainPain: contactForm.need.trim() || 'Formulário enviado fora do horário', intent: context?.interestSignals?.[0] || context?.currentCategory || 'Contato fora do horário', urgency: 'Contato fora do horário comercial', bestTime: contactForm.bestTime.trim() || undefined, score, temperature: getTemperature(score), summary: '' };
     formLead.summary = buildLeadSummary(formLead, context);
     const formMessage: ChatMessage = { id: createId(), role: 'user', text: `Formulário de contato: ${contactForm.name} | ${contactForm.whatsapp} | ${contactForm.email} | ${contactForm.need} | Melhor horário: ${contactForm.bestTime}`, createdAt: new Date().toISOString() };
-    const updatedMessages = [...messages, formMessage]; setMessages(updatedMessages); setLead(formLead); setStage('finished'); saveLead(formLead, updatedMessages, context); setIsAfterHoursFormOpen(false); setContactForm({ name: '', whatsapp: '', email: '', need: '', bestTime: '' }); await pushAssistantSequence(['Recebi suas informações.', 'O time da Cout Solutions vai usar esse contexto para retornar no próximo horário comercial.']);
+    const updatedMessages = [...messages, formMessage]; setMessages(updatedMessages); setLead(formLead); setStage('finished'); saveLead(formLead, updatedMessages, context); setIsAfterHoursFormOpen(false); setContactForm({ name: '', whatsapp: '', email: '', need: '', bestTime: '' }); await pushAssistantSequence(['Recebi suas informações. Obrigado pelo contato. O time da Cout Solutions vai usar esse contexto para retornar no próximo horário comercial. Fico à disposição por aqui se quiser complementar algo.']);
   }
 
   const currentOptions = useMemo(() => { if (!withinCommercialHours && messages.length === 0) return []; if (activeIntent && stage === 'diagnosis') return activeIntent.followUpOptions; if (stage === 'timeline') return ['O quanto antes', 'Ainda este mês', 'Nos próximos meses', 'Ainda não sei']; if (stage === 'urgency') return urgencyOptions; if (messages.length === 0) return quickSuggestions; return []; }, [withinCommercialHours, activeIntent, stage, messages.length]);
