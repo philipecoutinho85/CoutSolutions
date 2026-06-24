@@ -1,0 +1,17 @@
+name = "cout-sales-api"
+main = "src/index.js"
+compatibility_date = "2026-06-24"
+
+# Configure secrets with:
+# wrangler secret put TELEGRAM_BOT_TOKEN
+# wrangler secret put TELEGRAM_CHAT_ID
+# wrangler secret put SALES_ADMIN_TOKEN
+# wrangler secret put SESSION_SECRET
+
+[vars]
+SALES_ALLOWED_ORIGIN = "https://www.coutsolutions.com.br"
+
+[[d1_databases]]
+binding = "D1_DATABASE"
+database_name = "cout-sales"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
