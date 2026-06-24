@@ -3,6 +3,14 @@ import { ArrowRight, Clock, Tag } from 'lucide-react';
 
 const posts = [
   {
+    id: 'como-escolher-agencia-de-marketing-em-niteroi',
+    title: 'Como escolher uma agência de marketing em Niterói: o que avaliar antes de contratar',
+    excerpt: 'Critérios objetivos para avaliar portfólio, proposta, estratégia e alinhamento antes de fechar com uma agência de marketing em Niterói.',
+    date: '24 JUN, 2026',
+    category: 'MARKETING DIGITAL',
+    image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80'
+  },
+  {
     id: 'futuro-do-seo-em-niteroi',
     title: 'O Futuro do SEO em Niterói',
     excerpt: 'Como as buscas locais estão mudando e por que empresas de Niterói precisam estruturar site, conteúdo e presença orgânica com mais estratégia.',
