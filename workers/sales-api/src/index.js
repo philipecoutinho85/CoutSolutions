@@ -93,7 +93,7 @@ async function handleStart(request, env) {
     conversationId,
     leadId,
     status: 'bot_active',
-    notification: { attempted: false, sent: false },
+    telegram: { attempted: false, sent: false },
   });
 }
 
@@ -136,7 +136,7 @@ async function handleMessage(request, env) {
     ok: true,
     messageId,
     conversationId,
-    notification: { attempted: false, sent: false },
+    telegram: { attempted: false, sent: false },
   });
 }
 
