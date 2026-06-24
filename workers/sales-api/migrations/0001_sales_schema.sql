@@ -3,6 +3,7 @@ CREATE TABLE IF NOT EXISTS sales_conversations (
   status TEXT NOT NULL DEFAULT 'bot_active',
   visitor_id TEXT,
   source TEXT NOT NULL DEFAULT 'site_chat',
+  page_url TEXT,
   current_intent TEXT,
   assigned_to TEXT,
   created_at TEXT NOT NULL,
