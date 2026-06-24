@@ -41,6 +41,7 @@ type IntentConfig = {
 const STORAGE_KEY = 'cout-sales-leads';
 const ALERTS_KEY = 'cout-sales-alerts';
 const CONTROL_KEY = 'cout-sales-human-control';
+const FORCE_OPEN_KEY = 'cout-sales-force-open';
 
 const mainOptions = [
   'Site ou landing page',
@@ -110,6 +111,8 @@ const intentConfig: Record<Exclude<SalesIntentId, 'desconhecido'>, IntentConfig>
 };
 
 function isOpenNow() {
+  if (import.meta.env.DEV && localStorage.getItem(FORCE_OPEN_KEY) === 'true') return true;
+
   const now = new Date();
   const day = now.getDay();
   const hour = now.getHours();
