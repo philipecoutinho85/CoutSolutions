@@ -285,6 +285,16 @@ export default function SalesChat() {
     bot('Antes de finalizar, posso te ajudar com mais alguma coisa?');
   }
 
+  function finishWithUncertainTimeline(sourceMessages: Msg[]) {
+    const finalLead = { ...lead, when: 'Ainda não sabe', statusNote: 'Encaminhar para comercial' };
+    setLead(finalLead);
+    setStage('anything_else');
+    saveLead(finalLead, sourceMessages, 'human_requested');
+    saveAlert(finalLead.service || 'Encaminhar para comercial', 'human_requested');
+    bot('Entendo perfeitamente. Nem sempre a pessoa já chega sabendo prazo, formato ou escopo. Vou encaminhar seu contato para o time comercial com esse contexto para te orientar melhor.');
+    bot('Antes de finalizar, posso te ajudar com mais alguma coisa?');
+  }
+
   function requestHumanTakeover(sourceMessages: Msg[], firstMessage: string, activateManual = false) {
     const takeoverLead = { ...lead, service: 'Falar com o time', serviceDetail: firstMessage, statusNote: 'Encaminhar para comercial' };
     setManualMode(activateManual);
@@ -376,7 +386,7 @@ export default function SalesChat() {
 
     if (stage === 'when') {
       if (isUncertainTimeline(value)) {
-        finish({ when: 'Ainda não sabe', statusNote: 'Encaminhar para comercial' }, nextMessages, 'human_requested');
+        finishWithUncertainTimeline(nextMessages);
         return;
       }
       setLead((current) => ({ ...current, when: value }));
