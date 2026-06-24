@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 
-const CONTROL_KEY = 'cout-mariana-human-control';
+const CONTROL_KEY = 'cout-sales-human-control';
 
-export default function MarianaControl() {
+export default function SalesControl() {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function MarianaControl() {
     <section className="min-h-screen bg-slate-50 px-6 py-12 text-slate-900 dark:bg-slate-950 dark:text-white">
       <div className="mx-auto max-w-4xl">
         <p className="mb-2 text-sm font-bold uppercase tracking-[0.28em] text-[#fd3661]">Cout Smart Sales</p>
-        <h1 className="text-3xl font-black tracking-tight md:text-5xl">Controle da Mariana</h1>
+        <h1 className="text-3xl font-black tracking-tight md:text-5xl">Painel de Atendimento</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Ative este modo para pausar a condução automática em novos atendimentos.</p>
         <div className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-xl font-black">Modo intervenção</h2>
