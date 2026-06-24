@@ -511,7 +511,7 @@ export default function SalesChat() {
           </> : <div className="py-8 text-center">
             <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-500" />
             <p className="mt-4 text-base font-black text-slate-900 dark:text-white">Contato enviado com sucesso.</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Obrigado pelas informacoes. Nossa equipe vai retornar no proximo horario de atendimento.</p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Obrigado pelas informações. Nossa equipe vai retornar no próximo horário de atendimento.</p>
             <div className="mt-5 flex gap-2">
               <button type="button" onClick={resetAfterHoursForm} className="flex-1 rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-700 dark:border-slate-800 dark:text-slate-200">Enviar novas informacoes</button>
               <button type="button" onClick={() => setOpen(false)} className="flex-1 rounded-xl bg-[#fd3661] px-4 py-3 text-sm font-black text-white">Fechar</button>
