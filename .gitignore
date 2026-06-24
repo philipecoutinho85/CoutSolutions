@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Cloudflare Workers / Wrangler local artifacts
+.wrangler/
+workers/**/.wrangler/
+workers/**/.mf/
