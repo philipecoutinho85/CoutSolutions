@@ -30,11 +30,13 @@ Fluxo geral:
   - Cria uma conversa.
   - Registra o primeiro contexto do lead quando existir.
   - Pode disparar alerta Telegram, se as variáveis estiverem configuradas.
+  - Implementado no Worker inicial.
 
 - `POST /api/sales/conversations/message`
   - Registra mensagem do lead ou do fluxo automático.
   - Atualiza `updated_at`.
   - Pode marcar `human_requested` quando o bot não entender ou quando o lead pedir humano.
+  - Implementado no Worker inicial.
 
 ### Administrativos
 
@@ -217,3 +219,53 @@ Variáveis opcionais:
 - Usar n8n.
 - Usar Gemini.
 - Alterar a interface pública sem necessidade.
+
+## Testes Manuais do Worker
+
+Executar localmente, dentro de `workers/sales-api`, quando o D1 estiver configurado no Wrangler:
+
+```bash
+npx wrangler dev
+```
+
+Criar conversa:
+
+```bash
+curl -X POST http://localhost:8787/api/sales/conversations/start \
+  -H "Content-Type: application/json" \
+  -d '{
+    "visitorId": "visitor-test-001",
+    "source": "site",
+    "pageUrl": "http://localhost:3000/",
+    "initialMessage": "Quero um site",
+    "lead": {
+      "name": "Cliente Teste",
+      "whatsapp": "17999999999",
+      "email": "cliente@teste.com",
+      "interest": "Site ou landing page"
+    }
+  }'
+```
+
+Registrar mensagem:
+
+```bash
+curl -X POST http://localhost:8787/api/sales/conversations/message \
+  -H "Content-Type: application/json" \
+  -d '{
+    "conversationId": "COLE_AQUI_O_ID",
+    "sender": "lead",
+    "message": "Ainda não sei quando quero começar",
+    "metadata": {}
+  }'
+```
+
+Validar erro obrigatório:
+
+```bash
+curl -X POST http://localhost:8787/api/sales/conversations/start \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+Sem `TELEGRAM_BOT_TOKEN` ou `TELEGRAM_CHAT_ID`, os endpoints devem continuar retornando sucesso na operação principal e `telegram.attempted: false`.
