@@ -2,17 +2,27 @@
 
 ## Objetivo
 
-Criar um fluxo de atendimento seguro para a Cout Solutions, onde o lead inicia conversa no site, o responsável recebe alerta imediato no Telegram, pode assumir o controle da conversa e, ao final, cria um card no CRM interno.
+Criar um fluxo de atendimento seguro para a Cout Solutions, onde o lead inicia conversa no site, o responsável recebe alerta operacional, pode assumir o controle da conversa e, ao final, cria um card no CRM interno.
 
-A persona pública pode usar o nome fictício Mariana, mas esse nome não deve aparecer na arquitetura interna.
+O atendimento público deve ser institucional. A interface deve usar nomes como:
 
-## Nomes internos recomendados
+- Equipe de atendimento
+- Painel de Atendimento
+- Cout CRM
+- Central Comercial
 
-- Painel de atendimento: Cout Sales Desk
-- CRM comercial: Cout CRM
-- Página de atendimento: /atendimento
-- Página do CRM: /crm
-- Página de controle: /controle
+Não usar nomes pessoais como nome técnico, rota, storage key, arquivo, componente, CRM ou painel.
+
+## Nomes internos adotados
+
+- Chat comercial: `SalesChat`
+- Painel de atendimento: `SalesControl`
+- CRM comercial: `SalesCRM`
+- Página do CRM: `/crm`
+- Página de controle: `/controle`
+- Storage leads: `cout-sales-leads`
+- Storage alertas: `cout-sales-alerts`
+- Storage controle humano: `cout-sales-human-control`
 
 ## Decisão técnica da fase 1
 
@@ -31,45 +41,54 @@ A fase 1 deve ser determinística, sem improviso da IA.
 - Site atual em React
 - Cloudflare Workers para backend/API
 - Cloudflare D1 para banco de dados
-- Telegram Bot para alertas
-- Painel interno protegido por login ou token
-- CRM interno protegido por login ou token
+- Telegram Bot para alertas opcionais
+- Painel interno protegido por token/sessão
+- CRM interno protegido por token/sessão
 
 ## Fluxo operacional
 
 1. Lead abre o chat no site.
-2. O módulo SalesChat registra a primeira mensagem.
+2. O módulo `SalesChat` registra a primeira mensagem.
 3. Backend cria uma conversa em aberto.
-4. Backend envia alerta imediato no Telegram.
-5. O responsável acessa o painel de atendimento.
-6. O responsável visualiza a conversa.
-7. Se necessário, clica em Assumir atendimento.
-8. O atendimento automático para de conduzir a conversa.
-9. O responsável finaliza o atendimento.
-10. O sistema cria o card no CRM.
+4. Backend registra lead e mensagens no D1.
+5. Backend envia alerta opcional ao Telegram quando os secrets estiverem configurados.
+6. O responsável acessa o Painel de Atendimento.
+7. O responsável visualiza a conversa.
+8. Se necessário, assume o atendimento.
+9. O atendimento automático para de conduzir a conversa.
+10. O responsável finaliza o atendimento.
+11. O sistema cria o card no Cout CRM.
 
-## Alerta no Telegram
+## Alerta operacional
 
-Mensagem sugerida:
+Mensagem sugerida para o Telegram:
 
+```text
 Novo atendimento iniciado na Cout Solutions.
 
-Primeira mensagem: [mensagem do lead]
-Status: aguardando análise
-Ações: ver atendimento, assumir atendimento, finalizar atendimento
+Origem: site
+Interesse: [interesse informado]
+Nome: [nome do lead]
+WhatsApp: [telefone]
+E-mail: [e-mail]
+Mensagem: [primeira mensagem]
+Conversation ID: [id da conversa]
+```
+
+O alerta não pode ser obrigatório para o funcionamento do endpoint. Se o Telegram não estiver configurado, o atendimento deve continuar normalmente.
 
 ## Controle humano
 
 Estados possíveis da conversa:
 
-- bot_active: o atendimento automático conduz o fluxo seguro.
-- human_requested: atendimento precisa de humano.
-- human_active: humano assumiu, e o atendimento automático não responde automaticamente.
-- finished: atendimento encerrado e pronto para virar card.
+- `bot_active`: o atendimento automático conduz o fluxo seguro.
+- `human_requested`: atendimento precisa de humano.
+- `human_active`: humano assumiu, e o atendimento automático não responde automaticamente.
+- `finished`: atendimento encerrado e pronto para virar card.
 
 Regra principal:
 
-Se human_active for verdadeiro, o atendimento automático não deve conduzir a conversa. Ele apenas registra novas mensagens e informa que a equipe assumiu o atendimento.
+Se `human_active` for verdadeiro, o atendimento automático não deve conduzir a conversa. Ele apenas registra novas mensagens e informa que a equipe assumiu o atendimento.
 
 ## CRM
 
@@ -93,13 +112,13 @@ Campos mínimos do card:
 
 Nenhum token deve ficar no front-end.
 
-Variáveis sensíveis devem ficar apenas no backend:
+Variáveis sensíveis devem ficar apenas no backend/Cloudflare:
 
-- TELEGRAM_BOT_TOKEN
-- TELEGRAM_CHAT_ID
-- ADMIN_TOKEN
-- SESSION_SECRET
-- DATABASE_BINDING
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+- `SALES_ADMIN_TOKEN`
+- `SESSION_SECRET`
+- `CLOUDFLARE_API_TOKEN`
 
 O painel interno e o CRM precisam exigir autenticação.
 
@@ -111,47 +130,62 @@ Regras mínimas:
 - Sessão administrativa com expiração.
 - Logs de quem assumiu e finalizou atendimento.
 
-## Endpoints sugeridos
+## Endpoints atuais e planejados
 
-- POST /api/chat/start
-- POST /api/chat/message
-- POST /api/chat/assume
-- POST /api/chat/finish
-- GET /api/conversations
-- GET /api/conversations/:id
-- GET /api/crm/cards
-- POST /api/telegram/alert
+Implementados nesta fase inicial:
 
-## Banco de dados: tabelas sugeridas
+- `POST /api/sales/conversations/start`
+- `POST /api/sales/conversations/message`
 
-### conversations
+Planejados para próximas fases:
+
+- `POST /api/sales/conversations/:id/assume`
+- `POST /api/sales/conversations/:id/finish`
+- `GET /api/sales/conversations`
+- `GET /api/sales/conversations/:id`
+- `GET /api/sales/crm/cards`
+- `POST /api/sales/telegram/alert`
+
+## Banco de dados: tabelas D1
+
+### `sales_conversations`
 
 - id
-- status
 - visitor_id
-- lead_name
-- lead_phone
-- lead_email
-- interest
-- assigned_to
+- source
+- page_url
+- status
 - created_at
 - updated_at
 - finished_at
 
-### messages
+### `sales_messages`
 
 - id
 - conversation_id
 - sender
 - message
+- metadata
 - created_at
 
-### crm_cards
+### `sales_leads`
 
 - id
 - conversation_id
+- name
+- whatsapp
+- email
+- interest
+- created_at
+- updated_at
+
+### `sales_crm_cards`
+
+- id
+- conversation_id
+- lead_id
 - lead_name
-- lead_phone
+- lead_whatsapp
 - lead_email
 - interest
 - summary
@@ -160,13 +194,15 @@ Regras mínimas:
 - next_action
 - owner
 - created_at
+- updated_at
 
-### audit_logs
+### `sales_audit_logs`
 
 - id
 - conversation_id
 - action
 - actor
+- metadata
 - created_at
 
 ## Quando usar n8n
@@ -178,33 +214,4 @@ Usar n8n apenas se futuramente for necessário:
 - enviar o lead para várias ferramentas externas;
 - conectar com planilhas;
 - criar automações entre CRM, e-mail e calendário;
-- criar fluxos internos sem mexer em código.
-
-## Quando usar Gemini
-
-Não usar Gemini na fase 1.
-
-Usar Gemini apenas depois que o fluxo estiver estável, para:
-
-- resumir atendimento final;
-- sugerir temperatura do lead;
-- classificar intenção;
-- sugerir próxima ação.
-
-Gemini não deve decidir preço, prazo, promessa comercial ou conduzir atendimento livremente.
-
-## Ordem de execução
-
-1. Criar bot no Telegram.
-2. Pegar TELEGRAM_BOT_TOKEN.
-3. Descobrir TELEGRAM_CHAT_ID.
-4. Criar Cloudflare Worker.
-5. Criar banco D1.
-6. Criar tabelas.
-7. Criar endpoint de start/message.
-8. Disparar alerta no Telegram.
-9. Criar painel Cout Sales Desk.
-10. Criar botão Assumir atendimento.
-11. Criar botão Finalizar atendimento.
-12. Criar card no Cout CRM.
-13. Proteger painel e CRM.
+- gerar fluxos que não precisam ficar dentro do backend principal.
