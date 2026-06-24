@@ -24,7 +24,7 @@ type StoredLead = {
   visitorContext?: VisitorContext;
 };
 
-const STORAGE_KEY = 'cout-mariana-leads';
+const STORAGE_KEY = 'cout-sales-leads';
 
 function loadLeads(): StoredLead[] {
   if (typeof window === 'undefined') return [];
@@ -63,12 +63,12 @@ function exportCsv(leads: StoredLead[]) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = `leads-mariana-${new Date().toISOString().slice(0, 10)}.csv`;
+  anchor.download = `leads-sales-${new Date().toISOString().slice(0, 10)}.csv`;
   anchor.click();
   URL.revokeObjectURL(url);
 }
 
-export default function MarianaCRM() {
+export default function SalesCRM() {
   const [leads, setLeads] = useState<StoredLead[]>([]);
   const [query, setQuery] = useState('');
 
@@ -97,7 +97,7 @@ export default function MarianaCRM() {
         <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="mb-2 text-sm font-bold uppercase tracking-[0.28em] text-[#fd3661]">Cout Smart Sales</p>
-            <h1 className="text-3xl font-black tracking-tight md:text-5xl">CRM da Mariana</h1>
+            <h1 className="text-3xl font-black tracking-tight md:text-5xl">Cout CRM</h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">Visualização local de leads, conversas, dados de contato e jornada de páginas acessadas.</p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -136,7 +136,7 @@ export default function MarianaCRM() {
 
                   {item.visitorContext?.pageHistory?.length ? <details className="mt-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950"><summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-300">Ver páginas acessadas</summary><div className="mt-4 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">{item.visitorContext.pageHistory.map((page, index) => <div key={`${item.id}-page-${index}`} className="grid gap-2 border-b border-slate-100 p-3 text-sm last:border-b-0 dark:border-slate-800 md:grid-cols-[1.5fr_1fr_0.5fr]"><div><strong className="block text-slate-800 dark:text-slate-200">{page.title}</strong><span className="text-xs text-slate-500">{page.path}</span></div><div className="text-slate-600 dark:text-slate-400">{page.category}</div><div className="font-bold text-slate-700 dark:text-slate-300">{formatDuration(page.durationMs)}</div></div>)}</div></details> : null}
 
-                  <details className="mt-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950"><summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-300">Ver conversa</summary><div className="mt-4 space-y-2">{item.messages.map((message, index) => <div key={`${item.id}-${index}`} className="text-sm leading-relaxed text-slate-600 dark:text-slate-400"><strong>{message.role === 'user' ? 'Lead' : 'Mariana'}:</strong> {message.text}</div>)}</div></details>
+                  <details className="mt-4 rounded-2xl bg-slate-50 p-4 dark:bg-slate-950"><summary className="cursor-pointer text-sm font-bold text-slate-700 dark:text-slate-300">Ver conversa</summary><div className="mt-4 space-y-2">{item.messages.map((message, index) => <div key={`${item.id}-${index}`} className="text-sm leading-relaxed text-slate-600 dark:text-slate-400"><strong>{message.role === 'user' ? 'Lead' : 'Equipe de atendimento'}:</strong> {message.text}</div>)}</div></details>
                 </article>
               ))}
             </div>

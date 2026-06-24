@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
-import MarianaSalesChatPro from './components/MarianaSalesChatPro';
+import SalesChat from './components/SalesChat';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Insights from './pages/Insights';
@@ -11,8 +11,8 @@ import Search from './pages/Search';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
-import MarianaCRM from './pages/MarianaCRM';
-import MarianaControl from './pages/MarianaControl';
+import SalesCRM from './pages/SalesCRM';
+import SalesControl from './pages/SalesControl';
 import MarketingNiteroi from './pages/MarketingNiteroi';
 import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
 import SeoNiteroi from './pages/SeoNiteroi';
@@ -51,8 +51,8 @@ function App() {
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
-          <Route path="mariana-crm" element={<MarianaCRM />} />
-          <Route path="mariana-control" element={<MarianaControl />} />
+          <Route path="crm" element={<SalesCRM />} />
+          <Route path="controle" element={<SalesControl />} />
           <Route path="servicos/seo" element={<SeoService />} />
           <Route path="servicos/trafego-pago" element={<TrafficService />} />
           <Route path="servicos/criacao-de-sites" element={<SitesService />} />
@@ -71,7 +71,7 @@ function App() {
           <Route path="nichos/marketing-para-clinicas" element={<MarketingClinicas />} />
         </Route>
       </Routes>
-      <MarianaSalesChatPro />
+      <SalesChat />
     </Router>
   );
 }
