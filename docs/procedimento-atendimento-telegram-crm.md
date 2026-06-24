@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-Criar um fluxo de atendimento seguro para a Cout Solutions, onde o lead inicia conversa no site, o responsável recebe alerta imediato no Telegram, pode assumir o controle da conversa e, ao final, cria um card no CRM interno.
+Criar um fluxo de atendimento seguro para a Cout Solutions, onde o lead inicia contato no site, a equipe recebe alerta imediato no Telegram, pode assumir o controle da conversa e, ao final, cria um card no CRM interno.
 
-O CRM não deve usar o nome Mariana. Mariana é apenas a persona pública do atendimento no site.
+O atendimento, o CRM, as rotas, os arquivos, as chaves de storage e a documentação técnica devem usar nomes institucionais e neutros. O botão público deve aparecer como Equipe de atendimento.
 
 ## Nomes internos recomendados
 
@@ -38,13 +38,13 @@ A fase 1 deve ser determinística, sem improviso da IA.
 ## Fluxo operacional
 
 1. Lead abre o chat no site.
-2. Mariana registra a primeira mensagem.
+2. O fluxo automático registra a primeira mensagem.
 3. Backend cria uma conversa em aberto.
 4. Backend envia alerta imediato no Telegram.
 5. O responsável acessa o painel de atendimento.
 6. O responsável visualiza a conversa.
 7. Se necessário, clica em Assumir atendimento.
-8. Mariana para de conduzir automaticamente.
+8. O fluxo automático para de conduzir automaticamente.
 9. O responsável finaliza o atendimento.
 10. O sistema cria o card no CRM.
 
@@ -62,14 +62,14 @@ Ações: ver atendimento, assumir atendimento, finalizar atendimento
 
 Estados possíveis da conversa:
 
-- bot_active: Mariana conduz o fluxo seguro.
+- bot_active: fluxo automático conduz o atendimento seguro.
 - human_requested: atendimento precisa de humano.
-- human_active: humano assumiu, Mariana não responde automaticamente.
+- human_active: humano assumiu e o fluxo automático não responde.
 - finished: atendimento encerrado e pronto para virar card.
 
 Regra principal:
 
-Se human_active for verdadeiro, Mariana não deve conduzir a conversa. Ela apenas registra novas mensagens e informa que o time assumiu o atendimento.
+Se human_active for verdadeiro, o fluxo automático não deve conduzir a conversa. Ele apenas registra novas mensagens e informa que o time assumiu o atendimento.
 
 ## CRM
 
