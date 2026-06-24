@@ -13,5 +13,5 @@ SALES_ALLOWED_ORIGIN = "https://www.coutsolutions.com.br"
 
 [[d1_databases]]
 binding = "D1_DATABASE"
-database_name = "cout-sales"
+database_name = "cout-sales-db"
 database_id = "REPLACE_WITH_D1_DATABASE_ID"

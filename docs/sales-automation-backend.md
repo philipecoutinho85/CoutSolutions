@@ -72,6 +72,7 @@ Todos exigem autenticação por `SALES_ADMIN_TOKEN` nesta primeira etapa, prefer
 - `status` text not null default `bot_active`
 - `visitor_id` text
 - `source` text default `site_chat`
+- `page_url` text
 - `current_intent` text
 - `assigned_to` text
 - `created_at` text not null
@@ -158,6 +159,67 @@ Variáveis opcionais:
 - `SALES_RATE_LIMIT_WINDOW_SECONDS`
 - `SALES_RATE_LIMIT_MAX_REQUESTS`
 
+## Configuração Real no Cloudflare
+
+Nesta etapa não há dependência local de Wrangler no `package.json`. Use `npx wrangler` para evitar instalação global e manter o projeto sem dependências novas.
+
+Passo a passo:
+
+1. Entrar na conta Cloudflare que vai hospedar o Worker e o D1.
+2. Criar o banco D1 `cout-sales-db`.
+3. Copiar o `database_id` retornado pelo Cloudflare.
+4. Substituir `REPLACE_WITH_D1_DATABASE_ID` em `workers/sales-api/wrangler.toml`.
+5. Aplicar a migration local ou remota.
+6. Rodar o Worker localmente.
+7. Testar os endpoints públicos `start` e `message`.
+8. Configurar os secrets do Telegram apenas depois que o fluxo básico estiver validado.
+
+Criar D1:
+
+```bash
+npx wrangler d1 create cout-sales-db
+```
+
+Aplicar migration local:
+
+```bash
+cd workers/sales-api
+npx wrangler d1 migrations apply cout-sales-db --local
+```
+
+Aplicar migration remota:
+
+```bash
+cd workers/sales-api
+npx wrangler d1 migrations apply cout-sales-db --remote
+```
+
+Rodar Worker:
+
+```bash
+cd workers/sales-api
+npx wrangler dev
+```
+
+O binding configurado no `wrangler.toml` é `D1_DATABASE`, o mesmo lido pelo Worker em `env.D1_DATABASE`.
+
+## Secrets do Telegram
+
+Configurar somente no Cloudflare, nunca no React e nunca no repositório:
+
+```bash
+cd workers/sales-api
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+```
+
+Enquanto esses secrets não estiverem configurados:
+
+- os endpoints continuam funcionando;
+- nenhum alerta real é enviado;
+- a resposta deve retornar `telegram.attempted: false`;
+- a operação principal não deve falhar por ausência de Telegram.
+
 ## Fluxo de Alerta Telegram
 
 1. Worker recebe início de conversa ou evento relevante.
@@ -220,15 +282,16 @@ Variáveis opcionais:
 - Usar Gemini.
 - Alterar a interface pública sem necessidade.
 
-## Testes Manuais do Worker
+## Testes Manuais com Curl
 
-Executar localmente, dentro de `workers/sales-api`, quando o D1 estiver configurado no Wrangler:
+Executar localmente, dentro de `workers/sales-api`, depois de aplicar a migration local:
 
 ```bash
+cd workers/sales-api
 npx wrangler dev
 ```
 
-Criar conversa:
+START:
 
 ```bash
 curl -X POST http://localhost:8787/api/sales/conversations/start \
@@ -247,20 +310,19 @@ curl -X POST http://localhost:8787/api/sales/conversations/start \
   }'
 ```
 
-Registrar mensagem:
+MESSAGE:
 
 ```bash
 curl -X POST http://localhost:8787/api/sales/conversations/message \
   -H "Content-Type: application/json" \
   -d '{
-    "conversationId": "COLE_AQUI_O_ID",
+    "conversationId": "COLE_AQUI_O_ID_RETORNADO",
     "sender": "lead",
-    "message": "Ainda não sei quando quero começar",
-    "metadata": {}
+    "message": "Ainda não sei quando quero começar"
   }'
 ```
 
-Validar erro obrigatório:
+VALIDAÇÃO:
 
 ```bash
 curl -X POST http://localhost:8787/api/sales/conversations/start \
