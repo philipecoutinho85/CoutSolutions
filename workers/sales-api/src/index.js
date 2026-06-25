@@ -6,10 +6,23 @@ const ROUTES = [
   ['GET', /^\/api\/sales\/conversations$/],
   ['GET', /^\/api\/sales\/conversations\/([^/]+)$/],
   ['GET', /^\/api\/sales\/crm\/cards$/],
+  ['GET', /^\/api\/sales\/crm\/kanban$/],
+  ['PATCH', /^\/api\/sales\/crm\/cards\/([^/]+)\/stage$/],
+  ['POST', /^\/api\/sales\/crm\/cards\/([^/]+)\/stage$/],
   ['POST', /^\/api\/sales\/telegram\/alert$/],
 ];
 
 const PUBLIC_SENDERS = ['lead', 'bot', 'human', 'system'];
+const CRM_STAGES = [
+  { stage: 'novo_lead', title: 'Novo Lead' },
+  { stage: 'qualificacao', title: 'Qualifica\u00e7\u00e3o' },
+  { stage: 'atendimento', title: 'Atendimento' },
+  { stage: 'proposta', title: 'Proposta' },
+  { stage: 'follow_up', title: 'Follow-up' },
+  { stage: 'ganho', title: 'Ganho' },
+  { stage: 'perdido', title: 'Perdido' },
+];
+const CRM_STAGE_VALUES = CRM_STAGES.map((item) => item.stage);
 
 function jsonResponse(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
@@ -51,7 +64,7 @@ function isValidSender(sender) {
 function corsHeaders(env) {
   return {
     'access-control-allow-origin': env.SALES_ALLOWED_ORIGIN || 'https://www.coutsolutions.com.br',
-    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PATCH, OPTIONS',
     'access-control-allow-headers': 'Authorization, Content-Type',
   };
 }
@@ -63,6 +76,8 @@ function isKnownRoute(method, pathname) {
 function requiresAdmin(method, pathname) {
   if (method === 'GET' && pathname.startsWith('/api/sales/conversations')) return true;
   if (method === 'GET' && pathname === '/api/sales/crm/cards') return true;
+  if (method === 'GET' && pathname === '/api/sales/crm/kanban') return true;
+  if (/^\/api\/sales\/crm\/cards\/[^/]+\/stage$/.test(pathname)) return true;
   if (pathname.endsWith('/assume') || pathname.endsWith('/finish')) return true;
   if (pathname === '/api/sales/telegram/alert') return true;
   return false;
@@ -90,6 +105,80 @@ function safeJsonString(value) {
 
 function hasTelegramConfig(env) {
   return Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID);
+}
+
+function normalizeStage(stage) {
+  const normalized = sanitizeText(stage, 40) || 'novo_lead';
+  return CRM_STAGE_VALUES.includes(normalized) ? normalized : null;
+}
+
+function cardFromRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    conversationId: row.conversation_id,
+    leadId: row.lead_id,
+    leadName: row.lead_name || null,
+    leadWhatsapp: row.lead_whatsapp || null,
+    leadEmail: row.lead_email || null,
+    interest: row.interest || null,
+    title: row.title,
+    summary: row.summary,
+    temperature: row.temperature,
+    stage: row.stage || 'novo_lead',
+    status: row.status,
+    nextAction: row.next_action,
+    owner: row.owner,
+    lostReason: row.lost_reason || null,
+    wonAt: row.won_at || null,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    stageUpdatedAt: row.stage_updated_at || null,
+  };
+}
+
+async function getCrmCard(db, cardId) {
+  return db.prepare(`
+    SELECT
+      card.*,
+      lead.name AS lead_name,
+      lead.whatsapp AS lead_whatsapp,
+      lead.email AS lead_email,
+      lead.service_interest AS interest
+    FROM sales_crm_cards card
+    LEFT JOIN sales_leads lead ON lead.id = card.lead_id
+    WHERE card.id = ?
+  `).bind(cardId).first();
+}
+
+async function getCrmCardByConversation(db, conversationId) {
+  return db.prepare(`
+    SELECT
+      card.*,
+      lead.name AS lead_name,
+      lead.whatsapp AS lead_whatsapp,
+      lead.email AS lead_email,
+      lead.service_interest AS interest
+    FROM sales_crm_cards card
+    LEFT JOIN sales_leads lead ON lead.id = card.lead_id
+    WHERE card.conversation_id = ?
+    ORDER BY card.created_at ASC
+    LIMIT 1
+  `).bind(conversationId).first();
+}
+
+async function writeAuditLog(db, { conversationId, actor, action, details, createdAt }) {
+  await db.prepare(`
+    INSERT INTO sales_audit_logs (id, conversation_id, actor, action, details_json, created_at)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `).bind(
+    createId('sales_audit'),
+    conversationId || null,
+    actor || 'admin',
+    action,
+    safeJsonString(details),
+    createdAt || new Date().toISOString()
+  ).run();
 }
 
 async function sendTelegramAlert(env, text) {
@@ -238,6 +327,211 @@ async function handleMessage(request, env, headers) {
   }, 200, headers);
 }
 
+async function handleFinish(request, env, headers, conversationId) {
+  const db = getDatabase(env);
+  if (!db) return errorResponse('D1_DATABASE nao configurado', 500, headers);
+
+  const payload = (await readJson(request)) || {};
+
+  const stage = normalizeStage(payload.stage);
+  if (!stage) return errorResponse(`stage invalido. Use um de: ${CRM_STAGE_VALUES.join(', ')}`, 400, headers);
+
+  const conversation = await db.prepare('SELECT * FROM sales_conversations WHERE id = ?').bind(conversationId).first();
+  if (!conversation) return errorResponse('Conversa nao encontrada', 404, headers);
+
+  const now = new Date().toISOString();
+  const actor = sanitizeText(payload.actor, 120) || 'admin';
+  const existingCard = await getCrmCardByConversation(db, conversationId);
+
+  await db.prepare(`
+    UPDATE sales_conversations
+    SET status = 'finished', updated_at = ?, finished_at = COALESCE(finished_at, ?)
+    WHERE id = ?
+  `).bind(now, now, conversationId).run();
+
+  if (existingCard) {
+    await writeAuditLog(db, {
+      conversationId,
+      actor,
+      action: 'conversation_finished',
+      details: { cardId: existingCard.id, reusedExistingCard: true },
+      createdAt: now,
+    });
+
+    return jsonResponse({
+      ok: true,
+      conversationId,
+      card: cardFromRow(existingCard),
+      reusedExistingCard: true,
+    }, 200, headers);
+  }
+
+  const lead = await db.prepare(`
+    SELECT * FROM sales_leads
+    WHERE conversation_id = ?
+    ORDER BY created_at ASC
+    LIMIT 1
+  `).bind(conversationId).first();
+
+  const cardId = createId('sales_card');
+  const summary = sanitizeText(payload.summary, 2000)
+    || sanitizeText(conversation.current_intent, 500)
+    || 'Atendimento finalizado.';
+  const temperature = sanitizeText(payload.temperature, 40) || 'morno';
+  const nextAction = sanitizeText(payload.nextAction, 300);
+  const owner = sanitizeText(payload.owner, 120);
+  const title = lead?.name
+    || lead?.service_interest
+    || sanitizeText(payload.title, 160)
+    || 'Novo lead';
+
+  await db.prepare(`
+    INSERT INTO sales_crm_cards (
+      id,
+      conversation_id,
+      lead_id,
+      title,
+      summary,
+      temperature,
+      status,
+      stage,
+      stage_updated_at,
+      next_action,
+      owner,
+      created_at,
+      updated_at
+    )
+    VALUES (?, ?, ?, ?, ?, ?, 'novo', ?, ?, ?, ?, ?, ?)
+  `).bind(
+    cardId,
+    conversationId,
+    lead?.id || null,
+    title,
+    summary,
+    temperature,
+    stage,
+    now,
+    nextAction,
+    owner,
+    now,
+    now
+  ).run();
+
+  await writeAuditLog(db, {
+    conversationId,
+    actor,
+    action: 'conversation_finished',
+    details: { cardId, stage },
+    createdAt: now,
+  });
+
+  const card = await getCrmCard(db, cardId);
+
+  return jsonResponse({
+    ok: true,
+    conversationId,
+    card: cardFromRow(card),
+    reusedExistingCard: false,
+  }, 200, headers);
+}
+
+async function handleListCrmCards(env, headers) {
+  const db = getDatabase(env);
+  if (!db) return errorResponse('D1_DATABASE nao configurado', 500, headers);
+
+  const result = await db.prepare(`
+    SELECT
+      card.*,
+      lead.name AS lead_name,
+      lead.whatsapp AS lead_whatsapp,
+      lead.email AS lead_email,
+      lead.service_interest AS interest
+    FROM sales_crm_cards card
+    LEFT JOIN sales_leads lead ON lead.id = card.lead_id
+    ORDER BY card.stage_updated_at DESC, card.updated_at DESC
+  `).all();
+
+  return jsonResponse({
+    ok: true,
+    cards: (result.results || []).map(cardFromRow),
+  }, 200, headers);
+}
+
+async function handleKanban(env, headers) {
+  const db = getDatabase(env);
+  if (!db) return errorResponse('D1_DATABASE nao configurado', 500, headers);
+
+  const result = await db.prepare(`
+    SELECT
+      card.*,
+      lead.name AS lead_name,
+      lead.whatsapp AS lead_whatsapp,
+      lead.email AS lead_email,
+      lead.service_interest AS interest
+    FROM sales_crm_cards card
+    LEFT JOIN sales_leads lead ON lead.id = card.lead_id
+    ORDER BY card.stage_updated_at DESC, card.updated_at DESC
+  `).all();
+
+  const cards = (result.results || []).map(cardFromRow);
+  const columns = CRM_STAGES.map(({ stage, title }) => ({
+    stage,
+    title,
+    cards: cards.filter((card) => card.stage === stage),
+  }));
+
+  return jsonResponse({ ok: true, columns }, 200, headers);
+}
+
+async function handleMoveCrmCardStage(request, env, headers, cardId) {
+  const db = getDatabase(env);
+  if (!db) return errorResponse('D1_DATABASE nao configurado', 500, headers);
+
+  const payload = await readJson(request);
+  if (!payload) return errorResponse('JSON invalido', 400, headers);
+
+  const stage = normalizeStage(payload.stage);
+  if (!stage) return errorResponse(`stage invalido. Use um de: ${CRM_STAGE_VALUES.join(', ')}`, 400, headers);
+
+  const card = await db.prepare('SELECT * FROM sales_crm_cards WHERE id = ?').bind(cardId).first();
+  if (!card) return errorResponse('Card nao encontrado', 404, headers);
+
+  const now = new Date().toISOString();
+  const actor = sanitizeText(payload.actor, 120) || 'admin';
+  const note = sanitizeText(payload.note, 1000);
+  const lostReason = stage === 'perdido' ? sanitizeText(payload.lostReason, 1000) : null;
+
+  await db.prepare(`
+    UPDATE sales_crm_cards
+    SET
+      stage = ?,
+      stage_updated_at = ?,
+      updated_at = ?,
+      won_at = CASE WHEN ? = 'ganho' THEN COALESCE(won_at, ?) ELSE won_at END,
+      lost_reason = CASE WHEN ? = 'perdido' THEN ? ELSE lost_reason END
+    WHERE id = ?
+  `).bind(stage, now, now, stage, now, stage, lostReason, cardId).run();
+
+  await writeAuditLog(db, {
+    conversationId: card.conversation_id,
+    actor,
+    action: 'crm_stage_changed',
+    details: {
+      cardId,
+      previousStage: card.stage || 'novo_lead',
+      newStage: stage,
+      note,
+    },
+    createdAt: now,
+  });
+
+  return jsonResponse({
+    ok: true,
+    cardId,
+    stage,
+  }, 200, headers);
+}
+
 async function handleSalesRequest(request, env) {
   const url = new URL(request.url);
   const headers = corsHeaders(env);
@@ -260,6 +554,24 @@ async function handleSalesRequest(request, env) {
 
   if (request.method === 'POST' && url.pathname === '/api/sales/conversations/message') {
     return handleMessage(request, env, headers);
+  }
+
+  const finishMatch = url.pathname.match(/^\/api\/sales\/conversations\/([^/]+)\/finish$/);
+  if (request.method === 'POST' && finishMatch) {
+    return handleFinish(request, env, headers, finishMatch[1]);
+  }
+
+  if (request.method === 'GET' && url.pathname === '/api/sales/crm/cards') {
+    return handleListCrmCards(env, headers);
+  }
+
+  if (request.method === 'GET' && url.pathname === '/api/sales/crm/kanban') {
+    return handleKanban(env, headers);
+  }
+
+  const stageMatch = url.pathname.match(/^\/api\/sales\/crm\/cards\/([^/]+)\/stage$/);
+  if ((request.method === 'PATCH' || request.method === 'POST') && stageMatch) {
+    return handleMoveCrmCardStage(request, env, headers, stageMatch[1]);
   }
 
   return errorResponse('Sales automation endpoint planned but not implemented yet.', 501, headers);

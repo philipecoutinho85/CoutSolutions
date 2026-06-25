@@ -60,6 +60,13 @@ Todos exigem autenticação por `SALES_ADMIN_TOKEN` nesta primeira etapa, prefer
 - `GET /api/sales/crm/cards`
   - Lista cards de CRM.
 
+- `GET /api/sales/crm/kanban`
+  - Lista cards agrupados por etapa do funil comercial.
+
+- `PATCH /api/sales/crm/cards/:id/stage`
+  - Move um card entre etapas do kanban.
+  - Registra auditoria em `sales_audit_logs`.
+
 - `POST /api/sales/telegram/alert`
   - Endpoint administrativo para reenvio/teste de alerta.
   - Não deve enviar alerta real se `TELEGRAM_BOT_TOKEN` ou `TELEGRAM_CHAT_ID` estiverem ausentes.
@@ -126,6 +133,10 @@ Status previstos:
 - `summary` text
 - `temperature` text
 - `status` text not null
+- `stage` text not null default `novo_lead`
+- `stage_updated_at` text
+- `lost_reason` text
+- `won_at` text
 - `next_action` text
 - `owner` text
 - `created_at` text not null
@@ -237,6 +248,83 @@ Enquanto esses secrets não estiverem configurados:
 3. Worker cria card em `sales_crm_cards`.
 4. CRM consulta `GET /api/sales/crm/cards`.
 5. Enquanto a API não estiver validada, CRM mantém fallback em `cout-sales-leads`.
+
+## CRM Kanban e etapas comerciais
+
+O CRM funciona como funil comercial em kanban. A conversa controla o atendimento; o card controla a oportunidade comercial.
+
+Campos separados:
+
+- `sales_conversations.status`: status do atendimento.
+- `sales_crm_cards.status`: status operacional do card, mantido para compatibilidade.
+- `sales_crm_cards.stage`: etapa comercial exibida como coluna do kanban.
+
+Status de atendimento:
+
+- `bot_active`
+- `human_requested`
+- `human_active`
+- `finished`
+
+Etapas comerciais do kanban:
+
+- `novo_lead`: lead chegou, mas ainda nao foi qualificado.
+- `qualificacao`: lead esta sendo analisado ou precisa de mais informacoes.
+- `atendimento`: conversa assumida ou contato comercial em andamento.
+- `proposta`: lead recebeu orcamento, proposta ou escopo comercial.
+- `follow_up`: lead precisa de retorno, lembrete ou nova tentativa.
+- `ganho`: oportunidade convertida.
+- `perdido`: oportunidade perdida, recusada ou sem retorno.
+
+Criacao do card:
+
+1. `POST /api/sales/conversations/:id/finish` exige `SALES_ADMIN_TOKEN`.
+2. O Worker marca a conversa como `finished`.
+3. Se a conversa ainda nao tiver card, cria um card em `sales_crm_cards`.
+4. A etapa inicial e `novo_lead`, salvo se o payload enviar uma etapa valida.
+5. Se a conversa ja tiver card, o Worker retorna o card existente e nao duplica.
+
+Payload opcional para finalizar e criar card:
+
+```json
+{
+  "actor": "admin",
+  "summary": "Lead interessado em landing page.",
+  "temperature": "morno",
+  "nextAction": "Chamar no WhatsApp",
+  "owner": "Comercial",
+  "stage": "novo_lead"
+}
+```
+
+Mover card de etapa:
+
+```bash
+curl -X PATCH http://localhost:8787/api/sales/crm/cards/CARD_ID/stage \
+  -H "Authorization: Bearer $SALES_ADMIN_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "stage": "proposta",
+    "actor": "admin",
+    "note": "Lead recebeu orcamento inicial."
+  }'
+```
+
+Regras da mudanca de etapa:
+
+- etapa invalida retorna erro claro;
+- `stage_updated_at` e `updated_at` sao atualizados;
+- `stage = ganho` preenche `won_at`;
+- `stage = perdido` aceita `lostReason`;
+- toda mudanca grava `sales_audit_logs.action = crm_stage_changed`;
+- `details_json` registra etapa anterior, nova etapa e nota.
+
+Listagens:
+
+- `GET /api/sales/crm/cards` retorna cards com `stage`.
+- `GET /api/sales/crm/kanban` retorna colunas agrupadas por etapa.
+
+Trello nao sera usado como CRM principal agora. O funil comercial precisa ficar dentro do backend da Cout Solutions para manter dados, auditoria, permissoes, D1 e evolucao do produto sob controle interno. Integracoes externas podem ser avaliadas futuramente como espelho ou automacao, nao como fonte principal.
 
 ## Fluxo de Intervenção Humana
 

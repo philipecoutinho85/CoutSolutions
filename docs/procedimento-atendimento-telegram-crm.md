@@ -75,6 +75,12 @@ Se human_active for verdadeiro, o fluxo automático não deve conduzir a convers
 
 O card no CRM só deve ser criado ao finalizar o atendimento.
 
+O CRM deve funcionar como kanban comercial, nao como lista simples. Nao confundir status da conversa com etapa do card:
+
+- `sales_conversations.status` controla atendimento: `bot_active`, `human_requested`, `human_active`, `finished`.
+- `sales_crm_cards.stage` controla o funil: `novo_lead`, `qualificacao`, `atendimento`, `proposta`, `follow_up`, `ganho`, `perdido`.
+- `sales_crm_cards.status` fica como campo operacional/compatibilidade, nao como coluna principal do kanban.
+
 Campos mínimos do card:
 
 - nome
@@ -82,12 +88,21 @@ Campos mínimos do card:
 - e-mail
 - serviço de interesse
 - resumo do atendimento
-- status
+- status operacional
+- etapa do kanban
 - temperatura do lead
 - responsável
 - próxima ação
 - histórico da conversa
 - data de criação
+
+Movimentacao do card:
+
+1. O responsavel finaliza o atendimento.
+2. O backend cria o card em `novo_lead`, ou na etapa valida enviada no payload.
+3. O responsavel move o card pelo endpoint protegido `PATCH /api/sales/crm/cards/:id/stage`.
+4. Toda mudanca de etapa grava auditoria em `sales_audit_logs`.
+5. `ganho` preenche `won_at`; `perdido` pode gravar `lost_reason`.
 
 ## Segurança
 
