@@ -97,8 +97,10 @@ Configurar apenas no Cloudflare/ambiente do Worker:
 
 ```bash
 cd workers/sales-api
+npx wrangler secret put SALES_ADMIN_TOKEN
 npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
 ```
 
 Sem esses secrets, os endpoints continuam funcionando e retornam:
@@ -111,6 +113,57 @@ Sem esses secrets, os endpoints continuam funcionando e retornam:
   }
 }
 ```
+
+## Telegram real com botoes operacionais
+
+O Worker envia alerta real ao Telegram quando `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` existem no ambiente. Esses valores devem ser configurados como secrets do Wrangler e nunca devem ser salvos no repositorio.
+
+Comandos de configuracao:
+
+```bash
+cd workers/sales-api
+npx wrangler secret put SALES_ADMIN_TOKEN
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+```
+
+O alerta e enviado pela Telegram Bot API em `sendMessage`, sem `parse_mode` nesta fase. A mensagem contem origem, interesse, contato, mensagem inicial e `Conversation ID`.
+
+Os botoes inline usam o `conversationId` real:
+
+- `assume:<conversationId>`: assume atendimento, muda status para `human_active` e registra auditoria com `actor = telegram`.
+- `finish:<conversationId>`: encerra atendimento, cria card CRM se ainda nao existir e registra auditoria com `actor = telegram`.
+- `details:<conversationId>`: registra auditoria de consulta. O webhook nao expoe lead completo nesta fase.
+
+Endpoint do webhook:
+
+```text
+POST /api/sales/telegram/webhook
+```
+
+Se `TELEGRAM_WEBHOOK_SECRET` estiver configurado, o webhook exige:
+
+```text
+X-Telegram-Webhook-Secret: <valor_configurado_no_Cloudflare>
+```
+
+Sem esse header, ou com valor incorreto, o Worker retorna `401`. Se o secret nao estiver configurado, o endpoint aceita a chamada, mas isso nao e ideal para producao.
+
+Exemplo de formato para configurar o webhook no Telegram, sem salvar tokens no repositorio:
+
+```bash
+curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://<worker-url>/api/sales/telegram/webhook",
+    "secret_token": "<TELEGRAM_WEBHOOK_SECRET>"
+  }'
+```
+
+Falhas do Telegram nao derrubam os endpoints principais. Sem secrets, o Worker retorna `attempted: false` e `sent: false`. Com erro na API do Telegram, retorna `attempted: true` e `sent: false`.
+
+O React ainda nao esta conectado ao backend nesta etapa.
 
 ## Endpoints públicos implementados
 

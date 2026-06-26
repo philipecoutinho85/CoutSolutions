@@ -77,6 +77,31 @@ Conversation ID: [id da conversa]
 
 O alerta não pode ser obrigatório para o funcionamento do endpoint. Se o Telegram não estiver configurado, o atendimento deve continuar normalmente.
 
+## Botoes operacionais no Telegram
+
+Quando `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` estao configurados no Worker, o alerta do Telegram inclui botoes inline:
+
+- `Assumir atendimento`: envia `assume:<conversationId>` para o webhook e muda a conversa para `human_active`.
+- `Encerrar atendimento`: envia `finish:<conversationId>` para o webhook, finaliza a conversa e cria card no Cout CRM se ainda nao existir.
+- `Ver detalhes`: envia `details:<conversationId>` para o webhook e registra auditoria de consulta sem expor o lead completo na resposta.
+
+O webhook usado pelos botoes e:
+
+```text
+POST /api/sales/telegram/webhook
+```
+
+Para producao, configurar `TELEGRAM_WEBHOOK_SECRET` e registrar o webhook no Telegram com `secret_token`. Quando esse secret existe, o Worker exige o header `X-Telegram-Webhook-Secret`.
+
+Os secrets necessarios sao:
+
+- `SALES_ADMIN_TOKEN`
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+- `TELEGRAM_WEBHOOK_SECRET`
+
+Nenhum desses valores deve ser salvo no repositorio ou enviado ao front-end.
+
 ## Controle humano
 
 Estados possíveis da conversa:
@@ -145,6 +170,8 @@ Planejados para próximas fases:
 - `GET /api/sales/conversations/:id`
 - `GET /api/sales/crm/cards`
 - `POST /api/sales/telegram/alert`
+
+Atualizacao desta etapa: os endpoints de assumir, finalizar, listar conversas, listar cards, kanban, mover card de etapa e webhook do Telegram foram implementados no Worker. O endpoint operacional do Telegram passa a ser `POST /api/sales/telegram/webhook`.
 
 ## Banco de dados: tabelas D1
 
