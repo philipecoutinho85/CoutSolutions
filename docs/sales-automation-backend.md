@@ -307,3 +307,59 @@ Resposta esperada:
 - Não criar dependência de Telegram para o fluxo principal.
 - Não usar n8n.
 - Não usar Gemini.
+
+## Status operacional validado em 2026-06-26
+
+- `git pull` retornou `Already up to date`.
+- O Worker esta configurado com `binding = "D1_DATABASE"` e acessa o banco por `env.D1_DATABASE`.
+- As migrations locais `0001_sales_schema.sql` e `0002_sales_crm_pipeline.sql` foram aplicadas com sucesso no D1 local.
+- A migration remota foi tentada com `npx wrangler d1 migrations apply cout-sales-db --remote`, mas o Wrangler bloqueou por falta de `CLOUDFLARE_API_TOKEN` em ambiente nao interativo.
+- Nenhum token real foi salvo no repositorio.
+- O Worker local foi validado em `http://127.0.0.1:8787`.
+- `POST /api/sales/conversations/start` cria conversa, lead e mensagem inicial.
+- `POST /api/sales/conversations/message` cria novas mensagens enquanto a conversa nao esta encerrada.
+- Conversas com `status = "finished"` rejeitam novas mensagens com `409` e retornam `status: "finished"`.
+- Endpoints administrativos retornam `401` sem `Authorization: Bearer ...`.
+- `POST /api/sales/conversations/:id/assume` muda conversas abertas para `human_active`.
+- Conversas encerradas nao podem ser reassumidas; o endpoint retorna `409`.
+- `POST /api/sales/conversations/:id/finish` encerra a conversa e cria card no CRM.
+- `GET /api/sales/conversations/:id` retorna conversa, lead, mensagens e `auditLogs`.
+- `GET /api/sales/crm/cards` e `GET /api/sales/crm/kanban` retornam cards e colunas do kanban.
+- `PATCH /api/sales/crm/cards/:id/stage` move cards entre etapas.
+- Ao mover para `ganho`, `wonAt` e preenchido e `lostReason` e limpo.
+- Ao mover para `perdido`, `lostReason` e preenchido e `wonAt` e limpo.
+- O webhook fake do Telegram em `POST /api/sales/telegram/webhook` processou callback `assume:*` localmente com secret de teste via `--var`.
+
+## Producao Cloudflare
+
+Para concluir a configuracao real, exporte `CLOUDFLARE_API_TOKEN` apenas no ambiente da maquina ou do CI, nunca no repositorio:
+
+```bash
+cd workers/sales-api
+npx wrangler d1 migrations apply cout-sales-db --remote
+npx wrangler secret put SALES_ADMIN_TOKEN
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
+npx wrangler deploy
+```
+
+Depois do deploy, salve a URL publica do Worker e teste `START`, `MESSAGE`, endpoints administrativos e webhook real do Telegram antes de conectar o React.
+
+## React e fallback localStorage
+
+O React deve usar `VITE_SALES_API_URL` somente depois que o Worker publicado estiver validado:
+
+```text
+VITE_SALES_API_URL=https://URL_DO_WORKER
+```
+
+Enquanto `VITE_SALES_API_URL` nao existir, ou se o backend falhar, o chat deve continuar usando o fallback atual em `localStorage`.
+
+Regras para a conexao do front-end:
+
+- Nao expor `SALES_ADMIN_TOKEN` no React.
+- Nao expor tokens do Telegram no React.
+- Nao chamar endpoints administrativos na Home.
+- Chamar o backend publico apenas apos interacao do usuario.
+- Se o backend retornar `status: "finished"`, mostrar mensagem de atendimento encerrado e permitir iniciar novo atendimento.

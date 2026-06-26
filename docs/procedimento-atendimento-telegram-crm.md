@@ -155,23 +155,38 @@ Regras mínimas:
 - Sessão administrativa com expiração.
 - Logs de quem assumiu e finalizou atendimento.
 
-## Endpoints atuais e planejados
+## Endpoints atuais
 
 Implementados nesta fase inicial:
 
 - `POST /api/sales/conversations/start`
 - `POST /api/sales/conversations/message`
-
-Planejados para próximas fases:
-
-- `POST /api/sales/conversations/:id/assume`
-- `POST /api/sales/conversations/:id/finish`
 - `GET /api/sales/conversations`
 - `GET /api/sales/conversations/:id`
+- `POST /api/sales/conversations/:id/assume`
+- `POST /api/sales/conversations/:id/finish`
 - `GET /api/sales/crm/cards`
-- `POST /api/sales/telegram/alert`
+- `GET /api/sales/crm/kanban`
+- `PATCH /api/sales/crm/cards/:id/stage`
+- `POST /api/sales/crm/cards/:id/stage`
+- `POST /api/sales/telegram/webhook`
 
 Atualizacao desta etapa: os endpoints de assumir, finalizar, listar conversas, listar cards, kanban, mover card de etapa e webhook do Telegram foram implementados no Worker. O endpoint operacional do Telegram passa a ser `POST /api/sales/telegram/webhook`.
+
+## Status operacional validado em 2026-06-26
+
+- Sem token admin, endpoints administrativos retornam `401`.
+- Com token admin valido no Worker, o painel protegido pode listar conversas, ver detalhes, assumir e encerrar atendimento.
+- O detalhe da conversa retorna `auditLogs`, permitindo rastrear assumir, encerrar, criar card e mover card.
+- Uma conversa encerrada nao pode ser reassumida; o Worker retorna `409`.
+- Uma conversa encerrada nao aceita novas mensagens; o Worker retorna `409` com `status: "finished"`.
+- Encerrar atendimento cria card no Cout CRM quando ainda nao existe card para a conversa.
+- O kanban suporta `novo_lead`, `qualificacao`, `atendimento`, `proposta`, `follow_up`, `ganho` e `perdido`.
+- Ao mover para `ganho`, o card recebe `wonAt` e limpa `lostReason`.
+- Ao mover para `perdido`, o card recebe `lostReason` e limpa `wonAt`.
+- O webhook fake do Telegram processou callback local com secret de teste.
+- O webhook real do Telegram ainda depende de deploy publico do Worker e configuracao dos secrets reais.
+- Trello continua fora da fase atual; o CRM principal e o Cout CRM em D1.
 
 ## Banco de dados: tabelas D1
 
