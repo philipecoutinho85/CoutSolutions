@@ -34,9 +34,9 @@ export default function Home() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_15%,rgba(253,54,97,0.10),transparent_32%),radial-gradient(circle_at_15%_85%,rgba(15,23,42,0.08),transparent_34%)] dark:bg-[radial-gradient(circle_at_85%_15%,rgba(253,54,97,0.16),transparent_32%),radial-gradient(circle_at_15%_85%,rgba(255,255,255,0.06),transparent_34%)]" />
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left Column: Content */}
-          <div className="flex flex-col gap-8 text-left animate-in fade-in slide-in-from-bottom-4 duration-700">
+          <div className="flex flex-col gap-8 text-left">
             <div className="flex flex-col gap-4">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#c91f49] dark:text-[#ff6b8c]">
                 <Rocket className="h-4 w-4" />
                 Marketing Digital, Sites e IA para Empresas
               </span>
@@ -57,12 +57,12 @@ export default function Home() {
               </Link>
               <Link
                 to="/agencia-de-marketing-em-niteroi"
-                className="flex h-12 min-w-[190px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#fd3661] transition-all hover:bg-[#fd3661]/5 dark:hover:bg-[#fd3661]/10"
+                className="flex h-12 min-w-[190px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#c91f49] transition-all hover:bg-[#fd3661]/5 dark:text-[#ff6b8c] dark:hover:bg-[#fd3661]/10"
               >
                 <span>Ver solução completa</span>
               </Link>
             </div>
-            <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">
+            <p className="text-[10px] font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400">
               Cout Solutions® — Marca registrada no INPI
             </p>
             <div className="grid max-w-xl grid-cols-1 gap-3 pt-2 text-sm text-slate-600 sm:grid-cols-3 dark:text-slate-400">
@@ -131,7 +131,7 @@ export default function Home() {
                         <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661]">
                           <Icon className="h-5 w-5" />
                         </div>
-                        <h3 className="text-sm font-black text-slate-900 dark:text-white">{item.title}</h3>
+                        <h2 className="text-sm font-black text-slate-900 dark:text-white">{item.title}</h2>
                         <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{item.text}</p>
                       </div>
                     );
@@ -142,7 +142,7 @@ export default function Home() {
                   <div className="mb-4 flex items-center justify-between">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">Funil digital</p>
-                      <h3 className="mt-1 text-xl font-black text-slate-900 dark:text-white">Da busca ao contato</h3>
+                      <h2 className="mt-1 text-xl font-black text-slate-900 dark:text-white">Da busca ao contato</h2>
                     </div>
                     <PieChart className="h-7 w-7 text-[#fd3661]" />
                   </div>
@@ -187,7 +187,7 @@ export default function Home() {
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="flex flex-col gap-5">
-            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Presença digital com intenção de busca</span>
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#c91f49] dark:text-[#ff6b8c]">Presença digital com intenção de busca</span>
             <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
               Marketing digital, SEO e sites profissionais para empresas que precisam ser encontradas
             </h2>

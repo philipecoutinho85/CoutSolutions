@@ -10,6 +10,8 @@ declare global {
 
 let isAnalyticsLoaded = false;
 let hasConfiguredAnalytics = false;
+let hasInitializedGtag = false;
+let hasScheduledAnalyticsLoad = false;
 
 export function getCookieConsent() {
   if (typeof window === 'undefined') return null;
@@ -66,7 +68,44 @@ export function loadAnalytics() {
     document.head.appendChild(script);
   }
 
+  if (!hasInitializedGtag) {
+    window.gtag?.('js', new Date());
+    window.gtag?.('config', GA_MEASUREMENT_ID, {
+      send_page_view: false,
+      anonymize_ip: true
+    });
+    hasInitializedGtag = true;
+  }
+
   isAnalyticsLoaded = true;
+}
+
+function scheduleAnalyticsLoad() {
+  if (typeof window === 'undefined' || hasScheduledAnalyticsLoad) return;
+
+  hasScheduledAnalyticsLoad = true;
+
+  const interactionEvents = ['scroll', 'click', 'touchstart', 'keydown'];
+  const loadOnInteraction = () => {
+    loadAnalytics();
+    interactionEvents.forEach((eventName) => {
+      window.removeEventListener(eventName, loadOnInteraction);
+    });
+  };
+
+  interactionEvents.forEach((eventName) => {
+    window.addEventListener(eventName, loadOnInteraction, { once: true, passive: true });
+  });
+
+  const scheduleAfterLoad = () => {
+    window.setTimeout(loadAnalytics, 1800);
+  };
+
+  if (document.readyState === 'complete') {
+    scheduleAfterLoad();
+  } else {
+    window.addEventListener('load', scheduleAfterLoad, { once: true });
+  }
 }
 
 export function configureAnalytics() {
@@ -81,12 +120,12 @@ export function initializeAnalytics() {
   if (typeof window === 'undefined') return;
 
   setDefaultConsent();
-  loadAnalytics();
 
   if (hasAnalyticsConsent()) {
     updateAnalyticsConsent(true);
-    configureAnalytics();
   }
+
+  scheduleAnalyticsLoad();
 }
 
 export function trackPageView(path: string, title?: string) {

@@ -230,6 +230,7 @@ export default function Article() {
           src={article.image || 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80'} 
           alt={article.title}
           className="h-full w-full object-cover"
+          decoding="async"
           referrerPolicy="no-referrer"
         />
       </div>

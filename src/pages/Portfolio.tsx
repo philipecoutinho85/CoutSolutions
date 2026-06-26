@@ -95,6 +95,8 @@ export default function Portfolio() {
                   src={project.image}
                   alt={`Projeto ${project.title} desenvolvido pela Cout Solutions`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
               </div>
@@ -153,6 +155,7 @@ export default function Portfolio() {
                       src={selectedProject.image}
                       alt={`Identidade visual do projeto ${selectedProject.title}`}
                       className="h-full w-full object-cover"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                     />
                   </div>

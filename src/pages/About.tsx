@@ -58,6 +58,7 @@ export default function About() {
                   alt="Cout Solutions em Niterói, empresa de marketing digital, tecnologia e inteligência artificial para pequenas e médias empresas"
                   className="h-[520px] w-full object-cover opacity-80 mix-blend-luminosity transition-transform duration-700 hover:scale-105 sm:h-[580px] lg:h-[620px]"
                   loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                 />
 

@@ -108,7 +108,6 @@
     </script>
 
     <!-- Google Analytics 4 with Consent Mode. Page views are sent manually by React. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-24Z7DQ8Z9Z"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
@@ -121,18 +120,41 @@
         security_storage: 'granted',
         wait_for_update: 500
       });
-      gtag('js', new Date());
-      gtag('config', 'G-24Z7DQ8Z9Z', {
-        send_page_view: false,
-        anonymize_ip: true
-      });
     </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>(function(a,b,c,d){try{var e=b.head||b.getElementsByTagName("head")[0];var f=b.createElement("script");f.setAttribute("src",c);f.setAttribute("charset","UTF-8");f.defer=true;a.neuroleadId=d;e.appendChild(f)}catch(g){}})(window,document,"https://cdn.leadster.com.br/neurolead/neurolead.min.js","tRmjwDnssJrEcVYQFK87y6FyK")</script>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+    <link rel="preconnect" href="https://cdn.leadster.com.br" crossorigin>
+    <script>
+      (function(a,b,c,d){
+        var loaded=false;
+        function loadLeadster(){
+          if(loaded||a.__coutLeadsterLoaded)return;
+          loaded=true;
+          a.__coutLeadsterLoaded=true;
+          try{
+            var e=b.head||b.getElementsByTagName("head")[0];
+            var f=b.createElement("script");
+            f.setAttribute("src",c);
+            f.setAttribute("charset","UTF-8");
+            f.defer=true;
+            a.neuroleadId=d;
+            e.appendChild(f);
+          }catch(g){}
+        }
+        function scheduleLeadster(){a.setTimeout(loadLeadster,4000);}
+        if(b.readyState==="complete"){scheduleLeadster();}
+        else{a.addEventListener("load",scheduleLeadster,{once:true});}
+        ["scroll","click","touchstart","keydown"].forEach(function(eventName){
+          a.addEventListener(eventName,loadLeadster,{once:true,passive:true});
+        });
+      })(window,document,"https://cdn.leadster.com.br/neurolead/neurolead.min.js","tRmjwDnssJrEcVYQFK87y6FyK");
+    </script>
   </head>
   <body>
     <div id="root"></div>

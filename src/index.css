@@ -11,6 +11,20 @@
   html {
     scroll-behavior: smooth;
   }
+
+  img,
+  video,
+  canvas {
+    overflow: clip;
+  }
+
+  @supports not (overflow: clip) {
+    img,
+    video,
+    canvas {
+      overflow: hidden;
+    }
+  }
 }
 
 @layer utilities {
