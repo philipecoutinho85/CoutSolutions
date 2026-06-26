@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react';
+import type { ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
@@ -11,8 +13,6 @@ import Search from './pages/Search';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
 import Cookies from './pages/Cookies';
-import SalesCRM from './pages/SalesCRM';
-import SalesControl from './pages/SalesControl';
 import MarketingNiteroi from './pages/MarketingNiteroi';
 import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
 import SeoNiteroi from './pages/SeoNiteroi';
@@ -32,6 +32,13 @@ import CloudService from './pages/CloudService';
 import MarketingReferenciaArticle from './pages/MarketingReferenciaArticle';
 import PoderMarketingDigitalArticle from './pages/PoderMarketingDigitalArticle';
 
+const SalesCRM = lazy(() => import('./pages/SalesCRM'));
+const SalesControl = lazy(() => import('./pages/SalesControl'));
+
+function LazyAdminRoute({ children }: { children: ReactNode }) {
+  return <Suspense fallback={null}>{children}</Suspense>;
+}
+
 function App() {
   return (
     <Router>
@@ -49,9 +56,9 @@ function App() {
           <Route path="privacy" element={<Privacy />} />
           <Route path="terms" element={<Terms />} />
           <Route path="cookies" element={<Cookies />} />
-          <Route path="crm" element={<SalesCRM />} />
-          <Route path="controle" element={<SalesControl />} />
-          <Route path="atendimento" element={<SalesControl />} />
+          <Route path="crm" element={<LazyAdminRoute><SalesCRM /></LazyAdminRoute>} />
+          <Route path="controle" element={<LazyAdminRoute><SalesControl /></LazyAdminRoute>} />
+          <Route path="atendimento" element={<LazyAdminRoute><SalesControl /></LazyAdminRoute>} />
           <Route path="servicos/seo" element={<SeoService />} />
           <Route path="servicos/trafego-pago" element={<TrafficService />} />
           <Route path="servicos/criacao-de-sites" element={<SitesService />} />
