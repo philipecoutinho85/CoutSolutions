@@ -1,13 +1,13 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
-import SalesChat from './components/SalesChat';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 
+const SalesChat = lazy(() => import('./components/SalesChat'));
 const Insights = lazy(() => import('./pages/Insights'));
 const Article = lazy(() => import('./pages/Article'));
 const Search = lazy(() => import('./pages/Search'));
@@ -37,6 +37,22 @@ const SalesControl = lazy(() => import('./pages/SalesControl'));
 
 function LazyRoute({ children }: { children: ReactNode }) {
   return <Suspense fallback={null}>{children}</Suspense>;
+}
+
+function DeferredSalesChat() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
+  return (
+    <Suspense fallback={null}>
+      <SalesChat />
+    </Suspense>
+  );
 }
 
 function App() {
@@ -77,7 +93,7 @@ function App() {
           <Route path="nichos/marketing-para-clinicas" element={<LazyRoute><MarketingClinicas /></LazyRoute>} />
         </Route>
       </Routes>
-      <SalesChat />
+      <DeferredSalesChat />
     </Router>
   );
 }
