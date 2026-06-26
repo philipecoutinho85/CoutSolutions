@@ -346,6 +346,36 @@ npx wrangler deploy
 
 Depois do deploy, salve a URL publica do Worker e teste `START`, `MESSAGE`, endpoints administrativos e webhook real do Telegram antes de conectar o React.
 
+## Deploy via GitHub Actions
+
+O deploy real do Worker deve ser feito pelo GitHub Web usando o workflow manual `Deploy Sales Worker`.
+
+Secrets necessarios em **Settings > Secrets and variables > Actions**:
+
+- `CLOUDFLARE_API_TOKEN`
+- `SALES_ADMIN_TOKEN`
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
+- `TELEGRAM_WEBHOOK_SECRET`
+
+Nenhum desses valores deve ser colocado no codigo, em `.env`, em `wrangler.toml`, na documentacao ou no React.
+
+Para rodar pelo GitHub Web:
+
+1. Abra a aba **Actions** do repositorio.
+2. Selecione **Deploy Sales Worker**.
+3. Clique em **Run workflow**.
+4. Na primeira execucao, deixe `worker_url` vazio, `run_public_tests` desativado e `configure_telegram_webhook` desativado.
+5. Aguarde o workflow aplicar as migrations remotas, configurar os secrets do Worker e publicar o Worker.
+6. Copie a URL publica do Worker pelos logs do deploy ou pelo painel da Cloudflare.
+7. Rode o workflow novamente com `worker_url` preenchida.
+8. Ative `run_public_tests` para testar o endpoint publico `START` e a protecao administrativa.
+9. Ative `configure_telegram_webhook` para apontar o webhook real do Telegram para `${worker_url}/api/sales/telegram/webhook`.
+
+O workflow roda `npm run build` e `npm run lint` antes de aplicar migrations e publicar. Ele valida que todos os secrets obrigatorios existem, sem imprimir os valores. Os smoke tests publicos registram apenas o status e campos seguros da resposta.
+
+O React continua desconectado do backend ate que a URL publica do Worker esteja validada. O fallback em `localStorage` deve permanecer ativo.
+
 ## React e fallback localStorage
 
 O React deve usar `VITE_SALES_API_URL` somente depois que o Worker publicado estiver validado:

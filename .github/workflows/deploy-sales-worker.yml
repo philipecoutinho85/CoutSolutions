@@ -1,0 +1,119 @@
+name: Deploy Sales Worker
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_public_tests:
+        description: "Run public endpoint smoke tests after deploy"
+        required: false
+        default: false
+        type: boolean
+      worker_url:
+        description: "Published Worker URL for optional public tests and Telegram webhook setup"
+        required: false
+        type: string
+      configure_telegram_webhook:
+        description: "Configure Telegram webhook using worker_url"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  deploy-sales-worker:
+    runs-on: ubuntu-latest
+
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      SALES_ADMIN_TOKEN: ${{ secrets.SALES_ADMIN_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate required secrets
+        run: |
+          test -n "${CLOUDFLARE_API_TOKEN}" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
+          test -n "${SALES_ADMIN_TOKEN}" || (echo "Missing SALES_ADMIN_TOKEN" && exit 1)
+          test -n "${TELEGRAM_BOT_TOKEN}" || (echo "Missing TELEGRAM_BOT_TOKEN" && exit 1)
+          test -n "${TELEGRAM_CHAT_ID}" || (echo "Missing TELEGRAM_CHAT_ID" && exit 1)
+          test -n "${TELEGRAM_WEBHOOK_SECRET}" || (echo "Missing TELEGRAM_WEBHOOK_SECRET" && exit 1)
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Apply D1 migrations
+        run: npx --yes wrangler@4.105.0 d1 migrations apply cout-sales-db --remote --config workers/sales-api/wrangler.toml
+
+      - name: Configure Worker secrets
+        run: |
+          printf "%s" "$SALES_ADMIN_TOKEN" | npx --yes wrangler@4.105.0 secret put SALES_ADMIN_TOKEN --config workers/sales-api/wrangler.toml
+          printf "%s" "$TELEGRAM_BOT_TOKEN" | npx --yes wrangler@4.105.0 secret put TELEGRAM_BOT_TOKEN --config workers/sales-api/wrangler.toml
+          printf "%s" "$TELEGRAM_CHAT_ID" | npx --yes wrangler@4.105.0 secret put TELEGRAM_CHAT_ID --config workers/sales-api/wrangler.toml
+          printf "%s" "$TELEGRAM_WEBHOOK_SECRET" | npx --yes wrangler@4.105.0 secret put TELEGRAM_WEBHOOK_SECRET --config workers/sales-api/wrangler.toml
+
+      - name: Deploy Worker
+        run: npx --yes wrangler@4.105.0 deploy --config workers/sales-api/wrangler.toml
+
+      - name: Validate worker_url input
+        if: ${{ (inputs.configure_telegram_webhook == true || inputs.run_public_tests == true) && inputs.worker_url == '' }}
+        run: |
+          echo "worker_url is required when configure_telegram_webhook or run_public_tests is enabled."
+          exit 1
+
+      - name: Configure Telegram webhook
+        if: ${{ inputs.configure_telegram_webhook == true && inputs.worker_url != '' }}
+        run: |
+          curl -sS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
+            -H "Content-Type: application/json" \
+            -d "{\"url\":\"${{ inputs.worker_url }}/api/sales/telegram/webhook\",\"secret_token\":\"${TELEGRAM_WEBHOOK_SECRET}\"}" \
+            | node -e "let data='';process.stdin.on('data',c=>data+=c);process.stdin.on('end',()=>{const json=JSON.parse(data); console.log(JSON.stringify({ ok: json.ok, description: json.description || null })); if(!json.ok) process.exit(1);})"
+
+      - name: Public START smoke test
+        if: ${{ inputs.run_public_tests == true && inputs.worker_url != '' }}
+        run: |
+          response=$(curl -sS -X POST "${{ inputs.worker_url }}/api/sales/conversations/start" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "visitorId": "github-actions-prod-test-001",
+              "source": "github-actions",
+              "pageUrl": "https://coutsolutions.com.br/",
+              "initialMessage": "Teste de deploy via GitHub Actions",
+              "lead": {
+                "name": "Teste GitHub Actions",
+                "whatsapp": "17999999999",
+                "email": "teste.actions@coutsolutions.com.br",
+                "interest": "Validacao de automacao comercial"
+              }
+            }')
+          echo "$response" | node -e "let data='';process.stdin.on('data',c=>data+=c);process.stdin.on('end',()=>{const json=JSON.parse(data); console.log(JSON.stringify({ ok: json.ok, hasConversationId: Boolean(json.conversationId), hasLeadId: Boolean(json.leadId), telegram: json.telegram || null })); if(!json.ok) process.exit(1);})"
+
+      - name: Public admin protection smoke test
+        if: ${{ inputs.run_public_tests == true && inputs.worker_url != '' }}
+        run: |
+          status=$(curl -sS -o /dev/null -w "%{http_code}" "${{ inputs.worker_url }}/api/sales/conversations")
+          echo "Admin endpoint without token returned HTTP $status"
+          test "$status" = "401"
+
+      - name: Public admin authenticated smoke test
+        if: ${{ inputs.run_public_tests == true && inputs.worker_url != '' }}
+        run: |
+          status=$(curl -sS -o /dev/null -w "%{http_code}" \
+            -H "Authorization: Bearer ${SALES_ADMIN_TOKEN}" \
+            "${{ inputs.worker_url }}/api/sales/conversations")
+          echo "Admin endpoint with token returned HTTP $status"
+          test "$status" = "200"
