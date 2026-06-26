@@ -299,7 +299,7 @@ export default function Services() {
       <section className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-950">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col gap-4 text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-accessible dark:text-brand-accessible">Nossas Soluções</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">Nossas Soluções</span>
             <h2 className="max-w-[800px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight dark:text-white">
               Serviços digitais com páginas próprias, intenção clara e foco em crescimento.
             </h2>
@@ -317,10 +317,10 @@ export default function Services() {
                     <Icon className="h-6 w-6" />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-white dark:group-hover:text-brand-accessible">{service.title}</h3>
+                    <h3 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{service.title}</h3>
                     <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">{service.description}</p>
                   </div>
-                  <span className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-slate-300 dark:group-hover:text-brand-accessible">
+                  <span className="mt-auto flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-slate-300 dark:group-hover:text-[#fd3661]">
                     Saiba mais <ArrowRight className="h-4 w-4" />
                   </span>
                 </a>
@@ -333,7 +333,7 @@ export default function Services() {
       <section className="bg-slate-50 px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-900/30 overflow-hidden">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 flex flex-col gap-4 text-center md:text-left">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-accessible dark:text-brand-accessible">Nosso Método</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">Nosso Método</span>
             <h2 className="max-w-[800px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight dark:text-white">Etapas de Validação</h2>
             <p className="max-w-[720px] text-base font-normal leading-relaxed text-slate-500 md:text-lg dark:text-slate-400">
               Acreditamos que grandes projetos nascem de um entendimento profundo. Primeiro entendemos a sua ideia, validamos as hipóteses e só então começamos a executar de forma profissional e estruturada.
@@ -368,7 +368,7 @@ export default function Services() {
       <section id="contact" className="bg-white px-4 py-20 md:px-10 lg:px-20 xl:px-40 dark:bg-slate-950">
         <div className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm md:p-12 lg:p-16 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="mb-10 text-center">
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-accessible dark:text-brand-accessible">Entre em Contato</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">Entre em Contato</span>
             <h2 className="mt-2 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">
               Quanto vale descobrir exatamente o que está impedindo sua empresa de crescer?
             </h2>
@@ -378,25 +378,25 @@ export default function Services() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <label className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Nome <span className="text-brand-accessible dark:text-brand-accessible">*</span></span>
+                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Nome <span className="text-[#fd3661]">*</span></span>
                 <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="João Silva" className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`} />
                 {errors.name && <span className="text-xs text-red-500">{errors.name}</span>}
               </label>
               <label className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Telefone <span className="text-brand-accessible dark:text-brand-accessible">*</span></span>
+                <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Telefone <span className="text-[#fd3661]">*</span></span>
                 <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="(11) 90000-0000" className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`} />
                 {errors.phone && <span className="text-xs text-red-500">{errors.phone}</span>}
               </label>
             </div>
 
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">E-mail <span className="text-brand-accessible dark:text-brand-accessible">*</span></span>
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">E-mail <span className="text-[#fd3661]">*</span></span>
               <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="joao@exemplo.com" className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`} />
               {errors.email && <span className="text-xs text-red-500">{errors.email}</span>}
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Serviço de interesse <span className="text-brand-accessible dark:text-brand-accessible">*</span></span>
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Serviço de interesse <span className="text-[#fd3661]">*</span></span>
               <select name="serviceInterest" value={formData.serviceInterest} onChange={handleChange} className={`h-12 w-full rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.serviceInterest ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`}>
                 <option value="">Selecione o serviço mais próximo da sua necessidade</option>
                 {serviceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
@@ -405,7 +405,7 @@ export default function Services() {
             </label>
 
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Mensagem <span className="text-brand-accessible dark:text-brand-accessible">*</span></span>
+              <span className="text-sm font-bold text-slate-900 dark:text-slate-200">Mensagem <span className="text-[#fd3661]">*</span></span>
               <textarea name="message" value={formData.message} onChange={handleChange} rows={4} placeholder="Conte-nos sobre os requisitos do seu projeto..." className={`w-full resize-none rounded-lg border bg-white px-4 py-3 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-800 dark:text-white dark:border-slate-700 ${errors.message ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`}></textarea>
               {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
             </label>
@@ -413,7 +413,7 @@ export default function Services() {
             <label className={`flex items-start gap-3 rounded-xl border bg-white p-4 dark:bg-slate-800 ${errors.communicationConsent ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'}`}>
               <input type="checkbox" name="communicationConsent" checked={formData.communicationConsent} onChange={handleChange} className="mt-1 h-4 w-4 flex-shrink-0 rounded border-slate-300 text-[#fd3661] focus:ring-[#fd3661]" />
               <span className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Concordo em receber comunicações da Cout Solutions relacionadas ao meu contato, diagnóstico, serviços e conteúdos estratégicos. Estou ciente de que posso solicitar o descadastramento a qualquer momento. <a href="/privacy" className="font-bold text-brand-accessible hover:underline dark:text-brand-accessible">Política de Privacidade</a>.
+                Concordo em receber comunicações da Cout Solutions relacionadas ao meu contato, diagnóstico, serviços e conteúdos estratégicos. Estou ciente de que posso solicitar o descadastramento a qualquer momento. <a href="/privacy" className="font-bold text-[#fd3661] hover:underline">Política de Privacidade</a>.
                 {errors.communicationConsent && <span className="mt-1 block text-xs text-red-500">{errors.communicationConsent}</span>}
               </span>
             </label>
@@ -421,7 +421,7 @@ export default function Services() {
             <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-100/50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
               <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-slate-200">
                 <ShieldCheck className="h-4 w-4 text-[#fd3661]" />
-                <span>Verificação de Segurança <span className="text-brand-accessible dark:text-brand-accessible">*</span></span>
+                <span>Verificação de Segurança <span className="text-[#fd3661]">*</span></span>
               </div>
               <p className="text-sm text-slate-500 dark:text-slate-400">Para evitar spam, por favor responda: <strong>Quanto é {captcha.num1} + {captcha.num2}?</strong></p>
               <input type="number" name="internal_captcha" value={captchaInput} onChange={(e) => { setCaptchaInput(e.target.value); if (errors.captcha) setErrors(prev => ({ ...prev, captcha: '' })); }} placeholder="Sua resposta" className={`h-12 w-full sm:w-1/2 rounded-lg border bg-white px-4 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:ring-1 dark:bg-slate-900 dark:text-white dark:border-slate-600 ${errors.captcha ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : 'border-slate-200 focus:border-[#fd3661] focus:ring-[#fd3661]'}`} />
@@ -436,7 +436,7 @@ export default function Services() {
             )}
 
             <div className="mt-4 flex justify-center">
-              <button type="submit" disabled={isSubmitting} className={`group flex h-12 w-full min-w-[220px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitting ? 'cursor-not-allowed bg-slate-400' : 'bg-brand-accessible hover:bg-brand-accessible-hover active:scale-95'}`}>
+              <button type="submit" disabled={isSubmitting} className={`group flex h-12 w-full min-w-[220px] items-center justify-center gap-2 rounded-lg px-8 text-base font-bold text-white transition-all sm:w-auto ${isSubmitting ? 'cursor-not-allowed bg-slate-400' : 'bg-[#fd3661] hover:bg-red-600 active:scale-95'}`}>
                 {isSubmitting ? (
                   <>
                     Enviando...

@@ -36,7 +36,7 @@ export default function Home() {
           {/* Left Column: Content */}
           <div className="flex flex-col gap-8 text-left">
             <div className="flex flex-col gap-4">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-accessible dark:text-brand-accessible">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#fd3661]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
                 <Rocket className="h-4 w-4" />
                 Marketing Digital, Sites e IA para Empresas
               </span>
@@ -50,14 +50,14 @@ export default function Home() {
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 to="/#contact"
-                className="group flex h-12 min-w-[210px] items-center justify-center gap-2 rounded-lg bg-brand-accessible px-6 text-base font-bold text-white transition-all hover:bg-brand-accessible-hover hover:shadow-lg hover:shadow-[#fd3661]/25"
+                className="group flex h-12 min-w-[210px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-6 text-base font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"
               >
                 <span>Solicitar Diagnóstico</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/agencia-de-marketing-em-niteroi"
-                className="flex h-12 min-w-[190px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-brand-accessible transition-all hover:bg-[#fd3661]/5 dark:text-brand-accessible dark:hover:bg-[#fd3661]/10"
+                className="flex h-12 min-w-[190px] items-center justify-center rounded-lg border-2 border-[#fd3661] bg-transparent px-6 text-base font-bold text-[#fd3661] transition-all hover:bg-[#fd3661]/5 dark:hover:bg-[#fd3661]/10"
               >
                 <span>Ver solução completa</span>
               </Link>
@@ -153,7 +153,7 @@ export default function Home() {
                       ['Contato', 'envia pedido de orçamento']
                     ].map(([step, description], index) => (
                       <div key={step} className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-accessible text-xs font-black text-white">{index + 1}</div>
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#fd3661] text-xs font-black text-white">{index + 1}</div>
                         <div className="min-w-0 flex-1">
                           <div className="text-sm font-bold text-slate-900 dark:text-white">{step}</div>
                           <div className="text-xs text-slate-500 dark:text-slate-400">{description}</div>
@@ -187,7 +187,7 @@ export default function Home() {
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="flex flex-col gap-5">
-            <span className="text-sm font-bold uppercase tracking-[0.25em] text-brand-accessible dark:text-brand-accessible">Presença digital com intenção de busca</span>
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Presença digital com intenção de busca</span>
             <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
               Marketing digital, SEO e sites profissionais para empresas que precisam ser encontradas
             </h2>
@@ -199,7 +199,7 @@ export default function Home() {
             {localSeoLinks.map((item) => (
               <Link key={item.path} to={item.path} className="group rounded-xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[#fd3661]/60 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900">
                 <CheckCircle className="mb-4 h-6 w-6 text-[#fd3661]" />
-                <p className="font-semibold leading-relaxed text-slate-800 transition-colors group-hover:text-brand-accessible dark:text-slate-200 dark:group-hover:text-brand-accessible">{item.label}</p>
+                <p className="font-semibold leading-relaxed text-slate-800 transition-colors group-hover:text-[#fd3661] dark:text-slate-200">{item.label}</p>
               </Link>
             ))}
           </div>
