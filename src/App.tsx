@@ -7,35 +7,35 @@ import SeoRouteOverrides from './components/SeoRouteOverrides';
 import SalesChat from './components/SalesChat';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import Insights from './pages/Insights';
-import Article from './pages/Article';
-import Search from './pages/Search';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
-import Cookies from './pages/Cookies';
-import MarketingNiteroi from './pages/MarketingNiteroi';
-import CriacaoDeSitesNiteroi from './pages/CriacaoDeSitesNiteroi';
-import SeoNiteroi from './pages/SeoNiteroi';
-import TrafegoPagoNiteroi from './pages/TrafegoPagoNiteroi';
-import MarketingSaoGoncalo from './pages/MarketingSaoGoncalo';
-import MarketingMarica from './pages/MarketingMarica';
-import MarketingRioDeJaneiro from './pages/MarketingRioDeJaneiro';
-import MarketingPetropolis from './pages/MarketingPetropolis';
-import MarketingTeresopolis from './pages/MarketingTeresopolis';
-import MarketingClinicas from './pages/MarketingClinicas';
-import SeoService from './pages/SeoService';
-import TrafficService from './pages/TrafficService';
-import SitesService from './pages/SitesService';
-import AutomationService from './pages/AutomationService';
-import MobileAppsService from './pages/MobileAppsService';
-import CloudService from './pages/CloudService';
-import MarketingReferenciaArticle from './pages/MarketingReferenciaArticle';
-import PoderMarketingDigitalArticle from './pages/PoderMarketingDigitalArticle';
 
+const Insights = lazy(() => import('./pages/Insights'));
+const Article = lazy(() => import('./pages/Article'));
+const Search = lazy(() => import('./pages/Search'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Cookies = lazy(() => import('./pages/Cookies'));
+const MarketingNiteroi = lazy(() => import('./pages/MarketingNiteroi'));
+const CriacaoDeSitesNiteroi = lazy(() => import('./pages/CriacaoDeSitesNiteroi'));
+const SeoNiteroi = lazy(() => import('./pages/SeoNiteroi'));
+const TrafegoPagoNiteroi = lazy(() => import('./pages/TrafegoPagoNiteroi'));
+const MarketingSaoGoncalo = lazy(() => import('./pages/MarketingSaoGoncalo'));
+const MarketingMarica = lazy(() => import('./pages/MarketingMarica'));
+const MarketingRioDeJaneiro = lazy(() => import('./pages/MarketingRioDeJaneiro'));
+const MarketingPetropolis = lazy(() => import('./pages/MarketingPetropolis'));
+const MarketingTeresopolis = lazy(() => import('./pages/MarketingTeresopolis'));
+const MarketingClinicas = lazy(() => import('./pages/MarketingClinicas'));
+const SeoService = lazy(() => import('./pages/SeoService'));
+const TrafficService = lazy(() => import('./pages/TrafficService'));
+const SitesService = lazy(() => import('./pages/SitesService'));
+const AutomationService = lazy(() => import('./pages/AutomationService'));
+const MobileAppsService = lazy(() => import('./pages/MobileAppsService'));
+const CloudService = lazy(() => import('./pages/CloudService'));
+const MarketingReferenciaArticle = lazy(() => import('./pages/MarketingReferenciaArticle'));
+const PoderMarketingDigitalArticle = lazy(() => import('./pages/PoderMarketingDigitalArticle'));
 const SalesCRM = lazy(() => import('./pages/SalesCRM'));
 const SalesControl = lazy(() => import('./pages/SalesControl'));
 
-function LazyAdminRoute({ children }: { children: ReactNode }) {
+function LazyRoute({ children }: { children: ReactNode }) {
   return <Suspense fallback={null}>{children}</Suspense>;
 }
 
@@ -48,33 +48,33 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="insights" element={<Insights />} />
-          <Route path="insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia" element={<MarketingReferenciaArticle />} />
-          <Route path="insights/o-poder-do-marketing-digital" element={<PoderMarketingDigitalArticle />} />
-          <Route path="insights/:id" element={<Article />} />
-          <Route path="search" element={<Search />} />
-          <Route path="privacy" element={<Privacy />} />
-          <Route path="terms" element={<Terms />} />
-          <Route path="cookies" element={<Cookies />} />
-          <Route path="crm" element={<LazyAdminRoute><SalesCRM /></LazyAdminRoute>} />
-          <Route path="controle" element={<LazyAdminRoute><SalesControl /></LazyAdminRoute>} />
-          <Route path="atendimento" element={<LazyAdminRoute><SalesControl /></LazyAdminRoute>} />
-          <Route path="servicos/seo" element={<SeoService />} />
-          <Route path="servicos/trafego-pago" element={<TrafficService />} />
-          <Route path="servicos/criacao-de-sites" element={<SitesService />} />
-          <Route path="servicos/automacao-com-ia" element={<AutomationService />} />
-          <Route path="servicos/aplicativos-mobile" element={<MobileAppsService />} />
-          <Route path="servicos/solucoes-em-nuvem" element={<CloudService />} />
-          <Route path="agencia-de-marketing-em-niteroi" element={<MarketingNiteroi />} />
-          <Route path="criacao-de-sites-em-niteroi" element={<CriacaoDeSitesNiteroi />} />
-          <Route path="seo-em-niteroi" element={<SeoNiteroi />} />
-          <Route path="trafego-pago-em-niteroi" element={<TrafegoPagoNiteroi />} />
-          <Route path="agencia-de-marketing-em-sao-goncalo" element={<MarketingSaoGoncalo />} />
-          <Route path="agencia-de-marketing-em-marica" element={<MarketingMarica />} />
-          <Route path="agencia-de-marketing-no-rio-de-janeiro" element={<MarketingRioDeJaneiro />} />
-          <Route path="agencia-de-marketing-em-petropolis" element={<MarketingPetropolis />} />
-          <Route path="agencia-de-marketing-em-teresopolis" element={<MarketingTeresopolis />} />
-          <Route path="nichos/marketing-para-clinicas" element={<MarketingClinicas />} />
+          <Route path="insights" element={<LazyRoute><Insights /></LazyRoute>} />
+          <Route path="insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia" element={<LazyRoute><MarketingReferenciaArticle /></LazyRoute>} />
+          <Route path="insights/o-poder-do-marketing-digital" element={<LazyRoute><PoderMarketingDigitalArticle /></LazyRoute>} />
+          <Route path="insights/:id" element={<LazyRoute><Article /></LazyRoute>} />
+          <Route path="search" element={<LazyRoute><Search /></LazyRoute>} />
+          <Route path="privacy" element={<LazyRoute><Privacy /></LazyRoute>} />
+          <Route path="terms" element={<LazyRoute><Terms /></LazyRoute>} />
+          <Route path="cookies" element={<LazyRoute><Cookies /></LazyRoute>} />
+          <Route path="crm" element={<LazyRoute><SalesCRM /></LazyRoute>} />
+          <Route path="controle" element={<LazyRoute><SalesControl /></LazyRoute>} />
+          <Route path="atendimento" element={<LazyRoute><SalesControl /></LazyRoute>} />
+          <Route path="servicos/seo" element={<LazyRoute><SeoService /></LazyRoute>} />
+          <Route path="servicos/trafego-pago" element={<LazyRoute><TrafficService /></LazyRoute>} />
+          <Route path="servicos/criacao-de-sites" element={<LazyRoute><SitesService /></LazyRoute>} />
+          <Route path="servicos/automacao-com-ia" element={<LazyRoute><AutomationService /></LazyRoute>} />
+          <Route path="servicos/aplicativos-mobile" element={<LazyRoute><MobileAppsService /></LazyRoute>} />
+          <Route path="servicos/solucoes-em-nuvem" element={<LazyRoute><CloudService /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-niteroi" element={<LazyRoute><MarketingNiteroi /></LazyRoute>} />
+          <Route path="criacao-de-sites-em-niteroi" element={<LazyRoute><CriacaoDeSitesNiteroi /></LazyRoute>} />
+          <Route path="seo-em-niteroi" element={<LazyRoute><SeoNiteroi /></LazyRoute>} />
+          <Route path="trafego-pago-em-niteroi" element={<LazyRoute><TrafegoPagoNiteroi /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-sao-goncalo" element={<LazyRoute><MarketingSaoGoncalo /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-marica" element={<LazyRoute><MarketingMarica /></LazyRoute>} />
+          <Route path="agencia-de-marketing-no-rio-de-janeiro" element={<LazyRoute><MarketingRioDeJaneiro /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-petropolis" element={<LazyRoute><MarketingPetropolis /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-teresopolis" element={<LazyRoute><MarketingTeresopolis /></LazyRoute>} />
+          <Route path="nichos/marketing-para-clinicas" element={<LazyRoute><MarketingClinicas /></LazyRoute>} />
         </Route>
       </Routes>
       <SalesChat />
