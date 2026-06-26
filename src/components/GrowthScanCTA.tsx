@@ -41,7 +41,7 @@ export default function GrowthScanCTA() {
             <button
               type="button"
               onClick={openGrowthScan}
-              className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-6 py-3 text-base font-bold text-white shadow-lg shadow-[#fd3661]/25 transition-all hover:bg-red-600 active:scale-[0.98] sm:w-fit lg:flex-shrink-0"
+              className="group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-accessible px-6 py-3 text-base font-bold text-white shadow-lg shadow-[#fd3661]/25 transition-all hover:bg-brand-accessible-hover active:scale-[0.98] sm:w-fit lg:flex-shrink-0"
             >
               Quero Minha Análise Gratuita
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

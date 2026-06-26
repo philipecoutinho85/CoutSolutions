@@ -37,7 +37,7 @@ export default function ServiceHighlights() {
     <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 max-w-3xl">
-          <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">
+          <span className="text-sm font-bold uppercase tracking-[0.25em] text-brand-accessible dark:text-brand-accessible">
             Serviços estratégicos
           </span>
           <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
@@ -60,13 +60,13 @@ export default function ServiceHighlights() {
                 <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661] transition-colors group-hover:bg-[#fd3661] group-hover:text-white">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-xl font-black text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">
+                <h3 className="text-xl font-black text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-white dark:group-hover:text-brand-accessible">
                   {service.title}
                 </h3>
                 <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {service.description}
                 </p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-slate-200">
+                <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-slate-200 dark:group-hover:text-brand-accessible">
                   {service.cta}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>

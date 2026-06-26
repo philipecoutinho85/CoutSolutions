@@ -62,7 +62,7 @@ const CookieBanner = () => {
               <p className="text-sm text-slate-600 dark:text-slate-400">
                 Utilizamos cookies essenciais para funcionamento do site e, com sua autorização, cookies de análise para entender navegação, páginas acessadas e conversões. 
                 Ao clicar em "Aceitar todos", você autoriza o uso de cookies analíticos. 
-                Para mais informações, consulte nossa <Link to="/cookies" className="font-medium text-[#fd3661] hover:underline">Política de Cookies</Link> e <Link to="/privacy" className="font-medium text-[#fd3661] hover:underline">Política de Privacidade</Link>.
+                Para mais informações, consulte nossa <Link to="/cookies" className="font-medium text-brand-accessible hover:underline dark:text-brand-accessible">Política de Cookies</Link> e <Link to="/privacy" className="font-medium text-brand-accessible hover:underline dark:text-brand-accessible">Política de Privacidade</Link>.
               </p>
             </div>
             
@@ -75,7 +75,7 @@ const CookieBanner = () => {
               </button>
               <button
                 onClick={handleAcceptAll}
-                className="whitespace-nowrap rounded-xl bg-[#fd3661] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95"
+                className="whitespace-nowrap rounded-xl bg-brand-accessible px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#fd3661]/20 transition-all hover:bg-brand-accessible-hover hover:shadow-[#fd3661]/40 active:scale-95"
               >
                 Aceitar Todos
               </button>

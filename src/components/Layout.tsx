@@ -94,8 +94,8 @@ export default function Layout() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-[#fd3661] ${
-                    isActive ? 'text-[#fd3661]' : 'text-slate-600 dark:text-slate-400 dark:hover:text-[#fd3661]'
+                  className={`group flex items-center gap-2 text-sm font-semibold transition-colors hover:text-brand-accessible ${
+                    isActive ? 'text-brand-accessible dark:text-brand-accessible' : 'text-slate-600 dark:text-slate-400 dark:hover:text-brand-accessible'
                   }`}
                 >
                   <Icon className="h-4 w-4 transition-transform group-hover:scale-110" />
@@ -113,7 +113,7 @@ export default function Layout() {
               {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <form onSubmit={handleSearch} className="relative hidden xl:block group">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-[#fd3661]" />
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-brand-accessible" />
               <input
                 type="text"
                 value={searchQuery}
@@ -125,7 +125,7 @@ export default function Layout() {
             </form>
             <Link
               to="/#contact"
-              className="flex h-10 items-center justify-center rounded-lg bg-[#fd3661] px-5 text-sm font-bold text-white shadow-lg shadow-[#fd3661]/20 transition-transform hover:scale-105 active:scale-95"
+              className="flex h-10 items-center justify-center rounded-lg bg-brand-accessible px-5 text-sm font-bold text-white shadow-lg shadow-[#fd3661]/20 transition-transform hover:scale-105 active:scale-95"
             >
               Começar
             </Link>
@@ -193,7 +193,7 @@ export default function Layout() {
               <div className={`relative flex h-8 w-8 items-center justify-center rounded-xl transition-all duration-300 ${isActive ? 'bg-[#fd3661] text-white shadow-lg shadow-[#fd3661]/30' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800/50'}`}>
                 <Icon className={`h-4 w-4 transition-transform duration-300 ${isActive ? 'scale-110' : 'scale-100 group-hover:scale-110'}`} />
               </div>
-              <span className={`text-[10px] font-medium transition-colors duration-300 ${isActive ? 'text-[#fd3661]' : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'}`}>
+              <span className={`text-[10px] font-medium transition-colors duration-300 ${isActive ? 'text-brand-accessible dark:text-brand-accessible' : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white'}`}>
                 {link.name}
               </span>
               {isActive && (
@@ -224,7 +224,7 @@ export default function Layout() {
             </div>
             <Link
               to="/#contact"
-              className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95"
+              className="group flex h-14 min-w-[200px] items-center justify-center gap-2 rounded-xl bg-brand-accessible px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-brand-accessible-hover hover:shadow-[#fd3661]/40 active:scale-95"
             >
               Fale com um Especialista
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -245,9 +245,9 @@ export default function Layout() {
               <div>
                 <h3 className="mb-6 text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white">Empresa</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/#about" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Sobre Nós</Link></li>
-                  <li><Link to="/insights" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Insights</Link></li>
-                  <li><Link to="/#contact" className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Contato</Link></li>
+                  <li><Link to="/#about" className="text-sm text-slate-600 transition-colors hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">Sobre Nós</Link></li>
+                  <li><Link to="/insights" className="text-sm text-slate-600 transition-colors hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">Insights</Link></li>
+                  <li><Link to="/#contact" className="text-sm text-slate-600 transition-colors hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">Contato</Link></li>
                 </ul>
               </div>
               <div>
@@ -255,7 +255,7 @@ export default function Layout() {
                 <ul className="space-y-4">
                   {serviceLinks.map((service) => (
                     <li key={service.path}>
-                      <Link to={service.path} className="text-sm text-slate-600 transition-colors hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">
+                      <Link to={service.path} className="text-sm text-slate-600 transition-colors hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">
                         {service.name}
                       </Link>
                     </li>
@@ -284,9 +284,9 @@ export default function Layout() {
               <p className="text-[10px] font-medium uppercase tracking-widest text-slate-400 dark:text-slate-500">Marca registrada no INPI</p>
             </div>
             <div className="mt-4 flex gap-8 sm:mt-0">
-              <Link to="/privacy" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Privacidade</Link>
-              <Link to="/terms" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Termos</Link>
-              <Link to="/cookies" className="text-xs text-slate-500 hover:text-[#fd3661] dark:text-slate-400 dark:hover:text-[#fd3661]">Cookies</Link>
+              <Link to="/privacy" className="text-xs text-slate-500 hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">Privacidade</Link>
+              <Link to="/terms" className="text-xs text-slate-500 hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">Termos</Link>
+              <Link to="/cookies" className="text-xs text-slate-500 hover:text-brand-accessible dark:text-slate-400 dark:hover:text-brand-accessible">Cookies</Link>
             </div>
           </div>
         </div>

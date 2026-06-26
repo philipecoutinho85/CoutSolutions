@@ -29,7 +29,7 @@ export default function About() {
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="flex flex-col gap-4 text-center md:text-left">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#fd3661]">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand-accessible dark:text-brand-accessible">
                 Sobre a Cout Solutions
               </span>
               <h2 className="max-w-[900px] text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl md:text-5xl md:leading-tight dark:text-white">
@@ -74,7 +74,7 @@ export default function About() {
                 </div>
 
                 <div className="absolute bottom-5 left-5 right-5 rounded-3xl border border-white/15 bg-slate-950/75 p-5 text-white shadow-2xl backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-6 sm:p-6">
-                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#fd3661]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fd3661]">
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#fd3661]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-accessible dark:text-brand-accessible">
                     <TrendingUp className="h-4 w-4" />
                     Estrutura de crescimento digital
                   </div>
@@ -99,7 +99,7 @@ export default function About() {
                   <Bot className="h-6 w-6" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">IA aplicada com critério</h4>
+                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-white dark:group-hover:text-brand-accessible">IA aplicada com critério</h4>
                   <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">Usamos inteligência artificial como ferramenta de análise, produtividade e automação, não como promessa vazia.</p>
                 </div>
               </div>
@@ -109,7 +109,7 @@ export default function About() {
                   <Target className="h-6 w-6" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">Diagnóstico antes da execução</h4>
+                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-white dark:group-hover:text-brand-accessible">Diagnóstico antes da execução</h4>
                   <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">Entendemos o negócio, o mercado e os gargalos antes de indicar criação de site, SEO, tráfego pago ou automação.</p>
                 </div>
               </div>
@@ -119,7 +119,7 @@ export default function About() {
                   <Layers className="h-6 w-6" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">Marketing conectado à tecnologia</h4>
+                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-white dark:group-hover:text-brand-accessible">Marketing conectado à tecnologia</h4>
                   <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">Integramos posicionamento, páginas, conteúdo, Google, mídia paga, dados e fluxos digitais em uma mesma estrutura.</p>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export default function About() {
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <div className="flex flex-col gap-2">
-                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">Clareza e transparência</h4>
+                  <h4 className="text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-brand-accessible dark:text-white dark:group-hover:text-brand-accessible">Clareza e transparência</h4>
                   <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">Você entende o que está sendo feito, por que aquilo importa e como cada etapa contribui para o crescimento digital.</p>
                 </div>
               </div>
@@ -152,7 +152,7 @@ export default function About() {
           <button
             type="button"
             onClick={openGrowthScan}
-            className="group flex h-14 min-w-[220px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-red-600 hover:shadow-[#fd3661]/40 active:scale-95"
+            className="group flex h-14 min-w-[220px] items-center justify-center gap-2 rounded-xl bg-brand-accessible px-8 text-base font-bold text-white shadow-xl shadow-[#fd3661]/20 transition-all hover:bg-brand-accessible-hover hover:shadow-[#fd3661]/40 active:scale-95"
           >
             Iniciar Cout Growth Scan
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
