@@ -184,6 +184,9 @@ async function handleMessage(request, env) {
 
   const existing = await getConversation(env.D1_DATABASE, conversationId);
   if (!existing) return errorResponse('Conversa nao encontrada', 404);
+  if (existing.status === 'finished') {
+    return jsonResponse({ ok: false, status: 'finished', error: 'Atendimento ja encerrado' }, 409);
+  }
 
   const messageId = createId('sales_msg');
   const metadata = safeJsonStringify(isObject(payload.metadata) ? payload.metadata : {});
@@ -269,12 +272,19 @@ async function handleGetConversation(env, conversationId) {
      WHERE conversation_id = ?
      ORDER BY created_at ASC`,
   ).bind(conversationId).all();
+  const auditLogs = await env.D1_DATABASE.prepare(
+    `SELECT id, action, actor, metadata, created_at
+     FROM sales_audit_logs
+     WHERE conversation_id = ?
+     ORDER BY created_at ASC`,
+  ).bind(conversationId).all();
 
   return jsonResponse({
     ok: true,
     conversation,
     lead,
     messages: messages.results || [],
+    auditLogs: auditLogs.results || [],
   });
 }
 
@@ -335,8 +345,8 @@ async function handleMoveCrmCardStage(request, env, cardId) {
        SET stage = ?,
            stage_updated_at = datetime('now'),
            updated_at = datetime('now'),
-           won_at = CASE WHEN ? = 'ganho' THEN COALESCE(won_at, datetime('now')) ELSE won_at END,
-           lost_reason = CASE WHEN ? = 'perdido' THEN ? ELSE lost_reason END
+           won_at = CASE WHEN ? = 'ganho' THEN COALESCE(won_at, datetime('now')) ELSE NULL END,
+           lost_reason = CASE WHEN ? = 'perdido' THEN ? ELSE NULL END
        WHERE id = ?`,
     ).bind(stage, stage, stage, lostReason, cardId),
     auditLogStatement(env.D1_DATABASE, {
@@ -402,6 +412,9 @@ async function handleTelegramWebhook(request, env) {
 async function assumeConversation(db, conversationId, actor) {
   const conversation = await getConversation(db, conversationId);
   if (!conversation) return { ok: false, status: 404, error: 'Conversa nao encontrada' };
+  if (conversation.status === 'finished') {
+    return { ok: false, status: 409, error: 'Atendimento ja encerrado' };
+  }
 
   await db.batch([
     db.prepare(
