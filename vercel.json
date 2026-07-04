@@ -1,6 +1,36 @@
 {
   "redirects": [
     {
+      "source": "/blog",
+      "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/seo-local-niteroi/",
+      "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
+      "destination": "https://www.coutsolutions.com.br/servicos/seo",
+      "permanent": true
+    },
+    {
+      "source": "/potencialize-seu-negocio-e-atraia-mais-clientes-com-marketing-digital/",
+      "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
+      "destination": "https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
+      "destination": "https://www.coutsolutions.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "https://www.coutsolutions.com.br/",
       "permanent": true
@@ -67,24 +97,6 @@
     }
   ],
   "headers": [
-    {
-      "source": "/",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
-      ]
-    },
-    {
-      "source": "/index.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache" }
-      ]
-    },
-    {
-      "source": "/assets/:path*",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
     {
       "source": "/terms",
       "headers": [
