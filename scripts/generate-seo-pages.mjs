@@ -10,6 +10,8 @@ const pages = [
     title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
     description: 'Agência de marketing digital em Niterói para empresas que precisam de SEO local, sites, tráfego pago, automação e IA para gerar contatos qualificados.',
     serviceName: 'Agência de marketing digital em Niterói',
+    schemaType: 'ProfessionalService',
+    schemaId: 'professional-service',
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica'],
     serviceType: ['Agência de marketing digital em Niterói', 'Agência de marketing em Niterói', 'Empresa de marketing digital em Niterói', 'Serviços de marketing digital em Niterói']
   },
@@ -18,6 +20,9 @@ const pages = [
     title: 'Criação de Sites em Niterói | Cout Solutions',
     description: 'Criação de sites em Niterói para empresas que precisam de site profissional, SEO, velocidade, landing pages e estrutura para gerar contatos qualificados.',
     serviceName: 'Criação de sites em Niterói',
+    schemaType: 'Service',
+    schemaId: 'service',
+    includePrimaryEntity: false,
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Rio de Janeiro'],
     serviceType: ['Criação de sites em Niterói', 'Desenvolvimento de sites em Niterói', 'Site profissional em Niterói', 'Landing pages em Niterói']
   },
@@ -26,6 +31,8 @@ const pages = [
     title: 'Criação de Sites Profissionais com SEO | Cout Solutions',
     description: 'Serviço de criação de sites profissionais, sites empresariais e landing pages com SEO, velocidade, UX, autoridade de marca e conversão.',
     serviceName: 'Criação de sites profissionais',
+    schemaType: 'Service',
+    schemaId: 'service',
     areaServed: ['Niterói', 'São Gonçalo', 'Maricá', 'Rio de Janeiro', 'Brasil'],
     serviceType: ['Criação de sites profissionais', 'Desenvolvimento de sites empresariais', 'Landing pages comerciais', 'Sites preparados para conversão']
   }
@@ -45,36 +52,43 @@ function escapeJson(value) {
 
 function buildRouteHtml(baseHtml, page) {
   const canonicalUrl = `${BASE_URL}${page.route}`;
+  const primaryEntityId = `${canonicalUrl}#${page.schemaId}`;
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'pt-BR',
+      isPartOf: {
+        '@id': `${BASE_URL}/#website`
+      },
+      ...(page.includePrimaryEntity === false ? {} : { mainEntity: { '@id': primaryEntityId } })
+    }
+  ];
+
+  if (page.includePrimaryEntity !== false) {
+    graph.push({
+      '@type': page.schemaType,
+      '@id': primaryEntityId,
+      name: page.serviceName,
+      url: canonicalUrl,
+      description: page.description,
+      areaServed: page.areaServed,
+      serviceType: page.serviceType,
+      provider: {
+        '@id': `${BASE_URL}/#organization`,
+        '@type': 'Organization',
+        name: 'Cout Solutions',
+        url: `${BASE_URL}/`
+      }
+    });
+  }
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: page.title,
-        description: page.description,
-        inLanguage: 'pt-BR',
-        isPartOf: {
-          '@id': `${BASE_URL}/#website`
-        }
-      },
-      {
-        '@type': 'ProfessionalService',
-        '@id': `${canonicalUrl}#professional-service`,
-        name: page.serviceName,
-        url: canonicalUrl,
-        description: page.description,
-        areaServed: page.areaServed,
-        serviceType: page.serviceType,
-        provider: {
-          '@id': `${BASE_URL}/#organization`,
-          '@type': 'Organization',
-          name: 'Cout Solutions',
-          url: `${BASE_URL}/`
-        }
-      }
-    ]
+    '@graph': graph
   };
 
   let html = baseHtml;
@@ -90,7 +104,7 @@ function buildRouteHtml(baseHtml, page) {
 
   return html.replace(
     '</head>',
-    `    <script type="application/ld+json">${escapeJson(JSON.stringify(jsonLd))}</script>\n  </head>`
+    `    <script id="seo-static-route-schema" type="application/ld+json">${escapeJson(JSON.stringify(jsonLd))}</script>\n  </head>`
   );
 }
 

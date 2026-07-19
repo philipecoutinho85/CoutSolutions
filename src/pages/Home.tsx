@@ -85,23 +85,13 @@ export default function Home() {
           </div>
 
           {/* Right Column: Strategic Visual */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
             className="relative flex w-full items-center justify-center lg:h-full"
           >
-            <motion.div 
-              animate={{ 
-                y: [0, -12, 0],
-              }}
-              transition={{ 
-                duration: 6, 
-                repeat: Infinity, 
-                ease: "easeInOut" 
-              }}
-              className="relative w-full max-w-[620px] overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-950"
-            >
+            <div className="relative w-full max-w-[620px] overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-5 shadow-2xl shadow-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-950">
               <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#fd3661]/20 blur-3xl" />
               <div className="absolute -bottom-16 -left-16 h-44 w-44 rounded-full bg-blue-500/10 blur-3xl" />
 
@@ -164,19 +154,10 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-            </motion.div>
-            
-            {/* Decorative Elements */}
-            <motion.div 
-              animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
-              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#fd3661]/20 blur-2xl"
-            ></motion.div>
-            <motion.div 
-              animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-              className="absolute -bottom-8 -left-8 -z-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl"
-            ></motion.div>
+            </div>
+
+            <div className="absolute -right-4 -top-4 -z-10 h-24 w-24 rounded-full bg-[#fd3661]/20 blur-2xl" />
+            <div className="absolute -bottom-8 -left-8 -z-10 h-32 w-32 rounded-full bg-blue-500/10 blur-3xl" />
           </motion.div>
         </div>
       </section>
