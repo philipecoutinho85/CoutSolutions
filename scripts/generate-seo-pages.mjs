@@ -7,8 +7,27 @@ const BASE_URL = 'https://www.coutsolutions.com.br';
 const pages = [
   {
     route: '/agencia-de-marketing-em-niteroi',
-    title: 'Cout Solutions - Agência de Marketing Digital em Niterói',
-    description: 'Agência de marketing digital em Niterói para empresas que querem aparecer no Google, gerar contatos qualificados e crescer com SEO local, sites, tráfego pago e IA.'
+    title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
+    description: 'Agência de marketing digital em Niterói para empresas que precisam de SEO local, sites, tráfego pago, automação e IA para gerar contatos qualificados.',
+    serviceName: 'Agência de marketing digital em Niterói',
+    areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica'],
+    serviceType: ['Agência de marketing digital em Niterói', 'Agência de marketing em Niterói', 'Empresa de marketing digital em Niterói', 'Serviços de marketing digital em Niterói']
+  },
+  {
+    route: '/criacao-de-sites-em-niteroi',
+    title: 'Criação de Sites em Niterói | Cout Solutions',
+    description: 'Criação de sites em Niterói para empresas que precisam de site profissional, SEO, velocidade, landing pages e estrutura para gerar contatos qualificados.',
+    serviceName: 'Criação de sites em Niterói',
+    areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Rio de Janeiro'],
+    serviceType: ['Criação de sites em Niterói', 'Desenvolvimento de sites em Niterói', 'Site profissional em Niterói', 'Landing pages em Niterói']
+  },
+  {
+    route: '/servicos/criacao-de-sites',
+    title: 'Criação de Sites Profissionais com SEO | Cout Solutions',
+    description: 'Serviço de criação de sites profissionais, sites empresariais e landing pages com SEO, velocidade, UX, autoridade de marca e conversão.',
+    serviceName: 'Criação de sites profissionais',
+    areaServed: ['Niterói', 'São Gonçalo', 'Maricá', 'Rio de Janeiro', 'Brasil'],
+    serviceType: ['Criação de sites profissionais', 'Desenvolvimento de sites empresariais', 'Landing pages comerciais', 'Sites preparados para conversão']
   }
 ];
 
@@ -43,13 +62,16 @@ function buildRouteHtml(baseHtml, page) {
       {
         '@type': 'ProfessionalService',
         '@id': `${canonicalUrl}#professional-service`,
-        name: 'Cout Solutions',
+        name: page.serviceName,
         url: canonicalUrl,
         description: page.description,
-        areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica'],
-        serviceType: ['Agência de marketing digital em Niterói', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Tráfego pago em Niterói'],
-        parentOrganization: {
-          '@id': `${BASE_URL}/#organization`
+        areaServed: page.areaServed,
+        serviceType: page.serviceType,
+        provider: {
+          '@id': `${BASE_URL}/#organization`,
+          '@type': 'Organization',
+          name: 'Cout Solutions',
+          url: `${BASE_URL}/`
         }
       }
     ]

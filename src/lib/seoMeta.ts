@@ -1,5 +1,5 @@
-export const DEFAULT_SEO_TITLE = 'Agência de Marketing Digital em Niterói | Cout Solutions';
-export const DEFAULT_SEO_DESCRIPTION = 'Cout Solutions é uma agência de marketing digital em Niterói para empresas que precisam de sites profissionais, SEO local, tráfego pago, automação e inteligência artificial.';
+export const DEFAULT_SEO_TITLE = 'Cout Solutions | Marketing Digital, Sites e IA para Crescimento';
+export const DEFAULT_SEO_DESCRIPTION = 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, automação e inteligência artificial para empresas que querem crescer com clareza.';
 export const DEFAULT_CANONICAL_URL = 'https://www.coutsolutions.com.br/';
 export const DEFAULT_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 export const DEFAULT_OG_IMAGE = 'https://www.coutsolutions.com.br/logo.svg';

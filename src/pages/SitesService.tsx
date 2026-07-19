@@ -6,11 +6,11 @@ export default function SitesService() {
     <ServicePageTemplate
       eyebrow="Sites e landing pages"
       icon={Globe}
-      title="Criação de sites em Niterói com SEO, design e conversão"
-      description="Desenvolvemos sites profissionais pensados para serem encontrados, entendidos e convertidos. Não é apenas layout: é estrutura comercial."
+      title="Criação de sites profissionais com SEO, design e conversão"
+      description="Desenvolvemos sites empresariais e landing pages pensados para serem encontrados, entendidos e convertidos. Não é apenas layout: é estrutura comercial."
       canonicalUrl="https://www.coutsolutions.com.br/servicos/criacao-de-sites"
-      metaTitle="Criação de Sites em Niterói com SEO e Estratégia | Cout Solutions"
-      metaDescription="Criação de sites profissionais em Niterói com foco em SEO, velocidade, UX, autoridade de marca e conversão para pequenas e médias empresas."
+      metaTitle="Criação de Sites Profissionais com SEO | Cout Solutions"
+      metaDescription="Serviço de criação de sites profissionais, sites empresariais e landing pages com SEO, velocidade, UX, autoridade de marca e conversão."
       ctaLabel="Solicitar orçamento de site"
       features={[
         {
@@ -68,6 +68,7 @@ export default function SitesService() {
         }
       ]}
       relatedLinks={[
+        { label: 'Criação de Sites em Niterói', path: '/criacao-de-sites-em-niteroi' },
         { label: 'SEO Local', path: '/servicos/seo' },
         { label: 'Tráfego Pago', path: '/servicos/trafego-pago' },
         { label: 'Automação com IA', path: '/servicos/automacao-com-ia' }

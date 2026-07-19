@@ -97,6 +97,22 @@
       "destination": "/agencia-de-marketing-em-niteroi/index.html"
     },
     {
+      "source": "/criacao-de-sites-em-niteroi",
+      "destination": "/criacao-de-sites-em-niteroi/index.html"
+    },
+    {
+      "source": "/criacao-de-sites-em-niteroi/",
+      "destination": "/criacao-de-sites-em-niteroi/index.html"
+    },
+    {
+      "source": "/servicos/criacao-de-sites",
+      "destination": "/servicos/criacao-de-sites/index.html"
+    },
+    {
+      "source": "/servicos/criacao-de-sites/",
+      "destination": "/servicos/criacao-de-sites/index.html"
+    },
+    {
       "source": "/:path((?!api/).*)",
       "destination": "/index.html"
     }

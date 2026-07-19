@@ -9,7 +9,7 @@ import { motion } from 'motion/react';
 
 const localSeoLinks = [
   {
-    label: 'Agência de marketing digital em Niterói e RJ',
+    label: 'Estratégia local de marketing digital',
     path: '/agencia-de-marketing-em-niteroi'
   },
   {

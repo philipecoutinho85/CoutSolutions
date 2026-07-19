@@ -6,10 +6,10 @@ export default function MarketingNiteroi() {
     <CityMarketingPage
       cityName="Niterói"
       routePath="/agencia-de-marketing-em-niteroi"
-      metaTitle="Cout Solutions - Agência de Marketing Digital em Niterói"
-      metaDescription="Agência de marketing digital em Niterói para empresas que querem aparecer no Google, gerar contatos qualificados e crescer com SEO local, sites, tráfego pago e IA."
+      metaTitle="Agência de Marketing Digital em Niterói | Cout Solutions"
+      metaDescription="Agência de marketing digital em Niterói para empresas que precisam de SEO local, sites, tráfego pago, automação e IA para gerar contatos qualificados."
       badge="Agência de Marketing Digital em Niterói"
-      heroTitle={'Agência de Marketing em Niterói para empresas que precisam <span class="text-[#fd3661]">aparecer no Google antes dos concorrentes</span>'}
+      heroTitle={'Agência de marketing digital em Niterói para empresas que precisam <span class="text-[#fd3661]">aparecer no Google com mais clareza</span>'}
       heroDescription="Se a sua empresa disputa clientes em Icaraí, Centro, Santa Rosa, São Francisco ou Região Oceânica, a Cout Solutions estrutura site, SEO local, tráfego pago e automações para transformar busca em contato comercial."
       heroNote="Estratégia local para empresas de Icaraí, Centro, Santa Rosa, São Francisco e Região Oceânica que precisam transformar presença digital em contatos reais."
       heroVisual={

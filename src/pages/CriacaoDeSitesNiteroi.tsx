@@ -134,7 +134,7 @@ export default function CriacaoDeSitesNiteroi() {
 
   useEffect(() => {
     const title = 'Criação de Sites em Niterói | Cout Solutions';
-    const description = 'Agência de criação de sites em Niterói especializada em resultado. Sites profissionais, rápidos e com suporte local. Solicite seu orçamento.';
+    const description = 'Criação de sites em Niterói para empresas que precisam de site profissional, SEO, velocidade, landing pages e estrutura para gerar contatos qualificados.';
     const canonicalUrl = 'https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi';
 
     document.title = title;
@@ -228,10 +228,10 @@ export default function CriacaoDeSitesNiteroi() {
       canonical?.remove();
       scriptTag?.remove();
 
-      document.title = 'Agência de Marketing Digital em Niterói | Cout Solutions';
-      setMetaTag('description', 'Cout Solutions é uma agência de marketing digital em Niterói especializada em estratégia, SEO, tráfego pago, automação e tecnologia para empresas que querem crescer com estrutura.');
-      setMetaTag('og:title', 'Agência de Marketing Digital em Niterói | Cout Solutions', true);
-      setMetaTag('og:description', 'Cout Solutions é uma agência de marketing digital em Niterói especializada em estratégia, SEO, tráfego pago, automação e tecnologia para empresas que querem crescer com estrutura.', true);
+      document.title = 'Cout Solutions | Marketing Digital, Sites e IA para Crescimento';
+      setMetaTag('description', 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, automação e inteligência artificial para empresas que querem crescer com clareza.');
+      setMetaTag('og:title', 'Cout Solutions | Marketing Digital, Sites e IA para Crescimento', true);
+      setMetaTag('og:description', 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, automação e inteligência artificial para empresas que querem crescer com clareza.', true);
       setMetaTag('og:url', 'https://www.coutsolutions.com.br/', true);
     };
   }, []);
