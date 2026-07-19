@@ -22,6 +22,7 @@ const pages = [
     serviceName: 'Criação de sites em Niterói',
     schemaType: 'Service',
     schemaId: 'service',
+    includePrimaryEntity: false,
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Rio de Janeiro'],
     serviceType: ['Criação de sites em Niterói', 'Desenvolvimento de sites em Niterói', 'Site profissional em Niterói', 'Landing pages em Niterói']
   },
@@ -52,39 +53,42 @@ function escapeJson(value) {
 function buildRouteHtml(baseHtml, page) {
   const canonicalUrl = `${BASE_URL}${page.route}`;
   const primaryEntityId = `${canonicalUrl}#${page.schemaId}`;
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'pt-BR',
+      isPartOf: {
+        '@id': `${BASE_URL}/#website`
+      },
+      ...(page.includePrimaryEntity === false ? {} : { mainEntity: { '@id': primaryEntityId } })
+    }
+  ];
+
+  if (page.includePrimaryEntity !== false) {
+    graph.push({
+      '@type': page.schemaType,
+      '@id': primaryEntityId,
+      name: page.serviceName,
+      url: canonicalUrl,
+      description: page.description,
+      areaServed: page.areaServed,
+      serviceType: page.serviceType,
+      provider: {
+        '@id': `${BASE_URL}/#organization`,
+        '@type': 'Organization',
+        name: 'Cout Solutions',
+        url: `${BASE_URL}/`
+      }
+    });
+  }
+
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: page.title,
-        description: page.description,
-        inLanguage: 'pt-BR',
-        isPartOf: {
-          '@id': `${BASE_URL}/#website`
-        },
-        mainEntity: {
-          '@id': primaryEntityId
-        }
-      },
-      {
-        '@type': page.schemaType,
-        '@id': primaryEntityId,
-        name: page.serviceName,
-        url: canonicalUrl,
-        description: page.description,
-        areaServed: page.areaServed,
-        serviceType: page.serviceType,
-        provider: {
-          '@id': `${BASE_URL}/#organization`,
-          '@type': 'Organization',
-          name: 'Cout Solutions',
-          url: `${BASE_URL}/`
-        }
-      }
-    ]
+    '@graph': graph
   };
 
   let html = baseHtml;
