@@ -32,9 +32,31 @@ export default function ServicePageTemplate({ eyebrow, icon: Icon, title, descri
     const cleanupJsonLd = createJsonLdScript(schemaId, {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Service', name: title, description: metaDescription, url: canonicalUrl, provider: { '@type': 'ProfessionalService', name: 'Cout Solutions', url: 'https://www.coutsolutions.com.br' }, areaServed: ['Niterói', 'São Gonçalo', 'Maricá', 'Rio de Janeiro', 'Brasil'], serviceType: title },
-        { '@type': 'FAQPage', mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
-        { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: title, item: canonicalUrl }] }
+        {
+          '@type': 'Service',
+          '@id': `${canonicalUrl}#service`,
+          name: title,
+          description: metaDescription,
+          url: canonicalUrl,
+          provider: {
+            '@id': 'https://www.coutsolutions.com.br/#organization',
+            '@type': 'Organization',
+            name: 'Cout Solutions',
+            url: 'https://www.coutsolutions.com.br/'
+          },
+          areaServed: ['Niterói', 'São Gonçalo', 'Maricá', 'Rio de Janeiro', 'Brasil'],
+          serviceType: title
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: title, item: canonicalUrl }]
+        }
       ]
     });
 
