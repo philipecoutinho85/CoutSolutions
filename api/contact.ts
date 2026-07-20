@@ -112,8 +112,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const message = sanitize(payload.message, 3000);
   const communicationConsent = Boolean(payload.communicationConsent);
 
-  if (!name || !phone || !email || !serviceInterest) {
-    return res.status(400).json({ ok: false, error: 'Preencha nome, telefone, e-mail e principal interesse.' });
+  if (!name || !phone || !email || !serviceInterest || !message) {
+    return res.status(400).json({ ok: false, error: 'Preencha nome, telefone, e-mail, principal interesse e mensagem.' });
   }
 
   if (!emailRegex.test(email)) {
@@ -159,7 +159,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     phone: escapeHtml(phone),
     email: escapeHtml(email),
     serviceInterest: escapeHtml(serviceInterest),
-    message: escapeHtml(message || 'Não informado').replace(/\n/g, '<br />'),
+    message: escapeHtml(message).replace(/\n/g, '<br />'),
     ...Object.fromEntries(Object.entries(metadata).map(([key, value]) => [key, escapeHtml(value)]))
   } as Record<string, string>;
 
@@ -202,7 +202,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     'Consentimento: Sim',
     '',
     'Contexto do projeto:',
-    message || 'Não informado'
+    message
   ].join('\n');
 
   try {
