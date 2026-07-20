@@ -52,6 +52,7 @@ export default function AnalyticsInteractionTracker() {
 
       const clickable = target.closest('a, button');
       if (!clickable || clickable.getAttribute('data-analytics-ignore') === 'true') return;
+      if (clickable.getAttribute('data-analytics-source') === 'floating_cta') return;
 
       const text = getElementText(clickable);
       const url = getLinkUrl(clickable);
