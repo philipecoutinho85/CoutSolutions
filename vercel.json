@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/blog",
@@ -77,64 +78,51 @@
     },
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "coutsolutions.com.br"
-        }
-      ],
+      "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
       "destination": "https://www.coutsolutions.com.br/:path*",
       "permanent": true
     }
   ],
   "rewrites": [
-    {
-      "source": "/agencia-de-marketing-em-niteroi",
-      "destination": "/agencia-de-marketing-em-niteroi/index.html"
-    },
-    {
-      "source": "/agencia-de-marketing-em-niteroi/",
-      "destination": "/agencia-de-marketing-em-niteroi/index.html"
-    },
-    {
-      "source": "/criacao-de-sites-em-niteroi",
-      "destination": "/criacao-de-sites-em-niteroi/index.html"
-    },
-    {
-      "source": "/criacao-de-sites-em-niteroi/",
-      "destination": "/criacao-de-sites-em-niteroi/index.html"
-    },
-    {
-      "source": "/servicos/criacao-de-sites",
-      "destination": "/servicos/criacao-de-sites/index.html"
-    },
-    {
-      "source": "/servicos/criacao-de-sites/",
-      "destination": "/servicos/criacao-de-sites/index.html"
-    },
-    {
-      "source": "/:path((?!api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/agencia-de-marketing-em-niteroi", "destination": "/agencia-de-marketing-em-niteroi/index.html" },
+    { "source": "/criacao-de-sites-em-niteroi", "destination": "/criacao-de-sites-em-niteroi/index.html" },
+    { "source": "/seo-em-niteroi", "destination": "/seo-em-niteroi/index.html" },
+    { "source": "/trafego-pago-em-niteroi", "destination": "/trafego-pago-em-niteroi/index.html" },
+    { "source": "/servicos/seo", "destination": "/servicos/seo/index.html" },
+    { "source": "/servicos/trafego-pago", "destination": "/servicos/trafego-pago/index.html" },
+    { "source": "/servicos/criacao-de-sites", "destination": "/servicos/criacao-de-sites/index.html" },
+    { "source": "/servicos/automacao-com-ia", "destination": "/servicos/automacao-com-ia/index.html" },
+    { "source": "/servicos/aplicativos-mobile", "destination": "/servicos/aplicativos-mobile/index.html" },
+    { "source": "/servicos/solucoes-em-nuvem", "destination": "/servicos/solucoes-em-nuvem/index.html" },
+    { "source": "/agencia-de-marketing-em-sao-goncalo", "destination": "/agencia-de-marketing-em-sao-goncalo/index.html" },
+    { "source": "/agencia-de-marketing-em-marica", "destination": "/agencia-de-marketing-em-marica/index.html" },
+    { "source": "/agencia-de-marketing-no-rio-de-janeiro", "destination": "/agencia-de-marketing-no-rio-de-janeiro/index.html" },
+    { "source": "/agencia-de-marketing-em-petropolis", "destination": "/agencia-de-marketing-em-petropolis/index.html" },
+    { "source": "/agencia-de-marketing-em-teresopolis", "destination": "/agencia-de-marketing-em-teresopolis/index.html" },
+    { "source": "/nichos/marketing-para-clinicas", "destination": "/nichos/marketing-para-clinicas/index.html" },
+    { "source": "/insights", "destination": "/insights/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/cookies", "destination": "/cookies/index.html" },
+    { "source": "/search", "destination": "/search/index.html" },
+    { "source": "/:path((?!api/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
       "source": "/terms",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, follow" }
-      ]
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
       "source": "/cookies",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, follow" }
-      ]
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
     {
       "source": "/privacy",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, follow" }
-      ]
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
+      "source": "/search",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     }
   ]
 }
