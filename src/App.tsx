@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
+import LeadCapture from './components/LeadCapture';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 
@@ -73,6 +74,7 @@ function App() {
           <Route path="nichos/marketing-para-clinicas" element={<LazyRoute><MarketingClinicas /></LazyRoute>} />
         </Route>
       </Routes>
+      <LeadCapture />
     </Router>
   );
 }
