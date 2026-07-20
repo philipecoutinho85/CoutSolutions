@@ -44,6 +44,22 @@ function getFormType(form: HTMLFormElement) {
   return 'form_submit';
 }
 
+function preserveLeadSourcePage(event: MouseEvent, url: string) {
+  if (!url) return;
+
+  try {
+    const destination = new URL(url, window.location.href);
+    if (destination.hash !== '#contact') return;
+
+    event.preventDefault();
+    const currentUrl = `${window.location.pathname}${window.location.search}#contact`;
+    window.history.pushState({}, '', currentUrl);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  } catch {
+    // Keep the original navigation when the URL cannot be parsed.
+  }
+}
+
 export default function AnalyticsInteractionTracker() {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
@@ -56,6 +72,7 @@ export default function AnalyticsInteractionTracker() {
 
       const text = getElementText(clickable);
       const url = getLinkUrl(clickable);
+      preserveLeadSourcePage(event, url);
       const eventName = getClickCategory(clickable, url, text);
 
       trackEvent(eventName, {
