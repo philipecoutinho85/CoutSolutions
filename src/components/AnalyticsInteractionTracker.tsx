@@ -11,11 +11,14 @@ function getLinkUrl(element: Element) {
   return anchor instanceof HTMLAnchorElement ? anchor.href : '';
 }
 
-function getClickCategory(url: string, text: string) {
+function getClickCategory(element: Element, url: string, text: string) {
+  const explicitEvent = element.getAttribute('data-analytics-event');
+  if (explicitEvent) return explicitEvent;
+
   const normalizedText = text.toLowerCase();
 
-  if (url.includes('#contact') || normalizedText.includes('fale') || normalizedText.includes('diagnóstico') || normalizedText.includes('começar')) {
-    return 'cta_click';
+  if (url.includes('#contact') || normalizedText.includes('diagnóstico') || normalizedText.includes('fale com') || normalizedText.includes('começar')) {
+    return 'lead_cta_click';
   }
 
   if (url.includes('/servicos/')) {
@@ -35,10 +38,9 @@ function getClickCategory(url: string, text: string) {
 
 function getFormType(form: HTMLFormElement) {
   const hasSearchInput = Boolean(form.querySelector('input[placeholder*="Buscar"], input[aria-label*="Buscar"]'));
-  const hasMessageField = Boolean(form.querySelector('textarea[name="message"]'));
 
   if (hasSearchInput) return 'site_search';
-  if (hasMessageField) return 'generate_lead';
+  if (form.dataset.leadForm === 'true') return 'lead_form_submit_attempt';
   return 'form_submit';
 }
 
@@ -49,22 +51,23 @@ export default function AnalyticsInteractionTracker() {
       if (!(target instanceof Element)) return;
 
       const clickable = target.closest('a, button');
-      if (!clickable) return;
+      if (!clickable || clickable.getAttribute('data-analytics-ignore') === 'true') return;
 
       const text = getElementText(clickable);
       const url = getLinkUrl(clickable);
-      const eventName = getClickCategory(url, text);
+      const eventName = getClickCategory(clickable, url, text);
 
       trackEvent(eventName, {
         link_text: text || 'sem texto',
         link_url: url || undefined,
-        page_path: window.location.pathname
+        page_path: window.location.pathname,
+        source: clickable.getAttribute('data-analytics-source') || undefined
       });
     };
 
     const handleSubmit = (event: SubmitEvent) => {
       const target = event.target;
-      if (!(target instanceof HTMLFormElement)) return;
+      if (!(target instanceof HTMLFormElement) || target.dataset.analyticsIgnore === 'true') return;
 
       const eventName = getFormType(target);
       const searchInput = target.querySelector('input[placeholder*="Buscar"], input[aria-label*="Buscar"]');
