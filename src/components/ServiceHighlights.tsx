@@ -18,10 +18,10 @@ const strategicServices = [
   },
   {
     icon: Globe,
-    title: 'Criação de Sites',
-    description: 'Sites profissionais e landing pages com SEO, copy, UX e estrutura para gerar confiança e oportunidades.',
-    path: '/servicos/criacao-de-sites',
-    cta: 'Ver criação de sites'
+    title: 'Criação de Sites em Niterói',
+    description: 'Sites profissionais e landing pages com SEO, copy, experiência mobile e estrutura para gerar oportunidades locais.',
+    path: '/criacao-de-sites-em-niteroi',
+    cta: 'Ver criação de sites em Niterói'
   },
   {
     icon: Bot,
