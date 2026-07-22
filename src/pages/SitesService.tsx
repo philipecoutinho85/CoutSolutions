@@ -6,11 +6,11 @@ export default function SitesService() {
     <ServicePageTemplate
       eyebrow="Sites e landing pages"
       icon={Globe}
-      title="Criação de sites profissionais com SEO, design e conversão"
-      description="Desenvolvemos sites empresariais e landing pages pensados para serem encontrados, entendidos e convertidos. Não é apenas layout: é estrutura comercial."
+      title="Criação de sites profissionais e landing pages para empresas"
+      description="Desenvolvemos sites empresariais e landing pages pensados para serem encontrados, entendidos e convertidos. Não é apenas layout: é estrutura comercial para empresas de qualquer região."
       canonicalUrl="https://www.coutsolutions.com.br/servicos/criacao-de-sites"
-      metaTitle="Criação de Sites Profissionais com SEO | Cout Solutions"
-      metaDescription="Serviço de criação de sites profissionais, sites empresariais e landing pages com SEO, velocidade, UX, autoridade de marca e conversão."
+      metaTitle="Criação de Sites Profissionais e Landing Pages | Cout Solutions"
+      metaDescription="Sites profissionais e landing pages para empresas, com arquitetura comercial, SEO técnico, experiência mobile, formulários e mensuração de conversões."
       ctaLabel="Solicitar orçamento de site"
       features={[
         {
@@ -60,7 +60,7 @@ export default function SitesService() {
         },
         {
           question: 'A Cout Solutions cria sites para empresas de Niterói?',
-          answer: 'Sim. A estrutura pode considerar buscas locais, serviços oferecidos, posicionamento regional e páginas pensadas para Niterói, Rio de Janeiro e região.'
+          answer: 'Sim. A página específica de criação de sites em Niterói aprofunda a intenção local, enquanto esta página apresenta o serviço geral para empresas de qualquer região.'
         },
         {
           question: 'Preciso ter conteúdo pronto antes de criar o site?',
