@@ -58,6 +58,13 @@ export default function MarketingNiteroiPriority() {
               );
             })}
           </nav>
+
+          <div className="mt-12 text-center">
+            <Link to="/#contact" className="inline-flex h-14 min-w-[260px] items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-8 text-lg font-black text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25">
+              Solicitar diagnóstico de marketing
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          </div>
         </div>
       </section>
     </>
