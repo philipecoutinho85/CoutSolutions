@@ -64,38 +64,46 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
-    const cleanupJsonLd = createJsonLdScript(`json-ld-marketing-${routePath.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`, {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'ProfessionalService',
-          '@id': `${canonicalUrl}#professional-service`,
-          name: badge,
-          url: canonicalUrl,
-          description: metaDescription,
-          areaServed,
-          foundingDate: '2015',
-          address: { '@type': 'PostalAddress', addressRegion: 'RJ', addressCountry: 'BR' },
-          serviceType: serviceTypes,
-          provider: {
-            '@id': 'https://www.coutsolutions.com.br/#organization',
-            '@type': 'Organization',
-            name: 'Cout Solutions',
-            url: 'https://www.coutsolutions.com.br/'
-          }
-        },
-        {
-          '@type': 'FAQPage',
-          '@id': `${canonicalUrl}#faq`,
-          mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } }))
-        },
-        {
-          '@type': 'BreadcrumbList',
-          '@id': `${canonicalUrl}#breadcrumb`,
-          itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: breadcrumbName, item: canonicalUrl }]
-        }
-      ]
-    });
+    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
+    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === routePath;
+
+    if (staticRouteSchema && !staticSchemaMatchesRoute) {
+      staticRouteSchema.remove();
+    }
+
+    const cleanupJsonLd = staticSchemaMatchesRoute
+      ? () => staticRouteSchema?.remove()
+      : createJsonLdScript(`json-ld-marketing-${routePath.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`, {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'ProfessionalService',
+              '@id': `${canonicalUrl}#professional-service`,
+              name: badge,
+              url: canonicalUrl,
+              description: metaDescription,
+              areaServed,
+              foundingDate: '2015',
+              serviceType: serviceTypes,
+              provider: {
+                '@id': 'https://www.coutsolutions.com.br/#organization',
+                '@type': 'Organization',
+                name: 'Cout Solutions',
+                url: 'https://www.coutsolutions.com.br/'
+              }
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `${canonicalUrl}#faq`,
+              mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } }))
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${canonicalUrl}#breadcrumb`,
+              itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: breadcrumbName, item: canonicalUrl }]
+            }
+          ]
+        });
 
     return () => {
       cleanupJsonLd();
