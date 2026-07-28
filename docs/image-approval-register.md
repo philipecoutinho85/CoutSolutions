@@ -25,11 +25,19 @@ Nenhuma imagem nova pode ser inserida no site, no Perfil da Empresa, no LinkedIn
 
 | ID | Página | Objetivo visual | Status |
 | --- | --- | --- | --- |
-| CASE-01 | `/cases/funil-digital-rastreamento-origem` | Representar organização de jornadas, origem e automação sem marcas ou dados reais | PENDENTE DE CRIAÇÃO E OK |
+| CASE-01 | `/cases/funil-digital-rastreamento-origem` | Representar organização de jornadas, origem e automação sem marcas ou dados reais | **APROVADA EM 28/07/2026** |
 | CASE-02 | `/cases/landing-page-integrada-crm` | Representar formulário profissional e integração de dados sem marcas ou pessoas identificáveis | PENDENTE DE CRIAÇÃO E OK |
 | ART-01 | `/insights/como-medir-site-gera-oportunidades` | Representar cadeia de mensuração com foco em decisão, sem números de desempenho | PENDENTE DE CRIAÇÃO E OK |
 | ART-02 | `/insights/site-institucional-ou-landing-page` | Representar comparação entre arquitetura institucional e página de campanha | PENDENTE DE CRIAÇÃO E OK |
 
+## Aprovação CASE-01
+
+- Arquivo publicado: `/cases/case-01-funil-digital.webp`
+- Paleta: verde-menta e azul-petróleo, visualmente distinta da Cout Solutions.
+- Identidade: símbolo geométrico genérico, sem nome de marca ou logotipo identificável.
+- Natureza: representação editorial conceitual; não retrata cliente, equipe, sede, tela real ou resultado medido.
+- Aprovação: Philipe Coutinho confirmou expressamente a versão visual em 28/07/2026.
+
 ## Situação da publicação atual
 
-As páginas podem ser publicadas sem fotografias. Diagramas construídos em HTML/CSS não são imagens e foram autorizados como estrutura editorial neutra.
+O CASE-01 está autorizado a usar a imagem aprovada. As demais páginas permanecem sem fotografias até que seus respectivos IDs recebam aprovação expressa. Diagramas construídos em HTML/CSS continuam autorizados como estrutura editorial neutra.
