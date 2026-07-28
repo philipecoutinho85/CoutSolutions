@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bot, Building2, FileCheck2, Globe, Megaphone, Route, Search, Workflow } from 'lucide-react';
+import { ArrowRight, Bot, FileCheck2, Globe, Megaphone, Route, Search, Workflow } from 'lucide-react';
 
 const strategicServices = [
   {
@@ -75,15 +75,7 @@ export default function ServiceHighlights() {
           })}
         </div>
 
-        <div className="mt-10 max-w-3xl">
-          <Link to="/sobre-a-cout-solutions" className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 transition-all hover:border-[#fd3661]/50 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661]"><Building2 className="h-5 w-5" /></div>
-            <div className="flex-1"><strong className="text-slate-900 dark:text-white">Conheça a Cout Solutions</strong><p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Origem, método, atuação e princípios da empresa.</p></div>
-            <ArrowRight className="h-5 w-5 text-[#fd3661] transition-transform group-hover:translate-x-1" />
-          </Link>
-        </div>
-
-        <section className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="case-highlights-title">
+        <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="case-highlights-title">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 text-[#fd3661]"><FileCheck2 className="h-6 w-6" /><span className="text-sm font-black uppercase tracking-[0.2em]">Evidência de execução</span></div>
