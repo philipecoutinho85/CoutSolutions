@@ -1,6 +1,7 @@
 import CaseStudyPage from '../components/CaseStudyPage';
 
 const relatedLinks = [
+  { label: 'Provas comerciais e critérios de verificação', path: '/provas-comerciais' },
   { label: 'Automação com inteligência artificial', path: '/servicos/automacao-com-ia' },
   { label: 'Como medir se um site gera oportunidades', path: '/insights/como-medir-site-gera-oportunidades' },
   { label: 'Criação de sites profissionais', path: '/servicos/criacao-de-sites' },

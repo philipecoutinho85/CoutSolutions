@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bot, FileCheck2, Globe, Megaphone, Route, Search, Workflow } from 'lucide-react';
+import { ArrowRight, Bot, FileCheck2, Globe, Megaphone, Route, Search, ShieldCheck, Workflow } from 'lucide-react';
 
 const strategicServices = [
   {
@@ -76,13 +76,18 @@ export default function ServiceHighlights() {
         </div>
 
         <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="case-highlights-title">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl">
               <div className="flex items-center gap-3 text-[#fd3661]"><FileCheck2 className="h-6 w-6" /><span className="text-sm font-black uppercase tracking-[0.2em]">Evidência de execução</span></div>
               <h2 id="case-highlights-title" className="mt-4 text-3xl font-black text-slate-900 dark:text-white">Cases com arquitetura, entregas e limites claros</h2>
               <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Projetos anonimizados, sem métricas inventadas e com imagens conceituais somente após aprovação expressa.</p>
             </div>
-            <Link to="/cases" className="inline-flex items-center gap-2 font-black text-[#fd3661]">Ver todos os cases <ArrowRight className="h-5 w-5" /></Link>
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+              <Link to="/provas-comerciais" className="inline-flex items-center gap-2 font-black text-slate-700 hover:text-[#fd3661] dark:text-slate-200">
+                <ShieldCheck className="h-5 w-5" /> Como validamos
+              </Link>
+              <Link to="/cases" className="inline-flex items-center gap-2 font-black text-[#fd3661]">Ver todos os cases <ArrowRight className="h-5 w-5" /></Link>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">

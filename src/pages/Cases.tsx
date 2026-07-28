@@ -133,6 +133,9 @@ export default function Cases() {
             <div>
               <h2 className="text-3xl font-black">Critério editorial dos cases</h2>
               <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">Cada página separa claramente o que foi entregue, quais evidências existem e quais resultados não estão sendo afirmados. Essa estrutura evita transformar portfólio em propaganda sem comprovação.</p>
+              <Link to="/provas-comerciais" className="mt-7 inline-flex items-center gap-2 font-black text-[#fd3661]">
+                Ver política de provas e depoimentos <ArrowRight className="h-5 w-5" />
+              </Link>
             </div>
           </div>
         </section>
