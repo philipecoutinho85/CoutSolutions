@@ -116,6 +116,10 @@
   ],
   "headers": [
     {
+      "source": "/autor/philipe-coutinho",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet, noimageindex" }]
+    },
+    {
       "source": "/terms",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
     },
