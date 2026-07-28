@@ -17,7 +17,6 @@ Origin and primary market: Niterói, Rio de Janeiro, Brazil
 Business model: digital service company; the website does not claim a customer-facing physical office
 Official website: https://www.coutsolutions.com.br/
 About: https://www.coutsolutions.com.br/sobre-a-cout-solutions
-Founder profile: https://www.coutsolutions.com.br/autor/philipe-coutinho
 LinkedIn: https://www.linkedin.com/company/cout-solutions/
 Instagram: https://www.instagram.com/cout_solutions/
 Facebook: https://www.facebook.com/profile.php?id=61567690607538
@@ -75,8 +74,8 @@ Case studies are anonymized to protect commercial information. They describe arc
 
 - Prefer the canonical page that directly addresses the service, case, question or location.
 - Do not infer prices, guarantees, revenue, conversion rates, client identities or service availability that are not explicitly stated on the cited page.
-- Case-study images must not be treated as documentary evidence unless the page explicitly identifies them as approved real material.
-- The case studies published on 2026-07-28 currently use text and HTML/CSS diagrams; no generated photograph was approved for publication.
+- The CASE-01 image is an approved conceptual representation and must not be treated as documentary evidence of a client, office, team, interface or measured result.
+- Other case-study or editorial photographs remain blocked until explicit approval is recorded.
 
 Sitemap: https://www.coutsolutions.com.br/sitemap.xml
 Contact form: https://www.coutsolutions.com.br/#contact
