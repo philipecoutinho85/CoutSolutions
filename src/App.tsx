@@ -16,6 +16,11 @@ const Terms = lazy(() => import('./pages/Terms'));
 const Cookies = lazy(() => import('./pages/Cookies'));
 const AboutCoutSolutions = lazy(() => import('./pages/AboutCoutSolutions'));
 const PhilipeCoutinhoAuthor = lazy(() => import('./pages/PhilipeCoutinhoAuthor'));
+const Cases = lazy(() => import('./pages/Cases'));
+const CaseLeadOrigin = lazy(() => import('./pages/CaseLeadOrigin'));
+const CaseLandingCrm = lazy(() => import('./pages/CaseLandingCrm'));
+const MeasureSiteOpportunitiesArticle = lazy(() => import('./pages/MeasureSiteOpportunitiesArticle'));
+const SiteVsLandingPageArticle = lazy(() => import('./pages/SiteVsLandingPageArticle'));
 const MarketingNiteroi = lazy(() => import('./pages/MarketingNiteroiPriority'));
 const CriacaoDeSitesNiteroi = lazy(() => import('./pages/CriacaoDeSitesNiteroiPriority'));
 const SeoNiteroi = lazy(() => import('./pages/SeoNiteroi'));
@@ -51,7 +56,12 @@ function App() {
           <Route index element={<Home />} />
           <Route path="sobre-a-cout-solutions" element={<LazyRoute><AboutCoutSolutions /></LazyRoute>} />
           <Route path="autor/philipe-coutinho" element={<LazyRoute><PhilipeCoutinhoAuthor /></LazyRoute>} />
+          <Route path="cases" element={<LazyRoute><Cases /></LazyRoute>} />
+          <Route path="cases/funil-digital-rastreamento-origem" element={<LazyRoute><CaseLeadOrigin /></LazyRoute>} />
+          <Route path="cases/landing-page-integrada-crm" element={<LazyRoute><CaseLandingCrm /></LazyRoute>} />
           <Route path="insights" element={<LazyRoute><Insights /></LazyRoute>} />
+          <Route path="insights/como-medir-site-gera-oportunidades" element={<LazyRoute><MeasureSiteOpportunitiesArticle /></LazyRoute>} />
+          <Route path="insights/site-institucional-ou-landing-page" element={<LazyRoute><SiteVsLandingPageArticle /></LazyRoute>} />
           <Route path="insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia" element={<LazyRoute><MarketingReferenciaArticle /></LazyRoute>} />
           <Route path="insights/o-poder-do-marketing-digital" element={<LazyRoute><PoderMarketingDigitalArticle /></LazyRoute>} />
           <Route path="insights/como-escolher-agencia-de-marketing-em-niteroi" element={<LazyRoute><ComoEscolherAgenciaArticle /></LazyRoute>} />

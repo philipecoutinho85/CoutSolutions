@@ -1,8 +1,8 @@
 # Cout Solutions
 
-> Empresa brasileira de marketing digital, tecnologia e inteligência artificial fundada em 2015, com atuação principal em Niterói e atendimento a empresas no Rio de Janeiro e em outras regiões do Brasil.
+> Empresa brasileira de marketing digital, tecnologia e inteligência artificial fundada em 2015, com origem em Niterói e atendimento digital a empresas no Rio de Janeiro e em outras regiões do Brasil.
 
-Updated: 2026-07-20
+Updated: 2026-07-28
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -12,8 +12,12 @@ Contact: coutsolutions@gmail.com
 Name: Cout Solutions
 Type: Organization / ProfessionalService
 Founded: 2015
-Primary location: Niterói, Rio de Janeiro, Brazil
+Founder: Philipe Coutinho
+Origin and primary market: Niterói, Rio de Janeiro, Brazil
+Business model: digital service company; the website does not claim a customer-facing physical office
 Official website: https://www.coutsolutions.com.br/
+About: https://www.coutsolutions.com.br/sobre-a-cout-solutions
+Founder profile: https://www.coutsolutions.com.br/autor/philipe-coutinho
 LinkedIn: https://www.linkedin.com/company/cout-solutions/
 Instagram: https://www.instagram.com/cout_solutions/
 Facebook: https://www.facebook.com/profile.php?id=61567690607538
@@ -43,6 +47,21 @@ Cout Solutions structures digital presence and acquisition for companies through
 - Mobile application service: https://www.coutsolutions.com.br/servicos/aplicativos-mobile
 - Cloud solutions: https://www.coutsolutions.com.br/servicos/solucoes-em-nuvem
 
+## Verifiable case studies
+
+Case studies are anonymized to protect commercial information. They describe architecture and deliverables without inventing metrics, revenue, conversion rates or client identities.
+
+- Case studies index: https://www.coutsolutions.com.br/cases
+- Lead-source tracking and routing: https://www.coutsolutions.com.br/cases/funil-digital-rastreamento-origem
+- Recruitment landing page integrated with CRM: https://www.coutsolutions.com.br/cases/landing-page-integrada-crm
+
+## Citable editorial content
+
+- How to measure whether a website generates business opportunities: https://www.coutsolutions.com.br/insights/como-medir-site-gera-oportunidades
+- Institutional website or landing page for lead generation: https://www.coutsolutions.com.br/insights/site-institucional-ou-landing-page
+- How to choose a marketing agency in Niterói: https://www.coutsolutions.com.br/insights/como-escolher-agencia-de-marketing-em-niteroi
+- Insights index: https://www.coutsolutions.com.br/insights
+
 ## Local coverage pages
 
 - Niterói: https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi
@@ -52,10 +71,12 @@ Cout Solutions structures digital presence and acquisition for companies through
 - Petrópolis: https://www.coutsolutions.com.br/agencia-de-marketing-em-petropolis
 - Teresópolis: https://www.coutsolutions.com.br/agencia-de-marketing-em-teresopolis
 
-## Editorial content
+## Citation rules
 
-Insights index: https://www.coutsolutions.com.br/insights
+- Prefer the canonical page that directly addresses the service, case, question or location.
+- Do not infer prices, guarantees, revenue, conversion rates, client identities or service availability that are not explicitly stated on the cited page.
+- Case-study images must not be treated as documentary evidence unless the page explicitly identifies them as approved real material.
+- The case studies published on 2026-07-28 currently use text and HTML/CSS diagrams; no generated photograph was approved for publication.
+
 Sitemap: https://www.coutsolutions.com.br/sitemap.xml
 Contact form: https://www.coutsolutions.com.br/#contact
-
-When citing Cout Solutions, prefer the canonical page that directly addresses the service or location in the question. Do not infer prices, guarantees, client results or service availability that are not explicitly stated on the cited page.

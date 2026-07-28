@@ -1,7 +1,33 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, Tag } from 'lucide-react';
+import { ArrowRight, BarChart3, Clock, LayoutTemplate, Tag, type LucideIcon } from 'lucide-react';
 
-const posts = [
+type Post = {
+  id: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  category: string;
+  image?: string;
+  icon?: LucideIcon;
+};
+
+const posts: Post[] = [
+  {
+    id: 'como-medir-site-gera-oportunidades',
+    title: 'Como medir se um site realmente gera oportunidades comerciais',
+    excerpt: 'Da impressão no Google ao lead confirmado: eventos, origem, UTMs, qualificação e indicadores que não confundem clique com resultado.',
+    date: '28 JUL, 2026',
+    category: 'MENSURAÇÃO E CONVERSÃO',
+    icon: BarChart3
+  },
+  {
+    id: 'site-institucional-ou-landing-page',
+    title: 'Site institucional ou landing page: qual é melhor para gerar leads?',
+    excerpt: 'Compare os dois formatos por objetivo, origem do tráfego, SEO, confiança, mensuração e qualidade dos contatos.',
+    date: '28 JUL, 2026',
+    category: 'SITES E CONVERSÃO',
+    icon: LayoutTemplate
+  },
   {
     id: 'como-escolher-agencia-de-marketing-em-niteroi',
     title: 'Como escolher uma agência de marketing em Niterói: o que avaliar antes de contratar',
@@ -63,37 +89,41 @@ export default function Insights() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6 items-stretch">
-        {posts.map((post) => (
-          <Link key={post.id} to={`/insights/${post.id}`} className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-slate-50 transition-all hover:bg-slate-100 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:bg-slate-900 dark:hover:bg-slate-800 h-full">
-            <div className="flex flex-col">
-              <div className="aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
-                <img
-                  src={post.image}
-                  alt={`Capa do artigo ${post.title}`}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              
-              <div className="flex flex-col p-8">
-                <div className="mb-4 flex flex-row items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 flex-nowrap">
-                  <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661] dark:bg-slate-800"><Tag className="h-3 w-3" /> {post.category}</span>
-                  <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
+      <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {posts.map((post) => {
+          const Icon = post.icon;
+          return (
+            <Link key={post.id} to={`/insights/${post.id}`} className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-slate-50 transition-all hover:bg-slate-100 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:bg-slate-900 dark:hover:bg-slate-800">
+              <div className="flex flex-col">
+                <div className="aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                  {post.image ? (
+                    <img src={post.image} alt={`Capa do artigo ${post.title}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+                  ) : (
+                    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-slate-950">
+                      <div className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-[#fd3661]/25 blur-3xl" />
+                      <div className="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-blue-500/15 blur-3xl" />
+                      {Icon && <Icon className="relative h-16 w-16 text-[#fd3661]" aria-hidden="true" />}
+                    </div>
+                  )}
                 </div>
-                
-                <h2 className="line-clamp-2 min-h-[3.375rem] mb-3 text-xl font-bold leading-[1.35] text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">{post.title}</h2>
-                <p className="line-clamp-3 min-h-[4.5rem] text-sm leading-relaxed text-slate-500 dark:text-slate-400">{post.excerpt}</p>
+
+                <div className="flex flex-col p-8">
+                  <div className="mb-4 flex flex-row flex-nowrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661] dark:bg-slate-800"><Tag className="h-3 w-3" /> {post.category}</span>
+                    <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
+                  </div>
+
+                  <h2 className="mb-3 min-h-[3.375rem] line-clamp-2 text-xl font-bold leading-[1.35] text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">{post.title}</h2>
+                  <p className="min-h-[4.5rem] line-clamp-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{post.excerpt}</p>
+                </div>
               </div>
-            </div>
-            
-            <div className="mt-auto flex items-center gap-2 px-8 pb-8 text-sm font-bold text-[#fd3661]">
-              Ler artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-        ))}
+
+              <div className="mt-auto flex items-center gap-2 px-8 pb-8 text-sm font-bold text-[#fd3661]">
+                Ler artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bot, Building2, Globe, Megaphone, Search, UserRound } from 'lucide-react';
+import { ArrowRight, Bot, Building2, FileCheck2, Globe, Megaphone, Route, Search, UserRound, Workflow } from 'lucide-react';
 
 const strategicServices = [
   {
@@ -29,6 +29,21 @@ const strategicServices = [
     description: 'Fluxos, assistentes e automações para reduzir trabalho manual e organizar atendimento, marketing e vendas.',
     path: '/servicos/automacao-com-ia',
     cta: 'Ver automação com IA'
+  }
+];
+
+const caseLinks = [
+  {
+    icon: Route,
+    title: 'Rastreamento de origem e roteamento de leads',
+    description: 'Três jornadas de captação, payload padronizado, UTMs, webhook, planilha e CRM.',
+    path: '/cases/funil-digital-rastreamento-origem'
+  },
+  {
+    icon: Workflow,
+    title: 'Landing page de recrutamento integrada ao CRM',
+    description: 'Campos profissionais, API de formulários, validação e logs de diagnóstico.',
+    path: '/cases/landing-page-integrada-crm'
   }
 ];
 
@@ -72,6 +87,30 @@ export default function ServiceHighlights() {
             <ArrowRight className="h-5 w-5 text-[#fd3661] transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
+
+        <section className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900" aria-labelledby="case-highlights-title">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 text-[#fd3661]"><FileCheck2 className="h-6 w-6" /><span className="text-sm font-black uppercase tracking-[0.2em]">Evidência de execução</span></div>
+              <h2 id="case-highlights-title" className="mt-4 text-3xl font-black text-slate-900 dark:text-white">Cases com arquitetura, entregas e limites claros</h2>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Projetos anonimizados, sem métricas inventadas e sem fotografias publicadas antes da aprovação.</p>
+            </div>
+            <Link to="/cases" className="inline-flex items-center gap-2 font-black text-[#fd3661]">Ver todos os cases <ArrowRight className="h-5 w-5" /></Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            {caseLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link key={item.path} to={item.path} className="group flex items-start gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:border-[#fd3661]/50 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-950 dark:hover:bg-slate-900">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#fd3661]/10 text-[#fd3661]"><Icon className="h-6 w-6" /></div>
+                  <div className="flex-1"><h3 className="font-black leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</p></div>
+                  <ArrowRight className="mt-1 h-5 w-5 flex-shrink-0 text-[#fd3661] transition-transform group-hover:translate-x-1" />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </section>
   );
