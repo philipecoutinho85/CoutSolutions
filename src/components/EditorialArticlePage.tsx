@@ -82,7 +82,7 @@ export default function EditorialArticlePage({
           dateModified,
           isAccessibleForFree: true,
           keywords,
-          author: { '@id': 'https://www.coutsolutions.com.br/autor/philipe-coutinho#person' },
+          author: { '@id': 'https://www.coutsolutions.com.br/#philipe-coutinho' },
           publisher: { '@id': 'https://www.coutsolutions.com.br/#organization' },
           citation: references.map((reference) => reference.url),
           mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` }
@@ -134,7 +134,7 @@ export default function EditorialArticlePage({
         <h1 className="mt-5 text-4xl font-black leading-tight tracking-tight text-slate-900 md:text-5xl dark:text-white">{title}</h1>
         <p className="mt-7 text-xl leading-relaxed text-slate-600 dark:text-slate-400">{introduction}</p>
         <p className="mt-5 text-sm font-semibold text-slate-500 dark:text-slate-400">
-          Por <Link to="/autor/philipe-coutinho" className="text-[#fd3661] hover:underline">Philipe Coutinho</Link>, fundador da Cout Solutions.
+          Por <span className="text-slate-700 dark:text-slate-300">Philipe Coutinho</span>, fundador da Cout Solutions.
         </p>
       </header>
 
