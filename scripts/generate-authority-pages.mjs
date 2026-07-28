@@ -3,8 +3,63 @@ import { dirname, join } from 'node:path';
 
 const DIST_DIR = 'dist';
 const BASE_URL = 'https://www.coutsolutions.com.br';
-const AUTHOR_ID = `${BASE_URL}/autor/philipe-coutinho#person`;
+const AUTHOR_ID = `${BASE_URL}/#philipe-coutinho`;
 const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+
+function articleSchema({ route, headline, description, keywords, citations = [], image }) {
+  const canonicalUrl = `${BASE_URL}${route}`;
+  const breadcrumbItems = route.startsWith('/cases/')
+    ? [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Cases', item: `${BASE_URL}/cases` },
+        { '@type': 'ListItem', position: 3, name: headline, item: canonicalUrl }
+      ]
+    : [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Insights', item: `${BASE_URL}/insights` },
+        { '@type': 'ListItem', position: 3, name: headline, item: canonicalUrl }
+      ];
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${canonicalUrl}#article`,
+        headline,
+        description,
+        url: canonicalUrl,
+        inLanguage: 'pt-BR',
+        datePublished: '2026-07-28',
+        dateModified: '2026-07-28',
+        isAccessibleForFree: true,
+        keywords,
+        ...(image ? { image } : {}),
+        author: { '@id': AUTHOR_ID },
+        publisher: { '@id': ORGANIZATION_ID },
+        ...(citations.length ? { citation: citations } : {}),
+        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` }
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: headline,
+        description,
+        inLanguage: 'pt-BR',
+        isPartOf: { '@id': `${BASE_URL}/#website` },
+        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: breadcrumbItems
+      }
+    ]
+  };
+}
+
+const caseImage = `${BASE_URL}/cases/case-01-funil-digital.webp`;
 
 const pages = [
   {
@@ -24,7 +79,7 @@ const pages = [
       {
         title: 'Critério editorial',
         paragraphs: [
-          'Nenhuma métrica, fotografia de cliente ou resultado financeiro foi inventado. As imagens permanecem bloqueadas até aprovação expressa.'
+          'Nenhuma métrica, fotografia de cliente ou resultado financeiro foi inventado. O CASE-01 usa uma representação editorial aprovada; as demais imagens continuam bloqueadas até aprovação expressa.'
         ]
       }
     ],
@@ -64,6 +119,9 @@ const pages = [
     description: 'Case anonimizado de funil digital com três jornadas de captação, payload padronizado, UTMs, webhook, roteamento por origem, planilha e integração com CRM.',
     heading: 'Funil digital com rastreamento de origem e roteamento de leads',
     summary: 'Uma operação com diferentes páginas de captação precisava preservar a origem de cada lead e encaminhar somente a submissão final para os destinos corretos.',
+    image: '/cases/case-01-funil-digital.webp',
+    imageAlt: 'Estação de trabalho genérica com site em tons verde e azul-petróleo, painel de desempenho e mapa de estratégia digital',
+    imageCaption: 'Representação editorial aprovada do contexto do projeto. A imagem não retrata cliente, equipe, escritório ou interface real.',
     sections: [
       {
         title: 'O desafio',
@@ -88,7 +146,8 @@ const pages = [
       route: '/cases/funil-digital-rastreamento-origem',
       headline: 'Funil digital com rastreamento de origem e roteamento de leads',
       description: 'Case anonimizado de funil digital com três jornadas de captação, payload padronizado, UTMs, webhook, roteamento por origem, planilha e integração com CRM.',
-      keywords: ['Rastreamento de origem', 'UTM', 'Landing pages', 'Webhook', 'Automação de leads', 'CRM']
+      keywords: ['Rastreamento de origem', 'UTM', 'Landing pages', 'Webhook', 'Automação de leads', 'CRM'],
+      image: caseImage
     })
   },
   {
@@ -204,58 +263,6 @@ const pages = [
   }
 ];
 
-function articleSchema({ route, headline, description, keywords, citations = [] }) {
-  const canonicalUrl = `${BASE_URL}${route}`;
-  const breadcrumbItems = route.startsWith('/cases/')
-    ? [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: `${BASE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Cases', item: `${BASE_URL}/cases` },
-        { '@type': 'ListItem', position: 3, name: headline, item: canonicalUrl }
-      ]
-    : [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: `${BASE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Insights', item: `${BASE_URL}/insights` },
-        { '@type': 'ListItem', position: 3, name: headline, item: canonicalUrl }
-      ];
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        '@id': `${canonicalUrl}#article`,
-        headline,
-        description,
-        url: canonicalUrl,
-        inLanguage: 'pt-BR',
-        datePublished: '2026-07-28',
-        dateModified: '2026-07-28',
-        isAccessibleForFree: true,
-        keywords,
-        author: { '@id': AUTHOR_ID },
-        publisher: { '@id': ORGANIZATION_ID },
-        ...(citations.length ? { citation: citations } : {}),
-        mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` }
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: headline,
-        description,
-        inLanguage: 'pt-BR',
-        isPartOf: { '@id': `${BASE_URL}/#website` },
-        breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` }
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}#breadcrumb`,
-        itemListElement: breadcrumbItems
-      }
-    ]
-  };
-}
-
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -271,17 +278,22 @@ function replaceRequired(html, pattern, replacement, label, route) {
 }
 
 function renderStaticContent(page) {
+  const imageHtml = page.image
+    ? `<figure style="margin:38px 0 0"><img src="${escapeHtml(page.image)}" alt="${escapeHtml(page.imageAlt || '')}" width="720" height="480" style="display:block;width:100%;height:auto;border-radius:24px"><figcaption style="font-size:14px;line-height:1.6;color:#64748b;text-align:center;margin-top:12px">${escapeHtml(page.imageCaption || '')}</figcaption></figure>`
+    : '';
+
   const sectionsHtml = page.sections
     .map((section) => `<section style="margin-top:38px"><h2 style="font-size:28px;line-height:1.25;margin:0 0 14px">${escapeHtml(section.title)}</h2>${section.paragraphs.map((paragraph) => `<p style="font-size:17px;line-height:1.75;color:#475569;margin:0 0 14px">${escapeHtml(paragraph)}</p>`).join('')}</section>`)
     .join('');
 
-  return `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p>${sectionsHtml}</main>`;
+  return `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p>${imageHtml}${sectionsHtml}</main>`;
 }
 
 const baseHtml = await readFile(join(DIST_DIR, 'index.html'), 'utf8');
 
 for (const page of pages) {
   const canonicalUrl = `${BASE_URL}${page.route}`;
+  const absoluteImage = page.image ? `${BASE_URL}${page.image}` : null;
   let html = baseHtml;
   html = replaceRequired(html, /<title>.*?<\/title>/s, `<title>${escapeHtml(page.title)}</title>`, 'title', page.route);
   html = replaceRequired(html, /<meta name="description" content=".*?"\s*\/>/s, `<meta name="description" content="${escapeHtml(page.description)}" />`, 'description', page.route);
@@ -291,6 +303,12 @@ for (const page of pages) {
   html = replaceRequired(html, /<meta property="og:url" content=".*?"\s*\/>/s, `<meta property="og:url" content="${canonicalUrl}" />`, 'og:url', page.route);
   html = replaceRequired(html, /<meta name="twitter:title" content=".*?"\s*\/>/s, `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`, 'twitter:title', page.route);
   html = replaceRequired(html, /<meta name="twitter:description" content=".*?"\s*\/>/s, `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`, 'twitter:description', page.route);
+
+  if (absoluteImage) {
+    html = replaceRequired(html, /<meta property="og:image" content=".*?"\s*\/>/s, `<meta property="og:image" content="${absoluteImage}" />`, 'og:image', page.route);
+    html = replaceRequired(html, /<meta name="twitter:image" content=".*?"\s*\/>/s, `<meta name="twitter:image" content="${absoluteImage}" />`, 'twitter:image', page.route);
+  }
+
   html = replaceRequired(html, /<div id="root"><\/div>/s, `<div id="root">${renderStaticContent(page)}</div>`, 'conteúdo estático', page.route);
   html = html.replace('</head>', `    <script id="seo-static-route-schema" data-route="${page.route}" type="application/ld+json">${JSON.stringify(page.schema).replace(/</g, '\\u003c')}</script>\n  </head>`);
 
