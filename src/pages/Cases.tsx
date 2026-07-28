@@ -9,6 +9,8 @@ const cases = [
     description: 'Estrutura de captação com jornadas distintas, payload padronizado, parâmetros de origem, automação e envio organizado para planilha e CRM.',
     path: '/cases/funil-digital-rastreamento-origem',
     icon: Route,
+    image: '/cases/case-01-funil-digital.webp',
+    imageAlt: 'Estação de trabalho genérica com site em tons verde e azul-petróleo',
     tags: ['Landing pages', 'UTMs', 'Automação', 'CRM']
   },
   {
@@ -90,7 +92,7 @@ export default function Cases() {
           </p>
           <div className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-left text-sm leading-relaxed text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
             <LockKeyhole className="mt-0.5 h-5 w-5 flex-shrink-0" />
-            <p>As imagens editoriais dos cases estão bloqueadas até aprovação expressa. As páginas usam apenas texto e diagramas construídos em HTML/CSS.</p>
+            <p>O CASE-01 utiliza uma representação editorial aprovada e identificada como conceitual. Os demais cases continuam sem fotografia até aprovação expressa.</p>
           </div>
         </div>
       </section>
@@ -100,19 +102,26 @@ export default function Cases() {
           {cases.map((item) => {
             const Icon = item.icon;
             return (
-              <Link key={item.path} to={item.path} className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[#fd3661]/50 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661]/10 text-[#fd3661] transition-colors group-hover:bg-[#fd3661] group-hover:text-white">
-                  <Icon className="h-7 w-7" />
+              <Link key={item.path} to={item.path} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-[#fd3661]/50 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900">
+                {item.image && (
+                  <div className="aspect-[3/2] overflow-hidden bg-slate-100 dark:bg-slate-800">
+                    <img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                  </div>
+                )}
+                <div className="flex h-full flex-col p-8">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661]/10 text-[#fd3661] transition-colors group-hover:bg-[#fd3661] group-hover:text-white">
+                    <Icon className="h-7 w-7" />
+                  </div>
+                  <h2 className="mt-7 text-2xl font-black leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{item.title}</h2>
+                  <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {item.tags.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{tag}</span>)}
+                  </div>
+                  <span className="mt-8 inline-flex items-center gap-2 font-black text-[#fd3661]">
+                    Ver case completo
+                    <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
-                <h2 className="mt-7 text-2xl font-black leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{item.title}</h2>
-                <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {item.tags.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{tag}</span>)}
-                </div>
-                <span className="mt-8 inline-flex items-center gap-2 font-black text-[#fd3661]">
-                  Ver case completo
-                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </span>
               </Link>
             );
           })}

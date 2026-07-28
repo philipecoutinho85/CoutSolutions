@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowRight, BarChart3, Bot, BriefcaseBusiness, GraduationCap, Search, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, restoreDefaultSeoMeta } from '../lib/seoMeta';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/autor/philipe-coutinho';
 
@@ -10,55 +10,14 @@ export default function PhilipeCoutinhoAuthor() {
     const cleanupSeo = applySeoMeta({
       title: 'Philipe Coutinho | Fundador da Cout Solutions',
       description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions, formado em Marketing e atuante em estratégia digital, sites, SEO, automação e IA.',
-      canonicalUrl
+      canonicalUrl,
+      robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex'
     });
 
-    const cleanupSchema = createJsonLdScript('schema-author-philipe-coutinho', {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'ProfilePage',
-          '@id': `${canonicalUrl}#webpage`,
-          url: canonicalUrl,
-          name: 'Philipe Coutinho',
-          description: 'Perfil profissional do fundador da Cout Solutions.',
-          inLanguage: 'pt-BR',
-          isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
-          mainEntity: { '@id': `${canonicalUrl}#person` },
-          breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` }
-        },
-        {
-          '@type': 'Person',
-          '@id': `${canonicalUrl}#person`,
-          name: 'Philipe Coutinho',
-          url: canonicalUrl,
-          jobTitle: 'Fundador da Cout Solutions',
-          worksFor: { '@id': 'https://www.coutsolutions.com.br/#organization' },
-          alumniOf: { '@type': 'EducationalOrganization', name: 'Formação superior em Marketing' },
-          knowsAbout: [
-            'Marketing digital',
-            'Estratégia de crescimento',
-            'Criação de sites',
-            'SEO',
-            'Tráfego pago',
-            'Automação de processos',
-            'Inteligência artificial aplicada a negócios'
-          ]
-        },
-        {
-          '@type': 'BreadcrumbList',
-          '@id': `${canonicalUrl}#breadcrumb`,
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' },
-            { '@type': 'ListItem', position: 2, name: 'Sobre a Cout Solutions', item: 'https://www.coutsolutions.com.br/sobre-a-cout-solutions' },
-            { '@type': 'ListItem', position: 3, name: 'Philipe Coutinho', item: canonicalUrl }
-          ]
-        }
-      ]
-    });
+    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
+    staticRouteSchema?.remove();
 
     return () => {
-      cleanupSchema();
       cleanupSeo();
       restoreDefaultSeoMeta();
     };

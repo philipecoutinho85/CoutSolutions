@@ -1,11 +1,10 @@
 # Semana 4 — Distribuição, referências e monitoramento GEO/AEO
 
-Este plano começa depois da publicação e indexação das páginas de entidade, cases e conteúdos. Imagens permanecem bloqueadas até aprovação registrada em `docs/image-approval-register.md`.
+Este plano começa depois da publicação e indexação das páginas institucionais, cases e conteúdos. O CASE-01 possui uma imagem conceitual aprovada; outras imagens permanecem bloqueadas até aprovação registrada em `docs/image-approval-register.md`.
 
 ## 1. Ativos que serão distribuídos
 
 - Página institucional: `https://www.coutsolutions.com.br/sobre-a-cout-solutions`
-- Perfil do fundador: `https://www.coutsolutions.com.br/autor/philipe-coutinho`
 - Índice de cases: `https://www.coutsolutions.com.br/cases`
 - Case de rastreamento: `https://www.coutsolutions.com.br/cases/funil-digital-rastreamento-origem`
 - Case de integração com CRM: `https://www.coutsolutions.com.br/cases/landing-page-integrada-crm`

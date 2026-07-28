@@ -145,9 +145,6 @@ export default function AboutCoutSolutions() {
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
             Profissional formado em Marketing, com mais de 17 anos de atuação em marketing digital e experiência na construção de estratégias, páginas, campanhas, automações e projetos digitais. Sua formação multidisciplinar também inclui graduação em Direito em andamento, ampliando a leitura sobre negócios, tecnologia e riscos.
           </p>
-          <Link to="/autor/philipe-coutinho" className="mt-8 inline-flex items-center gap-2 font-black text-[#fd3661]">
-            Conhecer o perfil profissional <ArrowRight className="h-5 w-5" />
-          </Link>
         </div>
       </section>
 

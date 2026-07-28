@@ -26,6 +26,9 @@ export type CaseStudyPageProps = {
   keywords: string[];
   datePublished: string;
   dateModified: string;
+  heroImage?: string;
+  heroImageAlt?: string;
+  heroImageCaption?: string;
 };
 
 export default function CaseStudyPage({
@@ -45,17 +48,23 @@ export default function CaseStudyPage({
   relatedLinks,
   keywords,
   datePublished,
-  dateModified
+  dateModified,
+  heroImage,
+  heroImageAlt,
+  heroImageCaption
 }: CaseStudyPageProps) {
   const routePath = `/cases/${slug}`;
   const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
+  const absoluteHeroImage = heroImage
+    ? `https://www.coutsolutions.com.br${heroImage}`
+    : undefined;
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: `${title} | Cout Solutions`,
       description: metaDescription,
       canonicalUrl,
-      ogImage: ''
+      ogImage: absoluteHeroImage ?? ''
     });
 
     const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
@@ -79,7 +88,8 @@ export default function CaseStudyPage({
           dateModified,
           isAccessibleForFree: true,
           keywords,
-          author: { '@id': 'https://www.coutsolutions.com.br/autor/philipe-coutinho#person' },
+          ...(absoluteHeroImage ? { image: absoluteHeroImage } : {}),
+          author: { '@id': 'https://www.coutsolutions.com.br/#philipe-coutinho' },
           publisher: { '@id': 'https://www.coutsolutions.com.br/#organization' },
           about: keywords.map((name) => ({ '@type': 'Thing', name })),
           mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` }
@@ -115,7 +125,7 @@ export default function CaseStudyPage({
       cleanupSeo();
       restoreDefaultSeoMeta();
     };
-  }, [canonicalUrl, dateModified, datePublished, keywords, metaDescription, routePath, slug, title]);
+  }, [absoluteHeroImage, canonicalUrl, dateModified, datePublished, keywords, metaDescription, routePath, slug, title]);
 
   return (
     <article className="bg-white dark:bg-slate-950">
@@ -140,6 +150,27 @@ export default function CaseStudyPage({
         </div>
       </header>
 
+      {heroImage && (
+        <figure className="mx-auto max-w-6xl px-6 pt-12 lg:px-10 lg:pt-16">
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900">
+            <img
+              src={heroImage}
+              alt={heroImageAlt ?? ''}
+              className="aspect-[3/2] h-auto w-full object-cover"
+              width="720"
+              height="480"
+              decoding="async"
+              fetchPriority="high"
+            />
+          </div>
+          {heroImageCaption && (
+            <figcaption className="mx-auto mt-4 max-w-4xl text-center text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              {heroImageCaption}
+            </figcaption>
+          )}
+        </figure>
+      )}
+
       <div className="mx-auto max-w-5xl px-6 py-16 lg:px-10 lg:py-20">
         <section className="grid gap-8 lg:grid-cols-2">
           <div className="rounded-3xl border border-slate-200 p-8 dark:border-slate-800">
@@ -162,7 +193,9 @@ export default function CaseStudyPage({
             <h2 id="case-flow-title" className="text-3xl font-black text-slate-900 dark:text-white">Arquitetura da solução</h2>
           </div>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate-600 dark:text-slate-400">
-            O fluxo abaixo é uma representação técnica em HTML. Nenhuma fotografia ou interface de cliente foi publicada sem autorização.
+            {heroImage
+              ? 'A imagem acima é conceitual e aprovada. O fluxo abaixo é a representação técnica verificável em HTML/CSS.'
+              : 'O fluxo abaixo é uma representação técnica em HTML. Nenhuma fotografia ou interface de cliente foi publicada sem autorização.'}
           </p>
           <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {flow.map((step, index) => (
