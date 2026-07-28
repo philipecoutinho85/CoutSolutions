@@ -19,6 +19,24 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.coutsolutions.com.br/cases</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.coutsolutions.com.br/cases/funil-digital-rastreamento-origem</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.coutsolutions.com.br/cases/landing-page-integrada-crm</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi</loc>
     <lastmod>2026-07-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -116,9 +134,21 @@
   </url>
   <url>
     <loc>https://www.coutsolutions.com.br/insights</loc>
-    <lastmod>2026-07-20</lastmod>
+    <lastmod>2026-07-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.coutsolutions.com.br/insights/como-medir-site-gera-oportunidades</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.coutsolutions.com.br/insights/site-institucional-ou-landing-page</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.coutsolutions.com.br/insights/como-escolher-agencia-de-marketing-em-niteroi</loc>
