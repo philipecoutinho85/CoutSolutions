@@ -17,6 +17,7 @@ const Cookies = lazy(() => import('./pages/Cookies'));
 const AboutCoutSolutions = lazy(() => import('./pages/AboutCoutSolutions'));
 const PhilipeCoutinhoAuthor = lazy(() => import('./pages/PhilipeCoutinhoAuthor'));
 const Cases = lazy(() => import('./pages/Cases'));
+const CommercialProof = lazy(() => import('./pages/CommercialProof'));
 const CaseLeadOrigin = lazy(() => import('./pages/CaseLeadOrigin'));
 const CaseLandingCrm = lazy(() => import('./pages/CaseLandingCrm'));
 const MeasureSiteOpportunitiesArticle = lazy(() => import('./pages/MeasureSiteOpportunitiesArticle'));
@@ -57,6 +58,7 @@ function App() {
           <Route path="sobre-a-cout-solutions" element={<LazyRoute><AboutCoutSolutions /></LazyRoute>} />
           <Route path="autor/philipe-coutinho" element={<LazyRoute><PhilipeCoutinhoAuthor /></LazyRoute>} />
           <Route path="cases" element={<LazyRoute><Cases /></LazyRoute>} />
+          <Route path="provas-comerciais" element={<LazyRoute><CommercialProof /></LazyRoute>} />
           <Route path="cases/funil-digital-rastreamento-origem" element={<LazyRoute><CaseLeadOrigin /></LazyRoute>} />
           <Route path="cases/landing-page-integrada-crm" element={<LazyRoute><CaseLandingCrm /></LazyRoute>} />
           <Route path="insights" element={<LazyRoute><Insights /></LazyRoute>} />
