@@ -17,6 +17,9 @@ export default function CaseLeadOrigin() {
       summary="Uma operação com diferentes páginas de captação precisava preservar a origem de cada lead, evitar registros fragmentados e encaminhar somente a submissão final para os destinos corretos."
       sector="Captação e planejamento financeiro"
       confidentialityNote="O nome da operação, as URLs privadas, identificadores de integração e dados dos leads foram omitidos. O case descreve exclusivamente a arquitetura e as entregas que podem ser verificadas sem expor o cliente."
+      heroImage="/cases/case-01-funil-digital.webp"
+      heroImageAlt="Estação de trabalho genérica com site em tons verde e azul-petróleo, painel de desempenho e mapa de estratégia digital"
+      heroImageCaption="Representação editorial aprovada do contexto do projeto. A imagem não retrata cliente, equipe, escritório ou interface real."
       challenge={[
         'A operação possuía três jornadas de captação com objetivos e origens diferentes. Sem uma estrutura comum, havia risco de misturar registros, perder parâmetros de campanha e gerar retrabalho na conferência dos leads.',
         'Também era necessário impedir que etapas intermediárias do questionário fossem tratadas como conversão final. O CRM deveria receber apenas o evento concluído, acompanhado do contexto necessário para leitura comercial.'
@@ -49,7 +52,7 @@ export default function CaseLeadOrigin() {
       limitations={[
         'O case não divulga volume de leads, taxa de conversão, receita ou retorno sobre investimento.',
         'Não se afirma que a automação eliminou integralmente falhas humanas ou operacionais.',
-        'Nenhuma tela, fotografia ou identidade visual do cliente foi publicada.',
+        'A imagem de capa é uma representação editorial aprovada e não constitui registro documental do cliente ou da operação.',
         'Os benefícios descritos correspondem à organização técnica entregue, não a uma promessa de desempenho futuro.'
       ]}
       relatedLinks={relatedLinks}
