@@ -8,7 +8,7 @@ import InsightsShowcase from '../components/InsightsShowcase';
 import PremiumAbout from '../components/PremiumAbout';
 import PremiumHero from '../components/PremiumHero';
 import PremiumServices from '../components/PremiumServices';
-import { createJsonLdScript } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript } from '../lib/seoMeta';
 import Services from './Services';
 
 const localSeoLinks = [
@@ -46,6 +46,13 @@ const serviceSchemaItems = [
 
 export default function Home() {
   useEffect(() => {
+    const cleanupSeo = applySeoMeta({
+      title: 'Cout Solutions | Marketing Digital, Sites, Aplicativos e IA',
+      description: 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, geração de leads, automação com IA, aplicativos e soluções em nuvem para empresas.',
+      canonicalUrl: 'https://www.coutsolutions.com.br/',
+      ogImage: 'https://www.coutsolutions.com.br/logo.svg'
+    });
+
     const cleanupJsonLd = createJsonLdScript('json-ld-home-experience', {
       '@context': 'https://schema.org',
       '@graph': [
@@ -83,7 +90,10 @@ export default function Home() {
       ]
     });
 
-    return cleanupJsonLd;
+    return () => {
+      cleanupJsonLd();
+      cleanupSeo();
+    };
   }, []);
 
   return (
