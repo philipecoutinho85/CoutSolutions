@@ -2,8 +2,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, BookOpen, Building2, Facebook, FileCheck2, Home, Instagram, Linkedin, Mail, Menu, Settings, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 import CookieBanner from './CookieBanner';
-import Logo from './Logo';
 
 export default function Layout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -67,12 +67,8 @@ export default function Layout() {
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <Link to="/" className="flex items-center gap-3" aria-label="Cout Solutions — página inicial">
-            <Logo className="h-9 w-9 object-contain" />
-            <span className="leading-none">
-              <strong className="block text-base font-semibold tracking-[0.12em] text-slate-950">COUT</strong>
-              <span className="mt-1 block text-[9px] font-semibold tracking-[0.34em] text-slate-500">SOLUTIONS</span>
-            </span>
+          <Link to="/" className="flex items-center" aria-label="Cout Solutions — página inicial">
+            <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
           </Link>
 
           <nav className="hidden items-center gap-7 xl:flex" aria-label="Navegação principal">
@@ -139,7 +135,7 @@ export default function Layout() {
 
           <div className="grid gap-12 lg:grid-cols-4">
             <div>
-              <div className="flex items-center gap-3"><Logo className="h-10 w-10 object-contain" /><span><strong className="block text-base font-semibold tracking-[0.12em]">COUT</strong><span className="block text-[9px] tracking-[0.3em] text-slate-500">SOLUTIONS</span></span></div>
+              <BrandLogo iconClassName="h-10 w-10 object-contain" wordmarkClassName="text-xl text-slate-950" />
               <p className="mt-5 text-sm leading-relaxed text-slate-600">Marketing digital, tecnologia e inteligência artificial para empresas que precisam ser encontradas, escolhidas e convertidas.</p>
             </div>
 
