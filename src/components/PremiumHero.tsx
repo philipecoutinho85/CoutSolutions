@@ -75,10 +75,11 @@ export default function PremiumHero() {
               initial={reduceMotion ? false : { opacity: 0, scale: 0.86 }}
               animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
               transition={{ duration: 0.75, delay: 0.15, ease: 'easeOut' }}
-              className={`absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2rem] border border-white bg-white/80 shadow-[0_30px_70px_rgba(253,54,97,0.22)] backdrop-blur-xl sm:h-40 sm:w-40 ${reduceMotion ? '' : 'premium-core-float'}`}
+              className={`absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2rem] border border-white bg-white/90 shadow-[0_30px_70px_rgba(253,54,97,0.18)] backdrop-blur-xl sm:h-40 sm:w-40 ${reduceMotion ? '' : 'premium-core-float'}`}
             >
-              <div className="absolute inset-3 rounded-[1.55rem] bg-gradient-to-br from-[#fd3661] to-[#ff6a88] opacity-95" />
-              <Logo className="relative h-16 w-16 brightness-0 invert sm:h-20 sm:w-20" />
+              <div className="absolute inset-3 rounded-[1.55rem] border border-slate-200 bg-white shadow-inner" />
+              <div className="absolute inset-5 rounded-[1.3rem] bg-[radial-gradient(circle_at_50%_45%,rgba(253,54,97,0.12),transparent_70%)]" />
+              <Logo className="relative h-16 w-16 object-contain sm:h-20 sm:w-20" />
             </motion.div>
 
             {orbitItems.map((item, index) => {
