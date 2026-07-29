@@ -9,6 +9,7 @@ export default function Layout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
+  const isHomepage = location.pathname === '/';
 
   useEffect(() => {
     document.documentElement.classList.remove('dark');
@@ -66,12 +67,16 @@ export default function Layout() {
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <Link to="/" className="flex items-center" aria-label="Cout Solutions — página inicial">
-            <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
-          </Link>
+        <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
+          <div className="flex min-w-11 items-center">
+            {!isHomepage && (
+              <Link to="/" className="flex items-center" aria-label="Cout Solutions — página inicial">
+                <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
+              </Link>
+            )}
+          </div>
 
-          <nav className="hidden items-center gap-7 xl:flex" aria-label="Navegação principal">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 xl:flex" aria-label="Navegação principal">
             {desktopLinks.map((link) => (
               <Link key={link.path} to={link.path} className={`text-sm font-medium transition-colors hover:text-[#fd3661] ${isActive(link.path) ? 'text-[#fd3661]' : 'text-slate-600'}`}>
                 {link.name}
@@ -80,8 +85,8 @@ export default function Layout() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link to="/#contact" className="hidden items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#fd3661] hover:shadow-lg hover:shadow-[#fd3661]/20 sm:inline-flex">
-              Fale com um especialista <ArrowRight className="h-4 w-4" />
+            <Link to="/#contact" className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:border-[#fd3661]/40 hover:text-[#fd3661] hover:shadow-lg sm:inline-flex">
+              Fale com um especialista <ArrowRight className="h-4 w-4 text-[#fd3661]" />
             </Link>
             <button type="button" onClick={() => setIsMobileMenuOpen((current) => !current)} className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 xl:hidden" aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isMobileMenuOpen}>
               {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
