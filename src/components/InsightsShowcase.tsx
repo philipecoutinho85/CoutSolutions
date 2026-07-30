@@ -31,7 +31,7 @@ export default function InsightsShowcase() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]"><BookOpen className="h-4 w-4" /> Conteúdo que gera valor</span>
+            <span className="section-badge"><BookOpen className="h-4 w-4" /> Conteúdo que gera valor</span>
             <h2 id="insights-showcase-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Insights para decisões digitais mais inteligentes.</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">Conteúdos estruturados para responder dúvidas reais, apoiar decisões e oferecer páginas citáveis a mecanismos de busca e sistemas de inteligência artificial.</p>
           </div>
