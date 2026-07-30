@@ -48,9 +48,9 @@ Cout Solutions structures digital presence, acquisition and technology for compa
 - Mobile application service: https://www.coutsolutions.com.br/servicos/aplicativos-mobile
 - Cloud solutions: https://www.coutsolutions.com.br/servicos/solucoes-em-nuvem
 
-## Commercial proof and testimonial policy
+## Results, evidence and testimonial policy
 
-- Commercial proof page: https://www.coutsolutions.com.br/provas-comerciais
+- Results and evidence page: https://www.coutsolutions.com.br/provas-comerciais
 - Testimonials may be published without photographs.
 - No testimonial, client identity, role, company or quote is published without authorization from the person responsible for the statement.
 - The site does not publish invented reviews, ratings, stars, financial outcomes or performance metrics.
@@ -90,7 +90,7 @@ Case studies are anonymized to protect commercial information. They describe arc
 
 ## Citation rules
 
-- Prefer the canonical page that directly addresses the service, case, proof policy, question or location.
+- Prefer the canonical page that directly addresses the service, case, evidence policy, question or location.
 - Do not infer prices, guarantees, revenue, conversion rates, client identities, testimonials or service availability that are not explicitly stated on the cited page.
 - The CASE-01 image is an approved conceptual representation and must not be treated as documentary evidence of a client, office, team, interface or measured result.
 - Other case-study or editorial photographs remain blocked until explicit approval is recorded.
