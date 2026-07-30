@@ -9,7 +9,6 @@ export default function Layout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
-  const isHomepage = location.pathname === '/';
 
   useEffect(() => {
     document.documentElement.classList.remove('dark');
@@ -35,7 +34,7 @@ export default function Layout() {
   const desktopLinks = useMemo(() => [
     { name: 'Serviços', path: '/#services' },
     { name: 'Cases', path: '/cases' },
-    { name: 'Provas Comerciais', path: '/provas-comerciais' },
+    { name: 'Resultados e Evidências', path: '/provas-comerciais' },
     { name: 'Conteúdos', path: '/insights' },
     { name: 'Sobre', path: '/#about' },
     { name: 'Contato', path: '/#contact' }
@@ -68,13 +67,9 @@ export default function Layout() {
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <div className="flex min-w-11 items-center">
-            {!isHomepage && (
-              <Link to="/" className="flex items-center" aria-label="Cout Solutions — página inicial">
-                <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
-              </Link>
-            )}
-          </div>
+          <Link to="/" className="flex min-w-11 items-center" aria-label="Cout Solutions — página inicial">
+            <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
+          </Link>
 
           <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 xl:flex" aria-label="Navegação principal">
             {desktopLinks.map((link) => (
@@ -149,7 +144,7 @@ export default function Layout() {
               <ul className="mt-5 space-y-3 text-sm text-slate-600">
                 <li><Link to="/#about" className="hover:text-[#fd3661]">Sobre</Link></li>
                 <li><Link to="/cases" className="hover:text-[#fd3661]">Cases</Link></li>
-                <li><Link to="/provas-comerciais" className="hover:text-[#fd3661]">Provas comerciais</Link></li>
+                <li><Link to="/provas-comerciais" className="hover:text-[#fd3661]">Resultados e evidências</Link></li>
                 <li><Link to="/insights" className="hover:text-[#fd3661]">Conteúdos</Link></li>
                 <li><Link to="/#contact" className="hover:text-[#fd3661]">Contato</Link></li>
               </ul>
