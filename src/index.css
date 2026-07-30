@@ -125,6 +125,30 @@
   border-top: 1px solid rgb(226 232 240);
 }
 
+.premium-services-tail > div > section:nth-child(2) > div > div:first-child > span,
+.premium-services-tail > div > section#contact > div > div:first-child > span {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 0.55rem 0.9rem;
+  color: #fd3661;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.055);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 0.7rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.premium-services-tail > div > section#contact > div > div:first-child > span {
+  margin-inline: auto;
+}
+
 @media (max-width: 1279px) {
   .premium-services-tail input,
   .premium-services-tail select,
