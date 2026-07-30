@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  Bot,
   CalendarDays,
   Cloud,
   Headphones,
@@ -9,7 +8,6 @@ import {
   Search,
   Smartphone,
   Sparkles,
-  Star,
   TrendingUp,
   Users
 } from 'lucide-react';
@@ -43,7 +41,7 @@ const ecosystemCards = [
   },
   {
     icon: Sparkles,
-    title: 'IA',
+    title: 'IA e Automação',
     text: 'Automação inteligente para eficiência',
     position: 'left-[8%] bottom-[14%]'
   },
@@ -62,7 +60,6 @@ const ecosystemCards = [
 ];
 
 const trustItems = [
-  { icon: Star, title: '5,0 no Google', text: '12 avaliações reais' },
   { icon: CalendarDays, title: 'Desde 2015', text: 'História, experiência e consistência' },
   { icon: TrendingUp, title: 'Foco em resultado', text: 'Estratégias orientadas a dados e metas' },
   { icon: Headphones, title: 'Acompanhamento consultivo', text: 'Clareza em cada etapa do projeto' }
@@ -83,7 +80,9 @@ export default function PremiumHero() {
           transition={{ duration: 0.65, ease: 'easeOut' }}
           className="relative z-10 max-w-2xl"
         >
-          <h1 className="text-[clamp(2.8rem,5.25vw,5.4rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-slate-950">
+          <span className="section-badge">Estratégia digital com resultados</span>
+
+          <h1 className="mt-7 text-[clamp(2.8rem,5.25vw,5.4rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-slate-950">
             Estratégia digital que gera tráfego, leads e crescimento para empresas<span className="text-[#fd3661]">.</span>
           </h1>
 
@@ -103,7 +102,7 @@ export default function PremiumHero() {
               to="/provas-comerciais"
               className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-7 py-4 text-base font-semibold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
             >
-              Ver provas comerciais
+              Ver resultados e evidências
               <ArrowRight className="h-5 w-5 text-[#fd3661] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -169,11 +168,11 @@ export default function PremiumHero() {
         </div>
       </div>
 
-      <div className="relative mx-auto mt-10 grid max-w-7xl grid-cols-2 overflow-hidden border-y border-slate-200/80 bg-white/80 lg:grid-cols-4">
+      <div className="relative mx-auto mt-10 grid max-w-7xl grid-cols-1 overflow-hidden border-y border-slate-200/80 bg-white/80 sm:grid-cols-3">
         {trustItems.map((item, index) => {
           const Icon = item.icon;
           return (
-            <div key={item.title} className={`flex min-h-24 items-start gap-3 px-4 py-5 sm:px-6 ${index % 2 === 0 ? 'border-r border-slate-200' : ''} ${index < 2 ? 'border-b border-slate-200 lg:border-b-0' : ''} ${index === 1 ? 'lg:border-r' : ''}`}>
+            <div key={item.title} className={`flex min-h-24 items-start gap-3 px-4 py-5 sm:px-6 ${index < trustItems.length - 1 ? 'border-b border-slate-200 sm:border-b-0 sm:border-r' : ''}`}>
               <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#fd3661]/8 text-[#fd3661]"><Icon className="h-5 w-5" /></div>
               <div><strong className="block text-sm font-semibold text-slate-950 sm:text-base">{item.title}</strong><span className="mt-1 block text-xs leading-relaxed text-slate-500 sm:text-sm">{item.text}</span></div>
             </div>
