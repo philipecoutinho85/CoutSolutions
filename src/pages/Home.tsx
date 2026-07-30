@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import ConceptCases from '../components/ConceptCases';
 import GoogleTestimonials from '../components/GoogleTestimonials';
 import HomeFaq, { faqItems } from '../components/HomeFaq';
+import HorizontalMethod from '../components/HorizontalMethod';
 import InsightsShowcase from '../components/InsightsShowcase';
 import PremiumAbout from '../components/PremiumAbout';
 import PremiumHero from '../components/PremiumHero';
@@ -100,6 +101,7 @@ export default function Home() {
     <div className="flex w-full flex-col bg-white text-slate-950">
       <PremiumHero />
       <PremiumServices />
+      <HorizontalMethod />
 
       <section className="bg-white px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="local-authority-title">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
@@ -132,7 +134,7 @@ export default function Home() {
       <InsightsShowcase />
       <HomeFaq />
 
-      <div className="premium-services-tail">
+      <div className="premium-services-tail hide-legacy-method">
         <Services />
       </div>
     </div>
