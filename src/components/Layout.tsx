@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, BookOpen, Building2, Facebook, FileCheck2, Home, Instagram, Linkedin, Mail, Menu, Settings, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, Facebook, Home, Instagram, Linkedin, Mail, Menu, Settings, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
@@ -32,19 +32,18 @@ export default function Layout() {
   }, [location]);
 
   const desktopLinks = useMemo(() => [
+    { name: 'Home', path: '/#home' },
     { name: 'Serviços', path: '/#services' },
-    { name: 'Cases', path: '/cases' },
-    { name: 'Resultados e Evidências', path: '/provas-comerciais' },
-    { name: 'Conteúdos', path: '/insights' },
     { name: 'Sobre', path: '/#about' },
+    { name: 'Conteúdo', path: '/#content' },
     { name: 'Contato', path: '/#contact' }
   ], []);
 
   const mobileLinks = useMemo(() => [
-    { name: 'Início', path: '/', icon: Home },
+    { name: 'Home', path: '/#home', icon: Home },
     { name: 'Serviços', path: '/#services', icon: Settings },
-    { name: 'Cases', path: '/cases', icon: FileCheck2 },
-    { name: 'Conteúdos', path: '/insights', icon: BookOpen },
+    { name: 'Sobre', path: '/#about', icon: Building2 },
+    { name: 'Conteúdo', path: '/#content', icon: BookOpen },
     { name: 'Contato', path: '/#contact', icon: Mail }
   ], []);
 
@@ -58,7 +57,7 @@ export default function Layout() {
   ], []);
 
   const isActive = (path: string) => {
-    if (path === '/') return location.pathname === '/' && !location.hash;
+    if (path === '/#home') return location.pathname === '/' && (!location.hash || location.hash === '#home');
     if (path.includes('#')) return location.pathname === '/' && location.hash === path.substring(1);
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
@@ -67,11 +66,11 @@ export default function Layout() {
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <Link to="/" className="flex min-w-11 items-center" aria-label="Cout Solutions — página inicial">
+          <Link to="/#home" className="flex min-w-11 items-center" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
           </Link>
 
-          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-7 xl:flex" aria-label="Navegação principal">
+          <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 xl:flex" aria-label="Navegação principal">
             {desktopLinks.map((link) => (
               <Link key={link.path} to={link.path} className={`text-sm font-medium transition-colors hover:text-[#fd3661] ${isActive(link.path) ? 'text-[#fd3661]' : 'text-slate-600'}`}>
                 {link.name}
@@ -145,7 +144,7 @@ export default function Layout() {
                 <li><Link to="/#about" className="hover:text-[#fd3661]">Sobre</Link></li>
                 <li><Link to="/cases" className="hover:text-[#fd3661]">Cases</Link></li>
                 <li><Link to="/provas-comerciais" className="hover:text-[#fd3661]">Resultados e evidências</Link></li>
-                <li><Link to="/insights" className="hover:text-[#fd3661]">Conteúdos</Link></li>
+                <li><Link to="/#content" className="hover:text-[#fd3661]">Conteúdo</Link></li>
                 <li><Link to="/#contact" className="hover:text-[#fd3661]">Contato</Link></li>
               </ul>
             </div>
