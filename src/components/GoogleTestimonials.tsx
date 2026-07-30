@@ -108,7 +108,7 @@ export default function GoogleTestimonials() {
           onMouseLeave={() => setIsPaused(false)}
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
-          className="mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="mx-auto mt-14 flex max-w-5xl snap-x snap-mandatory overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           role="region"
           aria-roledescription="carrossel"
           aria-label="Depoimentos sobre a Cout Solutions"
@@ -121,23 +121,25 @@ export default function GoogleTestimonials() {
               whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.24), ease: 'easeOut' }}
-              className="min-w-[86%] snap-center rounded-[1.75rem] border border-slate-200 bg-white p-7 shadow-[0_18px_55px_rgba(15,23,42,0.055)] sm:min-w-[48%] lg:min-w-[31.7%]"
+              className="min-w-full snap-center px-1"
               aria-label={`Depoimento ${index + 1} de ${reviews.length}`}
             >
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-1 text-[#fd3661]" aria-hidden="true">{Array.from({ length: 5 }).map((_, starIndex) => <Star key={starIndex} className="h-4 w-4 fill-current" />)}</div>
-                <Quote className="h-7 w-7 text-slate-200" />
+              <div className="rounded-[2rem] border border-slate-200 bg-[linear-gradient(145deg,#ffffff_0%,#f8fafc_100%)] p-7 shadow-[0_24px_70px_rgba(15,23,42,0.075)] sm:p-10 lg:p-12">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-1 text-[#fd3661]" aria-hidden="true">{Array.from({ length: 5 }).map((_, starIndex) => <Star key={starIndex} className="h-4 w-4 fill-current" />)}</div>
+                  <Quote className="h-9 w-9 text-slate-200" />
+                </div>
+                <blockquote className="mt-8 min-h-28 max-w-4xl text-xl font-medium leading-relaxed tracking-[-0.02em] text-slate-800 sm:text-2xl">“{review.text}”</blockquote>
+                <footer className="mt-9 border-t border-slate-200 pt-6">
+                  <strong className="block text-base font-semibold text-slate-950">{review.name}</strong>
+                  <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-slate-400">Avaliação publicada no Google</span>
+                </footer>
               </div>
-              <blockquote className="mt-7 min-h-24 text-lg leading-relaxed text-slate-700">“{review.text}”</blockquote>
-              <footer className="mt-8 border-t border-slate-100 pt-5">
-                <strong className="block text-sm font-semibold text-slate-950">{review.name}</strong>
-                <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-slate-400">Avaliação publicada no Google</span>
-              </footer>
             </motion.article>
           ))}
         </div>
 
-        <div className="mt-4 flex items-center justify-center gap-2" aria-label="Indicadores do carrossel">
+        <div className="mt-3 flex items-center justify-center gap-2" aria-label="Indicadores do carrossel">
           {reviews.map((review, index) => (
             <button key={review.name} type="button" onClick={() => scrollToReview(index)} className={`h-2 rounded-full transition-all ${currentIndex === index ? 'w-8 bg-[#fd3661]' : 'w-2 bg-slate-200 hover:bg-slate-300'}`} aria-label={`Ir para o depoimento de ${review.name}`} aria-current={currentIndex === index ? 'true' : undefined} />
           ))}
