@@ -1,12 +1,10 @@
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, BookOpen, Building2, Facebook, Home, Instagram, Linkedin, Mail, Menu, Settings, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, Building2, Facebook, Home, Instagram, Linkedin, Mail, Settings } from 'lucide-react';
+import { useEffect, useMemo, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 import CookieBanner from './CookieBanner';
 
 export default function Layout() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const headerRef = useRef<HTMLElement>(null);
 
@@ -16,8 +14,6 @@ export default function Layout() {
   }, []);
 
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-
     if (location.hash) {
       window.setTimeout(() => {
         const element = document.getElementById(location.hash.substring(1));
@@ -78,31 +74,11 @@ export default function Layout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Link to="/#contact" className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:border-[#fd3661]/40 hover:text-[#fd3661] hover:shadow-lg sm:inline-flex">
-              Fale com um especialista <ArrowRight className="h-4 w-4 text-[#fd3661]" />
-            </Link>
-            <button type="button" onClick={() => setIsMobileMenuOpen((current) => !current)} className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-950 xl:hidden" aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isMobileMenuOpen}>
-              {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+          <Link to="/#contact" className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:border-[#fd3661]/40 hover:text-[#fd3661] hover:shadow-lg sm:inline-flex">
+            Fale com um especialista <ArrowRight className="h-4 w-4 text-[#fd3661]" />
+          </Link>
         </div>
       </header>
-
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.22 }} className="fixed inset-x-0 top-[72px] z-40 border-b border-slate-200 bg-white px-5 py-6 shadow-[0_22px_60px_rgba(15,23,42,0.12)] xl:hidden">
-            <nav className="mx-auto grid max-w-xl gap-2" aria-label="Menu móvel">
-              {desktopLinks.map((link) => (
-                <Link key={link.path} to={link.path} className="flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-semibold text-slate-950 transition-colors hover:bg-slate-50 hover:text-[#fd3661]">
-                  {link.name}<ArrowRight className="h-4 w-4" />
-                </Link>
-              ))}
-              <Link to="/#contact" className="mt-3 flex items-center justify-center gap-2 rounded-2xl bg-[#fd3661] px-5 py-4 text-base font-semibold text-white">Fale com um especialista <ArrowRight className="h-5 w-5" /></Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <nav className="fixed bottom-4 left-1/2 z-50 flex h-[68px] w-[calc(100%-24px)] max-w-md -translate-x-1/2 items-center justify-around rounded-[1.4rem] border border-slate-200 bg-white/92 px-1 shadow-[0_22px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl xl:hidden" aria-label="Navegação rápida">
         {mobileLinks.map((link) => {
