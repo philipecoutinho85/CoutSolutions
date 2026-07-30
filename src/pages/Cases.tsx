@@ -83,7 +83,7 @@ export default function Cases() {
     <main className="bg-white dark:bg-slate-950">
       <section className="border-b border-slate-200 bg-slate-50 px-6 py-20 dark:border-slate-800 dark:bg-slate-900/50 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-6xl text-center">
-          <span className="text-xs font-black uppercase tracking-[0.25em] text-[#fd3661]">Evidência de execução</span>
+          <span className="section-badge mx-auto">Evidência de execução</span>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
             Cases com contexto, arquitetura e entregas verificáveis
           </h1>
@@ -131,10 +131,11 @@ export default function Cases() {
           <div className="flex items-start gap-4">
             <CheckCircle2 className="mt-1 h-7 w-7 flex-shrink-0 text-[#fd3661]" />
             <div>
-              <h2 className="text-3xl font-black">Critério editorial dos cases</h2>
+              <span className="section-badge section-badge-dark">Critério editorial</span>
+              <h2 className="mt-5 text-3xl font-black">Critério editorial dos cases</h2>
               <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">Cada página separa claramente o que foi entregue, quais evidências existem e quais resultados não estão sendo afirmados. Essa estrutura evita transformar portfólio em propaganda sem comprovação.</p>
               <Link to="/provas-comerciais" className="mt-7 inline-flex items-center gap-2 font-black text-[#fd3661]">
-                Ver política de provas e depoimentos <ArrowRight className="h-5 w-5" />
+                Ver resultados, evidências e depoimentos <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
           </div>
