@@ -27,7 +27,7 @@ const articles = [
 
 export default function InsightsShowcase() {
   return (
-    <section className="border-y border-slate-200 bg-slate-50 px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="insights-showcase-title">
+    <section id="content" className="border-y border-slate-200 bg-slate-50 px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="insights-showcase-title">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">

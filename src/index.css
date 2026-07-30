@@ -4,7 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -14,18 +15,22 @@
   }
 
   body {
-    font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+    font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    font-optical-sizing: auto;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: #ffffff;
   }
 
-  img,
-  video,
-  canvas {
-    overflow: clip;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
   }
 
   button,
@@ -33,7 +38,14 @@
   input,
   textarea,
   select {
+    font: inherit;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  img,
+  video,
+  canvas {
+    overflow: clip;
   }
 
   @supports not (overflow: clip) {
@@ -118,6 +130,10 @@
 }
 
 .premium-services-tail > div > section:first-child {
+  display: none;
+}
+
+.hide-legacy-method > div > section:nth-child(2) {
   display: none;
 }
 

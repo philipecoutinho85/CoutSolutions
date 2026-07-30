@@ -82,7 +82,7 @@ export default function PremiumHero() {
         >
           <span className="section-badge">Estratégia digital com resultados</span>
 
-          <h1 className="mt-7 text-[clamp(2.8rem,5.25vw,5.4rem)] font-semibold leading-[1.01] tracking-[-0.055em] text-slate-950">
+          <h1 className="mt-7 text-[clamp(2.35rem,4.35vw,4.65rem)] font-semibold leading-[1.035] tracking-[-0.048em] text-slate-950">
             Estratégia digital que gera tráfego, leads e crescimento para empresas<span className="text-[#fd3661]">.</span>
           </h1>
 
@@ -90,20 +90,13 @@ export default function PremiumHero() {
             Sites profissionais, SEO local, tráfego pago, automação com IA, aplicativos e integrações para empresas que precisam ser encontradas, gerar confiança e receber contatos mais qualificados.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-9 flex">
             <Link
               to="/#contact"
               className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#fd3661] px-7 py-4 text-base font-semibold text-white shadow-[0_18px_45px_rgba(253,54,97,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#e92751] hover:shadow-[0_22px_55px_rgba(253,54,97,0.34)]"
             >
               Quero um diagnóstico
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/provas-comerciais"
-              className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-7 py-4 text-base font-semibold text-slate-900 shadow-sm transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
-            >
-              Ver resultados e evidências
-              <ArrowRight className="h-5 w-5 text-[#fd3661] transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </motion.div>
