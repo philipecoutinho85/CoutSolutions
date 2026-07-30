@@ -37,11 +37,11 @@ export default function ConceptCases() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]"><Sparkles className="h-4 w-4" /> Laboratório de soluções</span>
+            <span className="section-badge"><Sparkles className="h-4 w-4" /> Laboratório de soluções</span>
             <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Projetos conceituais que demonstram capacidade de execução.</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">As marcas abaixo são fictícias e existem apenas para demonstrar arquitetura, design e aplicação de tecnologia. Elas não são apresentadas como clientes nem usam métricas de desempenho inventadas.</p>
           </div>
-          <Link to="/cases" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">Ver cases reais anonimizados <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/cases" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">Ver cases reais <ArrowRight className="h-4 w-4" /></Link>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -69,7 +69,7 @@ export default function ConceptCases() {
         </div>
 
         <div className="mt-10 rounded-[1.75rem] border border-[#fd3661]/20 bg-[#fd3661]/5 p-6 text-sm leading-relaxed text-slate-700">
-          <strong className="text-slate-950">Transparência editorial:</strong> os projetos conceituais não substituem os cases reais publicados. A página de provas comerciais explica como a Cout Solutions diferencia demonstrações criativas, entregas verificáveis e depoimentos autorizados.
+          <strong className="text-slate-950">Transparência editorial:</strong> os projetos conceituais não substituem os cases reais publicados. A página de resultados e evidências explica como a Cout Solutions diferencia demonstrações criativas, entregas verificáveis e depoimentos autorizados.
         </div>
       </div>
     </section>
