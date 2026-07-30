@@ -60,8 +60,8 @@ export default function PremiumServices() {
   return (
     <section id="services" className="bg-white">
       <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-3xl text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Serviços estratégicos</span>
+        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <span className="section-badge">Serviços estratégicos</span>
           <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
             Soluções completas para o crescimento digital.
           </h2>
@@ -99,7 +99,7 @@ export default function PremiumServices() {
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
             <div className="lg:sticky lg:top-28">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]"><Workflow className="h-4 w-4" /> Tecnologia conectada ao negócio</span>
+              <span className="section-badge"><Workflow className="h-4 w-4" /> Tecnologia conectada ao negócio</span>
               <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
                 Da presença digital à infraestrutura tecnológica.
               </h2>

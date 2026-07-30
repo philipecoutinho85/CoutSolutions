@@ -5,7 +5,7 @@ const DIST_DIR = 'dist';
 const BASE_URL = 'https://www.coutsolutions.com.br';
 const ROUTE = '/provas-comerciais';
 const CANONICAL_URL = `${BASE_URL}${ROUTE}`;
-const TITLE = 'Provas Comerciais, Cases e Depoimentos | Cout Solutions';
+const TITLE = 'Resultados e Evidências, Cases e Depoimentos | Cout Solutions';
 const DESCRIPTION = 'Veja cases verificáveis, critérios de evidência e a política da Cout Solutions para depoimentos autorizados, sem fotos obrigatórias ou resultados inventados.';
 const OLD_AUTHOR_ID = `${BASE_URL}/autor/philipe-coutinho#person`;
 const AUTHOR_ID = `${BASE_URL}/#philipe-coutinho`;
@@ -47,7 +47,7 @@ const schema = {
       '@type': 'WebPage',
       '@id': `${CANONICAL_URL}#webpage`,
       url: CANONICAL_URL,
-      name: 'Provas comerciais, cases e depoimentos da Cout Solutions',
+      name: 'Resultados e evidências, cases e depoimentos da Cout Solutions',
       description: 'Cases verificáveis, critérios de evidência e política para depoimentos autorizados.',
       inLanguage: 'pt-BR',
       isPartOf: { '@id': `${BASE_URL}/#website` },
@@ -80,7 +80,7 @@ const schema = {
       '@id': `${CANONICAL_URL}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Início', item: `${BASE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Provas comerciais', item: CANONICAL_URL }
+        { '@type': 'ListItem', position: 2, name: 'Resultados e evidências', item: CANONICAL_URL }
       ]
     }
   ]
@@ -109,7 +109,7 @@ function renderStaticContent() {
     .map((item) => `<section><h2>${escapeHtml(item.question)}</h2><p>${escapeHtml(item.answer)}</p></section>`)
     .join('');
 
-  return `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Evidência antes da promessa</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">Provas comerciais, cases verificáveis e depoimentos somente com autorização</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">Esta página reúne o que pode ser demonstrado publicamente sobre a execução dos projetos, sem fotografias de clientes, avaliações inventadas ou métricas sem comprovação.</p><section style="margin-top:38px"><h2>Critérios de verificação</h2><p>Os cases identificam arquitetura, entregas, evidências disponíveis e limites do que está sendo afirmado.</p></section><section style="margin-top:38px"><h2>Cases publicados</h2><ul>${caseLinks}</ul></section><section style="margin-top:38px"><h2>Depoimentos autorizados sem foto obrigatória</h2><p>Um depoimento pode ser publicado somente em texto, desde que o autor revise e aprove o conteúdo e a forma de identificação.</p></section>${faq}</main>`;
+  return `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:'SF Pro Display','SF Pro Text',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Evidência antes da promessa</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">Resultados e evidências: cases verificáveis e depoimentos somente com autorização</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">Esta página reúne o que pode ser demonstrado publicamente sobre a execução dos projetos, sem fotografias de clientes, avaliações inventadas ou métricas sem comprovação.</p><section style="margin-top:38px"><h2>Critérios de verificação</h2><p>Os cases identificam arquitetura, entregas, evidências disponíveis e limites do que está sendo afirmado.</p></section><section style="margin-top:38px"><h2>Cases publicados</h2><ul>${caseLinks}</ul></section><section style="margin-top:38px"><h2>Depoimentos autorizados sem foto obrigatória</h2><p>Um depoimento pode ser publicado somente em texto, desde que o autor revise e aprove o conteúdo e a forma de identificação.</p></section>${faq}</main>`;
 }
 
 async function patchAuthorIds(directory) {

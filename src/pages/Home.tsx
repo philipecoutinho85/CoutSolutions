@@ -104,7 +104,7 @@ export default function Home() {
       <section className="bg-white px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="local-authority-title">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
           <div className="lg:sticky lg:top-28">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]"><Search className="h-4 w-4" /> Presença digital com intenção de busca</span>
+            <span className="section-badge"><Search className="h-4 w-4" /> Presença digital com intenção de busca</span>
             <h2 id="local-authority-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
               Marketing digital, SEO e sites profissionais para empresas que precisam ser encontradas.
             </h2>

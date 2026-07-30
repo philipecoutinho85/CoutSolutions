@@ -30,7 +30,7 @@ export default function PremiumAbout() {
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:items-start">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Sobre a Cout Solutions</span>
+            <span className="section-badge">Sobre a Cout Solutions</span>
             <h2 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
               Desde 2015, ajudando pequenas e médias empresas a crescer com marketing digital, tecnologia e inteligência artificial.
             </h2>
