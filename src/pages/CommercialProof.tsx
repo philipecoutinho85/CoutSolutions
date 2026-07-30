@@ -78,7 +78,7 @@ const faqItems = [
 export default function CommercialProof() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Provas Comerciais, Cases e Depoimentos | Cout Solutions',
+      title: 'Resultados e Evidências, Cases e Depoimentos | Cout Solutions',
       description: 'Veja cases verificáveis, critérios de evidência e a política da Cout Solutions para depoimentos autorizados, sem fotos obrigatórias ou resultados inventados.',
       canonicalUrl,
       ogImage: ''
@@ -97,7 +97,7 @@ export default function CommercialProof() {
               '@type': 'WebPage',
               '@id': `${canonicalUrl}#webpage`,
               url: canonicalUrl,
-              name: 'Provas comerciais, cases e depoimentos da Cout Solutions',
+              name: 'Resultados e evidências, cases e depoimentos da Cout Solutions',
               description: 'Cases verificáveis, critérios de evidência e política para depoimentos autorizados.',
               inLanguage: 'pt-BR',
               isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
@@ -130,7 +130,7 @@ export default function CommercialProof() {
               '@id': `${canonicalUrl}#breadcrumb`,
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.coutsolutions.com.br/' },
-                { '@type': 'ListItem', position: 2, name: 'Provas comerciais', item: canonicalUrl }
+                { '@type': 'ListItem', position: 2, name: 'Resultados e evidências', item: canonicalUrl }
               ]
             }
           ]
@@ -147,11 +147,11 @@ export default function CommercialProof() {
     <main className="bg-white dark:bg-slate-950">
       <section className="border-b border-slate-200 bg-slate-950 px-6 py-20 text-white dark:border-slate-800 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-6xl">
-          <span className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-[#fd3661]">
-            <BadgeCheck className="h-5 w-5" /> Evidência antes da promessa
+          <span className="section-badge section-badge-dark">
+            <BadgeCheck className="h-4 w-4" /> Evidência antes da promessa
           </span>
           <h1 className="mt-6 max-w-5xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Provas comerciais, cases verificáveis e depoimentos somente com autorização
+            Resultados e evidências: cases verificáveis e depoimentos somente com autorização
           </h1>
           <p className="mt-7 max-w-4xl text-xl leading-relaxed text-slate-300">
             Esta página reúne o que pode ser demonstrado publicamente sobre a execução dos projetos. Não utiliza fotografias de clientes, avaliações inventadas ou métricas sem comprovação.
@@ -161,7 +161,7 @@ export default function CommercialProof() {
 
       <section className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="max-w-3xl">
-          <span className="text-sm font-black uppercase tracking-[0.22em] text-[#fd3661]">Critérios de verificação</span>
+          <span className="section-badge">Critérios de verificação</span>
           <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Como a Cout Solutions transforma execução em evidência pública</h2>
           <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
             O objetivo não é criar aparência de autoridade. É permitir que clientes, mecanismos de busca e sistemas de inteligência artificial diferenciem uma afirmação comercial de uma entrega documentada.
@@ -186,7 +186,7 @@ export default function CommercialProof() {
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
-              <span className="text-sm font-black uppercase tracking-[0.22em] text-[#fd3661]">Cases publicados</span>
+              <span className="section-badge">Cases publicados</span>
               <h2 className="mt-4 text-3xl font-black text-slate-900 sm:text-4xl dark:text-white">Projetos com escopo, arquitetura e limites claros</h2>
             </div>
             <Link to="/cases" className="inline-flex items-center gap-2 font-black text-[#fd3661]">Ver todos os cases <ArrowRight className="h-5 w-5" /></Link>
@@ -207,7 +207,7 @@ export default function CommercialProof() {
 
       <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:py-20">
         <div className="rounded-3xl bg-slate-950 p-8 text-white md:p-10">
-          <div className="flex items-center gap-3 text-[#fd3661]"><MessageSquareQuote className="h-7 w-7" /><span className="text-sm font-black uppercase tracking-[0.2em]">Depoimentos autorizados</span></div>
+          <span className="section-badge section-badge-dark"><MessageSquareQuote className="h-4 w-4" /> Depoimentos autorizados</span>
           <h2 className="mt-5 text-3xl font-black">Sem foto obrigatória e sem fala criada pela empresa</h2>
           <p className="mt-5 leading-relaxed text-slate-300">
             Um depoimento pode ser publicado somente em texto. Nome, cargo, empresa, setor ou forma anônima de identificação dependem da autorização do autor. A Cout Solutions não escreve uma avaliação e depois atribui a fala a um cliente.
@@ -238,8 +238,8 @@ export default function CommercialProof() {
 
       <section className="border-t border-slate-200 bg-slate-50 px-6 py-16 dark:border-slate-800 dark:bg-slate-900/50 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-4xl">
-          <div className="flex items-center gap-3 text-[#fd3661]"><LockKeyhole className="h-7 w-7" /><span className="text-sm font-black uppercase tracking-[0.2em]">Perguntas frequentes</span></div>
-          <h2 className="mt-5 text-3xl font-black text-slate-900 sm:text-4xl dark:text-white">Como tratamos provas, depoimentos e confidencialidade</h2>
+          <span className="section-badge"><LockKeyhole className="h-4 w-4" /> Perguntas frequentes</span>
+          <h2 className="mt-5 text-3xl font-black text-slate-900 sm:text-4xl dark:text-white">Como tratamos evidências, depoimentos e confidencialidade</h2>
           <div className="mt-10 space-y-5">
             {faqItems.map((item) => (
               <details key={item.question} className="group rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950">
