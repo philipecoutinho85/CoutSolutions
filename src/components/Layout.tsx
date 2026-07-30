@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
 import CookieBanner from './CookieBanner';
+import LegacyArticleEnhancements from './LegacyArticleEnhancements';
 
 export default function Layout() {
   const location = useLocation();
@@ -62,7 +63,7 @@ export default function Layout() {
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <Link to="/#home" className="flex min-w-11 items-center" aria-label="Cout Solutions — página inicial">
+          <Link to="/#home" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
           </Link>
 
@@ -95,6 +96,7 @@ export default function Layout() {
 
       <main className="flex flex-1 flex-col pb-24 pt-[72px] xl:pb-0">
         <Outlet />
+        <LegacyArticleEnhancements />
       </main>
 
       <footer className="mt-auto border-t border-slate-200 bg-white pb-12 pt-16">
