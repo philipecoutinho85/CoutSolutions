@@ -82,15 +82,15 @@ export default function PremiumHero() {
         >
           <span className="section-badge">Estratégia digital com resultados</span>
 
-          <h1 className="mt-7 text-[clamp(2.35rem,4.35vw,4.65rem)] font-semibold leading-[1.035] tracking-[-0.048em] text-slate-950">
+          <h1 className="mt-7 text-[clamp(2.05rem,3.75vw,4.05rem)] font-bold leading-[1.055] tracking-[-0.045em] text-slate-950">
             Estratégia digital que gera tráfego, leads e crescimento para empresas<span className="text-[#fd3661]">.</span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
             Sites profissionais, SEO local, tráfego pago, automação com IA, aplicativos e integrações para empresas que precisam ser encontradas, gerar confiança e receber contatos mais qualificados.
           </p>
 
-          <div className="mt-9 flex">
+          <div className="mt-8 flex">
             <Link
               to="/#contact"
               className="group inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-[#fd3661] px-7 py-4 text-base font-semibold text-white shadow-[0_18px_45px_rgba(253,54,97,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#e92751] hover:shadow-[0_22px_55px_rgba(253,54,97,0.34)]"
