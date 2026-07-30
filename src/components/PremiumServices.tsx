@@ -12,7 +12,7 @@ const growthServices = [
   },
   {
     icon: Search,
-    title: 'SEO e SEO Local',
+    title: 'SEO',
     description: 'Otimização técnica, conteúdo, páginas locais e arquitetura de informação para sua empresa aparecer nas buscas e ser compreendida por sistemas de IA.',
     path: '/servicos/seo',
     label: 'Visibilidade com intenção'
