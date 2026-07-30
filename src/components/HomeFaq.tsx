@@ -28,7 +28,7 @@ export default function HomeFaq() {
     <section className="bg-white px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="home-faq-title">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr]">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Perguntas frequentes</span>
+          <span className="section-badge">Perguntas frequentes</span>
           <h2 id="home-faq-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Respostas diretas antes da primeira conversa.</h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">Informações objetivas sobre atuação, serviços, atendimento digital, inteligência artificial e critérios de comprovação.</p>
         </div>
