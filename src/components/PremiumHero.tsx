@@ -83,8 +83,8 @@ export default function PremiumHero() {
 
   return (
     <section id="home" className="relative overflow-hidden bg-white px-4 pb-12 pt-10 sm:px-6 sm:pt-12 lg:px-10 lg:pb-16 lg:pt-16">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(253,54,97,0.10),transparent_30%),radial-gradient(circle_at_16%_20%,rgba(15,23,42,0.035),transparent_28%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(176deg,transparent_48%,#f8fafc_49%)]" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(circle_at_75%_35%,rgba(253,54,97,0.10),transparent_30%),radial-gradient(circle_at_16%_20%,rgba(15,23,42,0.035),transparent_28%)] lg:block" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-32 bg-[linear-gradient(176deg,transparent_48%,#f8fafc_49%)] lg:block" />
 
       <div className="relative mx-auto grid min-w-0 max-w-7xl items-center gap-10 sm:gap-12 lg:grid-cols-[0.86fr_1.14fr] lg:gap-8">
         <motion.div
@@ -114,7 +114,7 @@ export default function PremiumHero() {
           </div>
         </motion.div>
 
-        <div className="relative mx-auto w-full min-w-0 max-w-[760px]" aria-hidden="true">
+        <div className="relative mx-auto hidden w-full min-w-0 max-w-[760px] lg:block" aria-hidden="true">
           <div className="relative aspect-[1.18/1] min-h-[360px] overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_50%,rgba(253,54,97,0.10),transparent_35%)] sm:min-h-0 sm:rounded-[2.5rem]">
             <div className="absolute left-[9%] top-[16%] h-[58%] w-[82%] rounded-[50%] border border-slate-300/70" />
             <div className="absolute left-[18%] top-[9%] h-[72%] w-[65%] rotate-[13deg] rounded-[50%] border border-slate-200/80" />
