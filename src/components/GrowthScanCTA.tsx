@@ -26,9 +26,7 @@ export default function GrowthScanCTA() {
         <div className="mx-auto max-w-5xl overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 p-6 text-white shadow-xl shadow-slate-950/10 md:p-10 dark:border-slate-800">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex max-w-2xl flex-col gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#fd3661]/15 text-[#fd3661]">
-                <Sparkles className="h-6 w-6" />
-              </div>
+              <span className="section-badge section-badge-dark"><Sparkles className="h-4 w-4" /> Diagnóstico estratégico</span>
               <div className="flex flex-col gap-3">
                 <h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">
                   Pronto para inovar seu negócio?
