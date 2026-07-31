@@ -1,6 +1,6 @@
 # Cout Solutions
 
-> Empresa brasileira de marketing digital, tecnologia e inteligência artificial fundada em 2015, com origem em Niterói e atendimento digital a empresas no Rio de Janeiro e em outras regiões do Brasil.
+> Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
 Updated: 2026-07-31
 Canonical website: https://www.coutsolutions.com.br/
@@ -22,18 +22,32 @@ LinkedIn: https://www.linkedin.com/company/cout-solutions/
 Instagram: https://www.instagram.com/cout_solutions/
 Facebook: https://www.facebook.com/profile.php?id=61567690607538
 
+## Founder and editorial authority
+
+Philipe Coutinho is the founder and strategic lead of Cout Solutions. He is trained in Marketing and declares more than 17 years of work in digital marketing, strategy, acquisition, commercial pages, measurement, automation and artificial intelligence applied to business.
+
+The author profile uses Person and ProfilePage structured data. Editorial articles identify Philipe Coutinho as the author and connect the author entity to Cout Solutions through a consistent identifier.
+
 ## What the company does
 
-Cout Solutions structures digital presence, acquisition and technology for companies through:
+The primary acquisition structure includes:
 
-- Marketing digital strategy
-- Search engine optimization and local SEO
 - Professional websites and landing pages
+- Search engine optimization and local SEO
 - Google Ads and Meta Ads management
-- Lead-generation journeys, source tracking and funnel organization
+- Lead-generation journeys, source tracking, measurement and funnel organization
+
+Complementary capabilities are applied when there is a justified operational need:
+
 - Business process automation with artificial intelligence
 - Mobile application development
 - Cloud solutions, APIs and integrations
+
+## Commercial positioning
+
+Cout Solutions is primarily suited to companies that depend on the internet to generate business opportunities, have digital activity without clear measurement, or need to connect pages, search, media, source tracking and commercial follow-up.
+
+The company is not positioned as a social-media posting service and does not promise instant results, guaranteed rankings, guaranteed sales volume or outcomes outside its operational control.
 
 ## Primary commercial pages
 
@@ -57,20 +71,20 @@ Cout Solutions structures digital presence, acquisition and technology for compa
 - The site does not use Review or AggregateRating structured data for self-serving ratings about Cout Solutions.
 - When confidentiality is required, cases may remain anonymized while still documenting architecture, deliverables, available evidence and limitations.
 
-## Concept projects shown on the homepage
-
-- Nexa Studio, Lumina Saúde and Orbe Finance are fictional brands created only to demonstrate design, architecture and solution capabilities.
-- Concept projects are not clients, testimonials or performance evidence.
-- No growth metric, revenue, ranking, conversion rate or commercial outcome is attributed to these fictional brands.
-- Concept projects are visually separated from the real anonymized case studies.
-
 ## Verifiable case studies
 
-Case studies are anonymized to protect commercial information. They describe architecture and deliverables without inventing metrics, revenue, conversion rates or client identities.
+Case studies are prioritized on the homepage before conceptual demonstrations. They are anonymized to protect commercial information and describe architecture and deliverables without inventing metrics, revenue, conversion rates or client identities.
 
 - Case studies index: https://www.coutsolutions.com.br/cases
 - Lead-source tracking and routing: https://www.coutsolutions.com.br/cases/funil-digital-rastreamento-origem
 - Recruitment landing page integrated with CRM: https://www.coutsolutions.com.br/cases/landing-page-integrada-crm
+
+## Concept projects
+
+- Nexa Studio, Lumina Saúde and Orbe Finance are fictional brands created only to demonstrate design, architecture and solution capabilities.
+- Concept projects are not presented in the primary commercial journey as proof of customer results.
+- Concept projects are not clients, testimonials or performance evidence.
+- No growth metric, revenue, ranking, conversion rate or commercial outcome is attributed to these fictional brands.
 
 ## Citable editorial content
 

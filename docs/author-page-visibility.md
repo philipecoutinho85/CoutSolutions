@@ -1,14 +1,15 @@
 # Visibilidade da página de autor
 
-A rota `/autor/philipe-coutinho` permanece disponível somente para acesso direto.
+A rota `/autor/philipe-coutinho` é uma página pública de autoridade e autoria editorial.
 
-Proteções aplicadas:
+Configurações aplicadas:
 
-- removida do sitemap;
-- removida do `llms.txt`;
-- removida dos links internos e da navegação;
-- `meta robots` com `noindex, nofollow, noarchive, nosnippet, noimageindex`;
-- cabeçalho HTTP `X-Robots-Tag` equivalente;
-- sem JSON-LD próprio na página.
+- incluída na arquitetura interna por meio da home e dos artigos;
+- `meta robots` com `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`;
+- sem cabeçalho HTTP de bloqueio;
+- HTML pré-renderizado no build;
+- JSON-LD com `Person`, `ProfilePage` e `BreadcrumbList`;
+- identificação consistente pelo `@id` `https://www.coutsolutions.com.br/#philipe-coutinho`;
+- associação entre Philipe Coutinho, Cout Solutions e conteúdos editoriais.
 
-A identificação de Philipe Coutinho como fundador permanece como entidade interna no schema da página inicial, sob o identificador `https://www.coutsolutions.com.br/#philipe-coutinho`, sem depender da rota oculta.
+A página deve apresentar apenas informações profissionais declaradas e verificáveis, sem títulos inflados, credenciais não concluídas ou resultados não comprovados.

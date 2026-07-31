@@ -1,26 +1,26 @@
-import { CheckSquare, Rocket, Search, Target } from 'lucide-react';
+import { BarChart3, CheckSquare, Search, Target } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 const steps = [
   {
     icon: Search,
-    title: 'Descoberta e entendimento',
-    description: 'Mergulhamos no negócio para compreender objetivos, desafios, contexto e prioridades antes de recomendar qualquer solução.'
+    title: 'Diagnóstico do negócio',
+    description: 'Avaliamos oferta, site, busca, tráfego, dados e atendimento para identificar o gargalo prioritário — antes de sugerir uma ferramenta.'
   },
   {
     icon: Target,
-    title: 'Planejamento estratégico',
-    description: 'Desenhamos a arquitetura da solução, definimos prioridades e transformamos o diagnóstico em um plano claro de execução.'
+    title: 'Plano de ação',
+    description: 'Organizamos prioridades, escopo, indicadores e sequência de implementação para que a decisão seja compreensível e economicamente justificável.'
   },
   {
     icon: CheckSquare,
-    title: 'Validação e prototipagem',
-    description: 'Validamos hipóteses, jornadas e decisões técnicas antes de avançar para etapas mais complexas ou investimentos maiores.'
+    title: 'Implementação',
+    description: 'Construímos páginas, campanhas, rastreamento e integrações conforme o plano aprovado, com validação técnica em cada etapa.'
   },
   {
-    icon: Rocket,
-    title: 'Execução profissional',
-    description: 'Construímos, integramos e entregamos a solução com foco em clareza, performance, experiência e evolução contínua.'
+    icon: BarChart3,
+    title: 'Mensuração e evolução',
+    description: 'Acompanhamos origem, contatos, qualidade percebida e próximos gargalos para orientar ajustes sem confundir atividade com resultado.'
   }
 ];
 
@@ -31,12 +31,12 @@ export default function HorizontalMethod() {
     <section id="method" className="overflow-hidden border-y border-slate-200 bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_100%)] px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="horizontal-method-title">
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="section-badge mx-auto">Nosso método</span>
+          <span className="section-badge mx-auto">Método de trabalho</span>
           <h2 id="horizontal-method-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
-            Etapas de validação conectadas em uma única jornada.
+            Um processo claro do diagnóstico à mensuração.
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-slate-600">
-            Cada etapa reduz incertezas, organiza decisões e prepara a próxima entrega sem transformar estratégia em improviso.
+            O objetivo não é entregar mais tarefas. É reduzir incerteza, definir o que precisa ser feito e criar condições para avaliar se a estrutura digital está gerando oportunidades tratáveis.
           </p>
         </div>
 

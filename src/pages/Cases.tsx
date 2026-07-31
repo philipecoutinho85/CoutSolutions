@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, LockKeyhole, Route, Workflow } from 'lucide-react';
+import ConceptCases from '../components/ConceptCases';
 import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
 
 const cases = [
@@ -97,7 +98,8 @@ export default function Cases() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-20">
+      <section id="real-cases" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-16 lg:px-10 lg:py-20" aria-labelledby="real-cases-title">
+        <h2 id="real-cases-title" className="sr-only">Cases reais anonimizados</h2>
         <div className="grid gap-7 lg:grid-cols-2">
           {cases.map((item) => {
             const Icon = item.icon;
@@ -141,6 +143,8 @@ export default function Cases() {
           </div>
         </section>
       </section>
+
+      <ConceptCases />
     </main>
   );
 }

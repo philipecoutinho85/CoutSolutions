@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
 import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ConceptCases from '../components/ConceptCases';
+import CommercialEvidence from '../components/CommercialEvidence';
 import GoogleTestimonials from '../components/GoogleTestimonials';
 import HomeFaq, { faqItems } from '../components/HomeFaq';
 import HorizontalMethod from '../components/HorizontalMethod';
+import IdealClientFit from '../components/IdealClientFit';
 import InsightsShowcase from '../components/InsightsShowcase';
 import PremiumAbout from '../components/PremiumAbout';
 import PremiumHero from '../components/PremiumHero';
@@ -15,41 +16,41 @@ import Services from './Services';
 const localSeoLinks = [
   {
     label: 'Estratégia local de marketing digital',
-    description: 'Uma página orientada para empresas que procuram agência de marketing em Niterói.',
+    description: 'Uma página orientada para empresas que procuram estrutura de aquisição e presença digital em Niterói.',
     path: '/agencia-de-marketing-em-niteroi'
   },
   {
     label: 'Criação de sites institucionais e landing pages',
-    description: 'Estrutura profissional com experiência mobile, conteúdo, SEO e conversão.',
+    description: 'Estrutura profissional com experiência mobile, conteúdo, SEO, conversão e mensuração.',
     path: '/servicos/criacao-de-sites'
   },
   {
     label: 'SEO em Niterói para empresas prestadoras de serviço',
-    description: 'Conteúdo, técnica e páginas locais para aumentar clareza e intenção de busca.',
+    description: 'Conteúdo, técnica e páginas locais para aproximar a empresa de buscas com intenção comercial.',
     path: '/seo-em-niteroi'
   },
   {
-    label: 'Tráfego pago em Niterói com Google Ads e Meta Ads',
-    description: 'Campanhas mensuráveis conectadas à jornada de captação e ao atendimento comercial.',
+    label: 'Tráfego pago com página e rastreamento',
+    description: 'Campanhas conectadas à jornada de captação, aos eventos e ao processo de atendimento comercial.',
     path: '/trafego-pago-em-niteroi'
   }
 ];
 
 const serviceSchemaItems = [
-  ['Criação de sites e landing pages', '/servicos/criacao-de-sites'],
-  ['SEO e SEO local', '/servicos/seo'],
+  ['Sites e landing pages', '/servicos/criacao-de-sites'],
+  ['SEO', '/servicos/seo'],
   ['Tráfego pago', '/servicos/trafego-pago'],
-  ['Geração e estruturação de leads', '/cases/funil-digital-rastreamento-origem'],
+  ['Mensuração e estruturação de leads', '/cases/funil-digital-rastreamento-origem'],
   ['Automação com inteligência artificial', '/servicos/automacao-com-ia'],
-  ['Desenvolvimento de aplicativos', '/servicos/aplicativos-mobile'],
-  ['Soluções em nuvem e integrações', '/servicos/solucoes-em-nuvem']
+  ['Aplicativos sob demanda', '/servicos/aplicativos-mobile'],
+  ['Integrações e soluções em nuvem', '/servicos/solucoes-em-nuvem']
 ];
 
 export default function Home() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Cout Solutions | Marketing Digital, Sites, Aplicativos e IA',
-      description: 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, geração de leads, automação com IA, aplicativos e soluções em nuvem para empresas.',
+      title: 'Cout Solutions | Sites, SEO, Tráfego e Mensuração',
+      description: 'A Cout Solutions estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis.',
       canonicalUrl: 'https://www.coutsolutions.com.br/',
       ogImage: 'https://www.coutsolutions.com.br/logo.svg'
     });
@@ -61,8 +62,8 @@ export default function Home() {
           '@type': 'WebPage',
           '@id': 'https://www.coutsolutions.com.br/#homepage',
           url: 'https://www.coutsolutions.com.br/',
-          name: 'Cout Solutions | Marketing Digital, Sites, Aplicativos e IA',
-          description: 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, geração de leads, automação, aplicativos e soluções em nuvem.',
+          name: 'Cout Solutions | Sites, SEO, Tráfego e Mensuração',
+          description: 'A Cout Solutions estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis.',
           inLanguage: 'pt-BR',
           isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
           about: { '@id': 'https://www.coutsolutions.com.br/#organization' },
@@ -71,7 +72,7 @@ export default function Home() {
         {
           '@type': 'ItemList',
           '@id': 'https://www.coutsolutions.com.br/#home-services',
-          name: 'Serviços da Cout Solutions',
+          name: 'Soluções da Cout Solutions',
           itemListElement: serviceSchemaItems.map(([name, path], index) => ({
             '@type': 'ListItem',
             position: index + 1,
@@ -101,6 +102,7 @@ export default function Home() {
     <div className="flex w-full flex-col bg-white text-slate-950">
       <PremiumHero />
       <PremiumServices />
+      <IdealClientFit />
       <HorizontalMethod />
 
       <section className="bg-white px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="local-authority-title">
@@ -108,10 +110,10 @@ export default function Home() {
           <div className="lg:sticky lg:top-28">
             <span className="section-badge"><Search className="h-4 w-4" /> Presença digital com intenção de busca</span>
             <h2 id="local-authority-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
-              Marketing digital, SEO e sites profissionais para empresas que precisam ser encontradas.
+              Ser encontrado é apenas o começo da jornada.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              Um site bonito não basta se ele não comunica com clareza, não aparece no Google e não transforma visitantes em oportunidades comerciais. Por isso, a Cout Solutions trabalha a presença digital como estrutura: posicionamento, página, conteúdo, busca orgânica, tráfego, automação e inteligência aplicada ao crescimento.
+              O visitante precisa entender a oferta, confiar na empresa e encontrar um caminho claro para avançar. Por isso, busca orgânica, mídia, página, formulário, rastreamento e atendimento precisam operar como uma única estrutura comercial.
             </p>
           </div>
 
@@ -128,7 +130,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ConceptCases />
+      <CommercialEvidence />
       <PremiumAbout />
       <GoogleTestimonials />
       <InsightsShowcase />
