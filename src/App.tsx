@@ -9,7 +9,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 
 const Insights = lazy(() => import('./pages/Insights'));
-const Article = lazy(() => import('./pages/Article'));
+const EditorialArticleRoute = lazy(() => import('./pages/EditorialArticleRoute'));
 const Search = lazy(() => import('./pages/Search'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
@@ -20,8 +20,6 @@ const Cases = lazy(() => import('./pages/Cases'));
 const CommercialProof = lazy(() => import('./pages/CommercialProof'));
 const CaseLeadOrigin = lazy(() => import('./pages/CaseLeadOrigin'));
 const CaseLandingCrm = lazy(() => import('./pages/CaseLandingCrm'));
-const MeasureSiteOpportunitiesArticle = lazy(() => import('./pages/MeasureSiteOpportunitiesArticle'));
-const SiteVsLandingPageArticle = lazy(() => import('./pages/SiteVsLandingPageArticle'));
 const MarketingNiteroi = lazy(() => import('./pages/MarketingNiteroiPriority'));
 const CriacaoDeSitesNiteroi = lazy(() => import('./pages/CriacaoDeSitesNiteroiPriority'));
 const SeoNiteroi = lazy(() => import('./pages/SeoNiteroi'));
@@ -38,9 +36,6 @@ const SitesService = lazy(() => import('./pages/SitesService'));
 const AutomationService = lazy(() => import('./pages/AutomationService'));
 const MobileAppsService = lazy(() => import('./pages/MobileAppsService'));
 const CloudService = lazy(() => import('./pages/CloudService'));
-const MarketingReferenciaArticle = lazy(() => import('./pages/MarketingReferenciaArticle'));
-const PoderMarketingDigitalArticle = lazy(() => import('./pages/PoderMarketingDigitalArticle'));
-const ComoEscolherAgenciaArticle = lazy(() => import('./pages/ComoEscolherAgenciaArticle'));
 
 function LazyRoute({ children }: { children: ReactNode }) {
   return <Suspense fallback={null}>{children}</Suspense>;
@@ -62,12 +57,7 @@ function App() {
           <Route path="cases/funil-digital-rastreamento-origem" element={<LazyRoute><CaseLeadOrigin /></LazyRoute>} />
           <Route path="cases/landing-page-integrada-crm" element={<LazyRoute><CaseLandingCrm /></LazyRoute>} />
           <Route path="insights" element={<LazyRoute><Insights /></LazyRoute>} />
-          <Route path="insights/como-medir-site-gera-oportunidades" element={<LazyRoute><MeasureSiteOpportunitiesArticle /></LazyRoute>} />
-          <Route path="insights/site-institucional-ou-landing-page" element={<LazyRoute><SiteVsLandingPageArticle /></LazyRoute>} />
-          <Route path="insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia" element={<LazyRoute><MarketingReferenciaArticle /></LazyRoute>} />
-          <Route path="insights/o-poder-do-marketing-digital" element={<LazyRoute><PoderMarketingDigitalArticle /></LazyRoute>} />
-          <Route path="insights/como-escolher-agencia-de-marketing-em-niteroi" element={<LazyRoute><ComoEscolherAgenciaArticle /></LazyRoute>} />
-          <Route path="insights/:id" element={<LazyRoute><Article /></LazyRoute>} />
+          <Route path="insights/:id" element={<LazyRoute><EditorialArticleRoute /></LazyRoute>} />
           <Route path="search" element={<LazyRoute><Search /></LazyRoute>} />
           <Route path="privacy" element={<LazyRoute><Privacy /></LazyRoute>} />
           <Route path="terms" element={<LazyRoute><Terms /></LazyRoute>} />

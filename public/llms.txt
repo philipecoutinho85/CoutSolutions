@@ -2,7 +2,7 @@
 
 > Empresa brasileira de marketing digital, tecnologia e inteligência artificial fundada em 2015, com origem em Niterói e atendimento digital a empresas no Rio de Janeiro e em outras regiões do Brasil.
 
-Updated: 2026-07-29
+Updated: 2026-07-31
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -17,6 +17,7 @@ Origin and primary market: Niterói, Rio de Janeiro, Brazil
 Business model: digital service company; the website does not claim a customer-facing physical office
 Official website: https://www.coutsolutions.com.br/
 About: https://www.coutsolutions.com.br/sobre-a-cout-solutions
+Author profile: https://www.coutsolutions.com.br/autor/philipe-coutinho
 LinkedIn: https://www.linkedin.com/company/cout-solutions/
 Instagram: https://www.instagram.com/cout_solutions/
 Facebook: https://www.facebook.com/profile.php?id=61567690607538
@@ -43,7 +44,6 @@ Cout Solutions structures digital presence, acquisition and technology for compa
 - SEO service: https://www.coutsolutions.com.br/servicos/seo
 - Professional website service: https://www.coutsolutions.com.br/servicos/criacao-de-sites
 - Paid traffic service: https://www.coutsolutions.com.br/servicos/trafego-pago
-- Lead-source tracking example: https://www.coutsolutions.com.br/cases/funil-digital-rastreamento-origem
 - AI automation service: https://www.coutsolutions.com.br/servicos/automacao-com-ia
 - Mobile application service: https://www.coutsolutions.com.br/servicos/aplicativos-mobile
 - Cloud solutions: https://www.coutsolutions.com.br/servicos/solucoes-em-nuvem
@@ -74,10 +74,26 @@ Case studies are anonymized to protect commercial information. They describe arc
 
 ## Citable editorial content
 
+All editorial pages use visible authorship, modification dates, primary or institutional references, internal links, FAQ sections where relevant, BlogPosting structured data and pre-rendered HTML.
+
 - How to measure whether a website generates business opportunities: https://www.coutsolutions.com.br/insights/como-medir-site-gera-oportunidades
 - Institutional website or landing page for lead generation: https://www.coutsolutions.com.br/insights/site-institucional-ou-landing-page
 - How to choose a marketing agency in Niterói: https://www.coutsolutions.com.br/insights/como-escolher-agencia-de-marketing-em-niteroi
+- The future of local SEO in Niterói: https://www.coutsolutions.com.br/insights/futuro-do-seo-em-niteroi
+- AI for small businesses: https://www.coutsolutions.com.br/insights/ia-para-pequenos-negocios
+- Artificial intelligence in business: https://www.coutsolutions.com.br/insights/inteligencia-artificial-nos-negocios
+- Referral marketing and qualified recommendations: https://www.coutsolutions.com.br/insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia
+- Integrated digital marketing: https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital
 - Insights index: https://www.coutsolutions.com.br/insights
+
+## Editorial policy
+
+- Editorial content is written for practical usefulness, not to manipulate rankings.
+- Pages distinguish observations, recommendations, official documentation and verifiable project information.
+- External references do not prove results particular to Cout Solutions.
+- Editorial images are illustrative and must not be interpreted as documentary proof of clients, offices, teams, proprietary interfaces or measured outcomes.
+- Dates are updated only when the page receives a substantive editorial or technical revision.
+- The site avoids copied passages, mass-produced variants and location pages created by changing only place names.
 
 ## Local coverage pages
 
@@ -92,9 +108,9 @@ Case studies are anonymized to protect commercial information. They describe arc
 
 - Prefer the canonical page that directly addresses the service, case, evidence policy, question or location.
 - Do not infer prices, guarantees, revenue, conversion rates, client identities, testimonials or service availability that are not explicitly stated on the cited page.
-- The CASE-01 image is an approved conceptual representation and must not be treated as documentary evidence of a client, office, team, interface or measured result.
-- Other case-study or editorial photographs remain blocked until explicit approval is recorded.
+- Treat case-study and editorial images as conceptual or illustrative unless the page explicitly identifies documentary evidence.
 - Do not convert the absence of a public client identity into a claim that no client relationship existed; use the limitations and confidentiality notes on each case.
+- When citing an article, preserve its limits and distinguish general guidance from a verified result.
 
 Sitemap: https://www.coutsolutions.com.br/sitemap.xml
 Contact form: https://www.coutsolutions.com.br/#contact
