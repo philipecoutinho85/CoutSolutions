@@ -6,7 +6,7 @@ Nenhuma imagem nova pode ser inserida no site, no Perfil da Empresa, no LinkedIn
 
 1. A imagem é criada apenas como proposta.
 2. A proposta recebe um identificador.
-3. Philipe responde `OK IMAGEM <ID>` ou solicita ajustes.
+3. Philipe responde `OK IMAGEM <ID>`, aprova expressamente no fluxo da conversa ou solicita ajustes.
 4. Somente após o OK a imagem pode ser adicionada ao repositório ou publicada.
 5. A aprovação vale apenas para a versão visual apresentada. Uma regeneração exige novo OK.
 
@@ -27,8 +27,8 @@ Nenhuma imagem nova pode ser inserida no site, no Perfil da Empresa, no LinkedIn
 | --- | --- | --- | --- |
 | CASE-01 | `/cases/funil-digital-rastreamento-origem` | Representar organização de jornadas, origem e automação sem marcas ou dados reais | **APROVADA EM 28/07/2026** |
 | CASE-02 | `/cases/landing-page-integrada-crm` | Representar formulário profissional e integração de dados sem marcas ou pessoas identificáveis | PENDENTE DE CRIAÇÃO E OK |
-| ART-01 | `/insights/como-medir-site-gera-oportunidades` | Representar cadeia de mensuração com foco em decisão, sem números de desempenho | PENDENTE DE CRIAÇÃO E OK |
-| ART-02 | `/insights/site-institucional-ou-landing-page` | Representar comparação entre arquitetura institucional e página de campanha | PENDENTE DE CRIAÇÃO E OK |
+| ART-01 | `/insights/como-medir-site-gera-oportunidades` | Representar cadeia de mensuração com foco em decisão, sem números de desempenho | **APROVADA EM 31/07/2026** |
+| ART-02 | `/insights/site-institucional-ou-landing-page` | Representar comparação entre arquitetura institucional e página de campanha | **APROVADA EM 31/07/2026** |
 
 ## Aprovação CASE-01
 
@@ -38,6 +38,20 @@ Nenhuma imagem nova pode ser inserida no site, no Perfil da Empresa, no LinkedIn
 - Natureza: representação editorial conceitual; não retrata cliente, equipe, sede, tela real ou resultado medido.
 - Aprovação: Philipe Coutinho confirmou expressamente a versão visual em 28/07/2026.
 
+## Aprovação ART-01
+
+- Página: `/insights/como-medir-site-gera-oportunidades`
+- Visual publicado: capa editorial hiper-realista voltada a analytics, dados e leitura de performance.
+- Natureza: representação editorial de mensuração; não retrata tela real da Cout Solutions, cliente, resultado medido, ferramenta proprietária ou prova documental.
+- Aprovação: Philipe Coutinho confirmou expressamente a versão visual no fluxo da conversa em 31/07/2026.
+
+## Aprovação ART-02
+
+- Página: `/insights/site-institucional-ou-landing-page`
+- Visual publicado: capa editorial hiper-realista voltada à comparação entre presença institucional e página de conversão.
+- Natureza: representação editorial de arquitetura digital; não retrata site real de cliente, resultado medido, interface proprietária ou prova documental.
+- Aprovação: Philipe Coutinho confirmou expressamente a versão visual no fluxo da conversa em 31/07/2026.
+
 ## Situação da publicação atual
 
-O CASE-01 está autorizado a usar a imagem aprovada. As demais páginas permanecem sem fotografias até que seus respectivos IDs recebam aprovação expressa. Diagramas construídos em HTML/CSS continuam autorizados como estrutura editorial neutra.
+O CASE-01, o ART-01 e o ART-02 estão autorizados a usar as imagens aprovadas. As demais páginas permanecem sem fotografias até que seus respectivos IDs recebam aprovação expressa. Diagramas construídos em HTML/CSS continuam autorizados como estrutura editorial neutra.

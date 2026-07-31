@@ -18,6 +18,7 @@ const posts: Post[] = [
     excerpt: 'Da impressão no Google ao lead confirmado: eventos, origem, UTMs, qualificação e indicadores que não confundem clique com resultado.',
     date: '28 JUL, 2026',
     category: 'MENSURAÇÃO E CONVERSÃO',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
     icon: BarChart3
   },
   {
@@ -26,6 +27,7 @@ const posts: Post[] = [
     excerpt: 'Compare os dois formatos por objetivo, origem do tráfego, SEO, confiança, mensuração e qualidade dos contatos.',
     date: '28 JUL, 2026',
     category: 'SITES E CONVERSÃO',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=85',
     icon: LayoutTemplate
   },
   {
@@ -108,9 +110,12 @@ export default function Insights() {
                 </div>
 
                 <div className="flex flex-col p-8">
-                  <div className="mb-4 flex flex-row flex-nowrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-                    <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661] dark:bg-slate-800"><Tag className="h-3 w-3" /> {post.category}</span>
-                    <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1"><Clock className="h-3 w-3" /> {post.date}</span>
+                  <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                    <span className="inline-flex h-6 min-w-0 max-w-full items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661] dark:bg-slate-800">
+                      <Tag className="h-3 w-3 flex-shrink-0" />
+                      <span className="truncate">{post.category}</span>
+                    </span>
+                    <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1 whitespace-nowrap"><Clock className="h-3 w-3" /> {post.date}</span>
                   </div>
 
                   <h2 className="mb-3 min-h-[3.375rem] line-clamp-2 text-xl font-bold leading-[1.35] text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white dark:group-hover:text-[#fd3661]">{post.title}</h2>
