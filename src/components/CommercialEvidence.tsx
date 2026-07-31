@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, LockKeyhole, Route, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowRight, LockKeyhole, Route, ShieldCheck, Workflow } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const cases = [
@@ -18,6 +18,13 @@ const cases = [
   }
 ];
 
+const proofStats = [
+  { value: '2', label: 'cases técnicos publicados' },
+  { value: '3', label: 'jornadas de captação documentadas' },
+  { value: '34', label: 'campos no payload estruturado' },
+  { value: '6', label: 'avaliações públicas reproduzidas' }
+];
+
 export default function CommercialEvidence() {
   return (
     <section id="portfolio" className="bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_100%)] px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="commercial-evidence-title">
@@ -26,18 +33,28 @@ export default function CommercialEvidence() {
           <div className="max-w-3xl">
             <span className="section-badge"><ShieldCheck className="h-4 w-4" /> Evidência de execução</span>
             <h2 id="commercial-evidence-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
-              Cases reais antes de projetos conceituais.
+              Provas técnicas sem expor clientes protegidos por confidencialidade.
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              Os cases abaixo são anonimizados para proteger informações comerciais, mas descrevem problemas, arquitetura, entregas e limites de comprovação. Nenhuma métrica ou receita foi inventada para tornar o portfólio mais persuasivo.
+              Os cases são anonimizados, mas não genéricos: registram quantidade de jornadas, campos estruturados, integrações, validações, logs e limites de comprovação. Nenhum resultado financeiro foi criado para preencher o que o cliente não autorizou divulgar.
             </p>
           </div>
-          <Link to="/cases" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">
-            Ver todos os cases <ArrowRight className="h-4 w-4" />
+          <Link to="/provas-comerciais" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">
+            Examinar as provas <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {proofStats.map((item) => (
+            <article key={item.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_14px_35px_rgba(15,23,42,0.04)] sm:p-6">
+              <strong className="block text-3xl font-semibold tracking-[-0.04em] text-[#fd3661] sm:text-4xl">{item.value}</strong>
+              <span className="mt-2 block text-sm font-medium leading-relaxed text-slate-600">{item.label}</span>
+            </article>
+          ))}
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-slate-500">Os números acima descrevem artefatos e conteúdos documentados no site. Não representam faturamento, conversão, vendas ou retorno financeiro.</p>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {cases.map((item) => {
             const Icon = item.icon;
             return (
@@ -56,29 +73,16 @@ export default function CommercialEvidence() {
                   {item.tags.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{tag}</span>)}
                 </div>
                 <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-950 transition-colors group-hover:text-[#fd3661]">
-                  Ver problema, solução e entregas <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Ver escopo, artefatos e limites <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             );
           })}
         </div>
 
-        <div className="mt-10 grid gap-4 rounded-[1.75rem] border border-slate-200 bg-white p-6 sm:grid-cols-3 sm:p-8">
-          {[
-            'Contexto e problema descritos sem expor dados sensíveis.',
-            'Entregas técnicas e arquitetura apresentadas com clareza.',
-            'Resultados não comprovados são explicitamente excluídos.'
-          ].map((item) => (
-            <div key={item} className="flex items-start gap-3 text-sm leading-relaxed text-slate-700">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" />
-              <span>{item}</span>
-            </div>
-          ))}
-        </div>
-
         <div className="mt-8 text-center">
           <Link to="/provas-comerciais" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-[#fd3661] hover:decoration-[#fd3661]">
-            Entender como validamos evidências e depoimentos <ArrowRight className="h-4 w-4" />
+            Ver matriz de evidências e avaliações públicas <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>
