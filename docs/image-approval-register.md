@@ -27,7 +27,7 @@ Nenhuma imagem nova pode ser inserida no site, no Perfil da Empresa, no LinkedIn
 | --- | --- | --- | --- |
 | CASE-01 | `/cases/funil-digital-rastreamento-origem` | Representar organização de jornadas, origem e automação sem marcas ou dados reais | **APROVADA EM 28/07/2026** |
 | CASE-02 | `/cases/landing-page-integrada-crm` | Representar formulário profissional e integração de dados sem marcas ou pessoas identificáveis | PENDENTE DE CRIAÇÃO E OK |
-| ART-01 | `/insights/como-medir-site-gera-oportunidades` | Representar cadeia de mensuração com foco em decisão, sem números de desempenho | **APROVADA EM 31/07/2026** |
+| ART-01 | `/insights/como-medir-site-gera-oportunidades` | Representar cadeia de mensuração com foco em decisão, sem números de desempenho | **NOVA VERSÃO APROVADA EM 31/07/2026** |
 | ART-02 | `/insights/site-institucional-ou-landing-page` | Representar comparação entre arquitetura institucional e página de campanha | **APROVADA EM 31/07/2026** |
 
 ## Aprovação CASE-01
@@ -41,9 +41,12 @@ Nenhuma imagem nova pode ser inserida no site, no Perfil da Empresa, no LinkedIn
 ## Aprovação ART-01
 
 - Página: `/insights/como-medir-site-gera-oportunidades`
-- Visual publicado: capa editorial hiper-realista voltada a analytics, dados e leitura de performance.
-- Natureza: representação editorial de mensuração; não retrata tela real da Cout Solutions, cliente, resultado medido, ferramenta proprietária ou prova documental.
-- Aprovação: Philipe Coutinho confirmou expressamente a versão visual no fluxo da conversa em 31/07/2026.
+- Arquivo publicado: `/images/articles/art-01-medicao-oportunidades.svg`
+- Visual publicado: profissional analisando em um notebook um painel de métricas, funil de conversão e origem de oportunidades comerciais.
+- Objetivo da substituição: diferenciar a capa do artigo de mensuração da capa utilizada no conteúdo sobre inteligência artificial nos negócios.
+- Natureza: representação editorial hiper-realista de análise de dados; não retrata tela real da Cout Solutions, cliente, resultado medido, ferramenta proprietária, escritório real ou prova documental.
+- Aprovação: Philipe Coutinho confirmou expressamente a nova versão visual no fluxo da conversa em 31/07/2026.
+- Versão anterior: substituída e não autorizada para permanecer como capa do ART-01.
 
 ## Aprovação ART-02
 
