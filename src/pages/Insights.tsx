@@ -18,7 +18,7 @@ const posts: Post[] = [
     excerpt: 'Da impressão no Google ao lead confirmado: eventos, origem, UTMs, qualificação e indicadores que não confundem clique com resultado.',
     date: '28 JUL, 2026',
     category: 'MENSURAÇÃO E CONVERSÃO',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
     icon: BarChart3
   },
   {
