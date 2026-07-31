@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowRight, BarChart3, Bot, BriefcaseBusiness, GraduationCap, Search, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { applySeoMeta, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/autor/philipe-coutinho';
 
@@ -9,15 +9,63 @@ export default function PhilipeCoutinhoAuthor() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: 'Philipe Coutinho | Fundador da Cout Solutions',
-      description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions, formado em Marketing e atuante em estratégia digital, sites, SEO, automação e IA.',
+      description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions, formado em Marketing e atuante em estratégia digital, aquisição, SEO, mensuração, automação e IA.',
       canonicalUrl,
-      robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex'
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     });
 
     const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
-    staticRouteSchema?.remove();
+    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === '/autor/philipe-coutinho';
+    if (staticRouteSchema && !staticSchemaMatchesRoute) staticRouteSchema.remove();
+
+    const cleanupJsonLd = staticSchemaMatchesRoute
+      ? () => staticRouteSchema?.remove()
+      : createJsonLdScript('json-ld-philipe-coutinho', {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Person',
+              '@id': 'https://www.coutsolutions.com.br/#philipe-coutinho',
+              name: 'Philipe Coutinho',
+              url: canonicalUrl,
+              jobTitle: 'Fundador da Cout Solutions',
+              description: 'Profissional formado em Marketing, com mais de 17 anos de atuação em marketing digital, estratégia, aquisição, sites, SEO, mensuração, automação e inteligência artificial aplicada a negócios.',
+              worksFor: { '@id': 'https://www.coutsolutions.com.br/#organization' },
+              founder: { '@id': 'https://www.coutsolutions.com.br/#organization' },
+              knowsAbout: [
+                'Estratégia digital',
+                'SEO',
+                'Criação de sites',
+                'Aquisição de demanda',
+                'Mensuração de marketing',
+                'Automação',
+                'Inteligência artificial aplicada a negócios'
+              ]
+            },
+            {
+              '@type': 'ProfilePage',
+              '@id': `${canonicalUrl}#webpage`,
+              url: canonicalUrl,
+              name: 'Philipe Coutinho | Fundador da Cout Solutions',
+              description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions.',
+              inLanguage: 'pt-BR',
+              mainEntity: { '@id': 'https://www.coutsolutions.com.br/#philipe-coutinho' },
+              isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
+              breadcrumb: { '@id': `${canonicalUrl}#breadcrumb` }
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${canonicalUrl}#breadcrumb`,
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.coutsolutions.com.br/' },
+                { '@type': 'ListItem', position: 2, name: 'Philipe Coutinho', item: canonicalUrl }
+              ]
+            }
+          ]
+        });
 
     return () => {
+      cleanupJsonLd();
       cleanupSeo();
       restoreDefaultSeoMeta();
     };
