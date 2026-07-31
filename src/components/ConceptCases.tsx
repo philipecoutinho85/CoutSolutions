@@ -33,15 +33,15 @@ const concepts = [
 
 export default function ConceptCases() {
   return (
-    <section id="portfolio" className="bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_100%)] px-6 py-20 lg:px-10 lg:py-28">
+    <section id="concept-projects" className="bg-[linear-gradient(180deg,#f8fafc_0%,#ffffff_100%)] px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="concept-projects-title">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <span className="section-badge"><Sparkles className="h-4 w-4" /> Laboratório de soluções</span>
-            <h2 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Projetos conceituais que demonstram capacidade de execução.</h2>
+            <h2 id="concept-projects-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Projetos conceituais que demonstram capacidade de execução.</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-600">As marcas abaixo são fictícias e existem apenas para demonstrar arquitetura, design e aplicação de tecnologia. Elas não são apresentadas como clientes nem usam métricas de desempenho inventadas.</p>
           </div>
-          <Link to="/cases" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">Ver cases reais <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/cases#real-cases" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">Voltar aos cases reais <ArrowRight className="h-4 w-4" /></Link>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
