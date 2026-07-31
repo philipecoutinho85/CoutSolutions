@@ -1,6 +1,6 @@
 const ARTICLE_VISUAL_OVERRIDES = {
   'como-medir-site-gera-oportunidades': {
-    image: '/images/articles/art-01-medicao-oportunidades.svg',
+    image: '/images/articles/art-01-medicao-oportunidades.webp',
     imageAlt: 'Profissional analisando em um notebook um painel de métricas, funil de conversão e origem de oportunidades comerciais'
   }
 };
