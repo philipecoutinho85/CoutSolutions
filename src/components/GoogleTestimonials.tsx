@@ -41,7 +41,7 @@ export default function GoogleTestimonials() {
     const carousel = carouselRef.current;
     if (!carousel) return null;
 
-    const cards = Array.from(carousel.querySelectorAll<HTMLElement>('[data-review-card]'));
+    const cards = Array.from(carousel.querySelectorAll('[data-review-card]')) as HTMLElement[];
     if (!cards.length) return null;
 
     const computedStyle = window.getComputedStyle(carousel);
@@ -100,91 +100,139 @@ export default function GoogleTestimonials() {
     return () => window.clearInterval(interval);
   }, [currentIndex, isPaused, pageCount, reduceMotion, scrollToReview]);
 
-  const handleScroll = () => {
-    const metrics = getCarouselMetrics();
-    if (!metrics) return;
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return undefined;
 
-    window.requestAnimationFrame(() => {
-      const { carousel, cards, maxIndex } = metrics;
+    let frameId = 0;
+    const updateActiveIndex = () => {
+      const metrics = getCarouselMetrics();
+      if (!metrics) return;
+
+      const { carousel: element, cards, maxIndex } = metrics;
       const firstCardOffset = cards[0].offsetLeft;
-      const availableCards = cards.slice(0, maxIndex + 1);
-      const closestIndex = availableCards.reduce((bestIndex, card, index) => {
-        const currentDistance = Math.abs(card.offsetLeft - firstCardOffset - carousel.scrollLeft);
-        const bestCard = availableCards[bestIndex];
-        const bestDistance = Math.abs(bestCard.offsetLeft - firstCardOffset - carousel.scrollLeft);
-        return currentDistance < bestDistance ? index : bestIndex;
-      }, 0);
+      const targetScroll = element.scrollLeft + firstCardOffset;
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      cards.slice(0, maxIndex + 1).forEach((card, index) => {
+        const distance = Math.abs(card.offsetLeft - targetScroll);
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
 
       setCurrentIndex(closestIndex);
-    });
-  };
+    };
+
+    const handleScroll = () => {
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(updateActiveIndex);
+    };
+
+    carousel.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      carousel.removeEventListener('scroll', handleScroll);
+    };
+  }, [getCarouselMetrics]);
 
   return (
-    <section className="overflow-hidden bg-white px-6 py-20 lg:px-10 lg:py-28" aria-labelledby="reviews-title">
+    <section
+      className="bg-slate-950 px-6 py-20 text-white lg:px-10 lg:py-28"
+      aria-labelledby="google-testimonials-title"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <span className="section-badge">Quem contrata, recomenda</span>
-            <h2 id="reviews-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">Avaliações reais publicadas no Google.</h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">Relatos publicados por clientes e contatos da Cout Solutions, com a grafia original preservada.</p>
+            <span className="section-badge section-badge-dark">Avaliações públicas</span>
+            <h2 id="google-testimonials-title" className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl">
+              O que clientes registraram sobre o atendimento.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-300">
+              Depoimentos reproduzidos conforme avaliações públicas, sem atribuir cargos, empresas ou resultados que não foram autorizados.
+            </p>
           </div>
 
-          <div className="flex items-center gap-3" aria-label="Controles do carrossel">
-            <button type="button" onClick={() => scrollToReview(currentIndex - 1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-all hover:border-[#fd3661] hover:text-[#fd3661] hover:shadow-lg" aria-label="Grupo anterior de depoimentos">
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-            <button type="button" onClick={() => scrollToReview(currentIndex + 1)} className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-all hover:border-[#fd3661] hover:text-[#fd3661] hover:shadow-lg" aria-label="Próximo grupo de depoimentos">
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
+          <Link
+            to="/provas-comerciais"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10"
+          >
+            Política de evidências <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
 
         <div
-          ref={carouselRef}
-          onScroll={handleScroll}
+          className="relative mt-14"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onFocusCapture={() => setIsPaused(true)}
           onBlurCapture={() => setIsPaused(false)}
-          className="mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          role="region"
-          aria-roledescription="carrossel"
-          aria-label="Depoimentos sobre a Cout Solutions"
         >
-          {reviews.map((review, index) => (
-            <motion.article
-              key={review.name}
-              data-review-card
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.24), ease: 'easeOut' }}
-              className="min-w-[86%] snap-start sm:min-w-[calc(50%-0.5rem)] lg:min-w-[calc(33.333%-0.667rem)] xl:min-w-[calc(25%-0.75rem)]"
-              aria-label={`Depoimento ${index + 1} de ${reviews.length}`}
-            >
-              <div className="flex min-h-[300px] h-full flex-col rounded-[1.6rem] border border-slate-200 bg-[linear-gradient(145deg,#ffffff_0%,#f8fafc_100%)] p-6 shadow-[0_18px_55px_rgba(15,23,42,0.065)]">
+          <div
+            ref={carouselRef}
+            className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {reviews.map((review, index) => (
+              <motion.article
+                key={review.name}
+                data-review-card
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: Math.min(index, 3) * 0.06 }}
+                className="flex min-w-[86%] snap-start flex-col rounded-[1.75rem] border border-white/10 bg-white/[0.055] p-6 sm:min-w-[calc(50%-0.5rem)] lg:min-w-[calc(33.333%-0.667rem)] xl:min-w-[calc(25%-0.75rem)]"
+              >
                 <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-1 text-[#fd3661]" aria-hidden="true">{Array.from({ length: 5 }).map((_, starIndex) => <Star key={starIndex} className="h-3.5 w-3.5 fill-current" />)}</div>
-                  <Quote className="h-7 w-7 text-slate-200" />
+                  <div className="flex gap-1" aria-label="Avaliação de cinco estrelas">
+                    {Array.from({ length: 5 }).map((_, starIndex) => (
+                      <Star key={starIndex} className="h-4 w-4 fill-[#fd3661] text-[#fd3661]" />
+                    ))}
+                  </div>
+                  <Quote className="h-7 w-7 text-white/15" />
                 </div>
-                <blockquote className="mt-6 flex-1 text-base font-medium leading-relaxed tracking-[-0.015em] text-slate-800">“{review.text}”</blockquote>
-                <footer className="mt-7 border-t border-slate-200 pt-5">
-                  <strong className="block text-sm font-semibold text-slate-950">{review.name}</strong>
-                  <span className="mt-1 block text-[10px] uppercase tracking-[0.13em] text-slate-400">Avaliação publicada no Google</span>
-                </footer>
+                <blockquote className="mt-7 flex-1 text-base leading-relaxed text-slate-200">“{review.text}”</blockquote>
+                <footer className="mt-7 border-t border-white/10 pt-5 text-sm font-semibold text-white">{review.name}</footer>
+              </motion.article>
+            ))}
+          </div>
+
+          {pageCount > 1 && (
+            <div className="mt-4 flex items-center justify-between gap-5">
+              <div className="flex gap-2" aria-label="Páginas dos depoimentos">
+                {Array.from({ length: pageCount }).map((_, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => scrollToReview(index)}
+                    aria-label={`Ir para o grupo ${index + 1} de depoimentos`}
+                    aria-current={currentIndex === index ? 'true' : undefined}
+                    className={`h-2 rounded-full transition-all ${currentIndex === index ? 'w-8 bg-[#fd3661]' : 'w-2 bg-white/25 hover:bg-white/45'}`}
+                  />
+                ))}
               </div>
-            </motion.article>
-          ))}
-        </div>
 
-        <div className="mt-3 flex items-center justify-center gap-2" aria-label="Indicadores do carrossel">
-          {Array.from({ length: pageCount }).map((_, index) => (
-            <button key={index} type="button" onClick={() => scrollToReview(index)} className={`h-2 rounded-full transition-all ${currentIndex === index ? 'w-8 bg-[#fd3661]' : 'w-2 bg-slate-200 hover:bg-slate-300'}`} aria-label={`Ir para o grupo ${index + 1} de depoimentos`} aria-current={currentIndex === index ? 'true' : undefined} />
-          ))}
-        </div>
-
-        <div className="mt-10 flex justify-center">
-          <Link to="/provas-comerciais" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">Como validamos evidências e depoimentos <ArrowRight className="h-4 w-4" /></Link>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToReview(currentIndex - 1)}
+                  aria-label="Depoimentos anteriores"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-colors hover:bg-white/10"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToReview(currentIndex + 1)}
+                  aria-label="Próximos depoimentos"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 transition-colors hover:bg-white/10"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
