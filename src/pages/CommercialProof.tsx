@@ -4,17 +4,28 @@ import {
   ArrowRight,
   BadgeCheck,
   CheckCircle2,
+  Database,
+  Eye,
   FileCheck2,
+  FileSearch,
   LockKeyhole,
   MessageSquareQuote,
   ShieldCheck,
   UserCheck,
   Workflow
 } from 'lucide-react';
+import GoogleTestimonials from '../components/GoogleTestimonials';
 import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
 
 const routePath = '/provas-comerciais';
 const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
+
+const proofStats = [
+  { value: '2', label: 'cases técnicos publicados', detail: 'Com escopo, arquitetura, entregas, evidências e limites.' },
+  { value: '3', label: 'jornadas de captação documentadas', detail: 'Origens separadas e roteamento controlado.' },
+  { value: '34', label: 'campos no payload estruturado', detail: 'Dados, UTMs, status, consentimento e diagnóstico.' },
+  { value: '6', label: 'avaliações públicas reproduzidas', detail: 'Sem atribuir cargos, empresas ou resultados não autorizados.' }
+];
 
 const proofCriteria = [
   {
@@ -34,52 +45,86 @@ const proofCriteria = [
   },
   {
     icon: BadgeCheck,
-    title: 'Autorização antes da publicação',
-    text: 'Depoimentos, nomes, funções e empresas somente são publicados após aprovação expressa do responsável pelo relato.'
+    title: 'Rastreabilidade da afirmação',
+    text: 'Cada afirmação relevante aponta para um case, artefato, avaliação pública ou registro técnico que explica de onde aquela informação veio.'
   }
 ];
 
-const caseLinks = [
+const evidenceDossiers = [
   {
-    title: 'Funil digital com rastreamento de origem e roteamento de leads',
-    description: 'Três jornadas de captação, payload padronizado, UTMs, webhook, planilha e integração com CRM.',
-    path: '/cases/funil-digital-rastreamento-origem'
+    title: 'Dossiê 01 — rastreamento de origem e roteamento de leads',
+    path: '/cases/funil-digital-rastreamento-origem',
+    publicEvidence: [
+      'Três jornadas de captação com identificação explícita de origem.',
+      'Payload final estruturado com 34 campos.',
+      'Envio único após a conclusão, sem tratar etapas intermediárias como lead.',
+      'Roteamento condicional para planilha e CRM.'
+    ],
+    reservedEvidence: [
+      'Mapa completo dos campos.',
+      'Regras de separação por origem.',
+      'Código de submissão, endpoints e registros de integração.',
+      'Estrutura de status e diagnóstico operacional.'
+    ],
+    notClaimed: 'Não divulga volume de leads, taxa de conversão, receita ou retorno sobre investimento.'
   },
   {
-    title: 'Landing page de recrutamento integrada ao CRM',
-    description: 'Campos profissionais, validação, API de formulários e registros técnicos para diagnóstico.',
-    path: '/cases/landing-page-integrada-crm'
+    title: 'Dossiê 02 — landing page de recrutamento integrada ao CRM',
+    path: '/cases/landing-page-integrada-crm',
+    publicEvidence: [
+      'Mapeamento de campos da página para propriedades oficiais do CRM.',
+      'Validação dos campos obrigatórios antes do envio.',
+      'Separação entre tentativa, sucesso, rejeição e erro técnico.',
+      'Logs de diagnóstico ativados para manutenção.'
+    ],
+    reservedEvidence: [
+      'Identificadores do formulário e do portal.',
+      'Código do envio e tratamento de resposta.',
+      'Registros técnicos de integração.',
+      'Estrutura revisável sem acesso a dados pessoais.'
+    ],
+    notClaimed: 'Não divulga candidatos, contratações, taxa de conclusão ou custo por inscrição.'
   }
 ];
+
+const caseLinks = evidenceDossiers.map((item) => ({
+  title: item.title.replace(/^Dossiê \d+ — /, ''),
+  description: item.publicEvidence.slice(0, 2).join(' '),
+  path: item.path
+}));
 
 const faqItems = [
   {
-    question: 'A Cout Solutions publica depoimentos sem foto?',
+    question: 'É possível comprovar um projeto sem revelar o nome do cliente?',
+    answer: 'Sim. O case pode identificar setor, problema, escopo, arquitetura, entregas e artefatos sem divulgar nome, dados pessoais, credenciais ou estratégia confidencial. A anonimização reduz a identificação; ela não autoriza inventar resultados.'
+  },
+  {
+    question: 'O que acontece quando o cliente não autoriza depoimento?',
+    answer: 'A prova deve migrar do testemunho para a materialidade: escopo executado, documentação, estrutura técnica, registros, código, validações e limites. Não se cria uma fala fictícia para substituir a ausência de autorização.'
+  },
+  {
+    question: 'Os depoimentos podem ser publicados sem foto?',
     answer: 'Sim. A fotografia não é obrigatória. Um depoimento pode ser publicado apenas em texto, desde que o autor aprove o conteúdo e a forma de identificação utilizada.'
   },
   {
-    question: 'Os depoimentos podem ser anônimos?',
-    answer: 'A identificação pode ser reduzida quando houver necessidade de confidencialidade, mas o relato não é inventado. A forma final precisa ser autorizada por quem forneceu o depoimento.'
+    question: 'Como uma empresa interessada pode validar evidências reservadas?',
+    answer: 'Quando houver pertinência, autorização e proteção de confidencialidade, determinados artefatos podem ser avaliados em conversa privada, com ocultação de dados pessoais, credenciais e informações estratégicas.'
   },
   {
-    question: 'Por que alguns clientes não são identificados nos cases?',
-    answer: 'Os projetos podem envolver dados pessoais, processos internos, credenciais, campanhas ou estratégias comerciais. A anonimização protege essas informações sem impedir a descrição das entregas técnicas.'
-  },
-  {
-    question: 'Como verificar o que foi executado?',
-    answer: 'Cada case separa desafio, estratégia, arquitetura, entregas, evidências disponíveis e limites do que está sendo afirmado. Quando aplicável, uma referência comercial pode ser tratada de forma privada e autorizada.'
+    question: 'A Cout Solutions garante resultados a partir desses cases?',
+    answer: 'Não. Os cases demonstram capacidade de execução e organização técnica. Resultado comercial depende também de oferta, preço, concorrência, atendimento, orçamento, mercado e decisões do cliente.'
   },
   {
     question: 'A Cout Solutions usa avaliações próprias no schema para exibir estrelas?',
-    answer: 'Não. A página utiliza dados estruturados de página, lista, perguntas frequentes e navegação. Avaliações e notas não são marcadas como Review ou AggregateRating em benefício da própria empresa.'
+    answer: 'Não. Avaliações e notas não são marcadas como Review ou AggregateRating em benefício da própria empresa.'
   }
 ];
 
 export default function CommercialProof() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Resultados e Evidências, Cases e Depoimentos | Cout Solutions',
-      description: 'Veja cases verificáveis, critérios de evidência e a política da Cout Solutions para depoimentos autorizados, sem fotos obrigatórias ou resultados inventados.',
+      title: 'Provas Técnicas, Cases e Avaliações | Cout Solutions',
+      description: 'Examine provas técnicas anonimizadas, artefatos documentados, cases com limites claros e avaliações públicas da Cout Solutions, sem resultados inventados.',
       canonicalUrl,
       ogImage: ''
     });
@@ -97,8 +142,8 @@ export default function CommercialProof() {
               '@type': 'WebPage',
               '@id': `${canonicalUrl}#webpage`,
               url: canonicalUrl,
-              name: 'Resultados e evidências, cases e depoimentos da Cout Solutions',
-              description: 'Cases verificáveis, critérios de evidência e política para depoimentos autorizados.',
+              name: 'Provas técnicas, cases e avaliações da Cout Solutions',
+              description: 'Provas técnicas anonimizadas, artefatos documentados, cases e avaliações públicas.',
               inLanguage: 'pt-BR',
               isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
               about: { '@id': 'https://www.coutsolutions.com.br/#organization' },
@@ -130,7 +175,7 @@ export default function CommercialProof() {
               '@id': `${canonicalUrl}#breadcrumb`,
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.coutsolutions.com.br/' },
-                { '@type': 'ListItem', position: 2, name: 'Resultados e evidências', item: canonicalUrl }
+                { '@type': 'ListItem', position: 2, name: 'Provas técnicas e avaliações', item: canonicalUrl }
               ]
             }
           ]
@@ -148,26 +193,78 @@ export default function CommercialProof() {
       <section className="border-b border-slate-200 bg-slate-950 px-6 py-20 text-white dark:border-slate-800 lg:px-10 lg:py-28">
         <div className="mx-auto max-w-6xl">
           <span className="section-badge section-badge-dark">
-            <BadgeCheck className="h-4 w-4" /> Evidência antes da promessa
+            <BadgeCheck className="h-4 w-4" /> Prova por materialidade
           </span>
           <h1 className="mt-6 max-w-5xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Resultados e evidências: cases verificáveis e depoimentos somente com autorização
+            Provas técnicas que preservam o cliente sem esconder o que foi executado
           </h1>
           <p className="mt-7 max-w-4xl text-xl leading-relaxed text-slate-300">
-            Esta página reúne o que pode ser demonstrado publicamente sobre a execução dos projetos. Não utiliza fotografias de clientes, avaliações inventadas ou métricas sem comprovação.
+            Confidencialidade não é ausência de prova. Esta página transforma projetos reais em evidências anonimizadas: escopo, arquitetura, campos, regras, integrações, validações, logs e avaliações públicas.
           </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-14 lg:px-10 lg:py-18" aria-labelledby="proof-snapshot-title">
+        <div className="max-w-3xl">
+          <span className="section-badge">Resumo verificável</span>
+          <h2 id="proof-snapshot-title" className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">O que já pode ser demonstrado publicamente</h2>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {proofStats.map((item) => (
+            <article key={item.label} className="rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+              <strong className="block text-4xl font-black tracking-[-0.04em] text-[#fd3661]">{item.value}</strong>
+              <h3 className="mt-3 text-sm font-black text-slate-900 dark:text-white">{item.label}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{item.detail}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Esses números descrevem artefatos e conteúdos documentados. Não representam faturamento, conversão, vendas ou retorno financeiro.</p>
+      </section>
+
+      <section className="border-y border-slate-200 bg-slate-50 px-6 py-16 dark:border-slate-800 dark:bg-slate-900/50 lg:px-10 lg:py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="max-w-3xl">
+            <span className="section-badge"><FileSearch className="h-4 w-4" /> Matriz de evidências</span>
+            <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">O que é público, o que permanece reservado e o que não é afirmado</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">A força da prova está em separar fatos demonstráveis, documentação protegida e resultados que não podem ser atribuídos ao projeto.</p>
+          </div>
+
+          <div className="mt-10 space-y-7">
+            {evidenceDossiers.map((item) => (
+              <article key={item.path} className="overflow-hidden rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
+                <div className="border-b border-slate-200 p-7 dark:border-slate-800 sm:p-8">
+                  <h3 className="text-2xl font-black leading-tight text-slate-900 dark:text-white">{item.title}</h3>
+                </div>
+                <div className="grid gap-0 lg:grid-cols-3">
+                  <div className="p-7 sm:p-8">
+                    <div className="flex items-center gap-3"><Eye className="h-5 w-5 text-[#fd3661]" /><h4 className="font-black text-slate-900 dark:text-white">Evidência pública</h4></div>
+                    <ul className="mt-5 space-y-3">
+                      {item.publicEvidence.map((line) => <li key={line} className="flex items-start gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#fd3661]" />{line}</li>)}
+                    </ul>
+                  </div>
+                  <div className="border-y border-slate-200 p-7 dark:border-slate-800 lg:border-x lg:border-y-0 sm:p-8">
+                    <div className="flex items-center gap-3"><Database className="h-5 w-5 text-[#fd3661]" /><h4 className="font-black text-slate-900 dark:text-white">Evidência reservada</h4></div>
+                    <ul className="mt-5 space-y-3">
+                      {item.reservedEvidence.map((line) => <li key={line} className="flex items-start gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400"><LockKeyhole className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#fd3661]" />{line}</li>)}
+                    </ul>
+                  </div>
+                  <div className="p-7 sm:p-8">
+                    <div className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 text-[#fd3661]" /><h4 className="font-black text-slate-900 dark:text-white">Limite declarado</h4></div>
+                    <p className="mt-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.notClaimed}</p>
+                    <Link to={item.path} className="mt-7 inline-flex items-center gap-2 text-sm font-black text-[#fd3661]">Abrir case completo <ArrowRight className="h-4 w-4" /></Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-16 lg:px-10 lg:py-20">
         <div className="max-w-3xl">
           <span className="section-badge">Critérios de verificação</span>
-          <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Como a Cout Solutions transforma execução em evidência pública</h2>
-          <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            O objetivo não é criar aparência de autoridade. É permitir que clientes, mecanismos de busca e sistemas de inteligência artificial diferenciem uma afirmação comercial de uma entrega documentada.
-          </p>
+          <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Como a execução se transforma em prova comercial</h2>
         </div>
-
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {proofCriteria.map((item) => {
             const Icon = item.icon;
@@ -182,42 +279,17 @@ export default function CommercialProof() {
         </div>
       </section>
 
-      <section className="border-y border-slate-200 bg-slate-50 px-6 py-16 dark:border-slate-800 dark:bg-slate-900/50 lg:px-10 lg:py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-3xl">
-              <span className="section-badge">Cases publicados</span>
-              <h2 className="mt-4 text-3xl font-black text-slate-900 sm:text-4xl dark:text-white">Projetos com escopo, arquitetura e limites claros</h2>
-            </div>
-            <Link to="/cases" className="inline-flex items-center gap-2 font-black text-[#fd3661]">Ver todos os cases <ArrowRight className="h-5 w-5" /></Link>
-          </div>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {caseLinks.map((item) => (
-              <Link key={item.path} to={item.path} className="group rounded-3xl border border-slate-200 bg-white p-8 transition-all hover:-translate-y-1 hover:border-[#fd3661]/50 hover:shadow-xl dark:border-slate-800 dark:bg-slate-950">
-                <FileCheck2 className="h-8 w-8 text-[#fd3661]" />
-                <h3 className="mt-6 text-2xl font-black leading-tight text-slate-900 group-hover:text-[#fd3661] dark:text-white">{item.title}</h3>
-                <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</p>
-                <span className="mt-7 inline-flex items-center gap-2 font-black text-[#fd3661]">Examinar evidências <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <GoogleTestimonials showEvidenceLink={false} />
 
       <section className="mx-auto grid max-w-6xl gap-8 px-6 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:py-20">
         <div className="rounded-3xl bg-slate-950 p-8 text-white md:p-10">
-          <span className="section-badge section-badge-dark"><MessageSquareQuote className="h-4 w-4" /> Depoimentos autorizados</span>
-          <h2 className="mt-5 text-3xl font-black">Sem foto obrigatória e sem fala criada pela empresa</h2>
-          <p className="mt-5 leading-relaxed text-slate-300">
-            Um depoimento pode ser publicado somente em texto. Nome, cargo, empresa, setor ou forma anônima de identificação dependem da autorização do autor. A Cout Solutions não escreve uma avaliação e depois atribui a fala a um cliente.
-          </p>
-          <div className="mt-7 space-y-4">
+          <span className="section-badge section-badge-dark"><MessageSquareQuote className="h-4 w-4" /> Confidencialidade preservada</span>
+          <h2 className="mt-5 text-3xl font-black">Três formas legítimas de provar sem expor o cliente</h2>
+          <div className="mt-7 space-y-5">
             {[
-              'O autor revisa e aprova o texto final.',
-              'A forma de identificação é acordada antes da publicação.',
-              'A fotografia é opcional e não será solicitada para esta página.',
-              'Nenhuma nota ou estrela é adicionada ao schema da própria empresa.'
+              'Case público anonimizado: setor, problema, escopo, arquitetura e entregas.',
+              'Artefato redigido: campos, fluxos, logs ou telas com dados sensíveis ocultados.',
+              'Validação privada: documentação reservada apresentada somente quando houver pertinência, autorização e proteção de confidencialidade.'
             ].map((item) => (
               <div key={item} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="leading-relaxed text-slate-300">{item}</p></div>
             ))}
@@ -226,9 +298,9 @@ export default function CommercialProof() {
 
         <aside className="rounded-3xl border border-slate-200 p-8 dark:border-slate-800">
           <UserCheck className="h-8 w-8 text-[#fd3661]" />
-          <h2 className="mt-6 text-2xl font-black text-slate-900 dark:text-white">Solicitação de referência comercial</h2>
+          <h2 className="mt-6 text-2xl font-black text-slate-900 dark:text-white">Solicitar validação privada</h2>
           <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">
-            Quando houver relação profissional autorizada e pertinência para a contratação, a possibilidade de referência pode ser avaliada em conversa privada, preservando confidencialidade e dados pessoais.
+            Em uma negociação qualificada, a Cout Solutions pode avaliar quais elementos adicionais podem ser apresentados sem violar contratos, dados pessoais, credenciais ou informações estratégicas.
           </p>
           <Link to="/#contact" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#fd3661] px-6 py-4 font-black text-white hover:bg-red-600">
             Solicitar diagnóstico <ArrowRight className="h-5 w-5" />
@@ -239,7 +311,7 @@ export default function CommercialProof() {
       <section className="border-t border-slate-200 bg-slate-50 px-6 py-16 dark:border-slate-800 dark:bg-slate-900/50 lg:px-10 lg:py-20">
         <div className="mx-auto max-w-4xl">
           <span className="section-badge"><LockKeyhole className="h-4 w-4" /> Perguntas frequentes</span>
-          <h2 className="mt-5 text-3xl font-black text-slate-900 sm:text-4xl dark:text-white">Como tratamos evidências, depoimentos e confidencialidade</h2>
+          <h2 className="mt-5 text-3xl font-black text-slate-900 sm:text-4xl dark:text-white">Provas, anonimização e confidencialidade</h2>
           <div className="mt-10 space-y-5">
             {faqItems.map((item) => (
               <details key={item.question} className="group rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950">
