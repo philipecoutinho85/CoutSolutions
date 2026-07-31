@@ -30,7 +30,11 @@ const reviews = [
   }
 ];
 
-export default function GoogleTestimonials() {
+type GoogleTestimonialsProps = {
+  showEvidenceLink?: boolean;
+};
+
+export default function GoogleTestimonials({ showEvidenceLink = true }: GoogleTestimonialsProps) {
   const carouselRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -155,12 +159,14 @@ export default function GoogleTestimonials() {
             </p>
           </div>
 
-          <Link
-            to="/provas-comerciais"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10"
-          >
-            Política de evidências <ArrowRight className="h-4 w-4" />
-          </Link>
+          {showEvidenceLink && (
+            <Link
+              to="/provas-comerciais"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10"
+            >
+              Política de evidências <ArrowRight className="h-4 w-4" />
+            </Link>
+          )}
         </div>
 
         <div
