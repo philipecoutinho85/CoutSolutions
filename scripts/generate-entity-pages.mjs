@@ -40,11 +40,53 @@ const pages = [
   {
     route: '/autor/philipe-coutinho',
     title: 'Philipe Coutinho | Fundador da Cout Solutions',
-    description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions, formado em Marketing e atuante em estratégia digital, sites, SEO, automação e IA.',
+    description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions, formado em Marketing e atuante em estratégia digital, aquisição, SEO, mensuração, automação e IA.',
     heading: 'Philipe Coutinho',
-    summary: 'Fundador da Cout Solutions, formado em Marketing e profissional com mais de 17 anos de atuação em marketing digital, estratégia, sites, SEO, automação e inteligência artificial aplicada a negócios.',
-    robots: 'noindex, nofollow, noarchive, nosnippet, noimageindex',
-    schema: null
+    summary: 'Fundador da Cout Solutions, formado em Marketing e profissional com mais de 17 anos de atuação em marketing digital, estratégia, aquisição, sites, SEO, mensuração, automação e inteligência artificial aplicada a negócios.',
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    schema: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Person',
+          '@id': `${BASE_URL}/#philipe-coutinho`,
+          name: 'Philipe Coutinho',
+          url: `${BASE_URL}/autor/philipe-coutinho`,
+          jobTitle: 'Fundador da Cout Solutions',
+          description: 'Profissional formado em Marketing, com mais de 17 anos de atuação em marketing digital, estratégia, aquisição, sites, SEO, mensuração, automação e inteligência artificial aplicada a negócios.',
+          worksFor: { '@id': `${BASE_URL}/#organization` },
+          founder: { '@id': `${BASE_URL}/#organization` },
+          knowsAbout: [
+            'Estratégia digital',
+            'SEO',
+            'Criação de sites',
+            'Aquisição de demanda',
+            'Mensuração de marketing',
+            'Automação',
+            'Inteligência artificial aplicada a negócios'
+          ]
+        },
+        {
+          '@type': 'ProfilePage',
+          '@id': `${BASE_URL}/autor/philipe-coutinho#webpage`,
+          url: `${BASE_URL}/autor/philipe-coutinho`,
+          name: 'Philipe Coutinho | Fundador da Cout Solutions',
+          description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions.',
+          inLanguage: 'pt-BR',
+          mainEntity: { '@id': `${BASE_URL}/#philipe-coutinho` },
+          isPartOf: { '@id': `${BASE_URL}/#website` },
+          breadcrumb: { '@id': `${BASE_URL}/autor/philipe-coutinho#breadcrumb` }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${BASE_URL}/autor/philipe-coutinho#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Philipe Coutinho', item: `${BASE_URL}/autor/philipe-coutinho` }
+          ]
+        }
+      ]
+    }
   }
 ];
 
