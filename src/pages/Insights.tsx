@@ -18,7 +18,7 @@ const posts: Post[] = [
     excerpt: 'Da impressão no Google ao lead confirmado: eventos, origem, UTMs, qualificação e indicadores que não confundem clique com resultado.',
     date: '28 JUL, 2026',
     category: 'MENSURAÇÃO E CONVERSÃO',
-    image: '/images/insights/blog-measure-site-opportunities.webp',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
     icon: BarChart3
   },
   {
@@ -27,7 +27,7 @@ const posts: Post[] = [
     excerpt: 'Compare os dois formatos por objetivo, origem do tráfego, SEO, confiança, mensuração e qualidade dos contatos.',
     date: '28 JUL, 2026',
     category: 'SITES E CONVERSÃO',
-    image: '/images/insights/blog-site-vs-landing-page.webp',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=85',
     icon: LayoutTemplate
   },
   {
