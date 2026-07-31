@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/materialize-approved-assets.mjs && vite --port=3000 --host=0.0.0.0",
-    "build": "node scripts/materialize-approved-assets.mjs && vite build && node scripts/generate-homepage-static.mjs && node scripts/generate-seo-pages.mjs && node scripts/patch-priority-seo-pages.mjs && node scripts/generate-entity-pages.mjs && node scripts/generate-authority-pages.mjs && node scripts/generate-commercial-proof-page.mjs && node scripts/patch-approved-article-cover.mjs",
+    "build": "node scripts/materialize-approved-assets.mjs && vite build && node scripts/generate-seo-pages.mjs && node scripts/patch-priority-seo-pages.mjs && node scripts/generate-entity-pages.mjs && node scripts/generate-authority-pages.mjs && node scripts/generate-commercial-proof-page.mjs && node scripts/patch-approved-article-cover.mjs && node scripts/generate-homepage-static.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
