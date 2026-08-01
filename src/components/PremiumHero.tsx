@@ -72,14 +72,14 @@ export default function PremiumHero() {
           transition={shouldAnimate ? { duration: 0.65, ease: 'easeOut' } : undefined}
           className="relative z-10 w-full min-w-0 max-w-2xl"
         >
-          <span className="section-badge max-w-full">Aquisição digital com mensuração</span>
+          <span className="section-badge max-w-full">Agência de marketing digital em Niterói</span>
 
           <h1 className="mt-6 max-w-full break-words text-[clamp(1.8rem,8vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] text-slate-950 [overflow-wrap:anywhere] sm:mt-7 sm:text-[clamp(2.15rem,5.4vw,3.1rem)] sm:leading-[1.08] sm:tracking-[-0.035em] lg:text-[clamp(2.55rem,3.65vw,3.95rem)] lg:leading-[1.055] lg:tracking-[-0.045em]">
-            Transformamos presença digital em oportunidades comerciais mensuráveis<span className="text-[#fd3661]">.</span>
+            Sua empresa está online. Agora ela precisa gerar oportunidades<span className="text-[#fd3661]">.</span>
           </h1>
 
           <p className="mt-5 max-w-full break-words text-[0.95rem] leading-6 text-slate-600 [overflow-wrap:anywhere] sm:mt-6 sm:max-w-xl sm:text-base sm:leading-relaxed lg:text-lg">
-            Estruturamos sites, SEO, tráfego e rastreamento para empresas que precisam ser encontradas, gerar confiança e saber de onde cada contato veio.
+            A Cout Solutions integra sites, SEO, tráfego e rastreamento para sua empresa ser encontrada, gerar confiança e transformar canais digitais em oportunidades comerciais mensuráveis.
           </p>
 
           <div className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row">
