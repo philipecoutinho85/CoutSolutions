@@ -1,4 +1,4 @@
-import { ArrowRight, BarChart3, Bot, BriefcaseBusiness, Layers, MapPin, ShieldCheck, Target, UserRound } from 'lucide-react';
+import { BarChart3, Bot, BriefcaseBusiness, Layers, MapPin, ShieldCheck, Target, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const differentiators = [
@@ -47,10 +47,7 @@ export default function PremiumAbout() {
               Porque a solução certa começa com o diagnóstico certo.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/autor/philipe-coutinho" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#fd3661] hover:shadow-xl hover:shadow-[#fd3661]/20">
-                Descubra como pensamos <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link to="/sobre-a-cout-solutions" className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">
+              <Link to="/sobre-a-cout-solutions" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#fd3661] hover:shadow-xl hover:shadow-[#fd3661]/20">
                 Sobre a Cout Solutions
               </Link>
             </div>
