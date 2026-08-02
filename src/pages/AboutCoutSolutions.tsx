@@ -9,30 +9,30 @@ const pillars = [
   {
     icon: Search,
     title: 'Presença encontrada',
-    description: 'SEO, arquitetura de conteúdo e páginas comerciais para aproximar a empresa de pessoas que já demonstram intenção de contratar.'
+    description: 'SEO, arquitetura de conteúdo e páginas comerciais estruturados para aproximar a marca de pessoas que já demonstram intenção real de avançar.'
   },
   {
     icon: Globe,
-    title: 'Experiência que explica valor',
-    description: 'Sites e landing pages estruturados para apresentar serviços, evidências e próximos passos com clareza no celular e no computador.'
+    title: 'Experiência que posiciona valor',
+    description: 'Sites e landing pages concebidos para traduzir complexidade em clareza, sustentar percepção de valor e conduzir o visitante ao próximo passo.'
   },
   {
     icon: Target,
-    title: 'Aquisição mensurável',
-    description: 'Campanhas, formulários e eventos conectados para diferenciar acesso, tentativa de contato e lead efetivamente confirmado.'
+    title: 'Aquisição com rastreabilidade',
+    description: 'Campanhas, formulários, eventos e dados conectados para entender de onde cada oportunidade veio e onde a jornada pode ser otimizada.'
   },
   {
     icon: Bot,
-    title: 'Tecnologia aplicada',
-    description: 'Automação e inteligência artificial usadas para organizar processos, reduzir tarefas repetitivas e apoiar decisões empresariais.'
+    title: 'Tecnologia que amplia capacidade',
+    description: 'Automação e inteligência artificial aplicadas com propósito para reduzir fricção operacional, organizar processos e apoiar decisões melhores.'
   }
 ];
 
 export default function AboutCoutSolutions() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Sobre a Cout Solutions | Marketing, Sites, SEO e IA',
-      description: 'Conheça a Cout Solutions, empresa digital fundada em 2015 por Philipe Coutinho para integrar marketing, sites, SEO, dados, automação e inteligência artificial.',
+      title: 'Sobre a Cout Solutions | Estratégia, Marketing e Tecnologia',
+      description: 'Conheça a Cout Solutions, empresa digital fundada em 2015 que integra estratégia, marketing, tecnologia, dados, automação e inteligência artificial para construir estruturas comerciais mais inteligentes.',
       canonicalUrl
     });
 
@@ -44,7 +44,7 @@ export default function AboutCoutSolutions() {
           '@id': `${canonicalUrl}#webpage`,
           url: canonicalUrl,
           name: 'Sobre a Cout Solutions',
-          description: 'Página institucional sobre a origem, atuação, metodologia e liderança da Cout Solutions.',
+          description: 'Página institucional sobre a origem, atuação, método e princípios da Cout Solutions.',
           inLanguage: 'pt-BR',
           isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
           about: { '@id': 'https://www.coutsolutions.com.br/#organization' },
@@ -77,10 +77,10 @@ export default function AboutCoutSolutions() {
             <Building2 className="h-4 w-4" /> Empresa digital fundada em 2015
           </span>
           <h1 className="mt-7 max-w-5xl text-4xl font-black leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            A Cout Solutions conecta marketing, tecnologia e inteligência para transformar presença digital em estrutura comercial
+            Marketing, tecnologia e inteligência conectados para transformar presença digital em vantagem comercial
           </h1>
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-            Fundada em Niterói por Philipe Coutinho, a Cout Solutions atua de forma digital no desenvolvimento de sites, SEO, tráfego pago, automações e soluções com inteligência artificial para empresas que precisam ser encontradas, compreendidas e escolhidas.
+            Desde 2015, a Cout Solutions estrutura ecossistemas digitais para empresas que não querem apenas aparecer na internet. Querem ser encontradas, compreendidas, escolhidas e capazes de medir o caminho entre atenção e oportunidade comercial.
           </p>
         </div>
       </section>
@@ -89,23 +89,23 @@ export default function AboutCoutSolutions() {
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.9fr] lg:items-center">
           <div>
             <span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">Origem e propósito</span>
-            <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Uma empresa construída para integrar estratégia e execução</h2>
+            <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Estratégia antes da execução. Integração antes da escala.</h2>
             <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              A Cout Solutions surgiu em 2015 a partir da experiência de Philipe Coutinho em marketing digital. Ao longo da trajetória, a atuação passou a integrar comunicação, tecnologia, dados e automação, evitando que site, mídia, SEO e atendimento sejam tratados como iniciativas desconectadas.
+              A Cout Solutions nasceu para resolver um problema recorrente no ambiente digital: empresas investindo em site, mídia, SEO, automação e tecnologia como iniciativas isoladas, sem uma lógica única de negócio conectando cada decisão.
             </p>
             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              A operação é digital e atende empresas de Niterói, Rio de Janeiro e outras regiões. O trabalho começa pelo diagnóstico do problema comercial e segue com a estrutura mais adequada ao estágio, à capacidade de atendimento e aos objetivos de cada empresa.
+              Por isso, o trabalho começa antes da ferramenta. Entendemos o contexto, identificamos o gargalo e desenhamos a estrutura necessária para que marketing, tecnologia, dados e operação avancem na mesma direção. O objetivo não é executar mais. É investir melhor.
             </p>
           </div>
           <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-950">
             <h3 className="text-2xl font-black text-slate-900 dark:text-white">Princípios de atuação</h3>
             <div className="mt-7 space-y-5">
               {[
-                'Estratégia antes da ferramenta ou do canal.',
-                'Clareza de oferta, público e objetivo comercial.',
-                'Mensuração do caminho entre acesso e oportunidade.',
-                'Uso responsável de automação e inteligência artificial.',
-                'Sem promessas de resultado que não possam ser sustentadas.'
+                'Diagnóstico antes de recomendar canal, ferramenta ou tecnologia.',
+                'Decisões conectadas a objetivo comercial e capacidade operacional.',
+                'Marketing, tecnologia e dados tratados como partes do mesmo sistema.',
+                'Mensuração para transformar percepção em evidência e aprendizado.',
+                'Transparência sobre escopo, limites, prioridades e próximos passos.'
               ].map((item) => (
                 <div key={item} className="flex items-start gap-3">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" />
@@ -121,7 +121,7 @@ export default function AboutCoutSolutions() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">Como a empresa atua</span>
-            <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Quatro frentes conectadas por uma mesma lógica comercial</h2>
+            <h2 className="mt-4 text-3xl font-black leading-tight text-slate-900 sm:text-4xl dark:text-white">Uma estrutura digital forte não depende de uma única disciplina</h2>
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {pillars.map((pillar) => {
@@ -140,18 +140,18 @@ export default function AboutCoutSolutions() {
 
       <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900">
         <div className="mx-auto max-w-5xl rounded-3xl bg-slate-950 p-8 text-white sm:p-12">
-          <span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">Liderança</span>
-          <h2 className="mt-4 text-3xl font-black sm:text-4xl">Philipe Coutinho, fundador da Cout Solutions</h2>
+          <span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">Padrão de decisão</span>
+          <h2 className="mt-4 text-3xl font-black sm:text-4xl">Toda recomendação precisa responder a uma pergunta: por que isso merece o investimento?</h2>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">
-            Profissional formado em Marketing, com mais de 17 anos de atuação em marketing digital e experiência na construção de estratégias, páginas, campanhas, automações e projetos digitais. Sua formação multidisciplinar também inclui graduação em Direito em andamento, ampliando a leitura sobre negócios, tecnologia e riscos.
+            A Cout Solutions combina experiência acumulada desde 2015 com leitura estratégica, execução digital e uso responsável de tecnologia. Cada projeto é tratado como uma decisão de negócio: com contexto, prioridade, critérios claros e responsabilidade sobre o que está sendo recomendado.
           </p>
         </div>
       </section>
 
       <section className="bg-slate-50 px-6 py-16 text-center dark:bg-slate-950">
-        <h2 className="text-3xl font-black text-slate-900 dark:text-white">Precisa estruturar uma presença digital com função comercial?</h2>
+        <h2 className="text-3xl font-black text-slate-900 dark:text-white">Sua presença digital está à altura do valor que sua empresa entrega?</h2>
         <Link to="/#contact" className="mt-7 inline-flex h-14 items-center gap-2 rounded-xl bg-[#fd3661] px-8 text-lg font-black text-white">
-          Solicitar diagnóstico <ArrowRight className="h-5 w-5" />
+          Solicitar diagnóstico estratégico <ArrowRight className="h-5 w-5" />
         </Link>
       </section>
     </div>
