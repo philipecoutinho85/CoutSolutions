@@ -32,17 +32,23 @@ export default function PremiumAbout() {
           <div>
             <span className="section-badge"><BriefcaseBusiness className="h-4 w-4" /> Direção estratégica identificada</span>
             <h2 className="mt-5 max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl">
-              Estratégia liderada por Philipe Coutinho.
+              Você pode estar investindo no problema errado.
             </h2>
             <p className="mt-7 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              Formado em Marketing, Philipe Coutinho reúne mais de 17 anos de atuação em marketing digital e experiência em estratégia, aquisição, páginas comerciais, mensuração, automação e inteligência artificial aplicada a negócios.
+              Sua empresa pode aumentar o tráfego, trocar o site, contratar novas ferramentas e automatizar processos.
             </p>
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              A Cout Solutions foi criada em 2015, em Niterói, e trabalha com uma premissa simples: tecnologia só tem valor quando ajuda a resolver um problema empresarial compreensível e pode ser acompanhada com critérios claros.
+              Mas, se o verdadeiro gargalo estiver em outro ponto da jornada, fazer mais apenas aumenta o custo do problema.
+            </p>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              A Cout Solutions analisa marketing, tecnologia, dados e operação para identificar o que realmente está limitando o crescimento antes de recomendar onde investir.
+            </p>
+            <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
+              Porque a solução certa começa com o diagnóstico certo.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/autor/philipe-coutinho" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#fd3661] hover:shadow-xl hover:shadow-[#fd3661]/20">
-                Conhecer a trajetória de Philipe <ArrowRight className="h-4 w-4" />
+                Descubra como pensamos <ArrowRight className="h-4 w-4" />
               </Link>
               <Link to="/sobre-a-cout-solutions" className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:shadow-lg">
                 Sobre a Cout Solutions
