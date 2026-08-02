@@ -67,6 +67,36 @@
       "permanent": true
     },
     {
+      "source": "/blog/blog",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blog/",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/oquefazemos",
+      "destination": "https://www.coutsolutions.com.br/sobre-a-cout-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/oquefazemos/",
+      "destination": "https://www.coutsolutions.com.br/sobre-a-cout-solutions",
+      "permanent": true
+    },
+    {
+      "source": "/insights/marketing-digital-ia-niteroi",
+      "destination": "https://www.coutsolutions.com.br/insights/inteligencia-artificial-nos-negocios",
+      "permanent": true
+    },
+    {
+      "source": "/insights/por-que-meu-site-nao-aparece-no-google",
+      "destination": "https://www.coutsolutions.com.br/seo-em-niteroi",
+      "permanent": true
+    },
+    {
       "source": "/blog/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia/",
       "destination": "https://www.coutsolutions.com.br/insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia",
       "permanent": true
