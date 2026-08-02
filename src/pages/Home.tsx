@@ -49,7 +49,7 @@ const serviceSchemaItems = [
 export default function Home() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Cout Solutions | Sites, SEO, Tráfego e Mensuração',
+      title: 'Agência de Marketing em Niterói | Cout Solutions',
       description: 'A Cout Solutions estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis.',
       canonicalUrl: 'https://www.coutsolutions.com.br/',
       ogImage: 'https://www.coutsolutions.com.br/logo.svg'
