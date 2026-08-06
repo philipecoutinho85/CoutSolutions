@@ -2,7 +2,7 @@
 
 > Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
-Updated: 2026-07-31
+Updated: 2026-08-06
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -90,6 +90,7 @@ Case studies are prioritized on the homepage before conceptual demonstrations. T
 
 All editorial pages use visible authorship, modification dates, primary or institutional references, internal links, FAQ sections where relevant, BlogPosting structured data and pre-rendered HTML.
 
+- How to qualify leads and identify real sales opportunities: https://www.coutsolutions.com.br/insights/como-qualificar-leads
 - How to measure whether a website generates business opportunities: https://www.coutsolutions.com.br/insights/como-medir-site-gera-oportunidades
 - Institutional website or landing page for lead generation: https://www.coutsolutions.com.br/insights/site-institucional-ou-landing-page
 - How to choose a marketing agency in Niterói: https://www.coutsolutions.com.br/insights/como-escolher-agencia-de-marketing-em-niteroi
