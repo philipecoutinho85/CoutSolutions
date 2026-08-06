@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Gauge, LayoutTemplate, MapPinned } from 'lucide-react';
+import { ArrowRight, BookOpen, Gauge, LayoutTemplate, UserCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const articles = [
@@ -17,11 +17,11 @@ const articles = [
     path: '/insights/site-institucional-ou-landing-page'
   },
   {
-    icon: MapPinned,
-    category: 'Mercado local',
-    title: 'Como escolher uma agência de marketing em Niterói',
-    description: 'O que avaliar em estratégia, execução, mensuração, transparência e capacidade técnica.',
-    path: '/insights/como-escolher-agencia-de-marketing-em-niteroi'
+    icon: UserCheck,
+    category: 'Leads e conversão',
+    title: 'Como qualificar leads: um método para identificar oportunidades reais de venda',
+    description: 'Critérios para separar contatos de oportunidades, definir o tempo de resposta e entender o valor econômico de cada lead.',
+    path: '/insights/como-qualificar-leads'
   }
 ];
 
