@@ -4,7 +4,7 @@ const ARTICLE_VISUAL_OVERRIDES = {
     imageAlt: 'Notebook exibindo gráficos e indicadores de desempenho em uma mesa de trabalho iluminada pela luz natural'
   },
   'como-qualificar-leads': {
-    image: 'https://www.coutsolutions.com.br/images/articles/como-qualificar-leads-capa.jpg',
+    image: 'https://www.coutsolutions.com.br/images/articles/como-qualificar-leads-capa.jpg?v=20260806-2',
     imageAlt: 'Profissional de roupa social sentado em um escritório diante do notebook enquanto fala ao celular durante a qualificação de um lead'
   }
 };
