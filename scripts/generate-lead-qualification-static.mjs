@@ -111,7 +111,7 @@ const schema = {
   ]
 };
 
-const ids = article.sections.map(sectionId);
+const ids = article.sections.map((section, index) => sectionId(section.title, index));
 const indexHtml = article.sections.map((section, index) => `<li style="margin:0 0 10px"><a href="#${ids[index]}" style="color:#334155;font-weight:700;text-decoration:underline;text-underline-offset:4px">${String(index + 1).padStart(2, '0')}. ${escapeHtml(section.title)}</a></li>`).join('');
 
 const sectionsHtml = article.sections.map((section, index) => {
