@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Tag } from 'lucide-react';
 import { editorialArticleList } from '../data/editorialArticles.mjs';
+import { leadQualificationArticle } from '../data/leadQualificationArticle.mjs';
 import { applyArticleVisualOverrides } from '../data/articleVisualOverrides.mjs';
 
 type Post = {
@@ -13,7 +14,7 @@ type Post = {
   imageAlt: string;
 };
 
-const posts = applyArticleVisualOverrides(editorialArticleList) as Post[];
+const posts = applyArticleVisualOverrides([leadQualificationArticle, ...editorialArticleList]) as Post[];
 
 export default function Insights() {
   return (
