@@ -30,6 +30,8 @@ type ArticleSection = {
   title: string;
   paragraphs: RichParagraph[];
   bullets?: string[];
+  image?: string;
+  imageAlt?: string;
 };
 
 type Reference = {
@@ -375,6 +377,20 @@ export default function EditorialArticlePage({ article }: { article: EditorialAr
         {article.sections.map((section, index) => (
           <section key={section.title} aria-labelledby={sectionIds[index]}>
             <h2 id={sectionIds[index]}>{section.title}</h2>
+            {section.image && section.imageAlt && (
+              <figure className="not-prose my-8 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
+                <img
+                  src={section.image}
+                  alt={section.imageAlt}
+                  width="1200"
+                  height="675"
+                  className="aspect-video h-auto w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                />
+              </figure>
+            )}
             {section.paragraphs.map((paragraph, paragraphIndex) => (
               <p key={`${section.title}-${paragraphIndex}`}>{renderLinkedText(paragraph)}</p>
             ))}
