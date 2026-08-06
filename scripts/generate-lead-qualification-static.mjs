@@ -2,8 +2,9 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { leadQualificationArticle as baseArticle } from '../src/data/leadQualificationArticle.mjs';
 import { enhanceLeadQualificationArticle } from '../src/data/leadQualificationEnhancements.mjs';
+import { applyArticleVisualOverride } from '../src/data/articleVisualOverrides.mjs';
 
-const article = enhanceLeadQualificationArticle(baseArticle);
+const article = applyArticleVisualOverride(enhanceLeadQualificationArticle(baseArticle));
 const BASE_URL = 'https://www.coutsolutions.com.br';
 const route = `/insights/${article.slug}`;
 const canonicalUrl = `${BASE_URL}${route}`;
