@@ -1,6 +1,6 @@
 (() => {
   const FORM_ID = 'cout-newsletter-capture';
-  const INSERT_AFTER_ID = 'direct-answer-title';
+  const FINAL_CTA_TITLE = 'Precisa transformar análise em decisão?';
 
   function escapeHtml(value) {
     return String(value || '')
@@ -118,24 +118,10 @@
     return wrapper;
   }
 
-  function findFallbackInsertionTarget(article) {
-    const header = article.querySelector('header');
-    if (header) return header;
-
-    const h1 = article.querySelector('h1');
-    if (!h1) return null;
-
-    let target = h1;
-    let current = h1.nextElementSibling;
-
-    while (current) {
-      const tagName = current.tagName.toLowerCase();
-      if (tagName === 'p') target = current;
-      if (tagName === 'div' || tagName === 'section') break;
-      current = current.nextElementSibling;
-    }
-
-    return target;
+  function findFinalDiagnosisCta(article) {
+    const headings = Array.from(article.querySelectorAll('section h2'));
+    const heading = headings.find((item) => item.textContent?.trim() === FINAL_CTA_TITLE);
+    return heading?.closest('section') || null;
   }
 
   function insertCapture() {
@@ -144,13 +130,15 @@
     const article = document.querySelector('article');
     if (!article) return;
 
-    const directAnswerTitle = document.getElementById(INSERT_AFTER_ID);
-    const directAnswerSection = directAnswerTitle?.closest('section');
-    const insertionTarget = directAnswerSection || findFallbackInsertionTarget(article);
+    const form = buildForm();
+    const finalDiagnosisCta = findFinalDiagnosisCta(article);
 
-    if (!insertionTarget) return;
+    if (finalDiagnosisCta) {
+      finalDiagnosisCta.replaceWith(form);
+      return;
+    }
 
-    insertionTarget.insertAdjacentElement('afterend', buildForm());
+    article.appendChild(form);
   }
 
   function scheduleInsert() {
