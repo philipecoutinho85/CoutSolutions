@@ -6,6 +6,10 @@ const ARTICLE_VISUAL_OVERRIDES = {
   'como-qualificar-leads': {
     image: 'https://images.pexels.com/photos/36766672/pexels-photo-36766672/free-photo-of-businessman-working-on-laptop-in-office-setting.jpeg?auto=compress&dpr=1&h=750&w=1260',
     imageAlt: 'Homem de roupa social em um escritório, sentado diante do notebook e falando ao celular durante uma conversa de qualificação de lead'
+  },
+  'como-vender-mais': {
+    image: '/images/articles/como-vender-mais-capa.webp',
+    imageAlt: 'Profissional assinando um acordo comercial em reunião corporativa, representando a conclusão de uma venda'
   }
 };
 
