@@ -1,23 +1,27 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const outputPath = 'dist/insights/como-vender-mais/index.html';
-const previousSvg = '/images/articles/como-vender-mais-capa.svg';
-const previousWebp = '/images/articles/como-vender-mais-capa.webp';
-const nativeImage = '/images/articles/como-vender-mais-capa-final.jpg';
+
+const replacements = new Map([
+  ['/images/articles/como-vender-mais-capa.svg', 'https://images.unsplash.com/photo-1758599543152-a73184816eba?auto=format&fit=crop&fm=jpg&q=88&w=1600'],
+  ['/images/articles/como-vender-mais-capa.webp', 'https://images.unsplash.com/photo-1758599543152-a73184816eba?auto=format&fit=crop&fm=jpg&q=88&w=1600'],
+  ['/images/articles/como-vender-mais-capa-final.jpg', 'https://images.unsplash.com/photo-1758599543152-a73184816eba?auto=format&fit=crop&fm=jpg&q=88&w=1600'],
+  ['/images/articles/como-vender-mais-analise.svg', 'https://images.unsplash.com/photo-1758518727929-4506fc031e1c?auto=format&fit=crop&fm=jpg&q=82&w=1600'],
+  ['/images/articles/como-vender-mais-funil.svg', 'https://images.unsplash.com/photo-1769740333462-9a63bfa914bc?auto=format&fit=crop&fm=jpg&q=82&w=1600'],
+  ['/images/articles/como-vender-mais-nutricao.svg', 'https://images.unsplash.com/photo-1758518727077-ffb66ffccced?auto=format&fit=crop&fm=jpg&q=82&w=1600'],
+  ['/images/articles/como-vender-mais-mensuracao.svg', 'https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?auto=format&fit=crop&fm=jpg&q=82&w=1600']
+]);
 
 let html = await readFile(outputPath, 'utf8');
 
-if (!html.includes(previousSvg) && !html.includes(previousWebp) && !html.includes(nativeImage)) {
-  throw new Error('A capa do artigo Como vender mais não foi encontrada no HTML gerado.');
+for (const [source, target] of replacements) {
+  html = html.replaceAll(source, target.replaceAll('&', '&amp;'));
 }
 
-html = html
-  .replaceAll(previousSvg, nativeImage)
-  .replaceAll(previousWebp, nativeImage);
-
-if (!html.includes(nativeImage)) {
-  throw new Error('A capa JPG nativa não foi aplicada ao artigo Como vender mais.');
+const expectedImages = [...replacements.values()];
+if (!expectedImages.every((url) => html.includes(url) || html.includes(url.replaceAll('&', '&amp;')))) {
+  throw new Error('Nem todas as imagens exclusivas do artigo Como vender mais foram aplicadas ao HTML gerado.');
 }
 
 await writeFile(outputPath, html, 'utf8');
-console.log(`Patched native JPG cover: ${outputPath}`);
+console.log(`Patched unique high-resolution images: ${outputPath}`);
