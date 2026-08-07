@@ -73,10 +73,13 @@ export default async function handler(req, res) {
   const body = await parseBody(req);
   const name = cleanText(body.name);
   const email = cleanText(body.email, 180).toLowerCase();
-  const company = cleanText(body.company);
   const sourcePath = cleanText(body.sourcePath || req.headers.referer || '', 240);
   const articleTitle = cleanText(body.articleTitle, 180);
   const consent = Boolean(body.consent);
+
+  if (!name) {
+    return res.status(400).json({ ok: false, message: 'Informe seu nome.' });
+  }
 
   if (!isValidEmail(email)) {
     return res.status(400).json({ ok: false, message: 'Informe um e-mail válido.' });
@@ -92,19 +95,18 @@ export default async function handler(req, res) {
     updateEnabled: true
   };
 
-  const attributes = {};
-  if (name) attributes.FIRSTNAME = name;
-  if (company) attributes.COMPANY = company;
+  const attributes = {
+    FIRSTNAME: name
+  };
+
   if (sourcePath) attributes.ORIGEM_CAPTACAO = sourcePath;
   if (articleTitle) attributes.ARTIGO_ORIGEM = articleTitle;
 
-  const payloadWithAttributes = Object.keys(attributes).length
-    ? { ...basePayload, attributes }
-    : basePayload;
+  const payloadWithAttributes = { ...basePayload, attributes };
 
   let result = await sendToBrevo(payloadWithAttributes, apiKey);
 
-  if (!result.ok && Object.keys(attributes).length) {
+  if (!result.ok) {
     result = await sendToBrevo(basePayload, apiKey);
   }
 
