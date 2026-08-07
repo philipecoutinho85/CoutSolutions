@@ -118,16 +118,39 @@
     return wrapper;
   }
 
+  function findFallbackInsertionTarget(article) {
+    const header = article.querySelector('header');
+    if (header) return header;
+
+    const h1 = article.querySelector('h1');
+    if (!h1) return null;
+
+    let target = h1;
+    let current = h1.nextElementSibling;
+
+    while (current) {
+      const tagName = current.tagName.toLowerCase();
+      if (tagName === 'p') target = current;
+      if (tagName === 'div' || tagName === 'section') break;
+      current = current.nextElementSibling;
+    }
+
+    return target;
+  }
+
   function insertCapture() {
     if (!isInsightArticle() || document.getElementById(FORM_ID)) return;
 
+    const article = document.querySelector('article');
+    if (!article) return;
+
     const directAnswerTitle = document.getElementById(INSERT_AFTER_ID);
     const directAnswerSection = directAnswerTitle?.closest('section');
-    const article = document.querySelector('article');
+    const insertionTarget = directAnswerSection || findFallbackInsertionTarget(article);
 
-    if (!directAnswerSection || !article) return;
+    if (!insertionTarget) return;
 
-    directAnswerSection.insertAdjacentElement('afterend', buildForm());
+    insertionTarget.insertAdjacentElement('afterend', buildForm());
   }
 
   function scheduleInsert() {
