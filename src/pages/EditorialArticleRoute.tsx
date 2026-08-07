@@ -4,13 +4,16 @@ import type { EditorialArticle } from '../components/EditorialArticlePage';
 import { getEditorialArticle } from '../data/editorialArticles.mjs';
 import { leadQualificationArticle } from '../data/leadQualificationArticle.mjs';
 import { enhanceLeadQualificationArticle } from '../data/leadQualificationEnhancements.mjs';
+import { salesGrowthArticle } from '../data/salesGrowthArticle.mjs';
 import { applyArticleVisualOverride } from '../data/articleVisualOverrides.mjs';
 
 export default function EditorialArticleRoute() {
   const { id = '' } = useParams();
   const sourceArticle = id === leadQualificationArticle.slug
     ? enhanceLeadQualificationArticle(leadQualificationArticle)
-    : getEditorialArticle(id);
+    : id === salesGrowthArticle.slug
+      ? salesGrowthArticle
+      : getEditorialArticle(id);
   const article = applyArticleVisualOverride(sourceArticle) as EditorialArticle | null;
 
   if (!article) {
