@@ -42,13 +42,13 @@
           <p style="margin:14px 0 0;color:#cbd5e1;font-size:16px;line-height:1.65">Entre na lista da Cout Solutions para receber conteúdos práticos sobre geração, qualificação, conversão e mensuração de leads.</p>
         </div>
         <form data-newsletter-form style="display:grid;gap:12px" novalidate>
-          <input name="name" type="text" autocomplete="name" placeholder="Seu nome" style="width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none" />
+          <input name="name" type="text" autocomplete="name" placeholder="Seu nome" required style="width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none" />
           <input name="email" type="email" autocomplete="email" placeholder="Seu melhor e-mail" required style="width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none" />
-          <input name="company" type="text" autocomplete="organization" placeholder="Empresa, opcional" style="width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none" />
           <label style="display:flex;gap:10px;align-items:flex-start;color:#cbd5e1;font-size:13px;line-height:1.5">
             <input name="consent" type="checkbox" required style="margin-top:3px;accent-color:#fd3661" />
-            <span>Autorizo o recebimento de comunicações da Cout Solutions sobre marketing, tecnologia, leads e conversão. Posso solicitar descadastro a qualquer momento.</span>
+            <span>Li e autorizo, nos termos da LGPD, que a Cout Solutions utilize meu nome e e-mail para enviar conteúdos, análises e comunicações sobre marketing, tecnologia, leads e conversão. Posso solicitar descadastro a qualquer momento.</span>
           </label>
+          <p style="margin:-2px 0 0;color:#94a3b8;font-size:12px;line-height:1.55">Coletamos apenas nome e e-mail para envio de conteúdo e relacionamento. Para mais detalhes, consulte a <a href="/privacy" style="color:#ff6685;text-decoration:underline;text-underline-offset:3px">Política de Privacidade</a>.</p>
           <input type="hidden" name="articleTitle" value="${escapeHtml(title)}" />
           <input type="hidden" name="sourcePath" value="${escapeHtml(window.location.pathname)}" />
           <button type="submit" style="border:0;border-radius:14px;background:#fd3661;color:#fff;padding:15px 18px;font:inherit;font-weight:900;cursor:pointer;transition:filter .2s ease">Entrar na lista</button>
@@ -68,14 +68,13 @@
       const payload = {
         name: formData.get('name') || '',
         email: formData.get('email') || '',
-        company: formData.get('company') || '',
         articleTitle: formData.get('articleTitle') || getArticleTitle(),
         sourcePath: formData.get('sourcePath') || window.location.pathname,
         consent: formData.get('consent') === 'on'
       };
 
-      if (!payload.email || !payload.consent) {
-        status.textContent = 'Informe seu e-mail e confirme o consentimento para continuar.';
+      if (!payload.name || !payload.email || !payload.consent) {
+        status.textContent = 'Informe seu nome, e-mail e confirme o consentimento para continuar.';
         status.style.color = '#fecaca';
         return;
       }
