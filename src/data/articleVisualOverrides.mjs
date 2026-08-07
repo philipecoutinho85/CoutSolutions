@@ -8,7 +8,7 @@ const ARTICLE_VISUAL_OVERRIDES = {
     imageAlt: 'Homem de roupa social em um escritório, sentado diante do notebook e falando ao celular durante uma conversa de qualificação de lead'
   },
   'como-vender-mais': {
-    image: '/images/articles/como-vender-mais-capa.webp',
+    image: '/images/articles/como-vender-mais-capa-final.jpg',
     imageAlt: 'Profissional assinando um acordo comercial em reunião corporativa, representando a conclusão de uma venda'
   }
 };
