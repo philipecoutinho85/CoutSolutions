@@ -5,6 +5,7 @@ import { getEditorialArticle } from '../data/editorialArticles.mjs';
 import { leadQualificationArticle } from '../data/leadQualificationArticle.mjs';
 import { enhanceLeadQualificationArticle } from '../data/leadQualificationEnhancements.mjs';
 import { salesGrowthArticle } from '../data/salesGrowthArticle.mjs';
+import { claudeWatermarkArticle } from '../data/claudeWatermarkArticle.mjs';
 import { applyArticleVisualOverride } from '../data/articleVisualOverrides.mjs';
 
 export default function EditorialArticleRoute() {
@@ -13,7 +14,9 @@ export default function EditorialArticleRoute() {
     ? enhanceLeadQualificationArticle(leadQualificationArticle)
     : id === salesGrowthArticle.slug
       ? salesGrowthArticle
-      : getEditorialArticle(id);
+      : id === claudeWatermarkArticle.slug
+        ? claudeWatermarkArticle
+        : getEditorialArticle(id);
   const article = applyArticleVisualOverride(sourceArticle) as EditorialArticle | null;
 
   if (!article) {
