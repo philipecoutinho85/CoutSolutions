@@ -124,6 +124,7 @@
     { "source": "/insights/site-institucional-ou-landing-page", "destination": "/insights/site-institucional-ou-landing-page/index.html" },
     { "source": "/insights/como-qualificar-leads", "destination": "/insights/como-qualificar-leads/index.html" },
     { "source": "/insights/como-vender-mais", "destination": "/insights/como-vender-mais/index.html" },
+    { "source": "/insights/marca-dagua-claude-anthropic", "destination": "/insights/marca-dagua-claude-anthropic/index.html" },
     { "source": "/agencia-de-marketing-em-niteroi", "destination": "/agencia-de-marketing-em-niteroi/index.html" },
     { "source": "/criacao-de-sites-em-niteroi", "destination": "/criacao-de-sites-em-niteroi/index.html" },
     { "source": "/seo-em-niteroi", "destination": "/seo-em-niteroi/index.html" },
