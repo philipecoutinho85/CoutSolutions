@@ -6,7 +6,7 @@ const SALES_GROWTH_SECTION_IMAGES = {
     imageAlt: 'Equipe executiva reunida para revisar documentos, indicadores e decisões comerciais'
   },
   'O site precisa transformar intenção em próximo passo': {
-    image: 'https://images.unsplash.com/photo-1769740333462-9a63bfa914bc?auto=format&fit=crop&fm=jpg&q=82&w=1600',
+    image: 'https://images.unsplash.com/photo-1758518727929-4506fc031e1c?auto=format&fit=crop&fm=jpg&q=82&w=1600',
     imageAlt: 'Equipe reunida em sala de conferência analisando dados e etapas do processo comercial'
   },
   'Nutrição de leads: nem todo bom contato está pronto para comprar hoje': {
@@ -31,6 +31,10 @@ const ARTICLE_VISUAL_OVERRIDES = {
   'como-vender-mais': {
     image: SALES_GROWTH_COVER,
     imageAlt: 'Profissionais concluindo um acordo comercial com um aperto de mãos diante de um edifício corporativo'
+  },
+  'marca-dagua-claude-anthropic': {
+    image: '/images/articles/marca-dagua-claude-anthropic-cout-solutions.svg',
+    imageAlt: 'Arte editorial escura com notebook, documento do Claude, lupa, selo de marca d’água e painel de proveniência digital'
   }
 };
 
