@@ -31,6 +31,10 @@ const ARTICLE_VISUAL_OVERRIDES = {
   'como-vender-mais': {
     image: SALES_GROWTH_COVER,
     imageAlt: 'Profissionais concluindo um acordo comercial com um aperto de mãos diante de um edifício corporativo'
+  },
+  'marca-dagua-claude-anthropic': {
+    image: '/images/articles/marca-dagua-claude-anthropic-cout-solutions.svg',
+    imageAlt: 'Arte editorial escura com notebook, documento do Claude, lupa, selo de marca d’água e painel de proveniência digital'
   }
 };
 
