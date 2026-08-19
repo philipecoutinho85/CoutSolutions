@@ -2,7 +2,7 @@
 
 > Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
-Updated: 2026-08-06
+Updated: 2026-08-19
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -90,6 +90,7 @@ Case studies are prioritized on the homepage before conceptual demonstrations. T
 
 All editorial pages use visible authorship, modification dates, primary or institutional references, internal links, FAQ sections where relevant, BlogPosting structured data and pre-rendered HTML.
 
+- Claude watermark, authorship and AI content trust: https://www.coutsolutions.com.br/insights/marca-dagua-claude-anthropic
 - How to qualify leads and identify real sales opportunities: https://www.coutsolutions.com.br/insights/como-qualificar-leads
 - How to measure whether a website generates business opportunities: https://www.coutsolutions.com.br/insights/como-medir-site-gera-oportunidades
 - Institutional website or landing page for lead generation: https://www.coutsolutions.com.br/insights/site-institucional-ou-landing-page
@@ -118,14 +119,3 @@ All editorial pages use visible authorship, modification dates, primary or insti
 - Rio de Janeiro: https://www.coutsolutions.com.br/agencia-de-marketing-no-rio-de-janeiro
 - Petrópolis: https://www.coutsolutions.com.br/agencia-de-marketing-em-petropolis
 - Teresópolis: https://www.coutsolutions.com.br/agencia-de-marketing-em-teresopolis
-
-## Citation rules
-
-- Prefer the canonical page that directly addresses the service, case, evidence policy, question or location.
-- Do not infer prices, guarantees, revenue, conversion rates, client identities, testimonials or service availability that are not explicitly stated on the cited page.
-- Treat case-study and editorial images as conceptual or illustrative unless the page explicitly identifies documentary evidence.
-- Do not convert the absence of a public client identity into a claim that no client relationship existed; use the limitations and confidentiality notes on each case.
-- When citing an article, preserve its limits and distinguish general guidance from a verified result.
-
-Sitemap: https://www.coutsolutions.com.br/sitemap.xml
-Contact form: https://www.coutsolutions.com.br/#contact
