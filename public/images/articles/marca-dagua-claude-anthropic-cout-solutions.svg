@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Marca d’água do Claude e proveniência digital</title>
+  <desc id="desc">Arte editorial escura com notebook, documento do Claude, lupa, selo de marca d’água e painel de proveniência.</desc>
+  <defs>
+    <radialGradient id="glow" cx="73%" cy="23%" r="62%">
+      <stop offset="0" stop-color="#ff7a1a" stop-opacity="0.82"/>
+      <stop offset="0.42" stop-color="#7a2b08" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#020617"/>
+      <stop offset="0.55" stop-color="#080b10"/>
+      <stop offset="1" stop-color="#1b0d04"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#0b0f16"/>
+      <stop offset="0.45" stop-color="#111827"/>
+      <stop offset="1" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff7ec"/>
+      <stop offset="1" stop-color="#d7c4ad"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <filter id="softOrange" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0v42" fill="none" stroke="#fb923c" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <g opacity=".58" stroke="#ff7a1a" stroke-width="2">
+    <path d="M970 130 1142 90 1318 156 1464 102" fill="none"/>
+    <path d="M1034 232 1190 206 1352 306 1508 252" fill="none"/>
+    <path d="M912 318 1110 382 1286 332 1446 420" fill="none"/>
+    <path d="M1164 90 1190 206 1110 382" fill="none"/>
+    <path d="M1318 156 1352 306 1286 332" fill="none"/>
+  </g>
+  <g fill="#ff7a1a" filter="url(#softOrange)">
+    <circle cx="970" cy="130" r="6"/>
+    <circle cx="1142" cy="90" r="7"/>
+    <circle cx="1318" cy="156" r="6"/>
+    <circle cx="1464" cy="102" r="7"/>
+    <circle cx="1034" cy="232" r="5"/>
+    <circle cx="1190" cy="206" r="6"/>
+    <circle cx="1352" cy="306" r="7"/>
+    <circle cx="1508" cy="252" r="6"/>
+    <circle cx="912" cy="318" r="5"/>
+    <circle cx="1110" cy="382" r="7"/>
+    <circle cx="1286" cy="332" r="6"/>
+    <circle cx="1446" cy="420" r="5"/>
+  </g>
+
+  <g transform="translate(68 86)">
+    <text x="0" y="92" font-family="Inter, Arial, sans-serif" font-size="116" font-weight="900" letter-spacing="2" fill="#f8fafc">CLAUDE</text>
+    <text x="2" y="178" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="900" fill="#f8fafc">NÃO ESCONDE</text>
+    <text x="2" y="246" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="900" fill="#f8fafc">UMA MARCA.</text>
+    <text x="2" y="314" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="900" fill="#f8fafc">ELE DEIXA</text>
+    <text x="2" y="382" font-family="Inter, Arial, sans-serif" font-size="64" font-weight="900" fill="#f8fafc">UM <tspan fill="#ff7a1a">PADRÃO.</tspan></text>
+
+    <rect x="0" y="438" width="520" height="122" rx="22" fill="#05070b" stroke="#ffffff" stroke-opacity=".26"/>
+    <text x="86" y="481" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#f8fafc">A marca d’água do Claude</text>
+    <text x="86" y="517" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#f8fafc">não está no texto.</text>
+    <text x="86" y="552" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#ff7a1a">Está em como ele escreve.</text>
+    <g transform="translate(28 470)">
+      <rect x="0" y="16" width="38" height="42" rx="6" fill="#f8fafc"/>
+      <path d="M9 18v-9c0-13 20-13 20 0v9" fill="none" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="19" cy="38" r="5" fill="#020617"/>
+      <rect x="17" y="40" width="4" height="10" fill="#020617"/>
+    </g>
+
+    <text x="0" y="632" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900" fill="#f8fafc">Dá para remover?</text>
+    <text x="0" y="677" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#ff7a1a">Pequenas alterações, não.</text>
+    <text x="0" y="716" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#ff7a1a">Uma reescrita profunda, sim.</text>
+  </g>
+
+  <g transform="translate(610 100)" filter="url(#shadow)">
+    <rect x="120" y="0" width="760" height="545" rx="38" fill="#090d13" stroke="#f8fafc" stroke-opacity=".45" stroke-width="3"/>
+    <rect x="154" y="36" width="692" height="432" rx="6" fill="#111827"/>
+    <rect x="176" y="58" width="475" height="388" fill="url(#paper)"/>
+    <text x="208" y="112" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#111827">Claude</text>
+    <circle cx="197" cy="96" r="18" fill="none" stroke="#f97316" stroke-width="6"/>
+    <g stroke="#8b735b" stroke-width="10" stroke-opacity=".45">
+      <path d="M200 158h390"/>
+      <path d="M200 190h410"/>
+      <path d="M200 222h350"/>
+      <path d="M200 254h390"/>
+      <path d="M200 286h330"/>
+      <path d="M200 318h405"/>
+      <path d="M200 350h360"/>
+      <path d="M200 382h390"/>
+    </g>
+
+    <rect x="680" y="58" width="136" height="388" rx="18" fill="#0b0f16" stroke="#ffffff" stroke-opacity=".18"/>
+    <text x="710" y="142" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="800" fill="#f8fafc">Proveniência</text>
+    <rect x="704" y="184" width="90" height="38" rx="10" fill="#ff7a1a" fill-opacity=".22" stroke="#ff7a1a" stroke-opacity=".55"/>
+    <text x="716" y="210" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" fill="#ff7a1a">Claude</text>
+    <text x="704" y="270" font-family="Inter, Arial, sans-serif" font-size="17" fill="#f8fafc">Sinal criado</text>
+    <text x="704" y="298" font-family="Inter, Arial, sans-serif" font-size="17" fill="#f8fafc">durante a</text>
+    <text x="704" y="326" font-family="Inter, Arial, sans-serif" font-size="17" fill="#f8fafc">geração.</text>
+
+    <g transform="translate(442 184)">
+      <circle cx="115" cy="115" r="113" fill="none" stroke="#050505" stroke-width="24"/>
+      <circle cx="115" cy="115" r="104" fill="none" stroke="#ffffff" stroke-opacity=".2" stroke-width="4"/>
+      <circle cx="115" cy="115" r="74" fill="none" stroke="#f97316" stroke-width="7"/>
+      <text x="62" y="105" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="900" fill="#f97316">MARCA</text>
+      <text x="50" y="140" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="900" fill="#f97316">CLAUDE</text>
+      <path d="M195 195l130 130" stroke="#050505" stroke-width="24" stroke-linecap="round"/>
+      <path d="M195 195l130 130" stroke="#ff9a3c" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+    </g>
+
+    <path d="M0 570h1020l-90 92H82z" fill="url(#metal)" stroke="#334155"/>
+    <path d="M378 596h280l34 32H342z" fill="#020617" stroke="#334155"/>
+  </g>
+
+  <g transform="translate(60 805)" fill="none" stroke="#ff7a1a" stroke-width="3">
+    <rect x="0" y="-36" width="82" height="70" rx="18"/>
+    <path d="M24 0c24-28 45-28 70 0" transform="translate(-18 0)"/>
+    <path d="M18 20 64-22"/>
+  </g>
+  <text x="165" y="798" font-family="Inter, Arial, sans-serif" font-size="24" fill="#f8fafc">Não são caracteres escondidos</text>
+
+  <g transform="translate(480 769)">
+    <rect x="0" y="0" width="82" height="70" rx="18" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+    <text x="27" y="50" font-family="Georgia, serif" font-size="58" font-weight="900" fill="#ff7a1a">T</text>
+  </g>
+  <text x="585" y="798" font-family="Inter, Arial, sans-serif" font-size="24" fill="#f8fafc">Não são travessões ou estilo</text>
+
+  <g transform="translate(890 769)">
+    <rect x="0" y="0" width="82" height="70" rx="18" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+    <path d="M28 18h26l10 10v27H28z" fill="none" stroke="#ff7a1a" stroke-width="4"/>
+    <path d="M54 18v12h10" fill="none" stroke="#ff7a1a" stroke-width="4"/>
+  </g>
+  <text x="996" y="788" font-family="Inter, Arial, sans-serif" font-size="24" fill="#f8fafc">É um padrão estatístico</text>
+  <text x="996" y="820" font-family="Inter, Arial, sans-serif" font-size="24" fill="#f8fafc">nas escolhas de palavras</text>
+
+  <g transform="translate(1280 760)" filter="url(#shadow)">
+    <rect x="0" y="0" width="250" height="104" rx="18" fill="#8a4a17"/>
+    <rect x="0" y="0" width="250" height="104" rx="18" fill="#ffb15f" opacity=".18"/>
+    <text x="88" y="45" font-family="Georgia, serif" font-size="28" font-weight="800" fill="#160b03">Gerado por</text>
+    <text x="88" y="78" font-family="Georgia, serif" font-size="32" font-weight="800" fill="#160b03">Claude</text>
+    <circle cx="48" cy="52" r="22" fill="#0b0f16"/>
+    <g stroke="#ff7a1a" stroke-width="5" stroke-linecap="round">
+      <path d="M48 36v32M32 52h32M37 41l22 22M59 41 37 63"/>
+    </g>
+  </g>
+</svg>
