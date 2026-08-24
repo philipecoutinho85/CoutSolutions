@@ -20,7 +20,7 @@ const seoOverrides: Record<string, SeoOverride> = {
   },
   '/agencia-de-marketing-em-niteroi': {
     title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-    description: 'Agência de marketing digital em Niterói para empresas que precisam de SEO local, sites, tráfego pago, automação e IA para gerar contatos qualificados.',
+    description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, SEO local, sites, tráfego pago e mensuração para gerar oportunidades comerciais.',
     canonical: 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi'
   }
 };
