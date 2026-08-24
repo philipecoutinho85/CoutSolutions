@@ -6,19 +6,19 @@ const localServiceLinks = [
   {
     icon: Globe,
     title: 'Criação de sites em Niterói',
-    description: 'Site profissional, landing pages, copy, SEO, mobile e mensuração para empresas da cidade.',
+    description: 'Sites e landing pages com arquitetura comercial, experiência mobile, SEO técnico e mensuração para transformar visita em contato.',
     path: '/criacao-de-sites-em-niteroi'
   },
   {
     icon: Search,
     title: 'SEO em Niterói',
-    description: 'Estrutura técnica, conteúdo e páginas comerciais para aumentar a presença nas buscas locais.',
+    description: 'SEO técnico, conteúdo e páginas comerciais orientados pela intenção de quem procura serviços em Niterói e região.',
     path: '/seo-em-niteroi'
   },
   {
     icon: TrendingUp,
     title: 'Tráfego pago em Niterói',
-    description: 'Campanhas conectadas a páginas de destino, rastreamento e geração de oportunidades comerciais.',
+    description: 'Google Ads e Meta Ads conectados à oferta, página de destino e mensuração de contatos confirmados.',
     path: '/trafego-pago-em-niteroi'
   }
 ];
@@ -36,7 +36,7 @@ export default function MarketingNiteroiPriority() {
               Acesse a página específica para a necessidade da sua empresa em Niterói
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              A página de agência apresenta a estratégia integrada. As páginas abaixo aprofundam cada serviço e ajudam o Google e o visitante a identificar a solução mais adequada.
+              A página de agência apresenta a atuação integrada. As páginas abaixo aprofundam cada frente para quem já identificou uma necessidade específica em site, SEO ou mídia paga.
             </p>
           </div>
 
