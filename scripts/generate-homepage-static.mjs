@@ -42,7 +42,7 @@ const faqItems = [
 const staticContent = `<main id="seo-static-content" style="max-width:1180px;margin:0 auto;padding:96px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a">
   <header style="max-width:820px">
     <p style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Agência de marketing digital em Niterói</p>
-    <h1 style="font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.045em;margin:0 0 24px">Sua empresa está online. Agora ela precisa gerar oportunidades.</h1>
+    <h1 style="font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.045em;margin:0 0 24px">Agência de marketing digital em Niterói para transformar presença em oportunidades.</h1>
     <p style="font-size:20px;line-height:1.7;color:#475569;margin:0 0 28px">A Cout Solutions integra sites, SEO, tráfego e rastreamento para sua empresa ser encontrada, gerar confiança e transformar canais digitais em oportunidades comerciais mensuráveis.</p>
     <p style="margin:0"><a href="https://www.coutsolutions.com.br/#contact" style="display:inline-block;background:#fd3661;color:white;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:12px">Solicitar diagnóstico inicial</a> <a href="https://www.coutsolutions.com.br/cases" style="display:inline-block;color:#0f172a;font-weight:800;padding:14px 18px">Ver cases reais</a></p>
   </header>
