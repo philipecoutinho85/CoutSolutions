@@ -16,7 +16,7 @@
     {
       "source": "/seo-local-niteroi/",
       "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
-      "destination": "https://www.coutsolutions.com.br/servicos/seo",
+      "destination": "https://www.coutsolutions.com.br/seo-em-niteroi",
       "permanent": true
     },
     {
@@ -32,23 +32,53 @@
       "permanent": true
     },
     {
+      "source": "/agencia-de-marketing-em-niteroi",
+      "destination": "https://www.coutsolutions.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/agencia-de-marketing-em-niteroi/",
+      "destination": "https://www.coutsolutions.com.br/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "https://www.coutsolutions.com.br/",
       "permanent": true
     },
     {
       "source": "/seo-local-niteroi/",
-      "destination": "https://www.coutsolutions.com.br/servicos/seo",
+      "destination": "https://www.coutsolutions.com.br/seo-em-niteroi",
       "permanent": true
     },
     {
       "source": "/seo-local-niteroi",
-      "destination": "https://www.coutsolutions.com.br/servicos/seo",
+      "destination": "https://www.coutsolutions.com.br/seo-em-niteroi",
       "permanent": true
     },
     {
       "source": "/category/marketing/",
       "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/category/sem-categoria/",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/category/sem-categoria",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/category/trafego-pago/",
+      "destination": "https://www.coutsolutions.com.br/servicos/trafego-pago",
+      "permanent": true
+    },
+    {
+      "source": "/category/trafego-pago",
+      "destination": "https://www.coutsolutions.com.br/servicos/trafego-pago",
       "permanent": true
     },
     {
@@ -125,7 +155,12 @@
     { "source": "/insights/como-qualificar-leads", "destination": "/insights/como-qualificar-leads/index.html" },
     { "source": "/insights/como-vender-mais", "destination": "/insights/como-vender-mais/index.html" },
     { "source": "/insights/marca-dagua-claude-anthropic", "destination": "/insights/marca-dagua-claude-anthropic/index.html" },
-    { "source": "/agencia-de-marketing-em-niteroi", "destination": "/agencia-de-marketing-em-niteroi/index.html" },
+    { "source": "/insights/como-escolher-agencia-de-marketing-em-niteroi", "destination": "/insights/como-escolher-agencia-de-marketing-em-niteroi/index.html" },
+    { "source": "/insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia", "destination": "/insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia/index.html" },
+    { "source": "/insights/o-poder-do-marketing-digital", "destination": "/insights/o-poder-do-marketing-digital/index.html" },
+    { "source": "/insights/futuro-do-seo-em-niteroi", "destination": "/insights/futuro-do-seo-em-niteroi/index.html" },
+    { "source": "/insights/ia-para-pequenos-negocios", "destination": "/insights/ia-para-pequenos-negocios/index.html" },
+    { "source": "/insights/inteligencia-artificial-nos-negocios", "destination": "/insights/inteligencia-artificial-nos-negocios/index.html" },
     { "source": "/criacao-de-sites-em-niteroi", "destination": "/criacao-de-sites-em-niteroi/index.html" },
     { "source": "/seo-em-niteroi", "destination": "/seo-em-niteroi/index.html" },
     { "source": "/trafego-pago-em-niteroi", "destination": "/trafego-pago-em-niteroi/index.html" },
@@ -145,8 +180,7 @@
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
     { "source": "/cookies", "destination": "/cookies/index.html" },
-    { "source": "/search", "destination": "/search/index.html" },
-    { "source": "/:path((?!api/).*)", "destination": "/index.html" }
+    { "source": "/search", "destination": "/search/index.html" }
   ],
   "headers": [
     {
