@@ -38,7 +38,7 @@ function upsertCanonical(href: string) {
 
   if (!tag) {
     tag = document.createElement('link');
-    tag.setAttribute('rel', rel);
+    tag.setAttribute('rel', 'canonical');
     document.head.appendChild(tag);
   }
 
