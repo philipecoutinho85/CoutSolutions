@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ClientHistoryMarquee from '../components/ClientHistoryMarquee';
 import CommercialEvidence from '../components/CommercialEvidence';
 import GoogleTestimonials from '../components/GoogleTestimonials';
 import HomeFaq, { faqItems } from '../components/HomeFaq';
@@ -131,6 +132,7 @@ export default function Home() {
       </section>
 
       <CommercialEvidence />
+      <ClientHistoryMarquee />
       <PremiumAbout />
       <GoogleTestimonials />
       <InsightsShowcase />
