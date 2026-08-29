@@ -1,8 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const outputPath = 'dist/index.html';
-const title = 'Cout Solutions | Sites, SEO, Tráfego e Mensuração';
-const description = 'A Cout Solutions estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis.';
+const title = 'Agência de Marketing Digital em Niterói | Cout Solutions';
+const description = 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago e mensuração para gerar oportunidades comerciais.';
 
 function escapeHtml(value) {
   return String(value)
