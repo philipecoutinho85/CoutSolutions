@@ -17,11 +17,6 @@ const seoOverrides: Record<string, SeoOverride> = {
     title: 'Criação de Sites Profissionais e Landing Pages | Cout Solutions',
     description: 'Sites profissionais e landing pages para empresas, com arquitetura comercial, SEO técnico, experiência mobile, formulários e mensuração de conversões.',
     canonical: 'https://www.coutsolutions.com.br/servicos/criacao-de-sites'
-  },
-  '/agencia-de-marketing-em-niteroi': {
-    title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-    description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, SEO local, sites, tráfego pago e mensuração para gerar oportunidades comerciais.',
-    canonical: 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi'
   }
 };
 
