@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import AnalyticsInteractionTracker from './components/AnalyticsInteractionTracker';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
@@ -20,7 +20,6 @@ const Cases = lazy(() => import('./pages/Cases'));
 const CommercialProof = lazy(() => import('./pages/CommercialProof'));
 const CaseLeadOrigin = lazy(() => import('./pages/CaseLeadOrigin'));
 const CaseLandingCrm = lazy(() => import('./pages/CaseLandingCrm'));
-const MarketingNiteroi = lazy(() => import('./pages/MarketingNiteroiPriority'));
 const CriacaoDeSitesNiteroi = lazy(() => import('./pages/CriacaoDeSitesNiteroiPriority'));
 const SeoNiteroi = lazy(() => import('./pages/SeoNiteroi'));
 const TrafegoPagoNiteroi = lazy(() => import('./pages/TrafegoPagoNiteroi'));
@@ -68,7 +67,7 @@ function App() {
           <Route path="servicos/automacao-com-ia" element={<LazyRoute><AutomationService /></LazyRoute>} />
           <Route path="servicos/aplicativos-mobile" element={<LazyRoute><MobileAppsService /></LazyRoute>} />
           <Route path="servicos/solucoes-em-nuvem" element={<LazyRoute><CloudService /></LazyRoute>} />
-          <Route path="agencia-de-marketing-em-niteroi" element={<LazyRoute><MarketingNiteroi /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-niteroi" element={<Navigate to="/" replace />} />
           <Route path="criacao-de-sites-em-niteroi" element={<LazyRoute><CriacaoDeSitesNiteroi /></LazyRoute>} />
           <Route path="seo-em-niteroi" element={<LazyRoute><SeoNiteroi /></LazyRoute>} />
           <Route path="trafego-pago-em-niteroi" element={<LazyRoute><TrafegoPagoNiteroi /></LazyRoute>} />
