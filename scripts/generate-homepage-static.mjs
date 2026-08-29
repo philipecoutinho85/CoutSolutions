@@ -33,10 +33,11 @@ const processSteps = [
 ];
 
 const faqItems = [
-  ['A Cout Solutions garante primeira posição ou quantidade de vendas?', 'Não. A empresa compromete-se com escopo, implementação, mensuração e transparência, sem prometer resultados fora de seu controle.'],
-  ['Como saber qual serviço contratar primeiro?', 'O diagnóstico inicial identifica o gargalo prioritário antes de indicar site, SEO, tráfego, mensuração ou tecnologia complementar.'],
-  ['Quem conduz a estratégia?', 'A direção estratégica é liderada por Philipe Coutinho, fundador da Cout Solutions e profissional formado em Marketing com mais de 17 anos de atuação declarada.'],
-  ['Os cases publicados são reais?', 'Os cases reais são anonimizados e descrevem arquitetura, entregas, evidências disponíveis e limitações, sem métricas inventadas.']
+  ['Como saber qual serviço contratar primeiro?', 'O diagnóstico inicial identifica o gargalo prioritário antes de indicar site, SEO, tráfego, mensuração ou outra frente.'],
+  ['A Cout Solutions garante primeira posição ou quantidade de vendas?', 'Não. A Cout Solutions compromete-se com escopo, implementação, mensuração e transparência, sem prometer resultados que dependem de fatores externos.'],
+  ['Quem executa e acompanha os projetos?', 'A direção estratégica é conduzida por Philipe Coutinho. Parceiros podem apoiar etapas específicas, mas objetivos, validação e comunicação permanecem centralizados.'],
+  ['O domínio, os dados e os ativos ficam com o cliente?', 'A titularidade e os acessos são definidos no escopo. Como princípio, domínio, contas, dados e ativos produzidos para o projeto permanecem organizados e acessíveis ao contratante.'],
+  ['A Cout Solutions atende somente empresas de Niterói?', 'Não. A empresa tem origem em Niterói, mas o atendimento é digital e pode contemplar empresas de outras regiões do Brasil conforme o escopo.']
 ];
 
 const staticContent = `<main id="seo-static-content" style="max-width:1180px;margin:0 auto;padding:96px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a">
@@ -68,9 +69,9 @@ const staticContent = `<main id="seo-static-content" style="max-width:1180px;mar
     <p style="font-size:17px;line-height:1.75;color:#475569;margin:0">Formado em Marketing, Philipe Coutinho declara mais de 17 anos de atuação em marketing digital e experiência em estratégia, aquisição, páginas comerciais, mensuração, automação e inteligência artificial aplicada a negócios. <a href="https://www.coutsolutions.com.br/autor/philipe-coutinho">Conheça o perfil profissional</a>.</p>
   </section>
 
-  <section style="margin-top:64px" aria-labelledby="static-faq-title">
-    <h2 id="static-faq-title" style="font-size:34px;line-height:1.2;margin:0 0 22px">Perguntas frequentes</h2>
-    ${faqItems.map(([question, answer]) => `<article style="border-top:1px solid #e2e8f0;padding:20px 0"><h3 style="font-size:19px;margin:0 0 8px">${escapeHtml(question)}</h3><p style="line-height:1.7;color:#475569;margin:0">${escapeHtml(answer)}</p></article>`).join('')}
+  <section style="margin-top:52px" aria-labelledby="static-faq-title">
+    <h2 id="static-faq-title" style="font-size:30px;line-height:1.2;margin:0 0 18px">O essencial antes da contratação</h2>
+    ${faqItems.map(([question, answer]) => `<article style="border-top:1px solid #e2e8f0;padding:16px 0"><h3 style="font-size:18px;margin:0 0 7px">${escapeHtml(question)}</h3><p style="line-height:1.65;color:#475569;margin:0">${escapeHtml(answer)}</p></article>`).join('')}
   </section>
 </main>`;
 
