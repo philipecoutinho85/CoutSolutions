@@ -1,3 +1,5 @@
+import stripSrc from '../assets/client-history-strip.png';
+
 const brandNames = [
   'Podology Brasil',
   'GBS Organização',
@@ -8,8 +10,6 @@ const brandNames = [
   'Casa Niterói',
   'Ellite Group'
 ];
-
-const stripSrc = '/client-logos/client-history-strip.png';
 
 export default function ClientHistoryMarquee() {
   return (
@@ -25,18 +25,21 @@ export default function ClientHistoryMarquee() {
       </div>
 
       <div
-        className="client-history-mobile-viewport mt-8 h-[83px] w-full overflow-hidden sm:hidden"
+        className="client-history-viewport relative mt-8 h-[83px] w-full overflow-hidden sm:mt-9"
+        role="img"
         aria-label={`Marcas atendidas ao longo da trajetória: ${brandNames.join(', ')}`}
       >
-        <div className="client-history-mobile-track flex h-[83px] w-max items-center">
+        <div className="client-history-track flex h-[83px] w-max items-center">
           <img
             src={stripSrc}
             width="1440"
             height="83"
             loading="eager"
             decoding="async"
-            alt={brandNames.join(', ')}
-            className="block h-[83px] w-[1440px] max-w-none shrink-0 object-contain"
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="block h-[83px] w-[1440px] max-w-none shrink-0 select-none object-contain"
           />
           <img
             src={stripSrc}
@@ -46,71 +49,50 @@ export default function ClientHistoryMarquee() {
             decoding="async"
             alt=""
             aria-hidden="true"
-            className="block h-[83px] w-[1440px] max-w-none shrink-0 object-contain"
+            draggable={false}
+            className="block h-[83px] w-[1440px] max-w-none shrink-0 select-none object-contain"
           />
         </div>
       </div>
 
-      <div
-        className="client-history-desktop-viewport relative mt-9 hidden h-[83px] w-full overflow-hidden sm:block"
-        role="img"
-        aria-label={`Marcas atendidas ao longo da trajetória: ${brandNames.join(', ')}`}
-      >
-        <div
-          className="client-history-desktop-strip h-[83px] w-full"
-          style={{ backgroundImage: `url(${stripSrc})` }}
-          aria-hidden="true"
-        />
-      </div>
-
       <style>{`
-        .client-history-desktop-viewport {
+        .client-history-viewport {
           -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
           mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
         }
 
-        .client-history-desktop-strip {
-          background-repeat: repeat-x;
-          background-position: 0 center;
-          background-size: 1440px 83px;
-          animation: client-history-background-marquee 34s linear infinite;
-          will-change: background-position;
-        }
-
-        .client-history-desktop-viewport:hover .client-history-desktop-strip {
-          animation-play-state: paused;
-        }
-
-        .client-history-mobile-track {
-          animation: client-history-mobile-marquee 28s linear infinite;
+        .client-history-track {
+          animation: client-history-marquee 34s linear infinite;
           will-change: transform;
         }
 
-        @keyframes client-history-background-marquee {
-          from { background-position: 0 center; }
-          to { background-position: -1440px center; }
+        .client-history-viewport:hover .client-history-track {
+          animation-play-state: paused;
         }
 
-        @keyframes client-history-mobile-marquee {
+        @keyframes client-history-marquee {
           from { transform: translate3d(0, 0, 0); }
           to { transform: translate3d(-1440px, 0, 0); }
         }
 
+        @media (max-width: 640px) {
+          .client-history-viewport {
+            -webkit-mask-image: none;
+            mask-image: none;
+          }
+
+          .client-history-track {
+            animation-duration: 28s;
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .client-history-desktop-strip,
-          .client-history-mobile-track {
+          .client-history-track {
             animation: none;
-          }
-
-          .client-history-desktop-strip {
-            background-position: 0 center;
-          }
-
-          .client-history-mobile-track {
             transform: translate3d(0, 0, 0);
           }
 
-          .client-history-mobile-track img[aria-hidden='true'] {
+          .client-history-track img:nth-child(2) {
             display: none;
           }
         }
