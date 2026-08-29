@@ -24,28 +24,16 @@ export default function ClientHistoryMarquee() {
         </p>
       </div>
 
-      <div className="client-history-viewport relative mt-9 overflow-hidden" aria-label={`Marcas atendidas ao longo da trajetória: ${brandNames.join(', ')}`}>
-        <div className="client-history-track flex w-max items-center">
-          <img
-            src={stripSrc}
-            width="1440"
-            height="83"
-            loading="lazy"
-            decoding="async"
-            alt={brandNames.join(', ')}
-            className="h-[83px] w-[1440px] max-w-none shrink-0 object-contain"
-          />
-          <img
-            src={stripSrc}
-            width="1440"
-            height="83"
-            loading="lazy"
-            decoding="async"
-            alt=""
-            aria-hidden="true"
-            className="h-[83px] w-[1440px] max-w-none shrink-0 object-contain"
-          />
-        </div>
+      <div
+        className="client-history-viewport relative mt-9 h-[83px] w-full overflow-hidden"
+        role="img"
+        aria-label={`Marcas atendidas ao longo da trajetória: ${brandNames.join(', ')}`}
+      >
+        <div
+          className="client-history-strip h-[83px] w-full"
+          style={{ backgroundImage: `url(${stripSrc})` }}
+          aria-hidden="true"
+        />
       </div>
 
       <style>{`
@@ -54,28 +42,38 @@ export default function ClientHistoryMarquee() {
           mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
         }
 
-        .client-history-track {
+        .client-history-strip {
+          background-repeat: repeat-x;
+          background-position: 0 center;
+          background-size: 1440px 83px;
           animation: client-history-marquee 34s linear infinite;
-          will-change: transform;
+          will-change: background-position;
         }
 
-        .client-history-viewport:hover .client-history-track {
+        .client-history-viewport:hover .client-history-strip {
           animation-play-state: paused;
         }
 
         @keyframes client-history-marquee {
-          from { transform: translate3d(0, 0, 0); }
-          to { transform: translate3d(-50%, 0, 0); }
+          from { background-position: 0 center; }
+          to { background-position: -1440px center; }
+        }
+
+        @media (max-width: 640px) {
+          .client-history-viewport {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%);
+          }
+
+          .client-history-strip {
+            animation-duration: 28s;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .client-history-track {
+          .client-history-strip {
             animation: none;
-            transform: translate3d(0, 0, 0);
-          }
-
-          .client-history-track img[aria-hidden='true'] {
-            display: none;
+            background-position: 0 center;
           }
         }
       `}</style>
