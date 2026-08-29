@@ -15,9 +15,9 @@ import Services from './Services';
 
 const localSeoLinks = [
   {
-    label: 'Estratégia local de marketing digital',
-    description: 'Uma página orientada para empresas que procuram estrutura de aquisição e presença digital em Niterói.',
-    path: '/agencia-de-marketing-em-niteroi'
+    label: 'Cases reais e provas comerciais',
+    description: 'Projetos documentados para mostrar como estratégia, páginas, mensuração e integrações são aplicadas na prática.',
+    path: '/cases'
   },
   {
     label: 'Criação de sites institucionais e landing pages',
@@ -49,8 +49,8 @@ const serviceSchemaItems = [
 export default function Home() {
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Agência de Marketing em Niterói | Cout Solutions',
-      description: 'A Cout Solutions estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis.',
+      title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
+      description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago e mensuração para gerar oportunidades comerciais.',
       canonicalUrl: 'https://www.coutsolutions.com.br/',
       ogImage: 'https://www.coutsolutions.com.br/logo.svg'
     });
@@ -62,8 +62,8 @@ export default function Home() {
           '@type': 'WebPage',
           '@id': 'https://www.coutsolutions.com.br/#homepage',
           url: 'https://www.coutsolutions.com.br/',
-          name: 'Cout Solutions | Sites, SEO, Tráfego e Mensuração',
-          description: 'A Cout Solutions estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis.',
+          name: 'Agência de Marketing Digital em Niterói | Cout Solutions',
+          description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago e mensuração para gerar oportunidades comerciais.',
           inLanguage: 'pt-BR',
           isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
           about: { '@id': 'https://www.coutsolutions.com.br/#organization' },
