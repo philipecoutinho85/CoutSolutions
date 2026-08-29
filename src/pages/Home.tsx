@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { ArrowRight, CheckCircle2, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ClientHistoryMarquee from '../components/ClientHistoryMarquee';
-import CommercialEvidence from '../components/CommercialEvidence';
 import GoogleTestimonials from '../components/GoogleTestimonials';
 import HomeFaq, { faqItems } from '../components/HomeFaq';
 import HorizontalMethod from '../components/HorizontalMethod';
@@ -41,10 +40,7 @@ const serviceSchemaItems = [
   ['Sites e landing pages', '/servicos/criacao-de-sites'],
   ['SEO', '/servicos/seo'],
   ['Tráfego pago', '/servicos/trafego-pago'],
-  ['Mensuração e estruturação de leads', '/cases/funil-digital-rastreamento-origem'],
-  ['Automação com inteligência artificial', '/servicos/automacao-com-ia'],
-  ['Aplicativos sob demanda', '/servicos/aplicativos-mobile'],
-  ['Integrações e soluções em nuvem', '/servicos/solucoes-em-nuvem']
+  ['Mensuração e estruturação de leads', '/cases/funil-digital-rastreamento-origem']
 ];
 
 export default function Home() {
@@ -131,7 +127,6 @@ export default function Home() {
         </div>
       </section>
 
-      <CommercialEvidence />
       <ClientHistoryMarquee />
       <PremiumAbout />
       <GoogleTestimonials />

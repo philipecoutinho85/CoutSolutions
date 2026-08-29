@@ -63,12 +63,6 @@ const staticContent = `<main id="seo-static-content" style="max-width:1180px;mar
     <ol style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:0;padding:0;list-style:none">${processSteps.map(([name, text], index) => `<li style="border:1px solid #e2e8f0;border-radius:18px;padding:22px"><strong style="display:block;color:#fd3661;margin-bottom:10px">0${index + 1}. ${escapeHtml(name)}</strong><span style="line-height:1.65;color:#475569">${escapeHtml(text)}</span></li>`).join('')}</ol>
   </section>
 
-  <section style="margin-top:64px" aria-labelledby="static-proof-title">
-    <h2 id="static-proof-title" style="font-size:34px;line-height:1.2;margin:0 0 12px">Cases reais com limites de comprovação explícitos</h2>
-    <p style="font-size:17px;line-height:1.75;color:#475569;margin:0 0 20px">Os cases são anonimizados para proteger informações comerciais e descrevem problemas, arquitetura e entregas sem inventar receita, conversão ou identidade de cliente.</p>
-    <ul style="line-height:1.8;margin:0;padding-left:22px"><li><a href="https://www.coutsolutions.com.br/cases/funil-digital-rastreamento-origem">Funil digital com rastreamento de origem e roteamento de leads</a></li><li><a href="https://www.coutsolutions.com.br/cases/landing-page-integrada-crm">Landing page de recrutamento integrada ao CRM</a></li></ul>
-  </section>
-
   <section style="margin-top:64px" aria-labelledby="static-founder-title">
     <h2 id="static-founder-title" style="font-size:34px;line-height:1.2;margin:0 0 12px">Estratégia liderada por Philipe Coutinho</h2>
     <p style="font-size:17px;line-height:1.75;color:#475569;margin:0">Formado em Marketing, Philipe Coutinho declara mais de 17 anos de atuação em marketing digital e experiência em estratégia, aquisição, páginas comerciais, mensuração, automação e inteligência artificial aplicada a negócios. <a href="https://www.coutsolutions.com.br/autor/philipe-coutinho">Conheça o perfil profissional</a>.</p>
