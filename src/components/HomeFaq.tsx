@@ -28,9 +28,9 @@ export default function HomeFaq() {
     <section className="bg-white px-6 py-16 lg:px-10 lg:py-20" aria-labelledby="home-faq-title">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.78fr_1.22fr]">
         <div>
-          <span className="section-badge">Redução de risco</span>
+          <span className="section-badge">ANTES DO PRÓXIMO PASSO</span>
           <h2 id="home-faq-title" className="mt-5 text-3xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-4xl">O essencial antes da contratação.</h2>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">Escopo, responsabilidade, propriedade dos ativos e limites de promessa explicados de forma objetiva.</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600">Respostas para começar com clareza e confiança.</p>
         </div>
 
         <div className="divide-y divide-slate-200 border-y border-slate-200">

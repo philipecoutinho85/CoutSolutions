@@ -11,7 +11,7 @@ export default function Layout() {
 
   useEffect(() => {
     document.documentElement.classList.remove('dark');
-    localStorage.setItem('theme', 'light');
+    try { localStorage.setItem('theme', 'light'); } catch { /* Storage is optional. */ }
   }, []);
 
   useEffect(() => {
@@ -21,19 +21,18 @@ export default function Layout() {
         if (!element) return;
         const headerOffset = headerRef.current?.offsetHeight || 72;
         const elementPosition = element.getBoundingClientRect().top;
-        window.scrollTo({ top: elementPosition + window.scrollY - headerOffset, behavior: 'smooth' });
+        window.scrollTo({ top: elementPosition + window.scrollY - headerOffset, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }, 80);
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
   }, [location]);
 
   const desktopLinks = useMemo(() => [
-    { name: 'Home', path: '/#home' },
-    { name: 'Serviços', path: '/#services' },
-    { name: 'Sobre', path: '/#about' },
+    { name: 'Ecossistema', path: '/#services' },
+    { name: 'Projetos', path: '/cases' },
+    { name: 'Nossa visão', path: '/#about' },
     { name: 'Conteúdo', path: '/#content' },
-    { name: 'Contato', path: '/#contact' }
   ], []);
 
   const mobileLinks = useMemo(() => [
@@ -61,8 +60,9 @@ export default function Layout() {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
-        <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Pular para o conteúdo</a>
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-[#f5f4f0]/95 backdrop-blur-xl">
+        <div className="relative mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-5 lg:px-16">
           <Link to="/#home" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
           </Link>
@@ -76,7 +76,7 @@ export default function Layout() {
           </nav>
 
           <Link to="/#contact" className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:border-[#fd3661]/40 hover:text-[#fd3661] hover:shadow-lg sm:inline-flex">
-            Fale com um especialista <ArrowRight className="h-4 w-4 text-[#fd3661]" />
+            Vamos conversar <ArrowRight className="h-4 w-4 text-[#fd3661]" />
           </Link>
         </div>
       </header>
@@ -94,25 +94,25 @@ export default function Layout() {
         })}
       </nav>
 
-      <main className="flex flex-1 flex-col pb-24 pt-[72px] xl:pb-0">
+      <main id="main-content" className="flex flex-1 flex-col pb-24 pt-[72px] xl:pb-0">
         <Outlet />
         <LegacyArticleEnhancements />
       </main>
 
-      <footer className="mt-auto border-t border-slate-200 bg-white pb-12 pt-16">
+      <footer className="mt-auto border-t border-slate-200 bg-[#f5f4f0] pb-28 pt-16 xl:pb-12">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-16 grid gap-8 rounded-[2rem] bg-slate-950 p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
+          <div className="mb-16 grid gap-8 rounded-lg bg-[#192a22] p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#fd3661]"><Building2 className="h-4 w-4" /> Marketing e tecnologia</span>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em]">Pronto para transformar sua presença digital?</h2>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em]">O próximo capítulo começa com uma conversa.</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">Estratégia, sites, SEO, tráfego, inteligência artificial, aplicativos e integrações conectados ao crescimento da sua empresa.</p>
             </div>
-            <Link to="/#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-slate-950">Fale com um especialista <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-slate-950">Vamos conversar <ArrowRight className="h-4 w-4" /></Link>
           </div>
 
           <div className="grid gap-12 lg:grid-cols-4">
             <div>
-              <BrandLogo iconClassName="h-10 w-10 object-contain" wordmarkClassName="text-xl text-slate-950" />
+              <p className="text-lg font-semibold tracking-tight text-slate-950">Ideias à frente. Negócios além.</p>
               <p className="mt-5 text-sm leading-relaxed text-slate-600">Marketing digital, tecnologia e inteligência artificial para empresas que precisam ser encontradas, escolhidas e convertidas.</p>
             </div>
 
