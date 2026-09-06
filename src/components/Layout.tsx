@@ -61,7 +61,7 @@ export default function Layout() {
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Pular para o conteúdo</a>
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-[#f5f4f0]/95 backdrop-blur-xl">
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-5 lg:px-16">
           <Link to="/#home" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
@@ -99,9 +99,9 @@ export default function Layout() {
         <LegacyArticleEnhancements />
       </main>
 
-      <footer className="mt-auto border-t border-slate-200 bg-[#f5f4f0] pb-28 pt-16 xl:pb-12">
+      <footer className="mt-auto border-t border-slate-200 bg-[#f8fafc] pb-28 pt-16 xl:pb-12">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-16 grid gap-8 rounded-lg bg-[#192a22] p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
+          <div className="mb-16 grid gap-8 rounded-lg bg-[#020617] p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#fd3661]"><Building2 className="h-4 w-4" /> Marketing e tecnologia</span>
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em]">O próximo capítulo começa com uma conversa.</h2>

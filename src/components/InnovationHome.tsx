@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Sparkles, Search, Layers3, Workflow } from 'lucide-react';
 import InnovationSculpture from './InnovationSculpture';
@@ -20,9 +20,30 @@ const goals = [
 
 export default function InnovationHome() {
   const [mode, setMode] = useState(0), [goal, setGoal] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!root || preference.matches || typeof Element.prototype.animate !== 'function') return;
+    const animations = new Set<Animation>();
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (preference.matches) continue;
+        const animation = entry.target.animate([{ opacity: .25, transform: 'translateY(20px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 600, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        animations.add(animation);
+        animation.onfinish = () => animations.delete(animation);
+      }
+    }, { threshold: .08 });
+    root.querySelectorAll('.innovation-hero-copy, .innovation-section-head, .innovation-project, .innovation-about>div, .innovation-local>div, .innovation-reading>a').forEach(el => observer.observe(el));
+    const stop = () => { if (preference.matches) { animations.forEach(animation => animation.cancel()); animations.clear(); } };
+    preference.addEventListener('change', stop);
+    return () => { observer.disconnect(); animations.forEach(animation => animation.cancel()); preference.removeEventListener('change', stop); };
+  }, []);
   const solution = solutions[mode], selected = goals[goal];
   const select = (value: number) => { setMode(value); trackEvent('hub_solution_select', { solution: solutions[value].name }); };
-  return <div className="innovation-home">
+  return <div className="innovation-home" ref={rootRef}>
     <section id="home" className="innovation-hero innovation-wrap" aria-labelledby="innovation-title">
       <div className="innovation-hero-copy">
         <p className="innovation-eyebrow"><span className="innovation-dot" /> AGÊNCIA DE MARKETING DIGITAL EM NITERÓI</p>
@@ -39,7 +60,7 @@ export default function InnovationHome() {
     <section id="services" className="innovation-ecosystem" aria-labelledby="ecosystem-title"><div className="innovation-wrap innovation-ecosystem-grid">
       <div><p className="innovation-eyebrow">01 / ECOSSISTEMA</p><h2 id="ecosystem-title">Quando tudo se conecta,<br /><em>o negócio avança.</em></h2></div>
       <div><div className="innovation-tabs" role="group" aria-label="Explore as soluções">{solutions.map((item, i) => <button key={item.name} aria-pressed={mode === i} aria-controls="innovation-solution" onClick={() => select(i)}><span>0{i + 1}</span> {item.name}</button>)}</div>
-        <div id="innovation-solution" className="innovation-solution" aria-live="polite"><p className="innovation-eyebrow">{solution.tags}</p><h3>{solution.title}</h3><p>{solution.text}</p><Link to={solution.path}>{solution.action} <ArrowUpRight size={18} /></Link></div>
+        <div key={mode} id="innovation-solution" className="innovation-solution" aria-live="polite"><p className="innovation-eyebrow">{solution.tags}</p><h3>{solution.title}</h3><p>{solution.text}</p><Link to={solution.path}>{solution.action} <ArrowUpRight size={18} /></Link></div>
       </div>
     </div></section>
 
@@ -54,7 +75,7 @@ export default function InnovationHome() {
     <section id="journey" className="innovation-journey" aria-labelledby="journey-title"><div className="innovation-wrap">
       <div className="innovation-section-head"><div><p className="innovation-eyebrow"><Sparkles size={14} /> 03 / SEU PRÓXIMO MOVIMENTO</p><h2 id="journey-title">O que precisa<br /><em>mudar de nível?</em></h2></div><p>O melhor ponto de partida é o seu objetivo.<br />Escolha um caminho para começarmos.</p></div>
       <div className="innovation-journey-grid"><div className="innovation-goals" role="group" aria-label="Objetivo do projeto">{goals.map((item, i) => <button key={item.name} aria-pressed={goal === i} aria-controls="journey-result" onClick={() => { setGoal(i); trackEvent('hub_goal_select', { goal: item.name }); }}><span>0{i + 1}</span>{item.name}<ArrowUpRight size={18} /></button>)}</div>
-        <div id="journey-result" className="innovation-brief" aria-live="polite"><span className="innovation-eyebrow">UMA DIREÇÃO PARA COMEÇAR</span><h3>{selected.title}</h3><p>{selected.text}</p><Link className="innovation-button" to="/#contact" state={{ leadBrief: { service: selected.service, message: `Meu objetivo: ${selected.name}.\n\nSobre minha empresa: ` } }}>Conversar sobre esse objetivo <ArrowUpRight size={18} /></Link><small>Você revisa o contexto antes de enviar. O primeiro contato é com a nossa equipe.</small></div>
+        <div key={goal} id="journey-result" className="innovation-brief" aria-live="polite"><span className="innovation-eyebrow">UMA DIREÇÃO PARA COMEÇAR</span><h3>{selected.title}</h3><p>{selected.text}</p><Link className="innovation-button" to="/#contact" state={{ leadBrief: { service: selected.service, message: `Meu objetivo: ${selected.name}.\n\nSobre minha empresa: ` } }}>Conversar sobre esse objetivo <ArrowUpRight size={18} /></Link><small>Você revisa o contexto antes de enviar. O primeiro contato é com a nossa equipe.</small></div>
       </div>
     </div></section>
 

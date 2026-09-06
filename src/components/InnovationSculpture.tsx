@@ -36,7 +36,7 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
-      ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(35,43,40,.13)';
+      ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(30,41,59,.13)';
       ctx.beginPath(); ctx.ellipse(width * .52, height * .49, width * .45, height * .32, -.35, 0, Math.PI * 2); ctx.stroke();
       const rings = [], count = width < 500 ? 42 : 64, samples = width < 500 ? 88 : 120;
       for (let j = 0; j < count; j++) {
@@ -50,7 +50,7 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
         ctx.beginPath(); ring.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
         const front = Math.max(.1, Math.min(1, (1.3 - ring.depth) / 2.6));
         ctx.lineWidth = .45 + front * .45;
-        ctx.strokeStyle = Math.sin(ring.j / count * Math.PI * 2 + blend * .5) > -.15 ? `rgba(245,39,92,${.3 + front * .5})` : `rgba(36,45,48,${.16 + front * .44})`;
+        ctx.strokeStyle = Math.sin(ring.j / count * Math.PI * 2 + blend * .5) > -.15 ? `rgba(245,39,92,${.3 + front * .5})` : `rgba(30,41,59,${.16 + front * .44})`;
         ctx.stroke();
       }
       for (let k = 0; k < 4; k++) {
@@ -95,6 +95,6 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
     <div className="innovation-art-meta"><span className="innovation-dot" /> COUT / LIVING IDEAS <span>01—03</span></div>
     <canvas ref={canvasRef} aria-hidden="true" />
     {labels.map((label, i) => <button key={label} className={`innovation-node node-${i}`} aria-pressed={mode === i} aria-controls="innovation-solution" onClick={() => onSelect(i)}><i />{label}<span aria-hidden="true">↗</span></button>)}
-    <div className="innovation-art-foot"><span>CRIATIVIDADE EM MOVIMENTO<br /><small>Mova. Toque. Explore.</small></span><button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Retomar ▷' : 'Pausar Ⅱ'}</button></div>
+    <div className="innovation-art-foot"><span>CRIATIVIDADE EM MOVIMENTO<br /><small>Toque em uma área para explorar.</small></span><button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Retomar ▷' : 'Pausar Ⅱ'}</button></div>
   </div>;
 }
