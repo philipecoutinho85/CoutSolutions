@@ -59,7 +59,7 @@ export default function Layout() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-white text-slate-950">
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:p-4">Pular para o conteúdo</a>
       <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-[1376px] items-center justify-between px-5 lg:px-16">

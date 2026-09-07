@@ -15,6 +15,10 @@ assert.match(html, /rel="canonical" href="https:\/\/www.coutsolutions.com.br\/"/
 assert.match(html, /id="journey"/);
 assert.match(html, /id="services"/);
 assert.match(html, /id="content"/);
+for (const id of ['cout-chapter-0', 'cout-chapter-1', 'cout-chapter-2', 'client-history-title', 'partnership-title']) assert.ok(html.includes(`id="${id}"`));
+for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) await access(`dist${match[1]}`);
+for (const match of html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`), `Missing controlled region: ${match[1]}`);
+
 const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const faq = schemas.find(schema => schema['@type'] === 'FAQPage');
 assert.equal(faq.mainEntity.length, 5);

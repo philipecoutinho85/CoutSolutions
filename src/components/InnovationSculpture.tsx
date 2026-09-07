@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 
 const labels = ['Inteligência artificial', 'Experiências digitais', 'Growth & dados'];
 
 /** A parametric sculpture: no video, remote runtime, or WebGL dependency. */
-export default function InnovationSculpture({ mode, onSelect }: { mode: number; onSelect: (mode: number) => void }) {
+export default function InnovationSculpture({ mode, onSelect, progressRef, dark = false }: { mode: number; onSelect: (mode: number) => void; progressRef?: RefObject<number>; dark?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef(mode);
@@ -23,7 +23,8 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
     let reduced = media.matches, visible = false, width = 480, height = 560;
     let clock = 0, blend = targetRef.current, mx = 0, my = 0, px = 0, py = 0, raf = 0, last = 0;
     const project = (x: number, y: number, z: number) => {
-      const ry = clock * .10 + px * .28 + .38, rx = -.58 + py * .22, rz = .4;
+      const scroll = reduced ? 0 : (progressRef?.current || 0);
+      const ry = clock * .10 + px * .28 + .38 + scroll * 1.6, rx = -.58 + py * .22, rz = .4 + scroll * .4;
       const a = x * Math.cos(ry) + z * Math.sin(ry), b = -x * Math.sin(ry) + z * Math.cos(ry);
       const c = y * Math.cos(rx) - b * Math.sin(rx), d = y * Math.sin(rx) + b * Math.cos(rx);
       const scale = Math.min(width * .278, height * .31), perspective = 4.8 / (4.8 + d);
@@ -36,7 +37,7 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
-      ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(30,41,59,.13)';
+      ctx.lineWidth = .7; ctx.strokeStyle = dark ? 'rgba(148,163,184,.2)' : 'rgba(30,41,59,.13)';
       ctx.beginPath(); ctx.ellipse(width * .52, height * .49, width * .45, height * .32, -.35, 0, Math.PI * 2); ctx.stroke();
       const rings = [], count = width < 500 ? 42 : 64, samples = width < 500 ? 88 : 120;
       for (let j = 0; j < count; j++) {
@@ -50,7 +51,7 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
         ctx.beginPath(); ring.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
         const front = Math.max(.1, Math.min(1, (1.3 - ring.depth) / 2.6));
         ctx.lineWidth = .45 + front * .45;
-        ctx.strokeStyle = Math.sin(ring.j / count * Math.PI * 2 + blend * .5) > -.15 ? `rgba(245,39,92,${.3 + front * .5})` : `rgba(30,41,59,${.16 + front * .44})`;
+        ctx.strokeStyle = Math.sin(ring.j / count * Math.PI * 2 + blend * .5) > -.15 ? `rgba(245,39,92,${.3 + front * .5})` : dark ? `rgba(203,213,225,${.2 + front * .5})` : `rgba(30,41,59,${.16 + front * .44})`;
         ctx.stroke();
       }
       for (let k = 0; k < 4; k++) {
@@ -89,12 +90,12 @@ export default function InnovationSculpture({ mode, onSelect }: { mode: number; 
     frame.addEventListener('pointermove', pointer); frame.addEventListener('pointerleave', leave);
     document.addEventListener('visibilitychange', sync); media.addEventListener('change', preference); resize();
     return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); frame.removeEventListener('pointermove', pointer); frame.removeEventListener('pointerleave', leave); document.removeEventListener('visibilitychange', sync); media.removeEventListener('change', preference); redrawRef.current = () => {}; };
-  }, []);
+  }, [dark, progressRef]);
 
-  return <div className="innovation-sculpture" ref={frameRef}>
+  return <div className={`innovation-sculpture${dark ? ' sculpture-dark' : ''}`} ref={frameRef}>
     <div className="innovation-art-meta"><span className="innovation-dot" /> COUT / LIVING IDEAS <span>01—03</span></div>
     <canvas ref={canvasRef} aria-hidden="true" />
-    {labels.map((label, i) => <button key={label} className={`innovation-node node-${i}`} aria-pressed={mode === i} aria-controls="innovation-solution" onClick={() => onSelect(i)}><i />{label}<span aria-hidden="true">↗</span></button>)}
+    {labels.map((label, i) => <button key={label} className={`innovation-node node-${i}`} aria-pressed={mode === i} aria-controls={dark ? `cout-chapter-${i}` : undefined} onClick={() => onSelect(i)}><i />{label}<span aria-hidden="true">↗</span></button>)}
     <div className="innovation-art-foot"><span>CRIATIVIDADE EM MOVIMENTO<br /><small>Toque em uma área para explorar.</small></span><button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Retomar ▷' : 'Pausar Ⅱ'}</button></div>
   </div>;
 }

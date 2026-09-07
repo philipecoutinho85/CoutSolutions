@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight, Sparkles, Search, Layers3, Workflow } from 'lucide-react';
 import InnovationSculpture from './InnovationSculpture';
+import InnovationStory from './InnovationStory';
+import ClientHistoryMarquee from './ClientHistoryMarquee';
 import HomeFaq from './HomeFaq';
 import { trackEvent } from '../lib/analytics';
 import '../innovation.css';
@@ -41,15 +43,15 @@ export default function InnovationHome() {
     preference.addEventListener('change', stop);
     return () => { observer.disconnect(); animations.forEach(animation => animation.cancel()); preference.removeEventListener('change', stop); };
   }, []);
-  const solution = solutions[mode], selected = goals[goal];
+  const selected = goals[goal];
   const select = (value: number) => { setMode(value); trackEvent('hub_solution_select', { solution: solutions[value].name }); };
   return <div className="innovation-home" ref={rootRef}>
     <section id="home" className="innovation-hero innovation-wrap" aria-labelledby="innovation-title">
       <div className="innovation-hero-copy">
         <p className="innovation-eyebrow"><span className="innovation-dot" /> AGÊNCIA DE MARKETING DIGITAL EM NITERÓI</p>
         <h1 id="innovation-title">Ideias à frente.<br /><em>Negócios além.</em></h1>
-        <p className="innovation-intro">Criatividade, tecnologia e visão de negócio.<br className="innovation-desktop-break" /> Conectadas para construir o seu próximo capítulo.</p>
-        <div className="innovation-actions"><a className="innovation-button" href="#journey">Vamos construir o próximo <ArrowUpRight size={19} /></a><Link className="innovation-text-link" to="/cases">Conheça nossos projetos <ArrowUpRight size={16} /></Link></div>
+        <p className="innovation-intro">Conectamos marketing, experiências digitais e automação para transformar desafios de negócio em projetos que avançam.</p>
+        <div className="innovation-actions"><a className="innovation-button" href="#journey">Vamos conversar sobre seu projeto <ArrowUpRight size={19} /></a><Link className="innovation-text-link" to="/cases">Conheça nossos projetos <ArrowUpRight size={16} /></Link></div>
         <p className="innovation-origin">Desde 2015 <span>·</span> Operação 100% digital <span>·</span> Conexões sem fronteiras</p>
       </div>
       <InnovationSculpture mode={mode} onSelect={select} />
@@ -57,20 +59,18 @@ export default function InnovationHome() {
 
     <div className="innovation-strip"><div className="innovation-wrap"><span>UM HUB. MÚLTIPLAS POSSIBILIDADES.</span><p>ESTRATÉGIA <b>+</b> DESIGN <b>+</b> TECNOLOGIA <b>+</b> PERFORMANCE</p></div></div>
 
-    <section id="services" className="innovation-ecosystem" aria-labelledby="ecosystem-title"><div className="innovation-wrap innovation-ecosystem-grid">
-      <div><p className="innovation-eyebrow">01 / ECOSSISTEMA</p><h2 id="ecosystem-title">Quando tudo se conecta,<br /><em>o negócio avança.</em></h2></div>
-      <div><div className="innovation-tabs" role="group" aria-label="Explore as soluções">{solutions.map((item, i) => <button key={item.name} aria-pressed={mode === i} aria-controls="innovation-solution" onClick={() => select(i)}><span>0{i + 1}</span> {item.name}</button>)}</div>
-        <div key={mode} id="innovation-solution" className="innovation-solution" aria-live="polite"><p className="innovation-eyebrow">{solution.tags}</p><h3>{solution.title}</h3><p>{solution.text}</p><Link to={solution.path}>{solution.action} <ArrowUpRight size={18} /></Link></div>
-      </div>
-    </div></section>
+    <ClientHistoryMarquee />
+    <InnovationStory />
 
     <section id="portfolio" className="innovation-section innovation-wrap" aria-labelledby="projects-title">
-      <div className="innovation-section-head"><div><p className="innovation-eyebrow">02 / IDEIAS EM OPERAÇÃO</p><h2 id="projects-title">A inovação aparece<br />no que entregamos.</h2></div><Link className="innovation-text-link" to="/cases">Explorar os cases <ArrowUpRight size={18} /></Link></div>
+      <div className="innovation-section-head"><div><p className="innovation-eyebrow">02 / IDEIAS EM OPERAÇÃO</p><h2 id="projects-title">Ideias que saíram do papel.<br /><em>Sistemas que entraram em operação.</em></h2></div><Link className="innovation-text-link" to="/cases">Explorar os cases <ArrowUpRight size={18} /></Link></div>
       <div className="innovation-projects">
-        <Link className="innovation-project" to="/cases/funil-digital-rastreamento-origem"><div className="innovation-project-art project-flow" aria-hidden="true"><span className="innovation-project-label">COUT / ACQUISITION SYSTEM</span><div className="innovation-flow"><span>ATRAIR</span><i /><span>CONECTAR</span><i /><span>CONVERTER</span></div><div className="innovation-flow-core"><Workflow size={34} strokeWidth={1} /><span>Origem. Contexto.<br /><strong>Próximo passo.</strong></span></div><span className="innovation-project-caption">ESTRATÉGIA + TECNOLOGIA</span></div><div className="innovation-project-info"><span>CAPTAÇÃO / AUTOMAÇÃO / DADOS</span><h3>Uma jornada. Cada oportunidade conectada. <ArrowUpRight /></h3><p>Funil digital com rastreamento de origem e roteamento de leads.</p><small>Case técnico documentado · Cliente anonimizado</small></div></Link>
-        <Link className="innovation-project" to="/cases/landing-page-integrada-crm"><div className="innovation-project-art project-interface" aria-hidden="true"><span className="innovation-project-label">COUT / CONNECTED EXPERIENCE</span><div className="innovation-mini-window"><div><i /><i /><i /></div><span>O próximo passo<br /><b>começa aqui.</b></span><div className="innovation-mini-fields"><i /><i /></div><span className="innovation-mini-submit">Uma experiência conectada ↗</span></div><span className="innovation-connected"><span className="innovation-dot" /> FORMULÁRIO → CRM</span></div><div className="innovation-project-info"><span>EXPERIÊNCIA / DESENVOLVIMENTO / INTEGRAÇÃO</span><h3>Da primeira interação ao fluxo de trabalho. <ArrowUpRight /></h3><p>Landing page de recrutamento integrada à API do CRM.</p><small>Case técnico documentado · Visual ilustrativo</small></div></Link>
+        <Link className="innovation-project" to="/cases/funil-digital-rastreamento-origem"><div className="innovation-project-art project-flow" aria-hidden="true"><span className="innovation-project-label">COUT / ACQUISITION SYSTEM</span><div className="innovation-flow"><span>ATRAIR</span><i /><span>CONECTAR</span><i /><span>CONVERTER</span></div><div className="innovation-flow-core"><Workflow size={34} strokeWidth={1} /><span>Origem. Contexto.<br /><strong>Próximo passo.</strong></span></div><span className="innovation-project-caption">ESTRATÉGIA + TECNOLOGIA</span></div><div className="innovation-project-info"><span>CAPTAÇÃO / AUTOMAÇÃO / DADOS</span><h3>Uma jornada. Cada oportunidade conectada. <ArrowUpRight /></h3><p>Três jornadas de captação conectadas por uma estrutura comum de dados, com identificação de origem e encaminhamento para planilha e CRM.</p><dl className="cout-case-facts"><div><dt>Desafio</dt><dd>Preservar o contexto de cada oportunidade.</dd></div><div><dt>Entrega</dt><dd>Rastreamento, padronização e roteamento.</dd></div></dl><small>Case técnico documentado · Cliente anonimizado</small></div></Link>
+        <Link className="innovation-project" to="/cases/landing-page-integrada-crm"><div className="innovation-project-art project-interface" aria-hidden="true"><span className="innovation-project-label">COUT / CONNECTED EXPERIENCE</span><div className="innovation-mini-window"><div><i /><i /><i /></div><span>O próximo passo<br /><b>começa aqui.</b></span><div className="innovation-mini-fields"><i /><i /></div><span className="innovation-mini-submit">Uma experiência conectada ↗</span></div><span className="innovation-connected"><span className="innovation-dot" /> FORMULÁRIO → CRM</span></div><div className="innovation-project-info"><span>EXPERIÊNCIA / DESENVOLVIMENTO / INTEGRAÇÃO</span><h3>Da primeira interação ao fluxo de trabalho. <ArrowUpRight /></h3><p>Uma experiência de recrutamento conectada à API do CRM, com campos padronizados e validação para organizar as candidaturas.</p><dl className="cout-case-facts"><div><dt>Desafio</dt><dd>Conectar a captação ao processo interno.</dd></div><div><dt>Entrega</dt><dd>Landing page, formulário e integração.</dd></div></dl><small>Case técnico documentado · Visual ilustrativo</small></div></Link>
       </div>
     </section>
+
+    <section className="cout-partnership innovation-wrap" aria-labelledby="partnership-title"><div><p className="innovation-eyebrow">ESTRUTURA PARA TRABALHAR JUNTOS</p><h2 id="partnership-title">Sua ambição merece<br /><em>clareza na execução.</em></h2></div><div className="cout-partnership-points"><article><span>01</span><h3>Direção antes da implementação</h3><p>Objetivo, prioridades, escopo e responsabilidades definidos a partir do contexto do negócio.</p></article><article><span>02</span><h3>Integração com a sua operação</h3><p>Jornadas, ferramentas e dados considerados em conjunto com os processos da sua equipe.</p></article><article><span>03</span><h3>Visibilidade para evoluir</h3><p>Entregas, acessos e critérios de acompanhamento organizados para orientar os próximos passos.</p></article></div></section>
 
     <section id="journey" className="innovation-journey" aria-labelledby="journey-title"><div className="innovation-wrap">
       <div className="innovation-section-head"><div><p className="innovation-eyebrow"><Sparkles size={14} /> 03 / SEU PRÓXIMO MOVIMENTO</p><h2 id="journey-title">O que precisa<br /><em>mudar de nível?</em></h2></div><p>O melhor ponto de partida é o seu objetivo.<br />Escolha um caminho para começarmos.</p></div>
