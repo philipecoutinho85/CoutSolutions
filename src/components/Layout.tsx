@@ -29,10 +29,10 @@ export default function Layout() {
   }, [location]);
 
   const desktopLinks = useMemo(() => [
-    { name: 'Ecossistema', path: '/#services' },
+    { name: 'Soluções', path: '/#services' },
     { name: 'Projetos', path: '/cases' },
-    { name: 'Nossa visão', path: '/#about' },
-    { name: 'Conteúdo', path: '/#content' },
+    { name: 'A Cout', path: '/#about' },
+    { name: 'Insights', path: '/insights' },
   ], []);
 
   const mobileLinks = useMemo(() => [
@@ -94,22 +94,13 @@ export default function Layout() {
         })}
       </nav>
 
-      <main id="main-content" className="flex flex-1 flex-col pb-24 pt-[72px] xl:pb-0">
+      <main id="main-content" className="flex flex-1 flex-col pt-[72px]">
         <Outlet />
         <LegacyArticleEnhancements />
       </main>
 
       <footer className="mt-auto border-t border-slate-200 bg-[#f8fafc] pb-28 pt-16 xl:pb-12">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="mb-16 grid gap-8 rounded-lg bg-[#020617] p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
-            <div>
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#fd3661]"><Building2 className="h-4 w-4" /> Marketing e tecnologia</span>
-              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em]">O próximo capítulo começa com uma conversa.</h2>
-              <p className="mt-3 max-w-2xl leading-relaxed text-slate-400">Estratégia, sites, SEO, tráfego, inteligência artificial, aplicativos e integrações conectados ao crescimento da sua empresa.</p>
-            </div>
-            <Link to="/#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-slate-950">Vamos conversar <ArrowRight className="h-4 w-4" /></Link>
-          </div>
-
           <div className="grid gap-12 lg:grid-cols-4">
             <div>
               <p className="text-lg font-semibold tracking-tight text-slate-950">Ideias à frente. Negócios além.</p>

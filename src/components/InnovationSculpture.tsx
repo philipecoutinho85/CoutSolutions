@@ -95,7 +95,7 @@ export default function InnovationSculpture({ mode, onSelect, progressRef, dark 
   return <div className={`innovation-sculpture${dark ? ' sculpture-dark' : ''}`} ref={frameRef}>
     <div className="innovation-art-meta"><span className="innovation-dot" /> COUT / LIVING IDEAS <span>01—03</span></div>
     <canvas ref={canvasRef} aria-hidden="true" />
-    {labels.map((label, i) => <button key={label} className={`innovation-node node-${i}`} aria-pressed={mode === i} aria-controls={dark ? `cout-chapter-${i}` : undefined} onClick={() => onSelect(i)}><i />{label}<span aria-hidden="true">↗</span></button>)}
+    {labels.map((label, i) => <button key={label} className={`innovation-node node-${i}`} aria-pressed={mode === i} aria-controls="cout-art-selection" onClick={() => onSelect(i)}><i />{label}<span aria-hidden="true">↗</span></button>)}
     <div className="innovation-art-foot"><span>CRIATIVIDADE EM MOVIMENTO<br /><small>Toque em uma área para explorar.</small></span><button type="button" onClick={() => setPaused(!paused)} aria-pressed={paused}>{paused ? 'Retomar ▷' : 'Pausar Ⅱ'}</button></div>
   </div>;
 }

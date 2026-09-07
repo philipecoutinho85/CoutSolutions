@@ -247,7 +247,7 @@ export default function LeadCapture() {
 
   return (
     <>
-      <button
+      {location.pathname !== '/' && <button
         type="button"
         onClick={() => openModal('floating_cta')}
         className="fixed bottom-24 right-4 z-[60] inline-flex h-12 items-center gap-2 rounded-full bg-[#fd3661] px-5 text-sm font-black text-white shadow-2xl shadow-[#fd3661]/30 transition-transform hover:scale-[1.03] active:scale-95 xl:bottom-6 xl:right-6"
@@ -258,7 +258,7 @@ export default function LeadCapture() {
         <MessageCircle className="h-5 w-5" />
         <span className="hidden sm:inline">Solicitar diagnóstico</span>
         <span className="sm:hidden">Diagnóstico</span>
-      </button>
+      </button>}
 
       {isOpen && (
         <div

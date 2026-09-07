@@ -13,9 +13,12 @@ assert.match(html, /Ideias à frente/);
 assert.match(html, /Marketing digital em Niterói/);
 assert.match(html, /rel="canonical" href="https:\/\/www.coutsolutions.com.br\/"/);
 assert.match(html, /id="journey"/);
+assert.equal((html.match(/<canvas\b/g) || []).length, 1, 'Homepage must contain one 3D scene');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+assert.equal(ids.length, new Set(ids).size, 'IDs must be unique');
 assert.match(html, /id="services"/);
 assert.match(html, /id="content"/);
-for (const id of ['cout-chapter-0', 'cout-chapter-1', 'cout-chapter-2', 'client-history-title', 'partnership-title']) assert.ok(html.includes(`id="${id}"`));
+for (const id of ['cout-art-selection', 'cout-brief-result', 'services-title', 'about-title']) assert.ok(html.includes(`id="${id}"`));
 for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)) await access(`dist${match[1]}`);
 for (const match of html.matchAll(/aria-controls="([^"]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`), `Missing controlled region: ${match[1]}`);
 
