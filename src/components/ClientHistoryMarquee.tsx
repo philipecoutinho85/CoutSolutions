@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import stripSrc from '../assets/client-history-strip.png';
 
 const brandNames = [
@@ -12,6 +13,7 @@ const brandNames = [
 ];
 
 export default function ClientHistoryMarquee() {
+  const [paused, setPaused] = useState(false);
   return (
     <section className="overflow-hidden border-y border-slate-200 bg-white py-14 sm:py-16" aria-labelledby="client-history-title">
       <div className="mx-auto max-w-7xl px-6 text-center lg:px-10">
@@ -29,7 +31,7 @@ export default function ClientHistoryMarquee() {
         role="img"
         aria-label={`Marcas atendidas ao longo da trajetória: ${brandNames.join(', ')}`}
       >
-        <div className="client-history-track flex h-[83px] w-max items-center">
+        <div className="client-history-track flex h-[83px] w-max items-center" style={{ animationPlayState: paused ? 'paused' : undefined }}>
           <img
             src={stripSrc}
             width="1440"
@@ -55,6 +57,7 @@ export default function ClientHistoryMarquee() {
         </div>
       </div>
 
+      <div className="mt-3 flex justify-center"><button type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} className="min-h-11 rounded-full border border-slate-200 px-4 text-xs text-slate-600">{paused ? 'Retomar movimento das marcas' : 'Pausar movimento das marcas'}</button></div>
       <style>{`
         .client-history-viewport {
           -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);

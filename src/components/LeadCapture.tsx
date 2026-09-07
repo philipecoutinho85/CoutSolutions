@@ -112,6 +112,7 @@ export default function LeadCapture() {
   const [errorMessage, setErrorMessage] = useState('');
   const startedAtRef = useRef(Date.now());
   const openedRef = useRef(false);
+  const dialogRef = useRef<HTMLElement>(null);
   const attribution = useMemo(() => readAttribution(), [location.search]);
 
   useEffect(() => {
@@ -122,12 +123,16 @@ export default function LeadCapture() {
     if (location.hash === CONTACT_HASH) {
       setIsOpen(true);
       startedAtRef.current = Date.now();
+      const brief = location.state?.leadBrief;
+      setStatus('idle');
       setForm((current) => ({
         ...current,
-        serviceInterest: current.serviceInterest || getSuggestedService(location.pathname)
+        serviceInterest: serviceOptions.includes(brief?.service) ? brief.service : current.serviceInterest || getSuggestedService(location.pathname),
+        message: typeof brief?.message === 'string' && !current.message.trim() ? brief.message.slice(0, 3000) : current.message
       }));
     }
-  }, [location.hash, location.pathname]);
+    else setIsOpen(false);
+  }, [location.hash, location.pathname, location.key]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -147,16 +152,24 @@ export default function LeadCapture() {
       openedRef.current = true;
     }
 
+    const previousFocus = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') closeModal();
+      if (event.key !== 'Tab') return;
+      const controls = Array.from<HTMLElement>(dialogRef.current?.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not([type=hidden]), select, textarea, [tabindex="0"]') || []).filter(el => el.tabIndex >= 0 && el.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
     };
 
     window.addEventListener('keydown', handleEscape);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleEscape);
+      previousFocus?.focus();
     };
-  }, [form.serviceInterest, isOpen, location.hash, location.pathname]);
+  }, [isOpen, location.hash, location.pathname]);
 
   function openModal(source: string) {
     setStatus('idle');
@@ -234,7 +247,7 @@ export default function LeadCapture() {
 
   return (
     <>
-      <button
+      {location.pathname !== '/' && <button
         type="button"
         onClick={() => openModal('floating_cta')}
         className="fixed bottom-24 right-4 z-[60] inline-flex h-12 items-center gap-2 rounded-full bg-[#fd3661] px-5 text-sm font-black text-white shadow-2xl shadow-[#fd3661]/30 transition-transform hover:scale-[1.03] active:scale-95 xl:bottom-6 xl:right-6"
@@ -245,7 +258,7 @@ export default function LeadCapture() {
         <MessageCircle className="h-5 w-5" />
         <span className="hidden sm:inline">Solicitar diagnóstico</span>
         <span className="sm:hidden">Diagnóstico</span>
-      </button>
+      </button>}
 
       {isOpen && (
         <div
@@ -256,6 +269,8 @@ export default function LeadCapture() {
           }}
         >
           <section
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="lead-capture-title"
@@ -277,7 +292,7 @@ export default function LeadCapture() {
                 </div>
                 <h2 id="lead-capture-title" className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Solicitação recebida</h2>
                 <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-                  Seus dados foram enviados para a equipe da Cout Solutions. A confirmação nesta tela significa que o formulário foi processado com sucesso.
+                  Seus dados foram enviados para a equipe da Cout Solutions. Vamos analisar o contexto do seu projeto e retornar pelos canais informados.
                 </p>
                 <button type="button" onClick={closeModal} className="mt-8 inline-flex h-12 items-center justify-center rounded-xl bg-[#fd3661] px-7 font-bold text-white hover:bg-red-600">
                   Fechar
@@ -297,7 +312,7 @@ export default function LeadCapture() {
                   </p>
                   <div className="mt-8 space-y-4 text-sm text-slate-300">
                     <div className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Site, SEO, tráfego, automação e IA avaliados conforme a necessidade.</span></div>
-                    <div className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Origem da visita registrada para medir quais canais geram oportunidades reais.</span></div>
+                    <div className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Uma conversa orientada ao seu momento, aos seus desafios e ao próximo passo.</span></div>
                     <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Dados usados exclusivamente para atendimento e comunicação sobre a solicitação.</span></div>
                   </div>
                 </div>
@@ -327,8 +342,8 @@ export default function LeadCapture() {
                   </label>
 
                   <label className="flex flex-col gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
-                    Contexto do projeto <span className="font-normal text-slate-500">(opcional)</span>
-                    <textarea rows={4} value={form.message} onChange={(event) => updateField('message', event.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Ex.: quero aumentar os contatos vindos do Google e melhorar o site no celular." />
+                    Contexto do projeto
+                    <textarea required maxLength={3000} rows={4} value={form.message} onChange={(event) => updateField('message', event.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Ex.: quero aumentar os contatos vindos do Google e melhorar o site no celular." />
                   </label>
 
                   <label className="hidden" aria-hidden="true">
@@ -338,7 +353,7 @@ export default function LeadCapture() {
 
                   <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     <input required type="checkbox" checked={form.communicationConsent} onChange={(event) => updateField('communicationConsent', event.target.checked)} className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#fd3661]" />
-                    <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a política de privacidade.</span>
+                    <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">política de privacidade (nova aba)</a>.</span>
                   </label>
 
                   {status === 'error' && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-950 dark:bg-red-950/40 dark:text-red-300">{errorMessage}</p>}
