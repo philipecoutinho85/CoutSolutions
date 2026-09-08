@@ -2,7 +2,6 @@ import { ArrowRight, BookOpen, Building2, Facebook, Home, Instagram, Linkedin, M
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
-import ImmersiveHeader from './ImmersiveHeader';
 import CookieBanner from './CookieBanner';
 import LegacyArticleEnhancements from './LegacyArticleEnhancements';
 
@@ -10,6 +9,7 @@ export default function Layout() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   const headerRef = useRef<HTMLElement>(null);
+  const previousPathRef = useRef(location.pathname);
 
   useEffect(() => {
     document.documentElement.classList.remove('dark');
@@ -17,32 +17,35 @@ export default function Layout() {
   }, []);
 
   useEffect(() => {
+    const pathChanged = previousPathRef.current !== location.pathname;
+    previousPathRef.current = location.pathname;
+
     if (location.hash) {
       window.setTimeout(() => {
         const element = document.getElementById(location.hash.substring(1));
         if (!element) return;
-        const headerOffset = headerRef.current?.offsetHeight || 72;
+        const headerOffset = headerRef.current?.offsetHeight || (isHome ? (window.innerWidth <= 760 ? 73 : 90) : 72);
         const elementPosition = element.getBoundingClientRect().top;
         window.scrollTo({ top: elementPosition + window.scrollY - headerOffset, behavior: 'smooth' });
       }, 80);
-    } else {
+    } else if (pathChanged) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [location]);
+  }, [isHome, location.hash, location.pathname]);
 
   const desktopLinks = useMemo(() => [
-    { name: 'Home', path: '/#home' },
-    { name: 'Serviços', path: '/#services' },
-    { name: 'Sobre', path: '/#about' },
-    { name: 'Conteúdo', path: '/#content' },
+    { name: 'Home', path: '/#inicio' },
+    { name: 'Serviços', path: '/#solucoes' },
+    { name: 'Sobre', path: '/#sobre' },
+    { name: 'Conteúdo', path: '/#insights' },
     { name: 'Contato', path: '/#contact' }
   ], []);
 
   const mobileLinks = useMemo(() => [
-    { name: 'Home', path: '/#home', icon: Home },
-    { name: 'Serviços', path: '/#services', icon: Settings },
-    { name: 'Sobre', path: '/#about', icon: Building2 },
-    { name: 'Conteúdo', path: '/#content', icon: BookOpen },
+    { name: 'Home', path: '/#inicio', icon: Home },
+    { name: 'Serviços', path: '/#solucoes', icon: Settings },
+    { name: 'Sobre', path: '/#sobre', icon: Building2 },
+    { name: 'Conteúdo', path: '/#insights', icon: BookOpen },
     { name: 'Contato', path: '/#contact', icon: Mail }
   ], []);
 
@@ -56,16 +59,16 @@ export default function Layout() {
   ], []);
 
   const isActive = (path: string) => {
-    if (path === '/#home') return location.pathname === '/' && (!location.hash || location.hash === '#home');
+    if (path === '/#inicio') return location.pathname === '/' && (!location.hash || location.hash === '#inicio' || location.hash === '#home');
     if (path.includes('#')) return location.pathname === '/' && location.hash === path.substring(1);
     return location.pathname === path || location.pathname.startsWith(`${path}/`);
   };
 
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
-      {isHome ? <ImmersiveHeader /> : <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
+      {!isHome && <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <Link to="/#home" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
+          <Link to="/#inicio" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
           </Link>
 
@@ -83,7 +86,7 @@ export default function Layout() {
         </div>
       </header>}
 
-      <nav className="fixed bottom-4 left-1/2 z-50 flex h-[68px] w-[calc(100%-24px)] max-w-md -translate-x-1/2 items-center justify-around rounded-[1.4rem] border border-slate-200 bg-white/92 px-1 shadow-[0_22px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl xl:hidden" aria-label="Navegação rápida">
+      {!isHome && <nav className="fixed bottom-4 left-1/2 z-50 flex h-[68px] w-[calc(100%-24px)] max-w-md -translate-x-1/2 items-center justify-around rounded-[1.4rem] border border-slate-200 bg-white/92 px-1 shadow-[0_22px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl xl:hidden" aria-label="Navegação rápida">
         {mobileLinks.map((link) => {
           const Icon = link.icon;
           const active = isActive(link.path);
@@ -94,14 +97,14 @@ export default function Layout() {
             </Link>
           );
         })}
-      </nav>
+      </nav>}
 
-      <main className={`flex flex-1 flex-col pb-24 xl:pb-0 ${isHome ? '' : 'pt-[72px]'}`}>
+      <main className={`flex flex-1 flex-col ${isHome ? '' : 'pb-24 pt-[72px] xl:pb-0'}`}>
         <Outlet />
         <LegacyArticleEnhancements />
       </main>
 
-      <footer className="mt-auto border-t border-slate-200 bg-white pb-12 pt-16">
+      {!isHome && <footer className="mt-auto border-t border-slate-200 bg-white pb-12 pt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="mb-16 grid gap-8 rounded-[2rem] bg-slate-950 p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
             <div>
@@ -121,10 +124,10 @@ export default function Layout() {
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-950">Institucional</h3>
               <ul className="mt-5 space-y-3 text-sm text-slate-600">
-                <li><Link to="/#about" className="hover:text-[#fd3661]">Sobre</Link></li>
+                <li><Link to="/#sobre" className="hover:text-[#fd3661]">Sobre</Link></li>
                 <li><Link to="/cases" className="hover:text-[#fd3661]">Cases</Link></li>
                 <li><Link to="/provas-comerciais" className="hover:text-[#fd3661]">Resultados e evidências</Link></li>
-                <li><Link to="/#content" className="hover:text-[#fd3661]">Conteúdo</Link></li>
+                <li><Link to="/#insights" className="hover:text-[#fd3661]">Conteúdo</Link></li>
                 <li><Link to="/#contact" className="hover:text-[#fd3661]">Contato</Link></li>
               </ul>
             </div>
@@ -151,7 +154,7 @@ export default function Layout() {
             <div className="flex gap-6"><Link to="/privacy" className="hover:text-[#fd3661]">Privacidade</Link><Link to="/terms" className="hover:text-[#fd3661]">Termos</Link><Link to="/cookies" className="hover:text-[#fd3661]">Cookies</Link></div>
           </div>
         </div>
-      </footer>
+      </footer>}
       <CookieBanner />
     </div>
   );

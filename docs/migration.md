@@ -1,36 +1,34 @@
-# Migração gradual do visual aprovado
+# Migração do visual aprovado
 
-Base: `main` em `ac5ea7f4437ede9fbed316617ab8999b8f6afbce`.
+Base desta continuidade: `main` após o merge do PR #50 (`5aac495977e9a06acc6bb8569ee52d25a57af20c`).
 
-## Etapa 1 — abertura e contato
+## Homepage completa
 
-- Portal aprovado em componente React, imagem WebP local, textos laterais e iluminação ambiente. Rolagem normal, sem aproximação ou seção fixada.
-- Cabeçalho da homepage com o símbolo oficial. Páginas internas, rotas, seções seguintes, logos de clientes e metadados SEO preservados.
-- A abertura estática é renderizada pelos mesmos componentes para evitar conteúdo divergente antes de carregar o JavaScript.
-- CTA abre o formulário existente em `#contact`, preservando a consulta da URL. O formulário continua enviando para `/api/contact` e conserva a captura de origem/campanha.
-- Mensagem obrigatória declarada no próprio formulário. Consentimento aceito somente como booleano `true` na API.
+A migração deixa de ser limitada à primeira dobra e passa a aplicar a experiência aprovada à homepage inteira, reutilizando a prévia `Cout Solutions | Presença que se sente` como fonte visual e de conteúdo.
 
-## Validação da automação
+- Abertura com portal, iluminação, textos laterais e movimento controlado.
+- Soluções com quatro frentes: Estratégia, Experiências Web, Tecnologia e Automação e Performance.
+- Cases com estudo conceitual claramente identificado e links para os cases documentados existentes.
+- Sobre com composição da Terra, conexões animadas e acesso discreto à apresentação institucional.
+- Insights com links para conteúdos já existentes.
+- Contato e rodapé integrados ao novo visual.
+- Navegação desktop/mobile e controle de movimento próprios da experiência aprovada.
+- Cor institucional `#FD3661` e componente oficial de logotipo preservados.
 
-`npm run test:contact` exercita a API real com o transporte SMTP substituído localmente: sucesso, espera da entrega, destinatário rejeitado, erro de transporte, campos obrigatórios, consentimento, antispam, configuração ausente e TLS.
+As rotas internas, páginas, arquivos de SEO, integrações, logos de clientes e demais conteúdos do projeto permanecem no repositório. Os hashes legados `#home`, `#services`, `#about` e `#content` continuam resolvendo para os capítulos equivalentes da nova homepage.
 
-Esses testes não enviam e-mails e não comprovam entrega na caixa real. A automação atual é envio de e-mail via Nodemailer; não há integração nova com CRM ou webhook nesta etapa.
+## Contato e atribuição
 
-Para validar o ambiente de publicação, conferir as variáveis no projeto Vercel correspondente, sem gravar seus valores no Git:
+Os CTAs continuam abrindo o formulário global existente em `#contact`. A query da visita é preservada, incluindo parâmetros UTM. O formulário continua enviando para `/api/contact` e mantém nome, telefone, e-mail, interesse, mensagem, consentimento, honeypot, tempo mínimo e metadados de origem/campanha.
 
-| Variável | Uso |
-| --- | --- |
-| `SMTP_HOST`, `SMTP_PORT` | Servidor e porta (587 padrão; 465 usa TLS direto) |
-| `SMTP_USER`, `SMTP_PASS` | Autenticação do servidor |
-| `CONTACT_FROM_EMAIL` | Remetente; usa `SMTP_USER` quando ausente |
-| `CONTACT_TO_EMAIL` | Destinatário; mantém o fallback existente `coutsolutions@gmail.com` |
+A API aceita consentimento somente como booleano `true` e só retorna sucesso para uma submissão legítima após o transporte SMTP resolver com pelo menos um destinatário aceito. Destinatário, remetente e reply-to continuam definidos pela configuração existente.
 
-Após disponibilizar uma versão de teste com SMTP configurado, um envio real autorizado deve confirmar: resposta HTTP 200, recebimento no destinatário correto, reply-to do contato e origem/campanha no e-mail. Confirmar também o estado de erro quando o transporte falha. Não promover a migração completa com essa entrega real pendente.
+## Validação de e-mail
 
-## Próximas etapas
+`npm run test:contact` possui cobertura com transporte SMTP substituído/simulado para sucesso, espera da entrega, destinatário rejeitado, erro de transporte, campos obrigatórios, consentimento, antispam, configuração ausente e TLS.
 
-1. Migrar Soluções e Vamos conversar do protótipo aprovado, reutilizando o mesmo fluxo de contato.
-2. Migrar Sobre com o planeta e as conexões sequenciais aprovadas; depois os cases e demais trechos aprovados.
-3. Revisar a página completa, navegação, mobile, SEO e entrega real do formulário antes da publicação final.
+Esses testes **não enviam e-mails reais e não comprovam recebimento na caixa real**. A configuração SMTP do ambiente publicado e o recebimento efetivo ainda precisam ser validados em um envio real autorizado. Nenhuma credencial deve ser adicionada ao Git.
 
-Cada etapa deve ter diff e validação próprios. A branch desta etapa não altera `main` nem publica produção.
+## Publicação
+
+Esta continuidade deve permanecer na branch de migração até revisão. Não publicar ou promover automaticamente a nova homepage para produção.
