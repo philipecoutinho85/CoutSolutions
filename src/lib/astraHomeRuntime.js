@@ -91,6 +91,23 @@ export function initAstraHome(scope, onContact) {
   }
   portalMap.append(trace);
 
+  // Light follows the photographed doorway and its reflection on the floor.
+  const reflectedLight = document.createElementNS(svgNS, 'svg');
+  reflectedLight.setAttribute('class', 'portal-reflection');
+  reflectedLight.setAttribute('viewBox', '0 0 1000 1000');
+  reflectedLight.setAttribute('preserveAspectRatio', 'none');
+  for (const [className, path] of [
+    ['reflection-left', 'M595 667 L180 1000'],
+    ['reflection-right', 'M766 669 L1000 895']
+  ]) {
+    const line = document.createElementNS(svgNS, 'path');
+    line.setAttribute('class', className);
+    line.setAttribute('d', path);
+    line.setAttribute('pathLength', '100');
+    reflectedLight.append(line);
+  }
+  portalMap.append(reflectedLight);
+
   const bloom = document.createElement('div');
   bloom.className = 'portal-bloom';
   portalMap.append(bloom);

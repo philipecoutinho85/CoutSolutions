@@ -1,0 +1,65 @@
+/* Local lighting only: the doorway and normal scrolling keep their approved geometry. */
+html.cout-astra-active .hero .portal-trace {
+  animation: portalLiveGlow 7.6s ease-in-out infinite;
+  stroke: #ffe2eb;
+  stroke-width: 1.65;
+  filter: drop-shadow(0 0 6px #fd3661) drop-shadow(0 0 20px #fd3661);
+}
+html.cout-astra-active .hero .portal-trace .light-run {
+  stroke-width: 2.4;
+  stroke-dasharray: 10 90;
+  animation: portalLightTravel 6s linear infinite;
+}
+html.cout-astra-active .hero .portal-bloom {
+  animation: portalLiveGlow 7.6s ease-in-out infinite;
+  background: radial-gradient(ellipse, transparent 35%, #fd36614a 62%, transparent 78%);
+}
+html.cout-astra-active .hero .portal-backdrop > img {
+  animation: portalRoomExposure 7.6s ease-in-out infinite;
+}
+html.cout-astra-active .hero .portal-reflection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #ff7296;
+  stroke-width: 1.5;
+  filter: blur(1.4px) drop-shadow(0 0 9px #fd3661);
+  pointer-events: none;
+}
+html.cout-astra-active .hero .portal-reflection path {
+  stroke-dasharray: 16 84;
+  animation: portalFloorTravel 6s linear infinite;
+}
+html.cout-astra-active .hero .portal-reflection .reflection-right { animation-delay: -3s; }
+
+/* A slow brightness dip reads as neon blinking without rapid flashes. */
+@keyframes portalLiveGlow {
+  0%, 100% { opacity: .45; }
+  28%, 65% { opacity: .95; }
+  44% { opacity: .72; }
+  50% { opacity: .25; }
+  56% { opacity: .86; }
+  82% { opacity: .6; }
+}
+@keyframes portalRoomExposure {
+  0%, 100% { filter: brightness(.94); }
+  28%, 65% { filter: brightness(1.09); }
+  44% { filter: brightness(1); }
+  50% { filter: brightness(.82); }
+  56% { filter: brightness(1.04); }
+  82% { filter: brightness(.98); }
+}
+@keyframes portalLightTravel { to { stroke-dashoffset: -100; } }
+@keyframes portalFloorTravel {
+  0% { stroke-dashoffset: 18; opacity: 0; }
+  12%, 65% { opacity: .65; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
+html.cout-astra-active .no-motion .hero .portal-reflection { display: none; }
+html.cout-astra-active .no-motion .hero .portal-backdrop > img { filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.cout-astra-active .hero .portal-reflection { display: none; }
+  html.cout-astra-active .hero .portal-backdrop > img { filter: none; }
+}
