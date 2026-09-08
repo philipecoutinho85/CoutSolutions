@@ -1,1 +1,75 @@
-@media (prefers-reduced-motion:reduce){html.cout-astra-active .about .earth-surface{animation:none!important;transform:none!important}html.cout-astra-active .about .net-stream,html.cout-astra-active .about .net-arrival{display:none}}html.cout-astra-active button[data-analytics-source="floating_cta"]{display:none!important}
+@media (prefers-reduced-motion:reduce){html.cout-astra-active .about .earth-surface{animation:none!important;transform:none!important}html.cout-astra-active .about .net-stream,html.cout-astra-active .about .net-arrival{display:none}}
+html.cout-astra-active button[data-analytics-source="floating_cta"]{display:none!important}
+
+/* Final contrast guard for the immersive homepage.
+   The global React layout defaults to dark text on white; the homepage uses
+   alternating dark/light sections and must not inherit that default. */
+html.cout-astra-active body,
+html.cout-astra-active #root>div{background:#050505;color:#f5f5f2}
+
+html.cout-astra-active .header,
+html.cout-astra-active .mobile-menu,
+html.cout-astra-active .hero,
+html.cout-astra-active .case,
+html.cout-astra-active .real-cases,
+html.cout-astra-active .about,
+html.cout-astra-active .contact,
+html.cout-astra-active .contact-v2,
+html.cout-astra-active .footer,
+html.cout-astra-active dialog,
+html.cout-astra-active .service-stage{color:#f5f5f2}
+
+html.cout-astra-active .solutions,
+html.cout-astra-active .solutions-v2,
+html.cout-astra-active .insights{color:#151619}
+
+@media (max-width:760px){
+  html.cout-astra-active .mobile-menu>a,
+  html.cout-astra-active .hero h1,
+  html.cout-astra-active .case h2,
+  html.cout-astra-active .real-cases .project-link h3,
+  html.cout-astra-active .about h2,
+  html.cout-astra-active .about .institutional,
+  html.cout-astra-active .contact h2,
+  html.cout-astra-active .contact-v2 h2,
+  html.cout-astra-active .contact-v2 .contact-invitation h3,
+  html.cout-astra-active .footer a,
+  html.cout-astra-active dialog h2,
+  html.cout-astra-active dialog h3,
+  html.cout-astra-active .service-stage .service-panel h3,
+  html.cout-astra-active .service-stage .service-deliverables strong,
+  html.cout-astra-active .service-stage .service-link{color:#f5f5f2}
+
+  html.cout-astra-active .solutions h2,
+  html.cout-astra-active .solutions summary h3,
+  html.cout-astra-active .solutions-v2 h2,
+  html.cout-astra-active .solutions-v2 .service-tab,
+  html.cout-astra-active .solutions-v2 .service-tab[aria-selected=true],
+  html.cout-astra-active .insights h2,
+  html.cout-astra-active .insights .insight h3,
+  html.cout-astra-active .insights .textlink{color:#151619}
+
+  html.cout-astra-active .hero .eyebrow,
+  html.cout-astra-active .hero-sub,
+  html.cout-astra-active .case .eyebrow,
+  html.cout-astra-active .case-copy>p:not(.eyebrow),
+  html.cout-astra-active .real-cases-head,
+  html.cout-astra-active .project-link small,
+  html.cout-astra-active .about .eyebrow,
+  html.cout-astra-active .about-copy>.manifesto,
+  html.cout-astra-active .about-copy>.byline,
+  html.cout-astra-active .contact-v2 .eyebrow,
+  html.cout-astra-active .contact-v2 .chapter,
+  html.cout-astra-active .contact-v2 .contact-invitation p,
+  html.cout-astra-active .contact-baseline,
+  html.cout-astra-active .contact-disciplines,
+  html.cout-astra-active .footer-row,
+  html.cout-astra-active .dialog-content>p,
+  html.cout-astra-active .dialog-grid p{color:#a9abb4}
+
+  html.cout-astra-active .solutions .intro,
+  html.cout-astra-active .solutions-v2 .solutions-heading>p,
+  html.cout-astra-active .solutions-signoff,
+  html.cout-astra-active .insight p,
+  html.cout-astra-active .insight .category{color:#62636a}
+}
