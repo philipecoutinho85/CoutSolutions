@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 
 const outputPath = 'dist/index.html';
 const title = 'Agência de Marketing Digital em Niterói | Cout Solutions';
@@ -40,14 +41,8 @@ const faqItems = [
   ['A Cout Solutions atende somente empresas de Niterói?', 'Não. A empresa tem origem em Niterói, mas o atendimento é digital e pode contemplar empresas de outras regiões do Brasil conforme o escopo.']
 ];
 
-const staticContent = `<main id="seo-static-content" style="max-width:1180px;margin:0 auto;padding:96px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a">
-  <header style="max-width:820px">
-    <p style="font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Agência de marketing digital em Niterói</p>
-    <h1 style="font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.045em;margin:0 0 24px">Agência de marketing digital em Niterói para transformar presença em oportunidades.</h1>
-    <p style="font-size:20px;line-height:1.7;color:#475569;margin:0 0 28px">A Cout Solutions integra sites, SEO, tráfego e rastreamento para sua empresa ser encontrada, gerar confiança e transformar canais digitais em oportunidades comerciais mensuráveis.</p>
-    <p style="margin:0"><a href="https://www.coutsolutions.com.br/#contact" style="display:inline-block;background:#fd3661;color:white;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:12px">Solicitar diagnóstico inicial</a> <a href="https://www.coutsolutions.com.br/cases" style="display:inline-block;color:#0f172a;font-weight:800;padding:14px 18px">Ver cases reais</a></p>
-  </header>
-
+const heroContent = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/render-home-hero.tsx'], { encoding: 'utf8' });
+const staticContent = `${heroContent}<main id="seo-static-content" style="max-width:1180px;margin:0 auto;padding:0 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a">
   <section style="margin-top:64px" aria-labelledby="static-services-title">
     <h2 id="static-services-title" style="font-size:34px;line-height:1.2;margin:0 0 12px">Quatro frentes para transformar atenção em oportunidade</h2>
     <p style="font-size:17px;line-height:1.75;color:#475569;margin:0 0 24px">Página, busca, mídia e mensuração operam como uma única jornada comercial.</p>

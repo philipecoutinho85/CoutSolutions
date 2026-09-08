@@ -110,7 +110,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const email = sanitize(payload.email, 180).toLowerCase();
   const serviceInterest = sanitize(payload.serviceInterest, 180);
   const message = sanitize(payload.message, 3000);
-  const communicationConsent = Boolean(payload.communicationConsent);
+  const communicationConsent = payload.communicationConsent === true;
 
   if (!name || !phone || !email || !serviceInterest || !message) {
     return res.status(400).json({ ok: false, error: 'Preencha nome, telefone, e-mail, principal interesse e mensagem.' });
