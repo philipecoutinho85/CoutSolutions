@@ -327,8 +327,8 @@ export default function LeadCapture() {
                   </label>
 
                   <label className="flex flex-col gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
-                    Contexto do projeto <span className="font-normal text-slate-500">(opcional)</span>
-                    <textarea rows={4} value={form.message} onChange={(event) => updateField('message', event.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Ex.: quero aumentar os contatos vindos do Google e melhorar o site no celular." />
+                    Contexto do projeto
+                    <textarea required aria-required="true" rows={4} value={form.message} onChange={(event) => updateField('message', event.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Ex.: quero aumentar os contatos vindos do Google e melhorar o site no celular." />
                   </label>
 
                   <label className="hidden" aria-hidden="true">

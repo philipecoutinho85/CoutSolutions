@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/immersive-hero.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));

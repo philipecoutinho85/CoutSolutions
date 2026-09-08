@@ -2,11 +2,13 @@ import { ArrowRight, BookOpen, Building2, Facebook, Home, Instagram, Linkedin, M
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
+import ImmersiveHeader from './ImmersiveHeader';
 import CookieBanner from './CookieBanner';
 import LegacyArticleEnhancements from './LegacyArticleEnhancements';
 
 export default function Layout() {
   const location = useLocation();
+  const isHome = location.pathname === '/';
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ export default function Layout() {
 
   return (
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
-      <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
+      {isHome ? <ImmersiveHeader /> : <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
           <Link to="/#home" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-slate-950" />
@@ -79,7 +81,7 @@ export default function Layout() {
             Fale com um especialista <ArrowRight className="h-4 w-4 text-[#fd3661]" />
           </Link>
         </div>
-      </header>
+      </header>}
 
       <nav className="fixed bottom-4 left-1/2 z-50 flex h-[68px] w-[calc(100%-24px)] max-w-md -translate-x-1/2 items-center justify-around rounded-[1.4rem] border border-slate-200 bg-white/92 px-1 shadow-[0_22px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl xl:hidden" aria-label="Navegação rápida">
         {mobileLinks.map((link) => {
@@ -94,7 +96,7 @@ export default function Layout() {
         })}
       </nav>
 
-      <main className="flex flex-1 flex-col pb-24 pt-[72px] xl:pb-0">
+      <main className={`flex flex-1 flex-col pb-24 xl:pb-0 ${isHome ? '' : 'pt-[72px]'}`}>
         <Outlet />
         <LegacyArticleEnhancements />
       </main>

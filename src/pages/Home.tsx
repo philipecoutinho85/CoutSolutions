@@ -8,7 +8,7 @@ import HorizontalMethod from '../components/HorizontalMethod';
 import IdealClientFit from '../components/IdealClientFit';
 import InsightsShowcase from '../components/InsightsShowcase';
 import PremiumAbout from '../components/PremiumAbout';
-import PremiumHero from '../components/PremiumHero';
+import ImmersiveHero from '../components/ImmersiveHero';
 import PremiumServices from '../components/PremiumServices';
 import { applySeoMeta, createJsonLdScript } from '../lib/seoMeta';
 import Services from './Services';
@@ -97,7 +97,7 @@ export default function Home() {
 
   return (
     <div className="flex w-full flex-col bg-white text-slate-950">
-      <PremiumHero />
+      <ImmersiveHero />
       <PremiumServices />
       <IdealClientFit />
       <HorizontalMethod />
