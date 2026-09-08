@@ -206,7 +206,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   ].join('\n');
 
   try {
-    await transporter.sendMail({
+    const delivery = await transporter.sendMail({
       from: `Cout Solutions <${smtp.from}>`,
       to: smtp.to,
       replyTo: email,
@@ -214,6 +214,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       text,
       html
     });
+
+    if (!Array.isArray(delivery.accepted) || delivery.accepted.length === 0) {
+      throw new Error('SMTP_DELIVERY_NOT_ACCEPTED');
+    }
 
     return res.status(200).json({ ok: true });
   } catch (error) {

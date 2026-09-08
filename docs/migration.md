@@ -12,7 +12,7 @@ Base: `main` em `ac5ea7f4437ede9fbed316617ab8999b8f6afbce`.
 
 ## Validação da automação
 
-`npm run test:contact` exercita a API real com o transporte SMTP substituído localmente: sucesso, espera da entrega, erro de transporte, campos obrigatórios, consentimento, antispam, configuração ausente e TLS.
+`npm run test:contact` exercita a API real com o transporte SMTP substituído localmente: sucesso, espera da entrega, destinatário rejeitado, erro de transporte, campos obrigatórios, consentimento, antispam, configuração ausente e TLS.
 
 Esses testes não enviam e-mails e não comprovam entrega na caixa real. A automação atual é envio de e-mail via Nodemailer; não há integração nova com CRM ou webhook nesta etapa.
 

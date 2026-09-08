@@ -79,6 +79,14 @@ test('SMTP failure returns an error instead of a successful lead', async t => {
   assert.match(result.body.error, /Não foi possível enviar/);
 });
 
+test('SMTP response without an accepted recipient is not reported as success', async t => {
+  smtpFixture(t, async () => ({ accepted: [], rejected: ['inbox@example.test'] }));
+  t.mock.method(console, 'error', () => {});
+  const result = await request(validLead());
+  assert.equal(result.status, 500);
+  assert.equal(result.body.ok, false);
+});
+
 test('required fields, invalid contacts and consent never reach SMTP', async t => {
   const transport = smtpFixture(t);
   const invalid = [
