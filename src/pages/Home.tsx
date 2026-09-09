@@ -24,8 +24,8 @@ export default function Home() {
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({
-      title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-      description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago, automação e mensuração para gerar oportunidades comerciais.',
+      title: 'Cout Solutions | Marketing, Tecnologia e Experiências Digitais',
+      description: 'A Cout Solutions conecta marketing, tecnologia, experiência, dados e automação para transformar complexidade digital em valor, eficiência e crescimento.',
       canonicalUrl: 'https://www.coutsolutions.com.br/',
       ogImage: 'https://www.coutsolutions.com.br/logo.svg'
     });
@@ -36,8 +36,8 @@ export default function Home() {
           '@type': 'WebPage',
           '@id': 'https://www.coutsolutions.com.br/#homepage',
           url: 'https://www.coutsolutions.com.br/',
-          name: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-          description: 'Estratégia, experiências web, tecnologia, automação, SEO, mídia e mensuração conectadas à geração de oportunidades comerciais.',
+          name: 'Cout Solutions | Marketing, Tecnologia e Experiências Digitais',
+          description: 'Marketing, tecnologia, experiência, dados e automação conectados para resolver desafios digitais e gerar valor para o negócio.',
           inLanguage: 'pt-BR',
           isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
           about: { '@id': 'https://www.coutsolutions.com.br/#organization' }
