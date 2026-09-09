@@ -72,14 +72,14 @@ export default function PremiumHero() {
           transition={shouldAnimate ? { duration: 0.65, ease: 'easeOut' } : undefined}
           className="relative z-10 w-full min-w-0 max-w-2xl"
         >
-          <span className="section-badge max-w-full">Agência de marketing digital em Niterói</span>
+          <span className="section-badge max-w-full">Marketing · Tecnologia · Experiência</span>
 
           <h1 className="mt-6 max-w-full break-words text-[clamp(1.8rem,8vw,2.15rem)] font-bold leading-[1.12] tracking-[-0.025em] text-slate-950 [overflow-wrap:anywhere] sm:mt-7 sm:text-[clamp(2.15rem,5.4vw,3.1rem)] sm:leading-[1.08] sm:tracking-[-0.035em] lg:text-[clamp(2.55rem,3.65vw,3.95rem)] lg:leading-[1.055] lg:tracking-[-0.045em]">
-            Agência de marketing digital em Niterói para transformar presença em <span className="bg-[linear-gradient(to_bottom,transparent_16%,#fd3661_16%,#fd3661_86%,transparent_86%)]">oportunidades.</span>
+            Experiências digitais que conectam <span className="bg-[linear-gradient(to_bottom,transparent_16%,#fd3661_16%,#fd3661_86%,transparent_86%)]">percepção, tecnologia e crescimento.</span>
           </h1>
 
           <p className="mt-5 max-w-full break-words text-[0.95rem] leading-6 text-slate-600 [overflow-wrap:anywhere] sm:mt-6 sm:max-w-xl sm:text-base sm:leading-relaxed lg:text-lg">
-            A Cout Solutions integra sites, SEO, tráfego e rastreamento para sua empresa ser encontrada, gerar confiança e transformar canais digitais em oportunidades comerciais mensuráveis.
+            A Cout Solutions conecta estratégia, marketing, tecnologia, dados e automação para transformar desafios digitais em experiências, eficiência e valor para o negócio.
           </p>
 
           <div className="mt-7 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row">
