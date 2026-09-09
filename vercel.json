@@ -144,6 +144,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/apresentacao-institucional", "destination": "/apresentacao-institucional/index.html" },
     { "source": "/sobre-a-cout-solutions", "destination": "/sobre-a-cout-solutions/index.html" },
     { "source": "/autor/philipe-coutinho", "destination": "/autor/philipe-coutinho/index.html" },
     { "source": "/cases", "destination": "/cases/index.html" },

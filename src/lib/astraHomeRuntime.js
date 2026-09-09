@@ -1,5 +1,6 @@
 import { initAutomotiveMotion } from './automotiveMotion.js';
 import { initEarthGlobe } from './earthGlobe.js';
+import { initInstitutionalEntry } from './institutionalEntry.js';
 
 export function initAstraHome(scope, onContact) {
   if (!scope) return () => {};
@@ -10,6 +11,7 @@ export function initAstraHome(scope, onContact) {
   const fine = matchMedia('(pointer: fine)');
   const mobile = matchMedia('(max-width:760px)');
   const removers = [];
+  removers.push(initInstitutionalEntry(scope));
   const observers = [];
   const frames = new Set();
   let destroyed = false;
