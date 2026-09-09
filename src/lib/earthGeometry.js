@@ -10,7 +10,7 @@ export const LOCATIONS = [
   [1.35, 103.82],   // Singapore, Asia
   [-33.87, 151.21], // Sydney, Oceania
 ];
-export const CONNECTIONS = [[0, 1], [0, 2], [2, 3], [2, 4], [3, 4], [4, 5]];
+export const CONNECTIONS = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5]];
 
 export function locationVector([latitude, longitude]) {
   const lat = latitude * Math.PI / 180;

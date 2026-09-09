@@ -1,90 +1,28 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { astraHomeMarkup } from '../content/astra-home/index.js';
-import { initAstraHome } from '../lib/astraHomeRuntime.js';
+import ImmersiveExperience from '../components/experience/ImmersiveExperience';
 import { applySeoMeta, createJsonLdScript } from '../lib/seoMeta';
-import '../styles/experience-home.css';
-
-const legacyHashes: Record<string, string> = {
-  '#home': 'inicio',
-  '#services': 'solucoes',
-  '#about': 'sobre',
-  '#content': 'insights'
-};
-
-// Keep the injected Astra DOM stable across hash-only navigation. React compares
-// this object by reference; recreating it on every render can replace the DOM
-// nodes that the immersive runtime has already wired with observers/listeners.
-const astraHomeHtml = { __html: astraHomeMarkup };
+import { useLanguage } from '../lib/experienceLanguage';
+import '../styles/immersive-experience.css';
 
 export default function Home() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const experienceRef = useRef<HTMLDivElement>(null);
-
+  const location = useLocation(); const navigate = useNavigate(); const language = useLanguage();
+  const onProject = useCallback(() => navigate({ pathname: '/', search: location.search, hash: 'contact' }), [navigate, location.search]);
   useEffect(() => {
-    const cleanupSeo = applySeoMeta({
-      title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-      description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago, automação e mensuração para gerar oportunidades comerciais.',
-      canonicalUrl: 'https://www.coutsolutions.com.br/',
-      ogImage: 'https://www.coutsolutions.com.br/logo.svg'
-    });
-    const cleanupJsonLd = createJsonLdScript('json-ld-home-experience', {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebPage',
-          '@id': 'https://www.coutsolutions.com.br/#homepage',
-          url: 'https://www.coutsolutions.com.br/',
-          name: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-          description: 'Estratégia, experiências web, tecnologia, automação, SEO, mídia e mensuração conectadas à geração de oportunidades comerciais.',
-          inLanguage: 'pt-BR',
-          isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
-          about: { '@id': 'https://www.coutsolutions.com.br/#organization' }
-        },
-        {
-          '@type': 'ItemList',
-          '@id': 'https://www.coutsolutions.com.br/#home-services',
-          name: 'Soluções da Cout Solutions',
-          itemListElement: [
-            ['Estratégia', '#solucoes'],
-            ['Experiências Web', '/servicos/criacao-de-sites'],
-            ['Tecnologia e Automação', '/servicos/automacao-com-ia'],
-            ['Performance', '/servicos/trafego-pago']
-          ].map(([name, path], index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name,
-            url: `https://www.coutsolutions.com.br/${path.startsWith('#') ? path : path.replace(/^\//, '')}`
-          }))
-        }
-      ]
-    });
-    return () => {
-      cleanupJsonLd();
-      cleanupSeo();
-    };
+    document.documentElement.classList.add('cout-immersive-active');
+    return () => document.documentElement.classList.remove('cout-immersive-active');
   }, []);
-
   useEffect(() => {
-    document.documentElement.classList.add('cout-astra-active');
-    document.body.classList.add('cout-astra-active');
-    const cleanup = initAstraHome(experienceRef.current, () => {
-      navigate({ pathname: '/', search: location.search, hash: 'contact' });
-    });
-    return () => {
-      cleanup();
-      document.documentElement.classList.remove('cout-astra-active');
-      document.body.classList.remove('cout-astra-active');
-    };
-  }, [location.search, navigate]);
-
+    const title = 'CoutSolutions | Digital Experience & Growth Systems';
+    const description = language === 'pt' ? 'Experiências digitais que conectam criatividade, tecnologia, inteligência e crescimento. 100% digital. Brasil e mundo.' : 'Digital experiences connecting creativity, technology, intelligence and growth. 100% digital. Brazil & Worldwide.';
+    const cleanup = applySeoMeta({ title, description, canonicalUrl: 'https://www.coutsolutions.com.br/', ogImage: 'https://www.coutsolutions.com.br/logo.svg' });
+    const jsonCleanup = createJsonLdScript('json-ld-home-experience', { '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://www.coutsolutions.com.br/#homepage', url: 'https://www.coutsolutions.com.br/', name: title, description, inLanguage: language === 'pt' ? 'pt-BR' : 'en', about: { '@id': 'https://www.coutsolutions.com.br/#organization' } });
+    return () => { cleanup(); jsonCleanup(); };
+  }, [language]);
   useEffect(() => {
-    const id = legacyHashes[location.hash];
-    if (!id) return;
-    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
-    return () => cancelAnimationFrame(frame);
+    const map: Record<string, string> = { '#home': 'inicio', '#services': 'solucoes', '#about': 'sobre', '#content': 'next', '#insights': 'next' };
+    const id = map[location.hash]; if (!id) return;
+    document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }, [location.hash]);
-
-  return <div ref={experienceRef} className="cout-astra-experience" dangerouslySetInnerHTML={astraHomeHtml} />;
+  return <ImmersiveExperience onProject={onProject} />;
 }

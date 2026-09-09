@@ -100,8 +100,8 @@ export function initEarthGlobe(earth, isPaused) {
     return element;
   };
   const routePaths = routes.map(() => makeSvg('path', { class: 'globe-route' }));
-  const markers = vectors.map(() => {
-    const g = makeSvg('g', { class: 'globe-marker' });
+  const markers = vectors.map((_, index) => {
+    const g = makeSvg('g', { class: index === 0 ? 'globe-marker globe-origin' : 'globe-marker' });
     makeSvg('circle', { r: 12, class: 'globe-marker-halo' }, g);
     makeSvg('circle', { r: 4, class: 'globe-marker-core' }, g);
     makeSvg('circle', { r: 1.7, fill: '#fff5f8' }, g);

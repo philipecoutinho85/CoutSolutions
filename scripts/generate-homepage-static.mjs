@@ -1,9 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
-import { astraHomeMarkup } from '../src/content/astra-home/index.js';
+import { execFileSync } from 'node:child_process';
+const immersiveMarkup = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/render-immersive-experience.tsx'], { encoding: 'utf8' });
 
 const outputPath = 'dist/index.html';
-const title = 'Agência de Marketing Digital em Niterói | Cout Solutions';
-const description = 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago, automação e mensuração para gerar oportunidades comerciais.';
+const title = 'CoutSolutions | Digital Experience & Growth Systems';
+const description = 'Experiências digitais que conectam criatividade, tecnologia, inteligência e crescimento. 100% digital. Brasil e mundo.';
 
 const escapeHtml = value => String(value)
   .replace(/&/g, '&amp;')
@@ -24,8 +25,8 @@ html = replaceRequired(html, /<meta property="og:title" content=".*?"\s*\/>/s, `
 html = replaceRequired(html, /<meta property="og:description" content=".*?"\s*\/>/s, `<meta property="og:description" content="${escapeHtml(description)}" />`, 'og:description');
 html = replaceRequired(html, /<meta name="twitter:title" content=".*?"\s*\/>/s, `<meta name="twitter:title" content="${escapeHtml(title)}" />`, 'twitter:title');
 html = replaceRequired(html, /<meta name="twitter:description" content=".*?"\s*\/>/s, `<meta name="twitter:description" content="${escapeHtml(description)}" />`, 'twitter:description');
-html = replaceRequired(html, /<html(?![^>]*\bcout-astra-active\b)([^>]*)>/s, '<html class="cout-astra-active"$1>', 'classe da experiência');
-html = replaceRequired(html, /<div id="root"><\/div>/s, `<div id="root"><div class="js">${astraHomeMarkup}</div></div>`, 'conteúdo estático');
+html = replaceRequired(html, /<html(?![^>]*\bcout-immersive-active\b)([^>]*)>/s, '<html class="cout-immersive-active"$1>', 'classe da experiência');
+html = replaceRequired(html, /<div id="root"><\/div>/s, `<div id="root">${immersiveMarkup}</div>`, 'conteúdo estático');
 
 await writeFile(outputPath, html, 'utf8');
 console.log(`Generated complete static homepage experience: ${outputPath}`);

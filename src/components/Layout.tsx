@@ -65,7 +65,7 @@ export default function Layout() {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-white text-slate-950">
+    <div className={`relative flex min-h-screen w-full flex-col ${isHome ? 'cx-home-layout bg-[#030507] text-white' : 'overflow-x-hidden bg-white text-slate-950'}`}>
       {!isHome && <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/88 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
           <Link to="/#inicio" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
