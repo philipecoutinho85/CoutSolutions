@@ -1,0 +1,243 @@
+/* Cout Solutions internal-page design system.
+   Unifies every non-home route with the dark, premium visual language of the homepage. */
+
+:root {
+  --cx-pink: #fd3661;
+  --cx-bg: #050505;
+  --cx-bg-soft: #08090b;
+  --cx-panel: #0d0f13;
+  --cx-panel-2: #12151b;
+  --cx-text: #f5f5f2;
+  --cx-muted: #a9abb4;
+  --cx-line: rgba(255,255,255,.12);
+}
+
+.internal-page-shell {
+  background: var(--cx-bg);
+  color: var(--cx-text);
+}
+
+.internal-page-main {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 85% 3%, rgba(253,54,97,.11), transparent 24rem),
+    linear-gradient(180deg, #050505 0%, #08090b 38%, #050505 100%);
+  color: var(--cx-text);
+}
+
+.internal-page-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.72), transparent 26rem);
+}
+
+.internal-page-main > * { width: 100%; }
+
+/* Legacy pages used different light/dark combinations. Normalize them without changing content. */
+.internal-page-main section.bg-white,
+.internal-page-main section.bg-slate-50,
+.internal-page-main section.bg-slate-900,
+.internal-page-main section[class*="bg-slate-950"],
+.internal-page-main article.bg-white,
+.internal-page-main article[class*="bg-slate-950"] {
+  background: var(--cx-bg) !important;
+  color: var(--cx-text) !important;
+}
+
+.internal-page-main section:nth-of-type(even) {
+  background-color: var(--cx-bg-soft) !important;
+}
+
+.internal-page-main h1,
+.internal-page-main h2,
+.internal-page-main h3,
+.internal-page-main h4 {
+  color: var(--cx-text) !important;
+  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 520 !important;
+  letter-spacing: -.045em;
+}
+
+.internal-page-main h1 {
+  line-height: 1.02 !important;
+  text-wrap: balance;
+}
+
+.internal-page-main h2 {
+  line-height: 1.08 !important;
+  text-wrap: balance;
+}
+
+.internal-page-main p,
+.internal-page-main li,
+.internal-page-main figcaption {
+  color: var(--cx-muted) !important;
+}
+
+.internal-page-main strong,
+.internal-page-main b { color: var(--cx-text); }
+
+/* Route hero */
+.internal-page-main > div > section:first-child {
+  position: relative;
+  min-height: clamp(460px, 68svh, 700px);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--cx-line);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(253,54,97,.17), transparent 24rem),
+    linear-gradient(180deg, #050505, #08090b) !important;
+}
+
+.internal-page-main > article > header {
+  position: relative;
+  border-color: var(--cx-line) !important;
+  background:
+    radial-gradient(circle at 82% 15%, rgba(253,54,97,.17), transparent 24rem),
+    linear-gradient(180deg, #050505, #08090b) !important;
+}
+
+/* Consistent page width */
+.internal-page-main section > div[class*="max-w-7xl"],
+.internal-page-main section > div[class*="max-w-6xl"],
+.internal-page-main section > div[class*="max-w-5xl"],
+.internal-page-main header > div[class*="max-w-5xl"],
+.internal-page-main > div[class*="max-w-7xl"] {
+  width: min(100% - 3rem, 1180px);
+  margin-inline: auto;
+}
+
+/* Cards and surfaces */
+.internal-page-main div.bg-white,
+.internal-page-main div.bg-slate-50,
+.internal-page-main div.bg-slate-900,
+.internal-page-main div[class*="bg-slate-950"],
+.internal-page-main article[class*="bg-slate-50"],
+.internal-page-main article[class*="bg-slate-900"],
+.internal-page-main details[class*="bg-slate-50"],
+.internal-page-main details[class*="bg-white"] {
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.02)) !important;
+  border-color: var(--cx-line) !important;
+  color: var(--cx-text) !important;
+  box-shadow: none !important;
+}
+
+.internal-page-main [class*="border-slate-200"],
+.internal-page-main [class*="border-slate-300"],
+.internal-page-main [class*="border-slate-800"] {
+  border-color: var(--cx-line) !important;
+}
+
+.internal-page-main [class*="text-slate-900"],
+.internal-page-main [class*="text-slate-800"],
+.internal-page-main [class*="text-slate-700"] {
+  color: var(--cx-text) !important;
+}
+
+.internal-page-main [class*="text-slate-600"],
+.internal-page-main [class*="text-slate-500"],
+.internal-page-main [class*="text-slate-400"] {
+  color: var(--cx-muted) !important;
+}
+
+/* Buttons */
+.internal-page-main a[class*="bg-[#fd3661]"],
+.internal-page-main a[class*="bg-\[\#fd3661\]"],
+.internal-page-main button[class*="bg-[#fd3661]"],
+.internal-page-main button[class*="bg-\[\#fd3661\]"] {
+  border-radius: 999px !important;
+  background: var(--cx-pink) !important;
+  color: #fff !important;
+  box-shadow: 0 16px 42px rgba(253,54,97,.18);
+}
+
+.internal-page-main a[class*="bg-[#fd3661]"]:hover,
+.internal-page-main a[class*="bg-\[\#fd3661\]"]:hover,
+.internal-page-main button[class*="bg-[#fd3661]"]:hover,
+.internal-page-main button[class*="bg-\[\#fd3661\]"]:hover {
+  background: #fff !important;
+  color: #08090b !important;
+}
+
+.internal-page-main a[class*="border"]:not([class*="bg-[#fd3661]"]):not([class*="bg-\[\#fd3661\]"]) {
+  border-color: var(--cx-line) !important;
+}
+
+.internal-page-main a[class*="border"]:hover {
+  border-color: rgba(253,54,97,.55) !important;
+}
+
+/* Editorial / legal readability */
+.internal-page-main .prose,
+.internal-page-main .manual-prose {
+  color: var(--cx-muted) !important;
+}
+
+.internal-page-main .prose :is(h1,h2,h3,h4,strong),
+.internal-page-main .manual-prose :is(h1,h2,h3,h4,strong) {
+  color: var(--cx-text) !important;
+}
+
+.internal-page-main .prose a,
+.internal-page-main .manual-prose a { color: #ff7894 !important; }
+
+/* Internal chrome */
+.internal-header {
+  border-color: rgba(255,255,255,.09) !important;
+  background: rgba(5,5,5,.8) !important;
+  color: var(--cx-text);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.internal-mobile-nav {
+  border-color: rgba(255,255,255,.12) !important;
+  background: rgba(8,9,11,.92) !important;
+  box-shadow: 0 22px 60px rgba(0,0,0,.42) !important;
+}
+
+.internal-footer {
+  border-color: var(--cx-line) !important;
+  background: #050505 !important;
+  color: var(--cx-text);
+}
+
+.internal-footer [class*="text-slate-950"] { color: var(--cx-text) !important; }
+.internal-footer [class*="text-slate-600"],
+.internal-footer [class*="text-slate-500"],
+.internal-footer [class*="text-slate-400"] { color: var(--cx-muted) !important; }
+.internal-footer [class*="border-slate-200"] { border-color: var(--cx-line) !important; }
+
+.internal-footer-cta {
+  border: 1px solid rgba(255,255,255,.1);
+  background:
+    radial-gradient(circle at 80% 20%, rgba(253,54,97,.18), transparent 20rem),
+    #0a0b0e !important;
+}
+
+@media (max-width: 760px) {
+  .internal-page-main > div > section:first-child {
+    min-height: auto;
+    padding-top: 5.25rem !important;
+    padding-bottom: 4.25rem !important;
+  }
+
+  .internal-page-main section > div[class*="max-w-7xl"],
+  .internal-page-main section > div[class*="max-w-6xl"],
+  .internal-page-main section > div[class*="max-w-5xl"],
+  .internal-page-main header > div[class*="max-w-5xl"],
+  .internal-page-main > div[class*="max-w-7xl"] {
+    width: min(100% - 2rem, 1180px);
+  }
+
+  .internal-page-main h1 { font-size: clamp(2.4rem, 12vw, 4rem) !important; }
+  .internal-page-main h2 { font-size: clamp(1.9rem, 8.5vw, 3rem) !important; }
+}
