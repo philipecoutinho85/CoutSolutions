@@ -1,3 +1,4 @@
+import { initAutomotiveMotion } from './automotiveMotion.js';
 import { initEarthGlobe } from './earthGlobe.js';
 
 export function initAstraHome(scope, onContact) {
@@ -158,6 +159,7 @@ export function initAstraHome(scope, onContact) {
     dirty = true;
     requestTick();
     earthMotion.sync();
+    automotiveMotion.sync();
   }
 
   function tick(time) {
@@ -385,6 +387,7 @@ export function initAstraHome(scope, onContact) {
     on(element, 'pointerleave', () => { element.style.transform = ''; });
   });
 
+  const automotiveMotion = initAutomotiveMotion(caseEl, () => paused || reduced.matches);
   const earthMotion = initEarthGlobe(earth, () => paused || reduced.matches);
 
   on(document, 'visibilitychange', () => {
@@ -399,6 +402,7 @@ export function initAstraHome(scope, onContact) {
       requestTick();
     }
     earthMotion.sync();
+    automotiveMotion.sync();
   });
 
   setMotion();
@@ -410,6 +414,7 @@ export function initAstraHome(scope, onContact) {
     destroyed = true;
     if (raf) cancelAnimationFrame(raf);
     earthMotion.destroy();
+    automotiveMotion.destroy();
     frames.forEach((id) => cancelAnimationFrame(id));
     frames.clear();
     observers.forEach((observer) => observer.disconnect());
