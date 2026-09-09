@@ -1,0 +1,89 @@
+/* Mobile-only composition. Keep the existing CTA, campaign handling and
+   photographed-wall coordinates; desktop retains its approved layout. */
+@media (max-width: 760px) {
+  html.cout-astra-active .hero,
+  html.cout-astra-active .hero .hero-stage {
+    height: 100svh;
+    min-height: 520px;
+    max-height: none;
+  }
+  html.cout-astra-active .hero .hero-copy {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    padding-top: clamp(105px, 16svh, 135px);
+    padding-bottom: 0;
+  }
+  html.cout-astra-active .hero .hero-actions {
+    position: absolute;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    justify-content: center;
+  }
+  html.cout-astra-active .hero .hero-actions .action.primary {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 350px;
+    min-height: 50px;
+    justify-content: space-between;
+    padding: 14px 22px;
+    gap: 12px;
+    font-size: 10px;
+  }
+  html.cout-astra-active .hero .hero-footer {
+    bottom: calc(23px + env(safe-area-inset-bottom, 0px));
+  }
+  /* The image and portal-map have the same stretched 100% coordinate space.
+     Center each plaque on its actual wall, clear of the illuminated pillars. */
+  html.cout-astra-active .hero .portal-wall {
+    top: 44%;
+    height: auto;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 12px 3px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: clamp(8px, 2.1vw, 11px);
+    font-weight: 450;
+    letter-spacing: .025em;
+    line-height: 2.05;
+    color: #d6dce1;
+    border: 1px solid #a9bbc638;
+    background: #060a0d61;
+    box-shadow: inset 0 0 0 2px #02040680, 2px 5px 12px #0007;
+    transform-origin: center;
+  }
+  html.cout-astra-active .hero .portal-wall-left {
+    left: 42.8%;
+    width: 9.2%;
+    transform: translateY(-50%) perspective(900px) rotateY(23deg) skewY(9deg);
+  }
+  html.cout-astra-active .hero .portal-wall-left span { white-space: nowrap; }
+  html.cout-astra-active .hero .portal-wall-right {
+    left: 85.5%;
+    width: 13.2%;
+    line-height: 1.8;
+    transform: translateY(-50%) perspective(900px) rotateY(-20deg) skewY(-5deg);
+  }
+  html.cout-astra-active .hero .portal-wall-right p {
+    max-width: 100%;
+    margin: 0;
+    text-wrap: balance;
+  }
+  html.cout-astra-active .hero .portal-wall::after {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 2px;
+    margin: 10px auto 0;
+  }
+}
+@media (max-width: 760px) and (max-height: 660px) {
+  html.cout-astra-active .hero .hero-copy { padding-top: 101px; }
+  html.cout-astra-active .hero .eyebrow { margin-bottom: 15px; }
+  html.cout-astra-active .hero h1 { font-size: clamp(29px, 8.2vw, 35px); line-height: 1.1; }
+  html.cout-astra-active .hero .hero-sub { margin-top: 14px; font-size: 13px; }
+}
