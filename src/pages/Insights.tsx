@@ -20,59 +20,31 @@ const posts = applyArticleVisualOverrides([claudeWatermarkArticle, salesGrowthAr
 
 export default function Insights() {
   return (
-    <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10">
-      <div className="mb-16 text-center">
-        <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#fd3661]">Conteúdo estratégico</span>
-        <h1 className="mt-4 text-4xl font-black text-slate-900 md:text-6xl">Insights & Estratégias</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-slate-500">
-          Análises sobre marketing, SEO, inteligência artificial, sites e mensuração para decisões mais claras.
-        </p>
-      </div>
+    <div className="internal-template mx-auto w-full max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+      <header className="grid gap-8 border-b border-white/10 pb-12 lg:grid-cols-[1fr_.7fr] lg:items-end">
+        <div>
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Conteúdo estratégico</span>
+          <h1 className="mt-5 max-w-4xl text-4xl sm:text-5xl lg:text-7xl">Insights & Estratégias</h1>
+        </div>
+        <p className="max-w-xl text-lg leading-relaxed text-zinc-400 lg:justify-self-end">Análises sobre marketing, SEO, inteligência artificial, sites, dados e mensuração para decisões mais claras.</p>
+      </header>
 
-      <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      <div className="mt-12 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, index) => (
-          <Link
-            key={post.slug}
-            to={`/insights/${post.slug}`}
-            className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-slate-50 transition-all hover:bg-slate-100 hover:shadow-xl hover:shadow-[#fd3661]/10"
-          >
-            <div className="flex flex-col">
-              <div className="aspect-video w-full overflow-hidden bg-slate-200">
-                <img
-                  src={post.image}
-                  alt={post.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading={index < 2 ? 'eager' : 'lazy'}
-                  fetchPriority={index < 2 ? 'high' : 'auto'}
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  width="1200"
-                  height="675"
-                />
-              </div>
-
-              <div className="flex flex-col p-8">
-                <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
-                  <span className="inline-flex h-6 min-w-0 max-w-full items-center justify-center gap-1 rounded-full bg-slate-200/50 px-3 transition-colors group-hover:bg-[#fd3661]/10 group-hover:text-[#fd3661]">
-                    <Tag className="h-3 w-3 flex-shrink-0" />
-                    <span className="truncate">{post.category}</span>
-                  </span>
-                  <span className="inline-flex h-6 flex-shrink-0 items-center justify-center gap-1 whitespace-nowrap">
-                    <Clock className="h-3 w-3" /> {post.dateLabel}
-                  </span>
-                </div>
-
-                <h2 className="mb-3 min-h-[3.375rem] line-clamp-2 text-xl font-bold leading-[1.35] text-slate-900 transition-colors group-hover:text-[#fd3661]">
-                  {post.title}
-                </h2>
-                <p className="min-h-[4.5rem] line-clamp-3 text-sm leading-relaxed text-slate-500">
-                  {post.metaDescription}
-                </p>
-              </div>
+          <Link key={post.slug} to={`/insights/${post.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.03] transition-all hover:-translate-y-1 hover:border-[#fd3661]/45 hover:bg-white/[0.05]">
+            <div className="aspect-video w-full overflow-hidden bg-white/[0.03]">
+              <img src={post.image} alt={post.imageAlt} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" loading={index < 2 ? 'eager' : 'lazy'} fetchPriority={index < 2 ? 'high' : 'auto'} decoding="async" referrerPolicy="no-referrer" width="1200" height="675" />
             </div>
 
-            <div className="mt-auto flex items-center gap-2 px-8 pb-8 text-sm font-bold text-[#fd3661]">
-              Ler artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            <div className="flex flex-1 flex-col p-7">
+              <div className="mb-5 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-zinc-300"><Tag className="h-3 w-3 text-[#fd3661]" />{post.category}</span>
+                <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" />{post.dateLabel}</span>
+              </div>
+
+              <h2 className="text-2xl leading-tight transition-colors group-hover:text-[#fd3661]">{post.title}</h2>
+              <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-zinc-400">{post.metaDescription}</p>
+              <div className="mt-auto flex items-center gap-2 pt-7 text-sm font-semibold text-[#fd3661]">Ler artigo <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></div>
             </div>
           </Link>
         ))}
