@@ -54,12 +54,7 @@ export default function Cases() {
               isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
               mainEntity: {
                 '@type': 'ItemList',
-                itemListElement: cases.map((item, index) => ({
-                  '@type': 'ListItem',
-                  position: index + 1,
-                  name: item.title,
-                  url: `https://www.coutsolutions.com.br${item.path}`
-                }))
+                itemListElement: cases.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.title, url: `https://www.coutsolutions.com.br${item.path}` }))
               }
             },
             {
@@ -73,75 +68,48 @@ export default function Cases() {
           ]
         });
 
-    return () => {
-      cleanupJsonLd();
-      cleanupSeo();
-      restoreDefaultSeoMeta();
-    };
+    return () => { cleanupJsonLd(); cleanupSeo(); restoreDefaultSeoMeta(); };
   }, []);
 
   return (
-    <main className="bg-white dark:bg-slate-950">
-      <section className="border-b border-slate-200 bg-slate-50 px-6 py-20 dark:border-slate-800 dark:bg-slate-900/50 lg:px-10 lg:py-28">
-        <div className="mx-auto max-w-6xl text-center">
-          <span className="section-badge mx-auto">Evidência de execução</span>
-          <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
-            Cases com contexto, arquitetura e entregas verificáveis
-          </h1>
-          <p className="mx-auto mt-7 max-w-3xl text-xl leading-relaxed text-slate-600 dark:text-slate-400">
-            Os projetos abaixo foram anonimizados para preservar informações comerciais. Nenhuma métrica, fotografia de cliente ou resultado financeiro foi inventado.
-          </p>
-          <div className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-left text-sm leading-relaxed text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-100">
-            <LockKeyhole className="mt-0.5 h-5 w-5 flex-shrink-0" />
-            <p>O CASE-01 utiliza uma representação editorial aprovada e identificada como conceitual. Os demais cases continuam sem fotografia até aprovação expressa.</p>
+    <main className="internal-template">
+      <section className="border-b border-white/10 px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_.72fr] lg:items-end">
+          <div>
+            <span className="section-badge section-badge-dark">Evidência de execução</span>
+            <h1 className="mt-7 max-w-5xl text-4xl sm:text-5xl lg:text-7xl">Do problema à arquitetura. Da arquitetura à entrega.</h1>
+          </div>
+          <div>
+            <p className="text-lg leading-relaxed text-zinc-400">Os projetos foram anonimizados para preservar informações comerciais. Cada case explica desafio, raciocínio, arquitetura, entregas e limites sem inventar métricas ou resultados.</p>
+            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed"><LockKeyhole className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="text-zinc-400">Representações visuais conceituais são identificadas explicitamente. O que é real, anonimizado ou conceitual permanece separado.</p></div>
           </div>
         </div>
       </section>
 
-      <section id="real-cases" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-16 lg:px-10 lg:py-20" aria-labelledby="real-cases-title">
-        <h2 id="real-cases-title" className="sr-only">Cases reais anonimizados</h2>
-        <div className="grid gap-7 lg:grid-cols-2">
-          {cases.map((item) => {
+      <section id="real-cases" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-16 lg:px-10 lg:py-24" aria-labelledby="real-cases-title">
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Cases reais anonimizados</span><h2 id="real-cases-title" className="mt-4 text-3xl sm:text-5xl">Execução documentada.</h2></div><p className="max-w-xl text-sm leading-relaxed text-zinc-500">A prova não está em uma frase de efeito. Está na forma como o problema foi estruturado e na capacidade de mostrar o que realmente foi entregue.</p></div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {cases.map((item, index) => {
             const Icon = item.icon;
             return (
-              <Link key={item.path} to={item.path} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-[#fd3661]/50 hover:shadow-xl hover:shadow-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900">
-                {item.image && (
-                  <div className="aspect-[3/2] overflow-hidden bg-slate-100 dark:bg-slate-800">
-                    <img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-                  </div>
-                )}
+              <Link key={item.path} to={item.path} className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] transition-all hover:-translate-y-1 hover:border-[#fd3661]/45 hover:bg-white/[0.045]">
+                {item.image && <div className="aspect-[3/2] overflow-hidden bg-white/[0.03]"><img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" /></div>}
                 <div className="flex h-full flex-col p-8">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#fd3661]/10 text-[#fd3661] transition-colors group-hover:bg-[#fd3661] group-hover:text-white">
-                    <Icon className="h-7 w-7" />
-                  </div>
-                  <h2 className="mt-7 text-2xl font-black leading-tight text-slate-900 transition-colors group-hover:text-[#fd3661] dark:text-white">{item.title}</h2>
-                  <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-400">{item.description}</p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {item.tags.map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{tag}</span>)}
-                  </div>
-                  <span className="mt-8 inline-flex items-center gap-2 font-black text-[#fd3661]">
-                    Ver case completo
-                    <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-                  </span>
+                  <div className="flex items-center justify-between"><div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#fd3661]/35 bg-[#fd3661]/10 text-[#fd3661]"><Icon className="h-6 w-6" /></div><span className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">0{index + 1}</span></div>
+                  <h3 className="mt-7 text-3xl leading-tight transition-colors group-hover:text-[#fd3661]">{item.title}</h3>
+                  <p className="mt-4 flex-1 leading-relaxed text-zinc-400">{item.description}</p>
+                  <div className="mt-6 flex flex-wrap gap-2">{item.tags.map((tag) => <span key={tag} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-semibold text-zinc-300">{tag}</span>)}</div>
+                  <span className="mt-8 inline-flex items-center gap-2 font-semibold text-[#fd3661]">Ver case completo<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></span>
                 </div>
               </Link>
             );
           })}
         </div>
 
-        <section className="mt-16 rounded-3xl bg-slate-900 p-8 text-white md:p-10">
-          <div className="flex items-start gap-4">
-            <CheckCircle2 className="mt-1 h-7 w-7 flex-shrink-0 text-[#fd3661]" />
-            <div>
-              <span className="section-badge section-badge-dark">Critério editorial</span>
-              <h2 className="mt-5 text-3xl font-black">Critério editorial dos cases</h2>
-              <p className="mt-4 max-w-3xl leading-relaxed text-slate-300">Cada página separa claramente o que foi entregue, quais evidências existem e quais resultados não estão sendo afirmados. Essa estrutura evita transformar portfólio em propaganda sem comprovação.</p>
-              <Link to="/provas-comerciais" className="mt-7 inline-flex items-center gap-2 font-black text-[#fd3661]">
-                Ver resultados, evidências e depoimentos <ArrowRight className="h-5 w-5" />
-              </Link>
-            </div>
-          </div>
-        </section>
+        <div className="mt-14 rounded-[2rem] border border-white/10 bg-[radial-gradient(circle_at_90%_10%,rgba(253,54,97,.16),transparent_18rem)] p-8 sm:p-10">
+          <div className="flex items-start gap-4"><CheckCircle2 className="mt-1 h-7 w-7 flex-shrink-0 text-[#fd3661]" /><div><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Critério editorial</span><h2 className="mt-4 text-3xl">Portfólio com contexto, não apenas vitrine.</h2><p className="mt-4 max-w-3xl leading-relaxed text-zinc-400">Cada página separa claramente o que foi entregue, quais evidências existem e quais resultados não estão sendo afirmados. A intenção é permitir avaliação de raciocínio, execução e integridade.</p><Link to="/provas-comerciais" className="mt-7 inline-flex items-center gap-2 font-semibold text-[#fd3661]">Ver resultados, evidências e depoimentos <ArrowRight className="h-5 w-5" /></Link></div></div>
+        </div>
       </section>
 
       <ConceptCases />
