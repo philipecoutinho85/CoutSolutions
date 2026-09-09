@@ -2,8 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { astraHomeMarkup } from '../src/content/astra-home/index.js';
 
 const outputPath = 'dist/index.html';
-const title = 'Agência de Marketing Digital em Niterói | Cout Solutions';
-const description = 'Agência de marketing digital em Niterói desde 2015. Estratégia, sites, SEO, tráfego pago, automação e mensuração para gerar oportunidades comerciais.';
+const title = 'Cout Solutions | Marketing, Tecnologia e Experiências Digitais';
+const description = 'A Cout Solutions conecta marketing, tecnologia, experiência, dados e automação para transformar complexidade digital em valor, eficiência e crescimento.';
 
 const escapeHtml = value => String(value)
   .replace(/&/g, '&amp;')
