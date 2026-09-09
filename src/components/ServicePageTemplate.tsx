@@ -68,26 +68,60 @@ export default function ServicePageTemplate({ eyebrow, icon: Icon, title, descri
   }, [canonicalUrl, faq, metaDescription, metaTitle, title]);
 
   return (
-    <div className="flex flex-col w-full">
-      <section className="relative flex min-h-[75vh] flex-col justify-center overflow-hidden bg-slate-50 px-6 py-20 lg:px-20 lg:py-32 dark:bg-slate-950">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(253,54,97,0.08),transparent_50%)]" />
-        <div className="relative z-10 mx-auto max-w-[1050px] text-center">
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-[#fd3661]"><Icon className="h-4 w-4" />{eyebrow}</span>
-          <h1 className="mb-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">{title}</h1>
-          <p className="mx-auto mb-10 max-w-3xl text-lg font-normal leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400">{description}</p>
-          <a href="/#contact" className="inline-flex h-14 min-w-[240px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600">{ctaLabel}<ArrowRight className="h-5 w-5" /></a>
+    <div className="internal-template service-template flex w-full flex-col">
+      <section className="relative overflow-hidden px-6 py-24 lg:px-20 lg:py-32">
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+          <div>
+            <span className="section-badge section-badge-dark"><Icon className="h-4 w-4" />{eyebrow}</span>
+            <h1 className="mt-8 max-w-5xl text-4xl leading-none sm:text-5xl lg:text-7xl">{title}</h1>
+            <p className="mt-7 max-w-3xl text-lg leading-relaxed text-zinc-400 sm:text-xl">{description}</p>
+            <a href="/#contact" className="mt-9 inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-8 text-base font-semibold text-white transition-all">{ctaLabel}<ArrowRight className="h-5 w-5" /></a>
+          </div>
+
+          <aside className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-7 backdrop-blur-sm sm:p-9" aria-label="Visão geral do serviço">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Estrutura da entrega</p>
+            <div className="mt-7 space-y-5">
+              {features.slice(0, 3).map((feature, index) => {
+                const FeatureIcon = feature.icon;
+                return (
+                  <div key={feature.title} className="grid grid-cols-[42px_1fr] gap-4 border-t border-white/10 pt-5 first:border-0 first:pt-0">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#fd3661]/35 bg-[#fd3661]/10 text-[#fd3661]"><FeatureIcon className="h-5 w-5" /></div>
+                    <div><span className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">0{index + 1}</span><h2 className="mt-1 text-lg">{feature.title}</h2></div>
+                  </div>
+                );
+              })}
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">{features.map((feature) => { const FeatureIcon = feature.icon; return <div key={feature.title} className="rounded-xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900"><FeatureIcon className="mb-5 h-10 w-10 text-[#fd3661]" /><h2 className="text-2xl font-bold text-slate-900 dark:text-white">{feature.title}</h2><p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">{feature.description}</p></div>; })}</div></section>
+      <section className="px-6 py-20 lg:px-20 lg:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 max-w-3xl"><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Como atuamos</span><h2 className="mt-4 text-3xl sm:text-5xl">Estratégia, execução e mensuração no mesmo sistema.</h2></div>
+          <div className="grid gap-5 md:grid-cols-3">{features.map((feature) => { const FeatureIcon = feature.icon; return <article key={feature.title} className="rounded-[1.7rem] border border-white/10 bg-white/[0.035] p-7 sm:p-8"><FeatureIcon className="h-8 w-8 text-[#fd3661]" /><h3 className="mt-7 text-2xl">{feature.title}</h3><p className="mt-4 leading-relaxed text-zinc-400">{feature.description}</p></article>; })}</div>
+        </div>
+      </section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50"><div className="mx-auto max-w-6xl"><h2 className="mb-6 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">O que está incluído</h2><div className="grid gap-4 md:grid-cols-2">{included.map((item) => <div key={item} className="flex items-start rounded-xl bg-white p-5 shadow-sm dark:bg-slate-900"><CheckCircle2 className="mr-4 mt-1 h-6 w-6 flex-shrink-0 text-[#fd3661]" /><p className="font-semibold leading-relaxed text-slate-700 dark:text-slate-300">{item}</p></div>)}</div></div></section>
+      <section className="px-6 py-20 lg:px-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[.72fr_1.28fr]">
+          <div><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Escopo</span><h2 className="mt-4 text-3xl sm:text-5xl">O que está incluído.</h2><p className="mt-5 max-w-md leading-relaxed text-zinc-400">Cada frente é organizada para reduzir dispersão, deixar responsabilidades claras e conectar a entrega ao objetivo do projeto.</p></div>
+          <div className="grid gap-3 sm:grid-cols-2">{included.map((item) => <div key={item} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="font-medium leading-relaxed text-zinc-300">{item}</p></div>)}</div>
+        </div>
+      </section>
 
-      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2">{[['Para quem é', audience], ['Problemas que resolvemos', problems]].map(([heading, items]) => <div key={heading as string} className="rounded-3xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-950/60"><span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">{heading as string}</span><div className="mt-8 space-y-4">{(items as string[]).map((item) => <div key={item} className="flex items-start gap-4"><CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="leading-relaxed text-slate-700 dark:text-slate-300">{item}</p></div>)}</div></div>)}</div></section>
+      <section className="px-6 py-20 lg:px-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-2">
+          {[['Para quem é', audience], ['Problemas que resolvemos', problems]].map(([heading, items]) => <div key={heading as string} className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-8 sm:p-10"><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">{heading as string}</span><div className="mt-8 space-y-5">{(items as string[]).map((item) => <div key={item} className="flex items-start gap-4"><CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="leading-relaxed text-zinc-300">{item}</p></div>)}</div></div>)}
+        </div>
+      </section>
 
-      <section className="bg-slate-50 px-6 py-16 lg:px-20 dark:bg-slate-950/50"><div className="mx-auto max-w-7xl"><span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">Serviços relacionados</span><div className="mt-8 grid gap-4 md:grid-cols-3">{relatedLinks.map((link) => <Link key={link.path} to={link.path} className="group flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 font-bold text-slate-900 transition-all hover:border-[#fd3661]/50 hover:text-[#fd3661] hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:text-white">{link.label}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>)}</div></div></section>
+      <section className="px-6 py-16 lg:px-20">
+        <div className="mx-auto max-w-7xl"><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Próximos caminhos</span><h2 className="mt-4 text-3xl sm:text-4xl">Serviços relacionados</h2><div className="mt-8 grid gap-4 md:grid-cols-3">{relatedLinks.map((link) => <Link key={link.path} to={link.path} className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.025] p-5 font-semibold text-white transition-all hover:border-[#fd3661]/50">{link.label}<ArrowRight className="h-4 w-4 text-[#fd3661] transition-transform group-hover:translate-x-1" /></Link>)}</div></div>
+      </section>
 
-      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto max-w-5xl"><span className="text-sm font-bold uppercase tracking-[0.24em] text-[#fd3661]">FAQ</span><h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">Perguntas frequentes</h2><div className="mt-10 space-y-4">{faq.map((item) => <details key={item.question} className="group rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-950/60"><summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-bold text-slate-900 dark:text-white"><span className="flex items-start gap-3"><HelpCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" />{item.question}</span><ArrowRight className="mt-1 h-4 w-4 flex-shrink-0 transition-transform group-open:rotate-90" /></summary><p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">{item.answer}</p></details>)}</div></div></section>
+      <section className="px-6 py-20 lg:px-20 lg:py-24">
+        <div className="mx-auto max-w-5xl"><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">FAQ</span><h2 className="mt-4 text-3xl sm:text-5xl">Perguntas frequentes</h2><div className="mt-10 space-y-4">{faq.map((item) => <details key={item.question} className="group rounded-2xl border border-white/10 bg-white/[0.025] p-6"><summary className="flex cursor-pointer list-none items-start justify-between gap-6 font-semibold text-white"><span className="flex items-start gap-3"><HelpCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" />{item.question}</span><ArrowRight className="mt-1 h-4 w-4 flex-shrink-0 text-[#fd3661] transition-transform group-open:rotate-90" /></summary><p className="mt-4 leading-relaxed text-zinc-400">{item.answer}</p></details>)}</div></div>
+      </section>
     </div>
   );
 }
