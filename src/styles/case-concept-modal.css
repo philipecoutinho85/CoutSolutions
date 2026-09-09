@@ -1,0 +1,649 @@
+/* Immersive automotive concept case.
+   Scoped to #case-dialog so the approved homepage, institutional dialog and
+   global lead capture remain untouched. */
+html.cout-astra-active .case-dialog-immersive{
+  width:min(1180px,calc(100vw - 32px));
+  max-width:1180px;
+  max-height:92svh;
+  border:1px solid rgba(255,255,255,.16);
+  background:#07080a;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-color:#4d4f57 #090a0c;
+  scrollbar-width:thin;
+}
+html.cout-astra-active .case-dialog-immersive::backdrop{
+  background:rgba(0,0,0,.88);
+  backdrop-filter:blur(12px) saturate(.85);
+}
+html.cout-astra-active .case-dialog-immersive .dialog-close{
+  position:sticky;
+  top:16px;
+  right:auto;
+  margin:16px 16px -60px auto;
+  z-index:30;
+  width:46px;
+  height:46px;
+  border-color:rgba(255,255,255,.28);
+  background:rgba(6,7,9,.78);
+  color:#fff;
+  backdrop-filter:blur(14px);
+  box-shadow:0 8px 28px #0008;
+}
+html.cout-astra-active .case-dialog-immersive .dialog-close:hover{
+  background:#fd3661;
+  border-color:#fd3661;
+  color:#fff;
+}
+html.cout-astra-active .case-modal-shell{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 80% 12%,rgba(253,54,97,.08),transparent 27%),
+    linear-gradient(180deg,#090a0d 0%,#07080a 100%);
+}
+html.cout-astra-active .case-modal-shell:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.28;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:linear-gradient(180deg,#000 0%,transparent 62%);
+}
+html.cout-astra-active .case-modal-hero{
+  position:relative;
+  z-index:1;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+html.cout-astra-active .case-modal-media{
+  position:relative;
+  height:clamp(330px,45vw,520px);
+  overflow:hidden;
+  background:#030405;
+  isolation:isolate;
+}
+html.cout-astra-active .case-modal-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:62% 58%;
+  transform:scale(1.025);
+  filter:saturate(.9) contrast(1.04);
+}
+html.cout-astra-active .case-modal-media:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:
+    linear-gradient(180deg,rgba(4,5,7,.18),transparent 48%,#090a0d 100%),
+    linear-gradient(90deg,rgba(4,5,7,.62),transparent 42%,rgba(4,5,7,.12));
+  pointer-events:none;
+}
+html.cout-astra-active .case-modal-light{
+  position:absolute;
+  z-index:2;
+  inset:-15% auto -15% -28%;
+  width:35%;
+  background:linear-gradient(90deg,transparent,rgba(255,185,200,.2),rgba(253,54,97,.11),transparent);
+  filter:blur(18px);
+  transform:skewX(-13deg);
+  mix-blend-mode:screen;
+  animation:caseModalSweep 8.5s cubic-bezier(.35,.05,.2,1) infinite;
+  pointer-events:none;
+}
+html.cout-astra-active .case-modal-grid{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background:
+    linear-gradient(90deg,transparent 24.8%,rgba(255,255,255,.11) 25%,transparent 25.2%,transparent 74.8%,rgba(255,255,255,.1) 75%,transparent 75.2%),
+    linear-gradient(180deg,transparent 49.8%,rgba(255,255,255,.08) 50%,transparent 50.2%);
+}
+html.cout-astra-active .case-modal-frame-label{
+  position:absolute;
+  z-index:5;
+  left:30px;
+  top:27px;
+  margin:0;
+  font-size:10px;
+  line-height:1.4;
+  letter-spacing:.19em;
+  color:#f0f0f2;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-frame-label:before{
+  content:"";
+  display:inline-block;
+  width:22px;
+  height:1px;
+  margin-right:11px;
+  vertical-align:middle;
+  background:#fd3661;
+}
+html.cout-astra-active .case-modal-scrollcue{
+  position:absolute;
+  z-index:5;
+  right:27px;
+  bottom:30px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#c1c2c7;
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-scrollcue i{
+  position:relative;
+  width:42px;
+  height:1px;
+  background:#ffffff38;
+  overflow:hidden;
+}
+html.cout-astra-active .case-modal-scrollcue i:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#fd3661;
+  transform:translateX(-100%);
+  animation:caseModalCue 2.4s ease-in-out infinite;
+}
+html.cout-astra-active .case-modal-opening{
+  position:relative;
+  z-index:5;
+  padding:clamp(34px,5vw,64px) clamp(28px,5.2vw,66px) clamp(42px,5.6vw,72px);
+  margin-top:-1px;
+}
+html.cout-astra-active .case-modal-kicker{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 18px;
+  margin-bottom:24px;
+  color:#aeb0b8;
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-kicker span:first-child{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#ff9ab1;
+}
+html.cout-astra-active .case-modal-kicker span:first-child:before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fd3661;
+  box-shadow:0 0 16px #fd3661;
+}
+html.cout-astra-active .case-dialog-immersive .case-modal-opening h2{
+  max-width:940px;
+  margin:0;
+  font-size:clamp(38px,5.8vw,76px);
+  line-height:1.01;
+  letter-spacing:-.055em;
+  font-weight:430;
+}
+html.cout-astra-active .case-dialog-immersive .case-modal-opening h2 em{
+  color:#9da0a9;
+  font-style:normal;
+}
+html.cout-astra-active .case-modal-lead{
+  max-width:760px;
+  margin:28px 0 0;
+  color:#aaacb5;
+  font-size:clamp(15px,1.6vw,18px);
+  line-height:1.75;
+}
+html.cout-astra-active .case-modal-meta{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0;
+  margin-top:44px;
+  border-top:1px solid rgba(255,255,255,.14);
+  border-bottom:1px solid rgba(255,255,255,.14);
+}
+html.cout-astra-active .case-modal-meta>div{
+  min-height:115px;
+  padding:20px 20px 20px 0;
+  border-right:1px solid rgba(255,255,255,.11);
+}
+html.cout-astra-active .case-modal-meta>div:not(:first-child){padding-left:20px}
+html.cout-astra-active .case-modal-meta>div:last-child{border-right:0}
+html.cout-astra-active .case-modal-meta small,
+html.cout-astra-active .case-modal-meta strong,
+html.cout-astra-active .case-modal-meta span{display:block}
+html.cout-astra-active .case-modal-meta small{
+  color:#7f818b;
+  font-size:9px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-meta strong{
+  margin-top:9px;
+  color:#f3f3f4;
+  font-size:14px;
+  line-height:1.35;
+  font-weight:520;
+}
+html.cout-astra-active .case-modal-meta span{
+  margin-top:5px;
+  color:#888a93;
+  font-size:11px;
+  line-height:1.5;
+}
+html.cout-astra-active .case-modal-section{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:120px minmax(0,1fr);
+  gap:clamp(24px,5vw,70px);
+  padding:clamp(56px,7vw,92px) clamp(28px,5.2vw,66px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+html.cout-astra-active .case-modal-section-index{
+  align-self:start;
+  position:sticky;
+  top:80px;
+}
+html.cout-astra-active .case-modal-section-index span{
+  display:block;
+  color:#fd3661;
+  font-size:12px;
+  letter-spacing:.15em;
+}
+html.cout-astra-active .case-modal-section-index p{
+  margin-top:10px;
+  color:#7f818a;
+  font-size:10px;
+  line-height:1.45;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-section-body{min-width:0}
+html.cout-astra-active .case-modal-overline{
+  color:#c4c5cb;
+  font-size:10px;
+  line-height:1.5;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-section-body>h3,
+html.cout-astra-active .case-modal-final h3{
+  max-width:860px;
+  margin:16px 0 0;
+  color:#f1f1f2;
+  font-size:clamp(28px,4vw,48px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  font-weight:440;
+}
+html.cout-astra-active .case-modal-two-col{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);
+  gap:clamp(28px,5vw,68px);
+  align-items:start;
+  margin-top:38px;
+}
+html.cout-astra-active .case-modal-two-col>p{
+  max-width:610px;
+  color:#a6a8b1;
+  font-size:15px;
+  line-height:1.85;
+}
+html.cout-astra-active .case-modal-brief-card{
+  position:relative;
+  padding:28px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(253,54,97,.035));
+  box-shadow:inset 0 1px rgba(255,255,255,.04);
+}
+html.cout-astra-active .case-modal-brief-card:before{
+  content:"";
+  position:absolute;
+  left:-1px;
+  top:22px;
+  width:2px;
+  height:52px;
+  background:#fd3661;
+  box-shadow:0 0 18px #fd366188;
+}
+html.cout-astra-active .case-modal-brief-card span{
+  color:#8d8f98;
+  font-size:9px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-brief-card strong{
+  display:block;
+  margin-top:15px;
+  color:#f4f4f5;
+  font-size:19px;
+  line-height:1.45;
+  font-weight:480;
+}
+html.cout-astra-active .case-modal-brief-card p{
+  margin-top:17px;
+  color:#92949d;
+  font-size:12px;
+  line-height:1.7;
+}
+html.cout-astra-active .case-modal-principles{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:42px;
+  border-top:1px solid rgba(255,255,255,.13);
+  border-left:1px solid rgba(255,255,255,.13);
+}
+html.cout-astra-active .case-modal-principles article{
+  position:relative;
+  min-height:210px;
+  padding:28px;
+  border-right:1px solid rgba(255,255,255,.13);
+  border-bottom:1px solid rgba(255,255,255,.13);
+  background:#0a0b0e;
+  transition:background .35s,transform .35s;
+}
+html.cout-astra-active .case-modal-principles article:hover{
+  z-index:2;
+  background:#111216;
+  transform:translateY(-3px);
+}
+html.cout-astra-active .case-modal-principles article>span{
+  color:#fd3661;
+  font-size:10px;
+  letter-spacing:.12em;
+}
+html.cout-astra-active .case-modal-principles h4{
+  margin:38px 0 0;
+  color:#f0f0f2;
+  font-size:20px;
+  line-height:1.25;
+  font-weight:470;
+  letter-spacing:-.025em;
+}
+html.cout-astra-active .case-modal-principles p{
+  max-width:360px;
+  margin-top:12px;
+  color:#8f919b;
+  font-size:13px;
+  line-height:1.7;
+}
+html.cout-astra-active .case-modal-journey{
+  position:relative;
+  margin-top:44px;
+}
+html.cout-astra-active .case-modal-journey:before{
+  content:"";
+  position:absolute;
+  left:20px;
+  top:26px;
+  bottom:28px;
+  width:1px;
+  background:linear-gradient(#fd3661,#fd36613b 70%,transparent);
+}
+html.cout-astra-active .case-modal-journey article{
+  position:relative;
+  display:grid;
+  grid-template-columns:42px minmax(0,1fr);
+  gap:25px;
+  padding:0 0 38px;
+}
+html.cout-astra-active .case-modal-journey article:last-child{padding-bottom:0}
+html.cout-astra-active .case-modal-step{
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  border:1px solid #fd366166;
+  border-radius:50%;
+  background:#090a0d;
+  color:#ff8ca6;
+  font-size:9px;
+  box-shadow:0 0 0 7px #090a0d;
+}
+html.cout-astra-active .case-modal-journey small{
+  color:#80828c;
+  font-size:9px;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-journey h4{
+  margin:6px 0 0;
+  color:#ececef;
+  font-size:22px;
+  line-height:1.25;
+  font-weight:470;
+  letter-spacing:-.03em;
+}
+html.cout-astra-active .case-modal-journey p{
+  max-width:680px;
+  margin-top:9px;
+  color:#9698a1;
+  font-size:13px;
+  line-height:1.75;
+}
+html.cout-astra-active .case-modal-system{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:42px;
+}
+html.cout-astra-active .case-modal-system>div{
+  min-height:195px;
+  padding:25px;
+  border:1px solid rgba(255,255,255,.11);
+  background:rgba(255,255,255,.018);
+}
+html.cout-astra-active .case-modal-system span{
+  color:#fd8ca7;
+  font-size:9px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-system strong{
+  display:block;
+  margin-top:25px;
+  color:#eeeef0;
+  font-size:16px;
+  line-height:1.35;
+  font-weight:480;
+}
+html.cout-astra-active .case-modal-system p{
+  margin-top:10px;
+  color:#8e909a;
+  font-size:12px;
+  line-height:1.7;
+}
+html.cout-astra-active .case-modal-outcome{
+  background:
+    radial-gradient(circle at 78% 25%,rgba(253,54,97,.08),transparent 28%),
+    #090a0d;
+}
+html.cout-astra-active .case-modal-outcome-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:42px;
+}
+html.cout-astra-active .case-modal-outcome-grid article{
+  min-height:180px;
+  padding:26px;
+  border-top:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);
+}
+html.cout-astra-active .case-modal-outcome-grid span{
+  color:#fd7695;
+  font-size:9px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-outcome-grid strong{
+  display:block;
+  margin-top:24px;
+  color:#f0f0f2;
+  font-size:18px;
+  line-height:1.35;
+  font-weight:470;
+}
+html.cout-astra-active .case-modal-outcome-grid p{
+  max-width:390px;
+  margin-top:10px;
+  color:#90929b;
+  font-size:12px;
+  line-height:1.75;
+}
+html.cout-astra-active .case-modal-integrity{
+  display:grid;
+  grid-template-columns:170px minmax(0,1fr);
+  gap:30px;
+  margin-top:38px;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+html.cout-astra-active .case-modal-integrity span{
+  color:#9b9da6;
+  font-size:9px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+html.cout-astra-active .case-modal-integrity p{
+  max-width:750px;
+  color:#777983;
+  font-size:11px;
+  line-height:1.75;
+}
+html.cout-astra-active .case-modal-final{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:40px;
+  align-items:end;
+  padding:clamp(56px,7vw,92px) clamp(28px,5.2vw,66px);
+  background:
+    linear-gradient(120deg,rgba(253,54,97,.09),transparent 36%),
+    #050608;
+}
+html.cout-astra-active .case-modal-final h3{
+  max-width:690px;
+  font-size:clamp(30px,4.2vw,52px);
+}
+html.cout-astra-active .case-modal-final .case-modal-cta{
+  min-width:260px;
+  border-color:#fd3661;
+  background:#fd3661;
+  color:#fff;
+  border-radius:32px;
+  justify-content:space-between;
+  font-size:13px;
+  box-shadow:0 0 0 transparent;
+  transition:transform .3s,box-shadow .3s,background .3s;
+}
+html.cout-astra-active .case-modal-final .case-modal-cta:hover{
+  background:#ff4c75;
+  box-shadow:0 0 32px #fd366137;
+  transform:translateY(-2px);
+}
+@keyframes caseModalSweep{
+  0%,12%{left:-38%;opacity:0}
+  22%{opacity:.85}
+  54%{opacity:.42}
+  70%,100%{left:118%;opacity:0}
+}
+@keyframes caseModalCue{
+  0%{transform:translateX(-100%)}
+  50%,100%{transform:translateX(100%)}
+}
+@media (max-width:900px){
+  html.cout-astra-active .case-modal-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.cout-astra-active .case-modal-meta>div:nth-child(2){border-right:0}
+  html.cout-astra-active .case-modal-meta>div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.11)}
+  html.cout-astra-active .case-modal-section{grid-template-columns:76px minmax(0,1fr)}
+  html.cout-astra-active .case-modal-system{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.cout-astra-active .case-modal-final{grid-template-columns:1fr;align-items:start}
+  html.cout-astra-active .case-modal-final .case-modal-cta{width:max-content;max-width:100%}
+}
+@media (max-width:640px){
+  html.cout-astra-active .case-dialog-immersive{
+    width:calc(100vw - 16px);
+    max-width:calc(100vw - 16px);
+    max-height:95svh;
+  }
+  html.cout-astra-active .case-dialog-immersive .dialog-close{
+    top:10px;
+    width:42px;
+    height:42px;
+    margin:10px 10px -52px auto;
+    font-size:23px;
+  }
+  html.cout-astra-active .case-modal-media{height:300px}
+  html.cout-astra-active .case-modal-media img{object-position:65% 58%;transform:scale(1.06)}
+  html.cout-astra-active .case-modal-frame-label{left:18px;top:20px;font-size:8px}
+  html.cout-astra-active .case-modal-scrollcue{right:18px;bottom:18px}
+  html.cout-astra-active .case-modal-scrollcue span{display:none}
+  html.cout-astra-active .case-modal-opening{padding:34px 22px 43px}
+  html.cout-astra-active .case-dialog-immersive .case-modal-opening h2{
+    font-size:clamp(36px,10.7vw,50px);
+    line-height:1.04;
+  }
+  html.cout-astra-active .case-modal-lead{margin-top:21px;font-size:14px;line-height:1.75}
+  html.cout-astra-active .case-modal-meta{margin-top:32px}
+  html.cout-astra-active .case-modal-meta>div{min-height:103px;padding:16px 13px 16px 0}
+  html.cout-astra-active .case-modal-meta>div:not(:first-child){padding-left:13px}
+  html.cout-astra-active .case-modal-meta>div:nth-child(3){padding-left:0}
+  html.cout-astra-active .case-modal-meta strong{font-size:13px}
+  html.cout-astra-active .case-modal-meta span{font-size:10px}
+  html.cout-astra-active .case-modal-section{
+    display:block;
+    padding:54px 22px;
+  }
+  html.cout-astra-active .case-modal-section-index{
+    position:static;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:25px;
+  }
+  html.cout-astra-active .case-modal-section-index p{margin:0}
+  html.cout-astra-active .case-modal-section-body>h3,
+  html.cout-astra-active .case-modal-final h3{
+    font-size:clamp(29px,8vw,39px);
+    line-height:1.1;
+  }
+  html.cout-astra-active .case-modal-two-col{grid-template-columns:1fr;gap:28px;margin-top:30px}
+  html.cout-astra-active .case-modal-principles{grid-template-columns:1fr;margin-top:33px}
+  html.cout-astra-active .case-modal-principles article{min-height:170px;padding:23px}
+  html.cout-astra-active .case-modal-principles h4{margin-top:28px}
+  html.cout-astra-active .case-modal-journey{margin-top:35px}
+  html.cout-astra-active .case-modal-system{grid-template-columns:1fr;margin-top:33px}
+  html.cout-astra-active .case-modal-system>div{min-height:165px;padding:22px}
+  html.cout-astra-active .case-modal-outcome-grid{grid-template-columns:1fr;margin-top:33px}
+  html.cout-astra-active .case-modal-outcome-grid article{min-height:155px;padding:22px}
+  html.cout-astra-active .case-modal-integrity{grid-template-columns:1fr;gap:12px;margin-top:30px}
+  html.cout-astra-active .case-modal-final{padding:54px 22px;gap:28px}
+  html.cout-astra-active .case-modal-final .case-modal-cta{
+    width:100%;
+    min-width:0;
+    font-size:12px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html.cout-astra-active .case-modal-light,
+  html.cout-astra-active .case-modal-scrollcue i:after{animation:none!important}
+  html.cout-astra-active .case-modal-principles article:hover,
+  html.cout-astra-active .case-modal-final .case-modal-cta:hover{transform:none}
+}
