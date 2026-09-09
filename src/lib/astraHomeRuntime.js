@@ -1,3 +1,5 @@
+import { initEarthGlobe } from './earthGlobe.js';
+
 export function initAstraHome(scope, onContact) {
   if (!scope) return () => {};
 
@@ -170,7 +172,6 @@ export function initAstraHome(scope, onContact) {
     const smoothMoving = Math.abs(targetX - px) + Math.abs(targetY - py) > .008;
     const heroVisible = y < heroH;
     const caseVisible = y + vh > caseTop && y < caseTop + caseH;
-    const earthVisible = y + vh > aboutTop && y < aboutTop + aboutH;
 
     if (dirty || smoothMoving) {
       progress.style.transform = `scaleX(${clamp(y / maxScroll, 0, 1)})`;
@@ -214,12 +215,6 @@ export function initAstraHome(scope, onContact) {
         caseEl.style.setProperty('--casecopy', `${(-c * 18).toFixed(2)}px`);
       }
 
-      if (earthVisible || paused) {
-        const e = clamp((y - aboutTop + vh) / (aboutH + vh), 0, 1);
-        earth.style.setProperty('--earthx', `${((e - .5) * -38 * motion).toFixed(2)}px`);
-        earth.style.setProperty('--earthy', `${((e - .5) * -16 * motion).toFixed(2)}px`);
-        earth.style.setProperty('--earthrot', `${(-4 + (e - .5) * 5 * motion).toFixed(2)}deg`);
-      }
       dirty = false;
     }
 
@@ -390,181 +385,7 @@ export function initAstraHome(scope, onContact) {
     on(element, 'pointerleave', () => { element.style.transform = ''; });
   });
 
-  const earthMotion = (() => {
-    const svg = earth.querySelector('.earth-network');
-    if (!svg) return { sync() {}, destroy() {} };
-
-    const stream = svg.querySelector('.net-stream');
-    const head = svg.querySelector('.net-stream-head');
-    const tail = svg.querySelector('.net-stream-tail');
-    const streamBloom = svg.querySelector('.net-stream-bloom');
-    const gradient = svg.querySelector('#earth-stream-gradient');
-    if (!stream || !head || !tail || !streamBloom || !gradient) return { sync() {}, destroy() {} };
-
-    const nodeMap = new Map(Array.from(svg.querySelectorAll('.net-node')).map((node) => [
-      node.dataset.continent,
-      {
-        node,
-        halo: node.querySelector('.net-halo'),
-        ring: node.querySelector('.net-ring'),
-        core: node.querySelector('.net-core'),
-        arrival: node.querySelector('.net-arrival'),
-        pulseStart: -10
-      }
-    ]));
-
-    const routeMap = new Map();
-    svg.querySelectorAll('[data-connection]').forEach((group) => {
-      const path = group.querySelector('.net-arc');
-      if (!path) return;
-      const length = path.getTotalLength();
-      const samples = Array.from({ length: 161 }, (_, index) => {
-        const point = path.getPointAtLength(length * index / 160);
-        return { x: point.x, y: point.y };
-      });
-      routeMap.set(group.dataset.connection, { path, length, samples });
-    });
-
-    const route = (key, from, to, reverse = false) => ({ curve: routeMap.get(key), from, to, reverse });
-    const journey = [
-      route('south-america-europe', 'south-america', 'europe'),
-      route('europe-north-america', 'europe', 'north-america'),
-      route('europe-north-america', 'north-america', 'europe', true),
-      route('europe-asia', 'europe', 'asia'),
-      route('asia-africa', 'asia', 'africa'),
-      route('africa-south-america', 'africa', 'south-america')
-    ].filter((leg) => leg.curve);
-
-    let frame = 0;
-    let lastTime = 0;
-    let clock = 0;
-    let elapsed = 0;
-    let current = 0;
-    let visible = false;
-    let arrived = false;
-    let started = false;
-    let tiltX = 0;
-    let tiltY = 0;
-    let targetTiltX = 0;
-    let targetTiltY = 0;
-    const settle = .42;
-
-    const duration = (leg) => Math.max(1.65, leg.curve.length / 165);
-    const pointAt = (leg, progressValue) => {
-      const at = clamp(leg.reverse ? 1 - progressValue : progressValue, 0, 1) * 160;
-      const base = Math.min(159, Math.floor(at));
-      const blend = at - base;
-      const a = leg.curve.samples[base];
-      const b = leg.curve.samples[base + 1];
-      return { x: a.x + (b.x - a.x) * blend, y: a.y + (b.y - a.y) * blend };
-    };
-    const pulse = (name) => {
-      const marker = nodeMap.get(name);
-      if (marker) marker.pulseStart = clock;
-    };
-    const canRun = () => visible && !paused && !reduced.matches && !document.hidden && !destroyed && journey.length;
-
-    function sync() {
-      if (canRun()) {
-        if (!frame) {
-          lastTime = 0;
-          frame = nextFrame(render);
-        }
-      } else if (frame) {
-        cancelAnimationFrame(frame);
-        frames.delete(frame);
-        frame = 0;
-        lastTime = 0;
-      }
-    }
-
-    function render(now) {
-      frame = 0;
-      if (!canRun()) return;
-      const dt = lastTime ? Math.min((now - lastTime) / 1000, .04) : 0;
-      lastTime = now;
-      clock += dt;
-      elapsed += dt;
-      let leg = journey[current];
-      let travel = duration(leg);
-      if (!started) {
-        started = true;
-        pulse(leg.from);
-      }
-      if (elapsed >= travel + settle) {
-        elapsed -= travel + settle;
-        current = (current + 1) % journey.length;
-        leg = journey[current];
-        travel = duration(leg);
-        arrived = false;
-      }
-      const routeProgress = clamp(elapsed / travel, 0, 1);
-      if (routeProgress === 1 && !arrived) {
-        pulse(leg.to);
-        arrived = true;
-      }
-      const headPoint = pointAt(leg, routeProgress);
-      const tailStart = Math.max(0, routeProgress - 64 / leg.curve.length);
-      const tailPoint = pointAt(leg, tailStart);
-      const points = Array.from({ length: 15 }, (_, index) => pointAt(leg, tailStart + (routeProgress - tailStart) * index / 14));
-      const d = points.map((point, index) => `${index ? 'L' : 'M'}${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(' ');
-      tail.setAttribute('d', d);
-      streamBloom.setAttribute('d', d);
-      head.setAttribute('transform', `translate(${headPoint.x.toFixed(2)} ${headPoint.y.toFixed(2)})`);
-      gradient.setAttribute('x1', tailPoint.x);
-      gradient.setAttribute('y1', tailPoint.y);
-      gradient.setAttribute('x2', headPoint.x + .001);
-      gradient.setAttribute('y2', headPoint.y + .001);
-      const visibleLight = routeProgress < 1 ? Math.min(1, .35 + elapsed * 3) : Math.max(.3, 1 - (elapsed - travel) / settle * .7);
-      stream.setAttribute('opacity', visibleLight.toFixed(3));
-
-      routeMap.forEach((curve) => { curve.path.style.opacity = curve === leg.curve ? '.83' : '.48'; });
-      nodeMap.forEach((marker) => {
-        const age = clock - marker.pulseStart;
-        const active = age >= 0 && age < 1.05;
-        const arrival = active ? age / 1.05 : 1;
-        const power = active ? Math.sin(Math.PI * arrival) : 0;
-        marker.halo.style.opacity = (.17 + power * .28).toFixed(3);
-        marker.core.setAttribute('r', (5.2 + power * 1.8).toFixed(2));
-        marker.ring.style.opacity = (.6 + power * .3).toFixed(3);
-        marker.arrival.setAttribute('r', (10 + arrival * 16).toFixed(2));
-        marker.arrival.setAttribute('opacity', active ? (.72 * (1 - arrival)).toFixed(3) : '0');
-      });
-
-      const ease = 1 - Math.exp(-dt * 5);
-      tiltX += (targetTiltX - tiltX) * ease;
-      tiltY += (targetTiltY - tiltY) * ease;
-      earth.style.setProperty('--globe-rx', `${tiltX.toFixed(3)}deg`);
-      earth.style.setProperty('--globe-ry', `${tiltY.toFixed(3)}deg`);
-      frame = nextFrame(render);
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      visible = entries[0]?.isIntersecting ?? false;
-      sync();
-    }, { threshold: .12 });
-    observers.push(observer);
-    observer.observe(earth);
-
-    on(earth, 'pointermove', (event) => {
-      if (!fine.matches || mobile.matches || paused) return;
-      const bounds = earth.getBoundingClientRect();
-      targetTiltY = (event.clientX - bounds.left - bounds.width / 2) / bounds.width * 4;
-      targetTiltX = -(event.clientY - bounds.top - bounds.height / 2) / bounds.height * 3;
-    }, { passive: true });
-    on(earth, 'pointerleave', () => {
-      targetTiltX = 0;
-      targetTiltY = 0;
-    }, { passive: true });
-
-    return {
-      sync,
-      destroy() {
-        if (frame) cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-  })();
+  const earthMotion = initEarthGlobe(earth, () => paused || reduced.matches);
 
   on(document, 'visibilitychange', () => {
     scope.classList.toggle('tab-hidden', document.hidden);
