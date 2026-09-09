@@ -12,6 +12,11 @@ const legacyHashes: Record<string, string> = {
   '#content': 'insights'
 };
 
+// Keep the injected Astra DOM stable across hash-only navigation. React compares
+// this object by reference; recreating it on every render can replace the DOM
+// nodes that the immersive runtime has already wired with observers/listeners.
+const astraHomeHtml = { __html: astraHomeMarkup };
+
 export default function Home() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -81,5 +86,5 @@ export default function Home() {
     return () => cancelAnimationFrame(frame);
   }, [location.hash]);
 
-  return <div ref={experienceRef} dangerouslySetInnerHTML={{ __html: astraHomeMarkup }} />;
+  return <div ref={experienceRef} className="cout-astra-experience" dangerouslySetInnerHTML={astraHomeHtml} />;
 }

@@ -5,7 +5,7 @@ html.cout-astra-active button[data-analytics-source="floating_cta"]{display:none
    The global React layout defaults to dark text on white; the homepage uses
    alternating dark/light sections and must not inherit that default. */
 html.cout-astra-active body,
-html.cout-astra-active #root>div{background:#050505;color:#f5f5f2}
+html.cout-astra-active #root>div:first-of-type{background:#050505;color:#f5f5f2}
 
 html.cout-astra-active .header,
 html.cout-astra-active .mobile-menu,
