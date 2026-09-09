@@ -1,0 +1,70 @@
+/* Full-screen presentation for the automotive concept case only.
+   Imported after case-concept-modal.css so the narrative remains intact while
+   the native dialog behaves like a full page instead of a framed popup. */
+html.cout-astra-active #case-dialog.case-dialog-immersive{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  max-width:none;
+  height:100dvh;
+  min-height:100vh;
+  max-height:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:#07080a;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+
+html.cout-astra-active #case-dialog.case-dialog-immersive::backdrop{
+  background:#07080a;
+  backdrop-filter:none;
+}
+
+html.cout-astra-active #case-dialog.case-dialog-immersive .case-modal-shell{
+  width:100%;
+  min-height:100%;
+}
+
+html.cout-astra-active #case-dialog.case-dialog-immersive>.dialog-close{
+  position:fixed;
+  top:max(18px,env(safe-area-inset-top,0px));
+  right:max(18px,env(safe-area-inset-right,0px));
+  margin:0;
+  z-index:100;
+  width:48px;
+  height:48px;
+  background:rgba(6,7,9,.78);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 10px 34px #0009;
+  backdrop-filter:blur(14px);
+}
+
+@media (min-width:761px){
+  html.cout-astra-active #case-dialog.case-dialog-immersive .case-modal-media{
+    height:min(68svh,760px);
+    min-height:480px;
+  }
+}
+
+@media (max-width:760px){
+  html.cout-astra-active #case-dialog.case-dialog-immersive{
+    width:100vw;
+    height:100dvh;
+    min-height:100dvh;
+  }
+  html.cout-astra-active #case-dialog.case-dialog-immersive>.dialog-close{
+    top:max(12px,env(safe-area-inset-top,0px));
+    right:max(12px,env(safe-area-inset-right,0px));
+    width:44px;
+    height:44px;
+  }
+  html.cout-astra-active #case-dialog.case-dialog-immersive .case-modal-media{
+    height:52svh;
+    min-height:300px;
+  }
+}
