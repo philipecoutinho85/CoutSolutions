@@ -40,11 +40,238 @@
       const mobilePerformancePatch=`
         <style id="mobile-performance-patch">
           @media (max-width:1060px){
-            html,body,.deck{touch-action:pan-y;overscroll-behavior-y:auto}
-            .scene{transition:none!important;will-change:auto!important}
-            @supports (content-visibility:auto){
-              .scene{content-visibility:auto;contain-intrinsic-block-size:820px}
+            html,body{
+              width:100%!important;
+              min-height:100%!important;
+              overflow-x:hidden!important;
+              overflow-y:auto!important;
+              scroll-behavior:smooth;
+              -webkit-overflow-scrolling:touch;
+              touch-action:pan-y;
+              overscroll-behavior-y:auto;
             }
+
+            body{display:block!important;background:#03050a!important}
+
+            .deck{
+              width:100%!important;
+              min-height:100svh!important;
+              height:auto!important;
+              overflow:visible!important;
+              padding:88px 12px 82px!important;
+              background:linear-gradient(180deg,#03050a 0%,#070a12 100%)!important;
+              isolation:auto!important;
+            }
+
+            .deck::before,
+            .deck::after,
+            .hero::before,
+            .scene-content::before,
+            .scene-content::after,
+            .scene-aside::before,
+            .editorial-panel::after,
+            .proof-card::after{display:none!important}
+
+            .progress{display:none!important}
+
+            .topbar{
+              position:fixed!important;
+              top:10px!important;
+              left:10px!important;
+              right:10px!important;
+              width:auto!important;
+              height:58px!important;
+              padding:0 12px!important;
+              border:1px solid rgba(255,255,255,.10)!important;
+              border-radius:20px!important;
+              background:rgba(8,11,19,.94)!important;
+              box-shadow:0 14px 34px rgba(0,0,0,.26)!important;
+              backdrop-filter:none!important;
+              -webkit-backdrop-filter:none!important;
+              gap:8px!important;
+            }
+
+            .brand{
+              min-width:142px!important;
+              max-width:142px!important;
+              flex:0 0 142px!important;
+              gap:0!important;
+            }
+
+            .brand-logo{width:54px!important;max-height:25px!important;margin-right:-10px!important}
+            .brand-label{font-size:10.8px!important;letter-spacing:.01em!important;white-space:nowrap!important}
+            .topline,.top-context,.return-site,.rail,.controls,.bottom{display:none!important}
+            .top-actions{margin-left:auto!important;padding:3px!important;background:rgba(255,255,255,.04)!important;border-radius:14px!important;box-shadow:none!important}
+            .lang{border-radius:13px!important}
+            .lang button{padding:7px 8px!important;font-size:10.5px!important}
+
+            .scene,
+            #s2,
+            .enterprise-scene{
+              position:relative!important;
+              visibility:visible!important;
+              opacity:1!important;
+              pointer-events:auto!important;
+              transform:none!important;
+              transition:none!important;
+              height:auto!important;
+              min-height:auto!important;
+              width:min(100%,520px)!important;
+              margin:0 auto 14px!important;
+              padding:24px 17px 22px!important;
+              display:grid!important;
+              grid-template-columns:1fr!important;
+              justify-content:stretch!important;
+              justify-items:stretch!important;
+              align-content:start!important;
+              align-items:start!important;
+              gap:20px!important;
+              border:1px solid rgba(255,255,255,.10)!important;
+              border-radius:24px!important;
+              background:linear-gradient(180deg,rgba(17,21,32,.90),rgba(9,12,20,.96))!important;
+              box-shadow:0 14px 36px rgba(0,0,0,.24)!important;
+              backdrop-filter:none!important;
+              -webkit-backdrop-filter:none!important;
+              contain:layout paint!important;
+              will-change:auto!important;
+            }
+
+            .scene:not(.current)>div,
+            .scene:not(.current)>aside{opacity:1!important;transform:none!important}
+
+            @supports (content-visibility:auto){
+              .scene{content-visibility:auto!important;contain-intrinsic-block-size:760px!important}
+            }
+
+            .scene-content,
+            .scene-aside,
+            #s2 .scene-content,
+            .enterprise-head .scene-content{
+              max-width:100%!important;
+              width:100%!important;
+              justify-self:stretch!important;
+            }
+
+            .scene-kicker{font-size:9.2px!important;letter-spacing:.13em!important;line-height:1.4!important;margin-bottom:14px!important;gap:9px!important}
+            .scene-kicker::before{width:18px!important}
+
+            h2,
+            #s2 h2,
+            .enterprise-head h2{
+              max-width:100%!important;
+              font-size:clamp(30px,8.4vw,40px)!important;
+              line-height:1.055!important;
+              letter-spacing:-.048em!important;
+              text-wrap:balance!important;
+            }
+
+            .hero{min-height:calc(100svh - 180px)!important;align-content:center!important}
+            .hero .scene-content{text-align:left!important;max-width:100%!important}
+            .hero .scene-kicker{justify-content:flex-start!important}
+            .hero .lead{font-size:clamp(28px,8.8vw,40px)!important;line-height:1.05!important;margin-top:0!important;max-width:100%!important}
+            .hero .statement{text-align:left!important;margin-left:0!important;margin-right:0!important}
+
+            .lead{font-size:17px!important;line-height:1.48!important;margin-top:16px!important;max-width:100%!important}
+            .body,
+            #s2 .body,
+            .enterprise-head .body{
+              font-size:14.7px!important;
+              line-height:1.62!important;
+              margin-top:16px!important;
+              max-width:100%!important;
+            }
+
+            .statement,
+            #s2 .statement{
+              max-width:100%!important;
+              font-size:15.2px!important;
+              line-height:1.46!important;
+              margin-top:18px!important;
+              padding:13px 0 13px 13px!important;
+            }
+
+            .btn{width:100%!important;min-height:48px!important;border-radius:16px!important}
+            .cta-row{gap:10px!important;margin-top:22px!important}
+
+            .brand-stage{width:100%!important;margin-top:14px!important;gap:10px!important;place-items:stretch!important}
+            .stage-line{width:100%!important}
+            .stage-card{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;border-radius:18px!important;padding:8px!important;box-shadow:none!important;backdrop-filter:none!important}
+            .stage-card span{width:auto!important;text-align:center!important;font-size:9px!important;padding:8px 7px!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.06)!important;background:rgba(255,255,255,.024)!important}
+
+            .editorial-panel,
+            .proof-list,
+            .punch-list,
+            .fragment-visual{
+              border-radius:20px!important;
+              box-shadow:none!important;
+              backdrop-filter:none!important;
+              -webkit-backdrop-filter:none!important;
+            }
+
+            .editorial-panel{padding:20px!important}
+            .editorial-panel strong{font-size:clamp(23px,6.6vw,32px)!important;line-height:1.08!important}
+            .editorial-panel p{font-size:14px!important;line-height:1.55!important}
+
+            .timeline{gap:8px!important}
+            .timeline::before{display:none!important}
+            .step{grid-template-columns:34px 1fr!important;gap:10px!important;padding:12px!important;border:1px solid rgba(255,255,255,.08)!important;border-radius:16px!important;background:rgba(255,255,255,.026)!important}
+            .step span{width:32px!important;height:32px!important;box-shadow:none!important}
+            .step strong{font-size:15px!important;line-height:1.2!important}
+            .step p{font-size:13.2px!important;line-height:1.45!important}
+
+            .proof-list article,
+            .punch{grid-template-columns:1fr!important;gap:8px!important;padding:18px 16px!important}
+            .proof-list b{font-size:32px!important}
+            .proof-list span,
+            .punch p{font-size:14px!important;line-height:1.48!important}
+            .punch strong{font-size:10.8px!important}
+
+            .capability-chips{gap:7px!important;margin-top:18px!important}
+            .capability-chips span{font-size:8.8px!important;padding:7px 8px!important}
+
+            .enterprise-wrap{width:100%!important;display:grid!important;grid-template-columns:1fr!important;gap:18px!important;margin:0!important}
+            .enterprise-head{display:block!important;padding-top:0!important}
+            .enterprise-head>div:last-child{margin-top:0!important}
+            .enterprise-proof{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;margin-top:0!important;width:100%!important}
+            .proof-card{min-height:auto!important;padding:16px 15px 14px!important;border-radius:18px!important;box-shadow:none!important}
+            .proof-card .n{font-size:8px!important;margin-bottom:10px!important}
+            .proof-card .audit{font-size:6.8px!important;top:12px!important;right:12px!important}
+            .proof-card strong{font-size:15.4px!important;line-height:1.16!important;margin-bottom:6px!important}
+            .proof-card p{font-size:12.5px!important;line-height:1.42!important;max-width:100%!important}
+            .enterprise-footer{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:14px!important;border-radius:16px!important;margin-top:0!important}
+            .enterprise-footer strong{max-width:100%!important;font-size:13.5px!important;line-height:1.36!important}
+            .enterprise-footer span{margin-left:0!important;text-align:left!important;white-space:normal!important;font-size:8px!important;line-height:1.4!important}
+
+            .mobile-tabbar{
+              display:flex!important;
+              position:fixed!important;
+              left:10px!important;
+              right:10px!important;
+              bottom:10px!important;
+              z-index:95!important;
+              align-items:center!important;
+              justify-content:space-between!important;
+              gap:6px!important;
+              padding:7px!important;
+              border:1px solid rgba(255,255,255,.10)!important;
+              border-radius:22px!important;
+              background:rgba(9,12,20,.94)!important;
+              box-shadow:0 -8px 28px rgba(0,0,0,.26)!important;
+              backdrop-filter:none!important;
+              -webkit-backdrop-filter:none!important;
+            }
+            .mobile-tabbar a{min-height:36px!important;font-size:9.5px!important;letter-spacing:.07em!important;border-radius:15px!important}
+          }
+
+          @media (max-width:420px){
+            .deck{padding:84px 10px 78px!important}
+            .topbar{height:56px!important;left:8px!important;right:8px!important;padding:0 10px!important}
+            .brand{min-width:132px!important;max-width:132px!important;flex-basis:132px!important}
+            .brand-logo{width:50px!important;margin-right:-9px!important}
+            .brand-label{font-size:10px!important}
+            .scene,#s2,.enterprise-scene{padding:22px 15px 20px!important;border-radius:22px!important}
+            h2,#s2 h2,.enterprise-head h2{font-size:clamp(29px,8.9vw,37px)!important}
+            .stage-card{grid-template-columns:1fr!important}
           }
         </style>`;
 
