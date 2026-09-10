@@ -13,7 +13,7 @@ if (!match?.[1]) {
   throw new Error('Institutional presentation payload was not found in public/apresentacao-institucional.html');
 }
 
-const decoded = gunzipSync(Buffer.from(match[1], 'base64')).toString('utf8');
+let decoded = gunzipSync(Buffer.from(match[1], 'base64')).toString('utf8');
 
 if (!/^\s*<!doctype html>/i.test(decoded)) {
   throw new Error('Decoded institutional presentation is not a valid HTML document');
@@ -26,6 +26,31 @@ if (!decoded.includes('Cout Solutions')) {
 if (!decoded.includes('07 / ENTERPRISE STANDARD')) {
   throw new Error('Decoded institutional presentation failed content integrity validation');
 }
+
+const mobilePerformancePatch = `
+  <style id="mobile-performance-patch">
+    @media (max-width: 1060px) {
+      html, body, .deck {
+        touch-action: pan-y;
+        overscroll-behavior-y: auto;
+      }
+
+      .scene {
+        transition: none !important;
+        will-change: auto !important;
+      }
+
+      @supports (content-visibility: auto) {
+        .scene {
+          content-visibility: auto;
+          contain-intrinsic-block-size: 820px;
+        }
+      }
+    }
+  </style>
+`;
+
+decoded = decoded.replace('</head>', `${mobilePerformancePatch}</head>`);
 
 await mkdir(dirname(outputPath), { recursive: true });
 await writeFile(tempPath, decoded, 'utf8');
