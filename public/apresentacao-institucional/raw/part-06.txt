@@ -1,0 +1,299 @@
+splay:grid !important;
+      grid-template-columns:minmax(500px, 560px) minmax(760px, 820px) !important;
+      gap:38px !important;
+      align-items:center !important;
+    }
+    .enterprise-head{
+      display:block !important;
+      align-self:center !important;
+      padding-top:0 !important;
+    }
+    .enterprise-head .scene-content{
+      max-width:540px !important;
+    }
+    .enterprise-head h2{
+      max-width:540px !important;
+      font-size:clamp(40px, 3.55vw, 60px) !important;
+      line-height:1.03 !important;
+      letter-spacing:-.05em !important;
+      margin:0 !important;
+    }
+    .enterprise-head > div:last-child{
+      margin-top:26px !important;
+    }
+    .enterprise-head .body{
+      max-width:510px !important;
+      margin-top:0 !important;
+      font-size:15.4px !important;
+      line-height:1.62 !important;
+    }
+    .enterprise-proof{
+      width:100% !important;
+      margin-top:0 !important;
+      align-self:center !important;
+      grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+      gap:16px !important;
+    }
+    .proof-card{
+      min-height:166px !important;
+      padding:18px 20px 17px !important;
+      border-radius:22px !important;
+    }
+    .proof-card strong{
+      font-size:16.4px !important;
+      line-height:1.16 !important;
+      margin-bottom:8px !important;
+    }
+    .proof-card p{
+      font-size:12.8px !important;
+      line-height:1.48 !important;
+      max-width:none !important;
+    }
+    .enterprise-footer{
+      grid-column:1 / -1 !important;
+      width:100% !important;
+      margin-top:14px !important;
+      padding:16px 24px !important;
+      display:flex !important;
+      align-items:center !important;
+      justify-content:space-between !important;
+      gap:20px !important;
+    }
+    .enterprise-footer strong{
+      max-width:70% !important;
+      font-size:14.5px !important;
+      line-height:1.35 !important;
+    }
+    .enterprise-footer span{
+      margin-left:auto !important;
+      text-align:right !important;
+      white-space:nowrap !important;
+      font-size:8.8px !important;
+      letter-spacing:.13em !important;
+    }
+
+    @media (max-width: 1480px){
+      .enterprise-wrap{
+        width:min(1240px, calc(100vw - 220px)) !important;
+        grid-template-columns:minmax(440px, 500px) minmax(680px, 1fr) !important;
+        gap:30px !important;
+      }
+      .enterprise-head .scene-content,
+      .enterprise-head h2{
+        max-width:500px !important;
+      }
+      .enterprise-head .body{
+        max-width:470px !important;
+      }
+      .enterprise-head h2{
+        font-size:clamp(38px, 3.3vw, 54px) !important;
+      }
+    }
+
+    @media (max-width: 1320px){
+      .enterprise-scene{
+        padding:88px 36px 80px 154px !important;
+      }
+      .enterprise-wrap{
+        width:min(980px, 100%) !important;
+        grid-template-columns:1fr !important;
+        gap:22px !important;
+        align-items:start !important;
+      }
+      .enterprise-head .scene-content,
+      .enterprise-head h2,
+      .enterprise-head .body{
+        max-width:100% !important;
+      }
+      .enterprise-head > div:last-child{
+        margin-top:18px !important;
+      }
+      .enterprise-proof{
+        grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+        gap:12px !important;
+      }
+      .proof-card{
+        min-height:150px !important;
+      }
+      .enterprise-footer strong{
+        max-width:none !important;
+      }
+    }
+
+    @media (max-width: 1060px){
+      .enterprise-wrap{
+        width:100% !important;
+        grid-template-columns:1fr !important;
+        gap:18px !important;
+      }
+      .enterprise-head,
+      .enterprise-proof{
+        margin-top:0 !important;
+        padding-top:0 !important;
+      }
+      .enterprise-head > div:last-child{
+        margin-top:16px !important;
+      }
+      .enterprise-proof{
+        grid-template-columns:1fr !important;
+        gap:10px !important;
+      }
+      .proof-card{
+        min-height:auto !important;
+        padding:17px 16px 15px !important;
+      }
+      .enterprise-footer{
+        flex-direction:column !important;
+        align-items:flex-start !important;
+        gap:8px !important;
+        padding:14px !important;
+      }
+      .enterprise-footer span{
+        margin-left:0 !important;
+        text-align:left !important;
+        white-space:normal !important;
+      }
+    }
+
+  
+    /* v24 — ajuste exclusivo de tamanho de fonte do menu */
+    .rail a{
+      font-size:10.8px !important;
+    }
+
+    .rail a::after{
+      font-size:9.2px !important;
+    }
+
+    .mobile-tabbar a{
+      font-size:10.5px !important;
+    }
+
+    @media (max-width:1060px){
+      .mobile-tabbar a{
+        font-size:10.5px !important;
+      }
+    }
+
+    @media (max-width:420px){
+      .mobile-tabbar a{
+        font-size:9.8px !important;
+      }
+    }
+
+  
+    /* v25 — ajuste exclusivo do menu desktop */
+    @media (min-width:1061px){
+      .rail a{
+        font-size:11.8px !important;
+      }
+
+      .rail a::after{
+        font-size:10px !important;
+      }
+    }
+
+  </style>
+</head>
+<body data-lang="pt">
+  <div class="deck">
+    <div class="progress" id="progress"></div>
+
+    <header class="topbar">
+      <button class="brand" data-go="0" aria-label="Cout Solutions">
+        <img class="brand-logo" src="https://www.coutsolutions.com.br/logo.svg" alt="Cout Solutions" decoding="async" />
+        <span class="brand-label">Cout Solutions</span>
+      </button>
+      <div class="topline">Marketing · Technology · Experience · Growth</div>
+      <div class="top-context" aria-label="Posicionamento global"><span class="status">Enterprise digital partner</span><span>Brazil → Worldwide</span></div>
+      <div class="top-actions">
+        <a class="return-site" href="https://www.coutsolutions.com.br/#sobre">Voltar ao site</a>
+        <div class="lang" aria-label="Idioma">
+          <button data-language="pt" class="active" aria-pressed="true">PT</button>
+          <button data-language="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="rail" aria-label="Ambientes">
+      <a href="#s1" class="active" data-title="OPEN"><i></i>01</a>
+      <a href="#s2" data-title="CHALLENGE"><i></i>02</a>
+      <a href="#s3" data-title="ORIGIN"><i></i>03</a>
+      <a href="#s4" data-title="METHOD"><i></i>04</a>
+      <a href="#s5" data-title="PROOF"><i></i>05</a>
+      <a href="#s6" data-title="SYSTEM"><i></i>06</a>
+      <a href="#s7" data-title="WHY US"><i></i>07</a>
+      <a href="#s8" data-title="ENTERPRISE"><i></i>08</a>
+      <a href="#s9" data-title="GLOBAL"><i></i>09</a>
+    </nav>
+
+    <main>
+      <section class="scene hero" id="s1" tabindex="-1" aria-label="Ambiente 1 de 9">
+        <div class="scene-content scene-content-center">
+          <p class="scene-kicker">COUT SOLUTIONS / INSTITUTIONAL EXPERIENCE</p>
+                    <p class="lead pt">Marketing, tecnologia e experiências digitais para empresas que precisam avançar com clareza, eficiência e valor.</p><p class="lead en">Marketing, technology and digital experiences for companies that need to move forward with clarity, efficiency and value.</p>
+          <p class="statement pt">Não vendemos presença digital genérica. Organizamos estratégia, experiência, dados e operação para resolver problemas reais.</p><p class="statement en">We do not sell generic digital presence. We organize strategy, experience, data and operations to solve real problems.</p>
+          <div class="cta-row">
+<a class="btn primary pt" href="#s2">Entrar na apresentação →</a>
+<a class="btn primary en" href="#s2">Enter presentation →</a>
+</div>
+        </div>
+        <div class="brand-stage" aria-hidden="true">
+          <div class="stage-line"></div>
+          <div class="stage-card"><span>Marketing</span><span>Technology</span><span>Experience</span><span>Growth</span></div>
+        </div>
+      </section><section class="scene" id="s2" tabindex="-1" aria-label="Ambiente 2 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">01 / THE CHALLENGE</p>
+          <h2 class="pt">Crescer ficou mais complexo.</h2><h2 class="en">Growth has become more complex.</h2>
+          <p class="body pt">Hoje, uma empresa pode ter site, mídia ativa, CRM, automações, dados e inteligência artificial e, ainda assim, oferecer uma jornada fragmentada. Quando essas camadas não se conectam, o cliente sente a fricção, a liderança perde visibilidade e a operação perde velocidade.</p><p class="body en">Today, a company may have a website, active media, CRM, automations, data and artificial intelligence and still deliver a fragmented journey. When these layers do not connect, customers feel the friction, leadership loses visibility and operations lose speed.</p>
+          <p class="statement pt">Nosso trabalho é conectar essas pontas e transformar complexidade em experiência, inteligência e crescimento.</p><p class="statement en">Our job is to connect those layers and turn complexity into experience, intelligence and growth.</p>
+          
+        </div>
+
+      </section><section class="scene" id="s3" tabindex="-1" aria-label="Ambiente 3 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">02 / WHO WE ARE</p>
+          <h2 class="pt">Marketing e tecnologia.<br/><span class="muted">Com visão de negócio.</span></h2><h2 class="en">Marketing and technology.<br/><span class="muted">With business vision.</span></h2>
+          <p class="body pt">Fundada em 2015, na cidade de Niterói, no estado do Rio de Janeiro, por Philipe Coutinho, a Cout Solutions nasceu no encontro entre marketing, tecnologia e negócios, com uma convicção simples: presença digital só faz sentido quando resolve um problema real.</p><p class="body pt">Desde o início, nossa trajetória foi construída em projetos para grandes empresas e operações que exigem rigor, responsabilidade, criatividade e capacidade de execução.</p><p class="body en">Founded in 2015 in Niterói, Rio de Janeiro, by Philipe Coutinho, Cout Solutions was born at the intersection of marketing, technology and business, with a simple belief: digital presence only matters when it solves a real problem.</p><p class="body en">From the beginning, our journey has been shaped by projects for large companies and operations that demand rigor, accountability, creativity and execution.</p>
+          
+          
+        </div>
+        <aside class="scene-aside"><div class="editorial-panel origin-panel">
+<small>Origem</small>
+<strong>Niterói · Rio de Janeiro</strong>
+<div class="origin-mark"><i></i><span>Since 2015</span></div>
+<p class="pt">A Cout Solutions nasceu da convergência entre marketing, tecnologia e visão de negócio.</p>
+<p class="en">Cout Solutions was born from the convergence of marketing, technology and business vision.</p>
+<div class="origin-chips"><span>Marketing</span><span>Technology</span><span>Business vision</span></div>
+</div></aside>
+      </section><section class="scene" id="s4" tabindex="-1" aria-label="Ambiente 4 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">03 / HOW WE WORK</p>
+          <h2 class="pt">Antes de executar, entendemos o projeto.</h2><h2 class="en">Before execution, we understand the project.</h2>
+          <p class="body pt">A Cout Solutions não inicia um trabalho empilhando tarefas. Primeiro entendemos o negócio, o público, a operação atual, os canais, os dados disponíveis e o resultado que precisa ser construído. Só depois desenhamos a solução.</p><p class="body en">Cout Solutions does not start by stacking tasks. First, we understand the business, the audience, the current operation, the channels, the available data and the outcome that needs to be built. Only then do we design the solution.</p>
+          <p class="statement pt">Cada projeto precisa ter direção, escopo, prioridade e critério de sucesso.</p><p class="statement en">Every project needs direction, scope, priority and success criteria.</p>
+          
+        </div>
+        <aside class="scene-aside"><div class="timeline">
+<article class="step active"><span>01</span><div><strong>Diagnóstico</strong><p class="pt">Contexto, dores, oportunidades e maturidade digital.</p><p class="en">Context, pain points, opportunities and digital maturity.</p></div></article>
+<article class="step"><span>02</span><div><strong>Estratégia</strong><p class="pt">Objetivo, posicionamento, jornada, canais e prioridades.</p><p class="en">Objectives, positioning, journey, channels and priorities.</p></div></article>
+<article class="step"><span>03</span><div><strong>Arquitetura</strong><p class="pt">Experiência, tecnologia, dados, integrações e automações.</p><p class="en">Experience, technology, data, integrations and automations.</p></div></article>
+<article class="step"><span>04</span><div><strong>Construção</strong><p class="pt">Interface, conteúdo, sistemas, tracking e fluxos operacionais.</p><p class="en">Interface, content, systems, tracking and operational flows.</p></div></article>
+<article class="step"><span>05</span><div><strong>Validação</strong><p class="pt">Navegação, performance, dados, formulários e conversões.</p><p class="en">Navigation, performance, data, forms and conversions.</p></div></article>
+<article class="step"><span>06</span><div><strong>Evolução</strong><p class="pt">Sinais, aprendizados e melhorias após a entrega.</p><p class="en">Signals, learnings and improvements after delivery.</p></div></article>
+</div></aside>
+      </section><section class="scene" id="s5" tabindex="-1" aria-label="Ambiente 5 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">04 / PROOF OF VALUE</p>
+          <h2 class="pt">Maturidade para empresas que não querem improvisar.</h2><h2 class="en">Maturity for companies that do not want to improvise.</h2>
+          <p class="body pt">A Cout Solutions combina trajetória, método e visão integrada para atuar em projetos onde marketing, tecnologia e experiência precisam trabalhar juntos.</p><p class="body en">Cout Solutions combines trajectory, method and integrated vision to work on projects where marketing, technology and experience need to work together.</p>
+          <p class="statement pt">Big numbers sem exagero. Prova sem inventar resultado. Autoridade construída com consistência.</p><p class="statement en">Big numbers without exaggeration. Proof without fabricated results. Authority built with consistency.</p>
+          
+        </div>
+        <aside class="scene-aside"><div class="proof-list">
+<article><b>2015</b><span class="pt">Fundação em Niterói, Rio de Janeiro.</span><span class="en">Founded in Niterói, Rio de Janeiro.</span></article>
+<article><b>11+</b><span class="pt">anos de trajetória entre marketing, tecnologia e operações digitais.</span><span class="en">years across marketing, technology and digital operations.</span></article>
+<article><b>100%</b><span class="pt">operação digital, com proximidade consultiva e execução remota.</span><span class="en">digital operation with consultative proximity and remote execution.</span></article>
+</div></aside>
+      </section><section class="scene" id="
