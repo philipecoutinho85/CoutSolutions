@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Cout Solutions | Apresentação Institucional</title>
+  <style>
+    html,body{margin:0;width:100%;height:100%;background:#020307;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+    .loader{position:fixed;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#aeb5c1}
+    iframe{width:100%;height:100%;border:0;display:block;background:#020307}
+  </style>
+</head>
+<body>
+  <div class="loader">Cout Solutions</div>
+  <script>
+    (()=>{
+      const loadScript=(src)=>new Promise((resolve,reject)=>{
+        const s=document.createElement('script');
+        s.src=src;
+        s.onload=resolve;
+        s.onerror=reject;
+        document.head.appendChild(s);
+      });
+
+      const bytesFromBase64=(b64)=>{
+        const bin=atob(b64);
+        const bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+        return bytes;
+      };
+
+      const gunzip=async(bytes)=>{
+        if('DecompressionStream' in window){
+          try{
+            const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+            return await new Response(stream).text();
+          }catch(e){
+            console.warn('Native gzip decode failed. Using fallback.',e);
+          }
+        }
+        if(!window.pako){
+          await loadScript('https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako_inflate.min.js');
+        }
+        return window.pako.ungzip(bytes,{to:'string'});
+      };
+
+      const renderPresentation=async()=>{
+        const response=await fetch('/apresentacao-institucional.html',{cache:'no-store'});
+        if(!response.ok) throw new Error('Presentation source unavailable');
+        const source=await response.text();
+        const match=source.match(/const b64='([^']+)'/);
+        if(!match) throw new Error('Presentation payload not found');
+        const html=await gunzip(bytesFromBase64(match[1]));
+        const frame=document.createElement('iframe');
+        frame.title='Apresentação institucional Cout Solutions';
+        frame.srcdoc=html;
+        document.body.replaceChildren(frame);
+      };
+
+      renderPresentation().catch((error)=>{
+        console.error(error);
+        document.body.innerHTML='<div class="loader">Não foi possível carregar a apresentação.</div>';
+      });
+    })();
+  </script>
+</body>
+</html>
