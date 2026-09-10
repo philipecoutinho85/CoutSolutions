@@ -1,0 +1,186 @@
+s6" tabindex="-1" aria-label="Ambiente 6 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">05 / VALUE ARCHITECTURE</p>
+          <h2 class="pt">Do contato ao crescimento, tudo precisa fazer sentido.</h2><h2 class="en">From contact to growth, everything needs to make sense.</h2>
+          <p class="body pt">O padrão da Cout Solutions é organizar a presença digital como um sistema: mensagem, interface, canal, dado, automação, atendimento e evolução contínua.</p><p class="body en">Cout Solutions organizes digital presence as a system: message, interface, channel, data, automation, service and continuous evolution.</p>
+          
+          
+        </div>
+        <aside class="scene-aside"><div class="punch-list">
+<div class="punch"><strong>Marketing</strong><p class="pt">posicionamento, aquisição, conteúdo, SEO e mídia orientados à jornada.</p><p class="en">positioning, acquisition, content, SEO and media guided by the journey.</p></div>
+<div class="punch"><strong>Technology</strong><p class="pt">sites, aplicações, integrações, cloud, automação e infraestrutura.</p><p class="en">websites, applications, integrations, cloud, automation and infrastructure.</p></div>
+<div class="punch"><strong>Intelligence</strong><p class="pt">dados, eventos, CRM, segmentação e contexto comercial.</p><p class="en">data, events, CRM, segmentation and business context.</p></div>
+</div></aside>
+      </section><section class="scene" id="s7" tabindex="-1" aria-label="Ambiente 7 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">06 / WHY COUT SOLUTIONS</p>
+          <h2 class="pt">Porque não tratamos o digital como peças soltas.</h2><h2 class="en">Because we do not treat digital as separate pieces.</h2>
+          <p class="body pt">Uma campanha pode atrair. Uma página pode converter. Um CRM pode organizar. Uma automação pode acelerar. Mas o valor real aparece quando essas partes trabalham juntas e a liderança consegue enxergar o sistema.</p><p class="body en">A campaign can attract. A page can convert. A CRM can organize. Automation can accelerate. But real value appears when these parts work together and leadership can see the system.</p>
+          <p class="statement pt">A tecnologia muda. O compromisso continua o mesmo: resolver problemas reais e gerar valor mensurável para a operação.</p><p class="statement en">Technology changes. The commitment remains the same: solve real problems and create measurable value for the operation.</p>
+          
+        </div>
+        <aside class="scene-aside"><div class="editorial-panel">
+<small>Direção</small>
+<strong>Attract · Connect · Measure · Grow</strong>
+<p class="pt">A apresentação permanece didática, sem elementos visuais decorativos excessivos.</p>
+<p class="en">The presentation remains clear, without excessive decorative visual elements.</p>
+<div class="capability-chips" aria-label="Capacidades integradas"><span>Business-first</span><span>Experience</span><span>Data</span><span>CRM</span><span>Automation</span><span>Governance</span></div>
+</div></aside>
+      </section><section class="scene enterprise-scene" id="s8" tabindex="-1" aria-label="Ambiente 8 de 9">
+        <div class="enterprise-wrap">
+          <div class="enterprise-head">
+            <div class="scene-content">
+              <p class="scene-kicker">07 / ENTERPRISE STANDARD</p>
+              <h2 class="pt">Uma grande empresa não contrata promessa.<br/><span class="muted">Contrata capacidade de reduzir risco.</span></h2>
+              <h2 class="en">Large companies do not hire promises.<br/><span class="muted">They hire the ability to reduce risk.</span></h2>
+            </div>
+            <div>
+              <p class="body pt">Por isso, a Cout Solutions pode ser avaliada por critérios objetivos antes mesmo da execução: clareza estratégica, arquitetura integrada, mensuração, governança, documentação e capacidade de evolução.</p>
+              <p class="body en">That is why Cout Solutions can be evaluated through objective criteria even before execution: strategic clarity, integrated architecture, measurement, governance, documentation and the ability to evolve.</p>
+            </div>
+          </div>
+          <div class="enterprise-proof">
+            <article class="proof-card"><span class="n">01 / STRATEGY</span><span class="audit">Auditable</span><strong class="pt">Negócio antes do canal.</strong><strong class="en">Business before channel.</strong><p class="pt">Objetivo, problema, jornada e critério de sucesso definidos antes de escolher formato, ferramenta ou mídia.</p><p class="en">Objectives, problems, journey and success criteria defined before choosing format, tool or media.</p></article>
+            <article class="proof-card"><span class="n">02 / ARCHITECTURE</span><span class="audit">Integrated</span><strong class="pt">Uma visão do sistema inteiro.</strong><strong class="en">One view of the whole system.</strong><p class="pt">Marketing, experiência, tecnologia, dados e operação desenhados como partes de uma mesma arquitetura.</p><p class="en">Marketing, experience, technology, data and operations designed as parts of the same architecture.</p></article>
+            <article class="proof-card"><span class="n">03 / MEASUREMENT</span><span class="audit">Traceable</span><strong class="pt">Mensuração por desenho.</strong><strong class="en">Measurement by design.</strong><p class="pt">Eventos, tracking, CRM e contexto comercial entram no projeto desde o início, não como correção posterior.</p><p class="en">Events, tracking, CRM and commercial context enter the project from the beginning, not as a later correction.</p></article>
+            <article class="proof-card"><span class="n">04 / OPERATIONS</span><span class="audit">Connected</span><strong class="pt">Execução que conversa com a operação.</strong><strong class="en">Execution connected to operations.</strong><p class="pt">Interfaces, integrações, automações e fluxos são pensados para reduzir handoffs, retrabalho e perda de contexto.</p><p class="en">Interfaces, integrations, automations and flows are designed to reduce handoffs, rework and context loss.</p></article>
+            <article class="proof-card"><span class="n">05 / GOVERNANCE</span><span class="audit">Controlled</span><strong class="pt">Escopo, responsabilidade e documentação.</strong><strong class="en">Scope, ownership and documentation.</strong><p class="pt">Projetos com prioridade, critérios de validação e lógica de decisão clara para liderança e times envolvidos.</p><p class="en">Projects with priorities, validation criteria and clear decision logic for leadership and involved teams.</p></article>
+            <article class="proof-card"><span class="n">06 / SCALE</span><span class="audit">Borderless</span><strong class="pt">Estrutura para colaborar sem fronteiras.</strong><strong class="en">Built to collaborate without borders.</strong><p class="pt">Operação digital, comunicação PT/EN e modelo consultivo preparado para projetos distribuídos e mercados conectados.</p><p class="en">Digital operation, PT/EN communication and a consultative model prepared for distributed projects and connected markets.</p></article>
+          </div>
+          <div class="enterprise-footer">
+            <strong class="pt">A melhor escolha não precisa parecer melhor. Precisa ser verificável.</strong>
+            <strong class="en">The best choice does not need to look better. It needs to be verifiable.</strong>
+            <span>Strategy · System · Evidence · Governance · Scale</span>
+          </div>
+        </div>
+      </section><section class="scene" id="s9" tabindex="-1" aria-label="Ambiente 9 de 9">
+        <div class="scene-content">
+          <p class="scene-kicker">08 / BORDERLESS</p>
+          <h2 class="pt final-origin">Brasil é nossa origem.<br/><span>O digital é nosso território.</span></h2><h2 class="en final-origin">Brazil is our origin.<br/><span>Digital is our territory.</span></h2>
+          <p class="body pt">Nascemos em Niterói e construímos uma operação 100% digital, preparada para colaborar com empresas no Brasil e em mercados conectados ao redor do mundo. Para nós, proximidade não depende de endereço. Depende de compreensão, ritmo, transparência e responsabilidade.</p><p class="body en">We were born in Niterói and built a 100% digital operation prepared to collaborate with companies in Brazil and connected markets around the world. For us, proximity is not about sharing an address. It is about understanding, pace, transparency and accountability.</p>
+          <p class="statement pt">Se o seu desafio exige mais do que uma solução padrão, queremos entender o problema.</p><p class="statement en">If your challenge demands more than a standard solution, we want to understand the problem.</p>
+          <div class="cta-row"><a class="btn primary pt" href="mailto:coutsolutions@gmail.com">Conversar com a Cout Solutions →</a><a class="btn primary en" href="mailto:coutsolutions@gmail.com">Talk to Cout Solutions →</a></div>
+        </div>
+        <aside class="scene-aside"><div class="editorial-panel">
+<small>Brazil · LATAM · Worldwide</small>
+<strong>Digital territory</strong>
+<p class="pt">Proximidade, ritmo e responsabilidade em uma operação 100% digital.</p>
+<p class="en">Proximity, pace and accountability in a 100% digital operation.</p>
+</div><div class="hire-strip"><span>Strategy</span><i></i><span>Marketing</span><i></i><span>Experience</span><i></i><span>Technology</span><i></i><span>Intelligence</span><i></i><span>Growth</span></div></aside>
+      </section>
+    </main>
+
+    <div class="controls" aria-label="Controles da apresentação">
+      <button id="prev" aria-label="Ambiente anterior">←</button>
+      <span id="count" aria-live="polite">01 / 09</span>
+      <button id="next" aria-label="Próximo ambiente">→</button>
+      <button id="motion" aria-pressed="false"><span class="pt">Pausar</span><span class="en">Pause</span></button>
+    </div>
+
+    <div class="bottom"><span class="live"><img class="bottom-logo" src="https://www.coutsolutions.com.br/logo.svg" alt="" aria-hidden="true" decoding="async" />Cout Solutions®</span><span>Enterprise digital systems</span><span>Brazil · LATAM · Worldwide</span></div>
+
+    <nav class="mobile-tabbar" aria-label="Navegação do aplicativo">
+      <a href="#s1">Open</a>
+      <a href="#s2">Challenge</a>
+      <a href="#s5">Proof</a>
+      <a href="#s8">Enterprise</a>
+    </nav>
+  </div>
+
+  <script>
+    (() => {
+      const scenes = [...document.querySelectorAll('.scene')];
+      const rail = [...document.querySelectorAll('.rail a')];
+      const progress = document.getElementById('progress');
+      const count = document.getElementById('count');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const mobile = matchMedia('(max-width: 1060px)');
+      let index = 0;
+      let lockedUntil = 0;
+      let wheel = 0;
+
+      function setLang(lang){
+        document.body.dataset.lang = lang;
+        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+        document.querySelectorAll('[data-language]').forEach(btn => {
+          const active = btn.dataset.language === lang;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function go(to, opts = {}){
+        index = Math.max(0, Math.min(scenes.length - 1, to));
+        scenes.forEach((scene, i) => {
+          scene.classList.toggle('current', i === index);
+          scene.classList.toggle('before', i < index);
+          if (!mobile.matches) {
+            scene.inert = i !== index;
+            scene.setAttribute('aria-hidden', String(i !== index));
+          } else {
+            scene.inert = false;
+            scene.removeAttribute('aria-hidden');
+          }
+        });
+        rail.forEach((a, i) => {
+          a.classList.toggle('active', i === index);
+          i === index ? a.setAttribute('aria-current','step') : a.removeAttribute('aria-current');
+        });
+        count.textContent = `${String(index + 1).padStart(2,'0')} / ${String(scenes.length).padStart(2,'0')}`;
+        progress.style.transform = `scaleX(${(index + 1) / scenes.length})`;
+        prev.disabled = index === 0;
+        next.disabled = index === scenes.length - 1;
+        if (opts.focus) scenes[index].focus({preventScroll:true});
+        if (opts.hash !== false && !mobile.matches) history.replaceState(null, '', `#s${index + 1}`);
+        lockedUntil = performance.now() + 760;
+        wheel = 0;
+      }
+
+      document.querySelectorAll('[data-language]').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.language)));
+      document.querySelectorAll('[data-go]').forEach(btn => btn.addEventListener('click', () => go(Number(btn.dataset.go), {focus:true})));
+      document.querySelectorAll('a[href^="#s"]').forEach(a => a.addEventListener('click', e => {
+        const i = scenes.findIndex(scene => `#${scene.id}` === a.hash);
+        if (i >= 0 && !mobile.matches) { e.preventDefault(); go(i, {focus:true}); }
+      }));
+
+      prev.addEventListener('click', () => go(index - 1, {focus:true}));
+      next.addEventListener('click', () => go(index + 1, {focus:true}));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') location.assign('https://www.coutsolutions.com.br/#sobre');
+        if (mobile.matches || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input,textarea,select,[contenteditable]')) return;
+        const map = {ArrowRight:index+1, ArrowLeft:index-1, PageDown:index+1, PageUp:index-1, Home:0, End:scenes.length-1};
+        if (map[e.key] !== undefined) { e.preventDefault(); go(map[e.key], {focus:true}); }
+      });
+
+      document.addEventListener('wheel', e => {
+        if (mobile.matches || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        const now = performance.now();
+        if (now < lockedUntil) return;
+        const dir = Math.sign(e.deltaY);
+        if (!dir) return;
+        const current = scenes[index];
+        const atBottom = current.scrollHeight - current.clientHeight - current.scrollTop < 3;
+        const atTop = current.scrollTop < 3;
+        if (!(dir > 0 ? atBottom : atTop)) { wheel = 0; return; }
+        wheel += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+        if (Math.abs(wheel) > 90) go(index + dir);
+      }, {passive:true});
+
+      document.querySelectorAll('.step').forEach(step => {
+        step.tabIndex = 0;
+        step.addEventListener('mouseenter', () => activateStep(step));
+        step.addEventListener('focus', () => activateStep(step));
+      });
+      function activateStep(active){
+        document.querySelectorAll('.step').forEach(step => step.classList.toggle('active', step === active));
+      }
+
+      mobile.addEventListener?.('change', () => go(index, {hash:false}));
+      const hashIndex = scenes.findIndex(scene => `#${scene.id}` === location.hash);
+      go(hashIndex >= 0 ? hashIndex : 0, {hash:false});
+    })();
+  </script>
+</body>
+</html>
