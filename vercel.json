@@ -2,6 +2,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/marketing-digital-em-niteroi",
+      "destination": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
+      "permanent": true
+    },
+    {
+      "source": "/marketing-digital-em-niteroi/",
+      "destination": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
       "destination": "https://www.coutsolutions.com.br/insights",
@@ -28,16 +38,6 @@
     {
       "source": "/index.html",
       "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
-      "destination": "https://www.coutsolutions.com.br/",
-      "permanent": true
-    },
-    {
-      "source": "/agencia-de-marketing-em-niteroi",
-      "destination": "https://www.coutsolutions.com.br/",
-      "permanent": true
-    },
-    {
-      "source": "/agencia-de-marketing-em-niteroi/",
       "destination": "https://www.coutsolutions.com.br/",
       "permanent": true
     },
@@ -161,6 +161,7 @@
     { "source": "/insights/futuro-do-seo-em-niteroi", "destination": "/insights/futuro-do-seo-em-niteroi/index.html" },
     { "source": "/insights/ia-para-pequenos-negocios", "destination": "/insights/ia-para-pequenos-negocios/index.html" },
     { "source": "/insights/inteligencia-artificial-nos-negocios", "destination": "/insights/inteligencia-artificial-nos-negocios/index.html" },
+    { "source": "/agencia-de-marketing-em-niteroi", "destination": "/agencia-de-marketing-em-niteroi/index.html" },
     { "source": "/criacao-de-sites-em-niteroi", "destination": "/criacao-de-sites-em-niteroi/index.html" },
     { "source": "/seo-em-niteroi", "destination": "/seo-em-niteroi/index.html" },
     { "source": "/trafego-pago-em-niteroi", "destination": "/trafego-pago-em-niteroi/index.html" },
