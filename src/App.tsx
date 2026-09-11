@@ -68,7 +68,7 @@ function App() {
           <Route path="servicos/automacao-com-ia" element={<LazyRoute><AutomationService /></LazyRoute>} />
           <Route path="servicos/aplicativos-mobile" element={<LazyRoute><MobileAppsService /></LazyRoute>} />
           <Route path="servicos/solucoes-em-nuvem" element={<LazyRoute><CloudService /></LazyRoute>} />
-          <Route path="agencia-de-marketing-em-niteroi" element={<LazyRoute><MarketingNiteroi /></LazyRoute>} />
+          <Route path="agencia-de-marketing-em-niteroi" element={<div className="marketing-niteroi-route"><LazyRoute><MarketingNiteroi /></LazyRoute></div>} />
           <Route path="marketing-digital-em-niteroi" element={<Navigate to="/agencia-de-marketing-em-niteroi" replace />} />
           <Route path="criacao-de-sites-em-niteroi" element={<LazyRoute><CriacaoDeSitesNiteroi /></LazyRoute>} />
           <Route path="seo-em-niteroi" element={<LazyRoute><SeoNiteroi /></LazyRoute>} />
