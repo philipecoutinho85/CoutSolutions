@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 import './styles/internal-pages.css'
+import './styles/marketing-niteroi-premium.css'
 import { initializeAnalytics } from './lib/analytics'
 
 initializeAnalytics()
