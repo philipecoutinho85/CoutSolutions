@@ -148,6 +148,42 @@
   color: var(--cx-muted) !important;
 }
 
+/* Article table of contents.
+   Some prerendered articles still carry a light inline background. Force the
+   index into the same dark internal-page system so white text never sits on
+   a white surface before or after hydration. */
+.internal-page-main nav[aria-label="Índice do artigo"] {
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018)) !important;
+  border: 1px solid var(--cx-line) !important;
+  color: var(--cx-text) !important;
+  box-shadow: none !important;
+}
+
+.internal-page-main nav[aria-label="Índice do artigo"] h2 {
+  color: var(--cx-text) !important;
+}
+
+.internal-page-main nav[aria-label="Índice do artigo"] li,
+.internal-page-main nav[aria-label="Índice do artigo"] a {
+  color: #d7dae1 !important;
+}
+
+.internal-page-main nav[aria-label="Índice do artigo"] a:hover {
+  color: var(--cx-pink) !important;
+}
+
+.internal-page-main nav[aria-label="Índice do artigo"] a > span:first-child {
+  color: var(--cx-pink) !important;
+}
+
+.internal-page-main nav[aria-label="Índice do artigo"] a > span:last-child {
+  text-decoration-color: rgba(255,255,255,.18) !important;
+}
+
+.internal-page-main nav[aria-label="Índice do artigo"] a:hover > span:last-child {
+  text-decoration-color: rgba(253,54,97,.55) !important;
+}
+
 /* Buttons */
 .internal-page-main a[class*="bg-[#fd3661]"],
 .internal-page-main a[class*="bg-\[\#fd3661\]"],
