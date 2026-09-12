@@ -107,6 +107,17 @@ html body main.internal-page-main .marketing-niteroi-route > div > section#marke
     display: flex !important;
   }
 
+  /* No mobile, o header mantém somente a marca.
+     A navegação permanece exclusivamente na barra inferior. */
+  body:has(#marketing-niteroi-artwork-hero) .internal-header nav,
+  body:has(#marketing-niteroi-artwork-hero) .internal-header > div > a:not(:first-child) {
+    display: none !important;
+  }
+
+  body:has(#marketing-niteroi-artwork-hero) .internal-header > div {
+    justify-content: center !important;
+  }
+
   body:has(#marketing-niteroi-artwork-hero) main.internal-page-main {
     padding-top: 72px !important;
   }
@@ -124,8 +135,26 @@ html body main.internal-page-main .marketing-niteroi-route > div > section#marke
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
-    object-position: 70% center !important;
-    opacity: .48 !important;
+    object-position: 76% 54% !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: scale(1.035) !important;
+    transform-origin: center center !important;
+    image-rendering: auto !important;
+    backface-visibility: hidden;
+  }
+
+  /* Oculta visualmente o menu incorporado à arte desktop no recorte mobile,
+     preservando apenas a navegação real da barra inferior. */
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    height: 11% !important;
+    z-index: 2 !important;
+    background: linear-gradient(180deg, #050505 0%, rgba(5,5,5,.94) 54%, rgba(5,5,5,0) 100%) !important;
+    pointer-events: none !important;
   }
 
   html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::after {
@@ -134,7 +163,9 @@ html body main.internal-page-main .marketing-niteroi-route > div > section#marke
     position: absolute !important;
     inset: 0 !important;
     z-index: 1 !important;
-    background: linear-gradient(180deg, rgba(5,5,5,.12) 0%, rgba(5,5,5,.58) 42%, rgba(5,5,5,.96) 100%) !important;
+    background:
+      linear-gradient(180deg, rgba(5,5,5,.02) 0%, rgba(5,5,5,.12) 34%, rgba(5,5,5,.88) 100%),
+      linear-gradient(90deg, rgba(5,5,5,.24) 0%, rgba(5,5,5,.02) 68%, rgba(5,5,5,.08) 100%) !important;
     pointer-events: none !important;
   }
 
