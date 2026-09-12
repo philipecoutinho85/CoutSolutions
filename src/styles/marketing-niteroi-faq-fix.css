@@ -1,0 +1,4 @@
+/* Correção pontual de contraste do título do FAQ na página de Niterói. */
+.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(8) h2 {
+  color: #f5f5f2 !important;
+}
