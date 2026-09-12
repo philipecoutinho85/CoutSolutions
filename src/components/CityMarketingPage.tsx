@@ -61,6 +61,7 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
   const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
   const breadcrumbName = getBreadcrumbName(cityName);
   const hasHeroVisual = Boolean(heroVisual);
+  const usesNiteroiArtwork = routePath === '/agencia-de-marketing-em-niteroi';
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
@@ -114,21 +115,54 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
 
   return (
     <div className="flex flex-col w-full">
-      <section className="relative flex flex-col justify-center px-6 py-20 lg:px-20 lg:py-32 min-h-[80vh] overflow-hidden bg-slate-50 dark:bg-slate-950">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(253,54,97,0.08),transparent_50%)]" />
-        <div className={`mx-auto w-full relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700 ${hasHeroVisual ? 'max-w-7xl grid grid-cols-1 items-center gap-12 text-left lg:grid-cols-[1fr_0.9fr]' : 'max-w-[1000px] text-center'}`}>
-          <div className={hasHeroVisual ? 'flex flex-col items-start' : ''}>
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-[#fd3661] mb-6"><MapPin className="h-4 w-4" />{badge}</span>
-            <h1 className={`text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white mb-6 ${hasHeroVisual ? 'max-w-4xl' : ''}`} dangerouslySetInnerHTML={{ __html: heroTitle }} />
-            <p className={`text-lg font-normal leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400 mb-10 ${hasHeroVisual ? 'max-w-2xl' : 'mx-auto max-w-3xl'}`}>{heroDescription}</p>
-            <div className={`flex flex-col sm:flex-row items-center gap-4 ${hasHeroVisual ? 'justify-start' : 'justify-center'}`}><Link to="/#contact" className="group flex h-14 w-full sm:w-auto min-w-[220px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"><span>Fale com um Especialista</span><ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link></div>
-            <p className={`mt-8 text-sm font-medium text-slate-500 dark:text-slate-400 ${hasHeroVisual ? 'max-w-2xl' : ''}`}>{heroNote}</p>
-          </div>
-          {heroVisual && <div className="relative w-full">{heroVisual}</div>}
-        </div>
-      </section>
+      {usesNiteroiArtwork ? (
+        <section id="marketing-niteroi-artwork-hero" className="marketing-niteroi-artwork-hero" aria-labelledby="marketing-niteroi-artwork-title">
+          <img className="marketing-niteroi-artwork-image" src="/images/marketing-niteroi-orbita-hero.webp?v=20260912-header-final" alt="" aria-hidden="true" fetchPriority="high" />
 
-      <section className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto max-w-4xl text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">{contextTitle}</h2><p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{contextText}</p></div></section>
+          <div className="marketing-niteroi-artwork-hotspots" aria-label="Navegação da primeira dobra">
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-logo" to="/" aria-label="Cout Solutions" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-home" to="/" aria-label="Home" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-services" to="/servicos" aria-label="Serviços" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-about" to="/sobre-a-cout-solutions" aria-label="Sobre" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-content" to="/insights" aria-label="Conteúdo" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-contact" to="/#contact" aria-label="Contato" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-top-cta" to="/#contact" aria-label="Fale com um especialista" />
+            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-main-cta" to="/#contact" aria-label="Fale com um especialista" />
+            <a className="marketing-niteroi-hotspot marketing-niteroi-hotspot-explore" href="#conteudo-marketing-niteroi" aria-label="Explorar conteúdo" />
+          </div>
+
+          <div className="marketing-niteroi-mobile-copy">
+            <span className="marketing-niteroi-mobile-badge"><MapPin className="h-4 w-4" />{badge}</span>
+            <h1 id="marketing-niteroi-artwork-title" dangerouslySetInnerHTML={{ __html: heroTitle }} />
+            <p>{heroDescription}</p>
+            <Link to="/#contact" className="marketing-niteroi-mobile-cta">Fale com um Especialista <ArrowRight className="h-5 w-5" /></Link>
+            <p className="marketing-niteroi-mobile-note">{heroNote}</p>
+          </div>
+
+          <div className="marketing-niteroi-semantic-copy">
+            <span>{badge}</span>
+            <h1 dangerouslySetInnerHTML={{ __html: heroTitle }} />
+            <p>{heroDescription}</p>
+            <p>{heroNote}</p>
+          </div>
+        </section>
+      ) : (
+        <section className="relative flex flex-col justify-center px-6 py-20 lg:px-20 lg:py-32 min-h-[80vh] overflow-hidden bg-slate-50 dark:bg-slate-950">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(253,54,97,0.08),transparent_50%)]" />
+          <div className={`mx-auto w-full relative z-10 animate-in fade-in slide-in-from-bottom-4 duration-700 ${hasHeroVisual ? 'max-w-7xl grid grid-cols-1 items-center gap-12 text-left lg:grid-cols-[1fr_0.9fr]' : 'max-w-[1000px] text-center'}`}>
+            <div className={hasHeroVisual ? 'flex flex-col items-start' : ''}>
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#fd3661]/10 px-4 py-1.5 text-sm font-bold uppercase tracking-wider text-[#fd3661] mb-6"><MapPin className="h-4 w-4" />{badge}</span>
+              <h1 className={`text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white mb-6 ${hasHeroVisual ? 'max-w-4xl' : ''}`} dangerouslySetInnerHTML={{ __html: heroTitle }} />
+              <p className={`text-lg font-normal leading-relaxed text-slate-600 sm:text-xl dark:text-slate-400 mb-10 ${hasHeroVisual ? 'max-w-2xl' : 'mx-auto max-w-3xl'}`}>{heroDescription}</p>
+              <div className={`flex flex-col sm:flex-row items-center gap-4 ${hasHeroVisual ? 'justify-start' : 'justify-center'}`}><Link to="/#contact" className="group flex h-14 w-full sm:w-auto min-w-[220px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600 hover:shadow-lg hover:shadow-[#fd3661]/25"><span>Fale com um Especialista</span><ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link></div>
+              <p className={`mt-8 text-sm font-medium text-slate-500 dark:text-slate-400 ${hasHeroVisual ? 'max-w-2xl' : ''}`}>{heroNote}</p>
+            </div>
+            {heroVisual && <div className="relative w-full">{heroVisual}</div>}
+          </div>
+        </section>
+      )}
+
+      <section id={usesNiteroiArtwork ? 'conteudo-marketing-niteroi' : undefined} className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto max-w-4xl text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">{contextTitle}</h2><p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{contextText}</p></div></section>
 
       {decisionSection}
 
