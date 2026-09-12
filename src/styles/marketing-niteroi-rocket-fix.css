@@ -1,0 +1,20 @@
+/* Visibility fix for the approved Niteroi hero background.
+   Only adjusts stacking of the first-fold background and content. */
+
+.internal-page-main .marketing-niteroi-route > div > section:first-child::before {
+  z-index: 0 !important;
+  background-position: 92% center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div {
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+@media (max-width: 900px) {
+  .internal-page-main .marketing-niteroi-route > div > section:first-child::before {
+    background-position: 82% center !important;
+  }
+}
