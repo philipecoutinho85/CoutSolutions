@@ -1,0 +1,41 @@
+/* Fundo orbital aprovado para a primeira dobra da página de Marketing em Niterói.
+   Este arquivo é importado por último para evitar conflito com estilos legados. */
+
+.internal-page-main .marketing-niteroi-route > div > section:first-child {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  min-height: 84vh !important;
+  background: #050505 url('/images/marketing-niteroi-orbita-hero.webp?v=20260912-2') center center / cover no-repeat !important;
+}
+
+/* Remove apenas os efeitos visuais antigos que poderiam cobrir o fundo aprovado. */
+.internal-page-main .marketing-niteroi-route > div > section:first-child::before,
+.internal-page-main .marketing-niteroi-route > div > section:first-child::after,
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child::before,
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child::after,
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2)::before,
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2)::after {
+  content: none !important;
+  display: none !important;
+}
+
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2) {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+@media (max-width: 900px) {
+  .internal-page-main .marketing-niteroi-route > div > section:first-child {
+    min-height: 78vh !important;
+    background-position: center center !important;
+  }
+}
