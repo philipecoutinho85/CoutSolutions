@@ -1,20 +1,73 @@
-/* Visibility fix for the approved Niteroi hero background.
-   Only adjusts stacking of the first-fold background and content. */
+/* Senior stacking fix for the Niteroi hero background.
+   Keeps the rocket image as a true first-fold background and scopes animated smoke to the background layer only. */
 
+.internal-page-main .marketing-niteroi-route > div > section:first-child {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: #050505 !important;
+}
+
+/* Rocket image authored in marketing-niteroi-rocket-bg.css. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
   z-index: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
   background-position: 92% center !important;
   background-size: cover !important;
   background-repeat: no-repeat !important;
 }
 
-.internal-page-main .marketing-niteroi-route > div > section:first-child > div {
+/* Cinematic readability overlay, above image and below smoke/content. */
+.internal-page-main .marketing-niteroi-route > div > section:first-child::after {
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+/* CityMarketingPage already renders one absolute decorative layer as the first child.
+   Reuse it exclusively as the animated smoke plane instead of letting generic hero rules
+   turn it into a content grid that covers the background. */
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+}
+
+/* Smoke animation belongs only to the background plane. */
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child::before,
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child::after {
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Real hero content is the second direct child. Keep it above every background layer. */
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2) {
   position: relative !important;
   z-index: 4 !important;
 }
 
+/* Prevent the generic smoke selector from creating clouds over the copy container. */
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2)::before,
+.internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2)::after {
+  content: none !important;
+  display: none !important;
+}
+
 @media (max-width: 900px) {
   .internal-page-main .marketing-niteroi-route > div > section:first-child::before {
-    background-position: 82% center !important;
+    background-position: 84% center !important;
   }
 }
