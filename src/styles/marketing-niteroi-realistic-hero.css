@@ -1,0 +1,126 @@
+/* Hero realista aprovado para /agencia-de-marketing-em-niteroi. */
+body:has(#marketing-niteroi-artwork-hero) .internal-header {
+  display: block !important;
+  background: rgba(3,3,5,.74) !important;
+  border-color: rgba(255,255,255,.10) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero {
+  position: relative !important;
+  min-height: calc(100svh - 72px) !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  background: #020204 url('/images/marketing-niteroi-realistic-hero.webp?v=20260912-realistic-01') center center / cover no-repeat !important;
+  isolation: isolate !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(90deg, rgba(2,2,4,.92) 0%, rgba(2,2,4,.76) 24%, rgba(2,2,4,.42) 44%, rgba(2,2,4,.08) 68%, rgba(2,2,4,.03) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.04) 50%, rgba(0,0,0,.30) 100%) !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 45% !important;
+  right: -8% !important;
+  bottom: -8% !important;
+  height: 36% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  opacity: .58 !important;
+  filter: blur(34px) !important;
+  background:
+    radial-gradient(circle at 70% 60%, rgba(253,54,97,.34), transparent 34%),
+    radial-gradient(circle at 92% 78%, rgba(253,54,97,.24), transparent 27%),
+    radial-gradient(circle at 48% 88%, rgba(253,54,97,.16), transparent 30%) !important;
+  animation: niteroiRealisticGlow 7.5s ease-in-out infinite !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero > .marketing-niteroi-mobile-copy {
+  position: relative !important;
+  z-index: 3 !important;
+  width: min(46vw, 760px) !important;
+  max-width: 760px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.marketing-niteroi-mobile-copy h1,
+.marketing-niteroi-mobile-copy > p,
+.marketing-niteroi-mobile-badge {
+  text-shadow: 0 10px 36px rgba(0,0,0,.72) !important;
+}
+
+@keyframes niteroiRealisticGlow {
+  0%,100% { transform: translate3d(0,0,0) scale(1); opacity: .52; }
+  50% { transform: translate3d(-1.5%,-10px,0) scale(1.04); opacity: .68; }
+}
+
+@media (max-width: 1180px) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero {
+    background-position: 58% center !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero > .marketing-niteroi-mobile-copy {
+    width: min(55vw, 690px) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body:has(#marketing-niteroi-artwork-hero) .internal-header nav,
+  body:has(#marketing-niteroi-artwork-hero) .internal-header a[href="/#contact"] {
+    display: none !important;
+  }
+
+  body:has(#marketing-niteroi-artwork-hero) .internal-header > div {
+    justify-content: center !important;
+  }
+
+  body:has(#marketing-niteroi-artwork-hero) .internal-header > div > a:first-child {
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero {
+    align-items: flex-end !important;
+    padding: 6rem 1.25rem 4.2rem !important;
+    background-position: 69% center !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::before {
+    background:
+      linear-gradient(180deg, rgba(2,2,4,.18) 0%, rgba(2,2,4,.38) 38%, rgba(2,2,4,.94) 100%),
+      linear-gradient(90deg, rgba(2,2,4,.48) 0%, rgba(2,2,4,.10) 72%) !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero > .marketing-niteroi-mobile-copy {
+    width: 100% !important;
+    max-width: 620px !important;
+  }
+}
+
+@media (max-width: 580px) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero {
+    background-position: 74% center !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::after {
+    animation: none !important;
+  }
+}
