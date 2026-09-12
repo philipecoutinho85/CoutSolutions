@@ -117,33 +117,12 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
     <div className="flex flex-col w-full">
       {usesNiteroiArtwork ? (
         <section id="marketing-niteroi-artwork-hero" className="marketing-niteroi-artwork-hero" aria-labelledby="marketing-niteroi-artwork-title">
-          <img className="marketing-niteroi-artwork-image" src="/images/marketing-niteroi-orbita-hero.webp?v=20260912-header-final" alt="" aria-hidden="true" fetchPriority="high" />
-
-          <div className="marketing-niteroi-artwork-hotspots" aria-label="Navegação da primeira dobra">
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-logo" to="/" aria-label="Cout Solutions" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-home" to="/" aria-label="Home" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-services" to="/servicos" aria-label="Serviços" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-about" to="/sobre-a-cout-solutions" aria-label="Sobre" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-content" to="/insights" aria-label="Conteúdo" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-contact" to="/#contact" aria-label="Contato" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-top-cta" to="/#contact" aria-label="Fale com um especialista" />
-            <Link className="marketing-niteroi-hotspot marketing-niteroi-hotspot-main-cta" to="/#contact" aria-label="Fale com um especialista" />
-            <a className="marketing-niteroi-hotspot marketing-niteroi-hotspot-explore" href="#conteudo-marketing-niteroi" aria-label="Explorar conteúdo" />
-          </div>
-
           <div className="marketing-niteroi-mobile-copy">
             <span className="marketing-niteroi-mobile-badge"><MapPin className="h-4 w-4" />{badge}</span>
             <h1 id="marketing-niteroi-artwork-title" dangerouslySetInnerHTML={{ __html: heroTitle }} />
             <p>{heroDescription}</p>
             <Link to="/#contact" className="marketing-niteroi-mobile-cta">Fale com um Especialista <ArrowRight className="h-5 w-5" /></Link>
             <p className="marketing-niteroi-mobile-note">{heroNote}</p>
-          </div>
-
-          <div className="marketing-niteroi-semantic-copy">
-            <span>{badge}</span>
-            <h1 dangerouslySetInnerHTML={{ __html: heroTitle }} />
-            <p>{heroDescription}</p>
-            <p>{heroNote}</p>
           </div>
         </section>
       ) : (
