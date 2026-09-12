@@ -68,7 +68,7 @@ export default function Layout() {
     <div className={`relative flex min-h-screen w-full flex-col overflow-x-hidden ${isHome ? 'bg-white text-slate-950' : 'internal-page-shell'}`}>
       {!isHome && <header ref={headerRef} className="internal-header fixed inset-x-0 top-0 z-50 border-b">
         <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <Link to="/#inicio" className="absolute left-1/2 flex min-w-11 -translate-x-1/2 items-center sm:static sm:translate-x-0" aria-label="Cout Solutions — página inicial">
+          <Link to="/#inicio" className="absolute left-1/2 top-1/2 flex min-w-11 -translate-x-1/2 -translate-y-1/2 items-center sm:static sm:top-auto sm:translate-x-0 sm:translate-y-0" aria-label="Cout Solutions — página inicial">
             <BrandLogo iconClassName="h-9 w-9 object-contain" wordmarkClassName="text-xl text-white" />
           </Link>
 
