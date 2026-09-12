@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Cena orbital futurista da Cout Solutions">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#020204"/>
+      <stop offset="0.48" stop-color="#050509"/>
+      <stop offset="1" stop-color="#09050a"/>
+    </linearGradient>
+    <radialGradient id="spaceGlow" cx="72%" cy="48%" r="58%">
+      <stop offset="0" stop-color="#fd3661" stop-opacity=".12"/>
+      <stop offset=".4" stop-color="#8c1836" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="planet" x1=".18" y1=".2" x2=".8" y2=".9">
+      <stop offset="0" stop-color="#2a2d34"/>
+      <stop offset=".24" stop-color="#14171d"/>
+      <stop offset=".64" stop-color="#090b10"/>
+      <stop offset="1" stop-color="#030407"/>
+    </linearGradient>
+    <radialGradient id="planetGlow" cx="64%" cy="5%" r="75%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+      <stop offset=".12" stop-color="#fd3661" stop-opacity=".8"/>
+      <stop offset=".2" stop-color="#fd3661" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#fd3661" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#17181c"/>
+      <stop offset=".16" stop-color="#676b72"/>
+      <stop offset=".35" stop-color="#d7d9dd"/>
+      <stop offset=".52" stop-color="#696c72"/>
+      <stop offset=".72" stop-color="#1b1d22"/>
+      <stop offset="1" stop-color="#07080a"/>
+    </linearGradient>
+    <linearGradient id="metalDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#363941"/>
+      <stop offset=".55" stop-color="#111318"/>
+      <stop offset="1" stop-color="#030406"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#11141b"/>
+      <stop offset=".5" stop-color="#242934"/>
+      <stop offset="1" stop-color="#090b10"/>
+    </linearGradient>
+    <radialGradient id="engine" cx="50%" cy="0" r="100%">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".16" stop-color="#ffdce5" stop-opacity=".98"/>
+      <stop offset=".38" stop-color="#fd3661" stop-opacity=".95"/>
+      <stop offset=".72" stop-color="#fd3661" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fd3661" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur10" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="blur22" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="blur40" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="glowPink" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity=".8"/>
+    </filter>
+    <clipPath id="earthClip"><ellipse cx="1220" cy="940" rx="900" ry="520"/></clipPath>
+    <pattern id="starPattern" width="118" height="118" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="26" r="1.1" fill="#fff" opacity=".7"/>
+      <circle cx="76" cy="15" r=".7" fill="#fff" opacity=".5"/>
+      <circle cx="101" cy="67" r="1.3" fill="#fff" opacity=".6"/>
+      <circle cx="44" cy="91" r=".9" fill="#fff" opacity=".45"/>
+      <circle cx="9" cy="108" r=".5" fill="#fff" opacity=".35"/>
+    </pattern>
+    <style>
+      .label{font-family:Inter,Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:5px;fill:#f4f4f4}
+      .label-sm{font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:650;letter-spacing:3px;fill:#d9dade}
+      .metric-big{font-family:Inter,Arial,sans-serif;font-size:34px;font-weight:700;fill:#fff}
+      .metric-small{font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;fill:#e8e8ea}
+      .orbit-anim{stroke-dasharray:18 32;animation:dash 9s linear infinite}
+      .twinkle{animation:twinkle 5s ease-in-out infinite}
+      @keyframes dash{to{stroke-dashoffset:-220}}
+      @keyframes twinkle{0%,100%{opacity:.34}50%{opacity:.8}}
+    </style>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#spaceGlow)"/>
+  <rect width="1920" height="1080" fill="url(#starPattern)" opacity=".62"/>
+
+  <g class="twinkle" opacity=".55">
+    <circle cx="560" cy="124" r="2" fill="#fff"/>
+    <circle cx="740" cy="186" r="1.6" fill="#fff"/>
+    <circle cx="1316" cy="124" r="1.5" fill="#fff"/>
+    <circle cx="1540" cy="246" r="2" fill="#fff"/>
+    <circle cx="1010" cy="92" r="1.2" fill="#fff"/>
+  </g>
+
+  <g opacity=".24">
+    <path d="M300 105 L830 105" stroke="#fff" stroke-width="1"/>
+    <path d="M78 815 L372 815" stroke="#fff" stroke-width="1"/>
+    <path d="M1460 922 L1820 922" stroke="#fff" stroke-width="1"/>
+  </g>
+
+  <g filter="url(#blur40)" opacity=".34">
+    <ellipse cx="1310" cy="600" rx="320" ry="180" fill="#fd3661"/>
+  </g>
+
+  <!-- Orbital trajectories -->
+  <path d="M610 760 C840 510 1080 365 1490 300 C1680 268 1808 286 1910 322" fill="none" stroke="#fd3661" stroke-opacity=".18" stroke-width="28" filter="url(#blur22)"/>
+  <path d="M610 760 C840 510 1080 365 1490 300 C1680 268 1808 286 1910 322" fill="none" stroke="#fd3661" stroke-opacity=".95" stroke-width="3.2" filter="url(#glowPink)"/>
+  <path class="orbit-anim" d="M620 765 C840 520 1088 375 1492 308 C1682 276 1810 292 1910 328" fill="none" stroke="#ff7895" stroke-opacity=".9" stroke-width="1.4"/>
+  <path d="M520 680 C780 790 1050 820 1360 770 C1550 740 1720 680 1900 610" fill="none" stroke="#fd3661" stroke-opacity=".35" stroke-width="1.4"/>
+
+  <!-- Earth / horizon -->
+  <ellipse cx="1220" cy="940" rx="900" ry="520" fill="url(#planet)"/>
+  <ellipse cx="1220" cy="940" rx="900" ry="520" fill="url(#planetGlow)" opacity=".78"/>
+  <g clip-path="url(#earthClip)" opacity=".7">
+    <path d="M540 790 C720 680 880 650 1040 710 C1150 750 1250 740 1380 650 C1490 570 1600 560 1760 635 L1840 980 L560 990 Z" fill="#20242b" opacity=".7"/>
+    <path d="M690 820 C760 790 840 790 910 824 C980 857 1042 856 1108 826 C1160 804 1215 806 1280 842 C1340 876 1400 880 1476 850 C1545 824 1600 828 1690 875" fill="none" stroke="#686d75" stroke-opacity=".42" stroke-width="2"/>
+    <path d="M860 720 C930 760 998 790 1070 810 M1140 720 C1210 765 1270 792 1340 812 M1470 690 C1542 734 1604 772 1680 804" stroke="#9ba0a9" stroke-opacity=".18" stroke-width="1"/>
+    <g fill="#fff" opacity=".78">
+      <circle cx="1040" cy="804" r="2.2"/><circle cx="1068" cy="820" r="1.3"/><circle cx="1096" cy="830" r="1.8"/>
+      <circle cx="1130" cy="843" r="1.4"/><circle cx="1170" cy="852" r="2.1"/><circle cx="1210" cy="860" r="1.3"/>
+      <circle cx="1270" cy="845" r="1.8"/><circle cx="1308" cy="830" r="1.2"/><circle cx="1360" cy="820" r="2"/>
+      <circle cx="1430" cy="812" r="1.5"/><circle cx="1490" cy="800" r="1.8"/><circle cx="1570" cy="788" r="1.4"/>
+    </g>
+    <g fill="#fd3661" opacity=".75">
+      <circle cx="1120" cy="820" r="2"/><circle cx="1242" cy="842" r="2.2"/><circle cx="1390" cy="807" r="1.8"/><circle cx="1530" cy="786" r="1.8"/>
+    </g>
+  </g>
+  <ellipse cx="1220" cy="940" rx="900" ry="520" fill="none" stroke="#fd3661" stroke-opacity=".9" stroke-width="4" filter="url(#glowPink)"/>
+  <ellipse cx="1220" cy="940" rx="900" ry="520" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1"/>
+
+  <!-- Satellite -->
+  <g transform="translate(1080 368) rotate(12)" filter="url(#softShadow)">
+    <animateTransform attributeName="transform" type="translate" values="1080 368;1080 356;1080 368" dur="7s" repeatCount="indefinite" additive="replace"/>
+    <g transform="rotate(12)">
+      <rect x="-54" y="-18" width="108" height="36" rx="4" fill="url(#metal)" stroke="#d7dae0" stroke-opacity=".45"/>
+      <circle cx="0" cy="0" r="20" fill="#20242a" stroke="#fd3661" stroke-opacity=".9"/>
+      <rect x="-170" y="-42" width="96" height="84" rx="4" fill="url(#panel)" stroke="#777d88" stroke-opacity=".6"/>
+      <rect x="74" y="-42" width="96" height="84" rx="4" fill="url(#panel)" stroke="#777d88" stroke-opacity=".6"/>
+      <g stroke="#5d6470" stroke-width="1" opacity=".8">
+        <path d="M-154 -42V42M-138 -42V42M-122 -42V42M-106 -42V42M-90 -42V42"/>
+        <path d="M90 -42V42M106 -42V42M122 -42V42M138 -42V42M154 -42V42"/>
+        <path d="M-170 -21H-74M-170 0H-74M-170 21H-74M74 -21H170M74 0H170M74 21H170"/>
+      </g>
+      <path d="M0 -20V-58" stroke="#d6d8dd" stroke-width="3"/>
+      <circle cx="0" cy="-62" r="5" fill="#fd3661" filter="url(#glowPink)"/>
+    </g>
+  </g>
+
+  <!-- Rocket -->
+  <g transform="translate(1608 105) rotate(3 120 400)" filter="url(#softShadow)">
+    <path d="M102 0 C76 28 58 74 54 124 L54 585 C54 624 79 650 120 650 C161 650 186 624 186 585 L186 124 C181 73 164 28 138 0 Z" fill="url(#metal)" stroke="#dfe2e7" stroke-opacity=".5" stroke-width="1.4"/>
+    <path d="M103 8 C84 33 72 67 69 112 H171 C168 67 156 33 137 8 Z" fill="#aeb2b9" opacity=".72"/>
+    <path d="M58 176 H182 M58 280 H182 M58 390 H182 M58 500 H182" stroke="#0a0b0e" stroke-opacity=".65" stroke-width="4"/>
+    <path d="M72 176 H168 M72 280 H168 M72 390 H168 M72 500 H168" stroke="#d0d3d8" stroke-opacity=".22" stroke-width="1"/>
+    <rect x="68" y="126" width="104" height="78" rx="20" fill="#0a0b0f" stroke="#737883"/>
+    <ellipse cx="120" cy="164" rx="30" ry="21" fill="#020305" stroke="#fd3661" stroke-opacity=".85" stroke-width="2"/>
+    <ellipse cx="120" cy="164" rx="18" ry="11" fill="#10131a"/>
+    <path d="M54 520 L9 603 L54 582 Z" fill="url(#metalDark)" stroke="#838892" stroke-opacity=".5"/>
+    <path d="M186 520 L231 603 L186 582 Z" fill="url(#metalDark)" stroke="#838892" stroke-opacity=".5"/>
+    <path d="M70 590 L48 666 H92 L106 620 Z" fill="#121419" stroke="#686d76"/>
+    <path d="M170 590 L192 666 H148 L134 620 Z" fill="#121419" stroke="#686d76"/>
+    <rect x="109" y="38" width="22" height="58" rx="10" fill="#0b0c0f" opacity=".7"/>
+    <rect x="111" y="38" width="18" height="4" rx="2" fill="#fd3661" filter="url(#glowPink)"/>
+    <path d="M185 202 L190 290" stroke="#fd3661" stroke-width="4" filter="url(#glowPink)"/>
+    <path d="M188 428 L191 518" stroke="#fd3661" stroke-width="4" filter="url(#glowPink)"/>
+
+    <g>
+      <ellipse cx="78" cy="661" rx="24" ry="15" fill="#fff" opacity=".8"/>
+      <ellipse cx="162" cy="661" rx="24" ry="15" fill="#fff" opacity=".8"/>
+      <ellipse cx="78" cy="680" rx="46" ry="90" fill="url(#engine)" filter="url(#blur10)" opacity=".95">
+        <animate attributeName="opacity" values=".78;1;.84;.98;.78" dur="1.8s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="162" cy="680" rx="46" ry="90" fill="url(#engine)" filter="url(#blur10)" opacity=".95">
+        <animate attributeName="opacity" values=".92;.8;1;.86;.92" dur="1.55s" repeatCount="indefinite"/>
+      </ellipse>
+      <path d="M45 695 C22 770 8 850 18 930 C56 906 84 912 112 934 C128 850 118 772 98 696 Z" fill="#fd3661" opacity=".3" filter="url(#blur22)"/>
+      <path d="M143 695 C122 780 126 864 154 945 C185 916 214 915 246 942 C242 848 223 770 194 696 Z" fill="#fd3661" opacity=".28" filter="url(#blur22)"/>
+    </g>
+  </g>
+
+  <!-- Vector smoke -->
+  <g opacity=".72">
+    <ellipse cx="1715" cy="932" rx="140" ry="88" fill="#fd3661" opacity=".38" filter="url(#blur40)">
+      <animate attributeName="rx" values="125;152;132;125" dur="7s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1568" cy="980" rx="175" ry="95" fill="#fd3661" opacity=".28" filter="url(#blur40)">
+      <animate attributeName="cx" values="1560;1538;1574;1560" dur="9s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1820" cy="1008" rx="180" ry="88" fill="#fd3661" opacity=".28" filter="url(#blur40)"/>
+  </g>
+
+  <!-- Scene annotations -->
+  <g transform="translate(855 230)">
+    <text class="label" x="0" y="0">NITERÓI</text>
+    <text class="label" x="0" y="34">BRASIL</text>
+    <text class="label" x="0" y="94">→</text>
+    <text class="label" x="0" y="144">MUNDO</text>
+    <line x1="0" y1="178" x2="62" y2="178" stroke="#fff" stroke-opacity=".62"/>
+  </g>
+
+  <g transform="translate(1328 230)">
+    <text class="label-sm" x="0" y="0">LEADS</text>
+    <text class="label-sm" x="0" y="28">CONVERSÃO</text>
+    <text class="label-sm" x="0" y="56">CRESCIMENTO</text>
+  </g>
+
+  <g transform="translate(1782 122)" text-anchor="end">
+    <text class="label-sm" x="0" y="0">IDEIAS</text>
+    <text class="label-sm" x="0" y="26">ESTRATÉGIA</text>
+    <text class="label-sm" x="0" y="52">TECNOLOGIA</text>
+    <text class="label-sm" x="0" y="78">RESULTADOS</text>
+    <text class="label-sm" x="0" y="104">SEM FRONTEIRAS.</text>
+    <line x1="-30" y1="128" x2="0" y2="128" stroke="#fd3661" stroke-width="3"/>
+  </g>
+
+  <!-- Verified big numbers -->
+  <g transform="translate(90 865)">
+    <g>
+      <text class="metric-big" x="0" y="0">11+</text>
+      <text class="metric-small" x="0" y="28">ANOS</text>
+      <text class="metric-small" x="0" y="46">DE ATUAÇÃO</text>
+    </g>
+    <line x1="132" y1="-16" x2="132" y2="52" stroke="#fff" stroke-opacity=".35"/>
+    <g transform="translate(165 0)">
+      <text class="metric-big" x="0" y="0">100%</text>
+      <text class="metric-small" x="0" y="28">OPERAÇÃO</text>
+      <text class="metric-small" x="0" y="46">DIGITAL</text>
+    </g>
+    <line x1="334" y1="-16" x2="334" y2="52" stroke="#fff" stroke-opacity=".35"/>
+    <g transform="translate(370 0)">
+      <text class="metric-big" x="0" y="0">04</text>
+      <text class="metric-small" x="0" y="28">CAMADAS</text>
+      <text class="metric-small" x="0" y="46">INTEGRADAS</text>
+    </g>
+    <line x1="522" y1="-16" x2="522" y2="52" stroke="#fff" stroke-opacity=".35"/>
+    <g transform="translate(558 0)">
+      <text class="metric-big" x="0" y="0">06</text>
+      <text class="metric-small" x="0" y="28">ETAPAS</text>
+      <text class="metric-small" x="0" y="46">DE PROJETO</text>
+    </g>
+  </g>
+
+  <g transform="translate(88 1008)">
+    <line x1="0" y1="0" x2="28" y2="0" stroke="#fd3661" stroke-width="3"/>
+    <text class="label-sm" x="48" y="4">ESTRATÉGIA HOJE. RESULTADOS AMANHÃ.</text>
+  </g>
+</svg>
