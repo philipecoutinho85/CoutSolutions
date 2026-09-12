@@ -1,22 +1,25 @@
-/* Hero visual de Niterói.
-   Implementação deliberadamente simples e robusta: a fotografia é o background REAL
-   da section, sem data URI, sem pseudo-elemento para carregar a imagem e sem z-index negativo. */
+/* Hero cinematográfico da página de Marketing em Niterói.
+   Ajuste focado somente na primeira dobra: foguete mais próximo e mais à direita,
+   fotografia em preto e branco e fumaça rosa animada na identidade Cout Solutions. */
 
 .internal-page-main .marketing-niteroi-route > div > section:first-child {
   position: relative !important;
   overflow: hidden !important;
   isolation: isolate !important;
+  min-height: 84vh !important;
   background-color: #050505 !important;
   background-image:
-    linear-gradient(90deg, rgba(5,5,5,.98) 0%, rgba(5,5,5,.91) 22%, rgba(5,5,5,.66) 43%, rgba(5,5,5,.28) 64%, rgba(5,5,5,.12) 100%),
-    linear-gradient(180deg, rgba(5,5,5,.22) 0%, rgba(5,5,5,.04) 52%, rgba(5,5,5,.50) 100%),
+    linear-gradient(90deg, rgba(5,5,5,.98) 0%, rgba(5,5,5,.90) 20%, rgba(5,5,5,.66) 38%, rgba(5,5,5,.30) 56%, rgba(5,5,5,.08) 76%, rgba(5,5,5,.02) 100%),
+    linear-gradient(180deg, rgba(5,5,5,.18) 0%, rgba(5,5,5,.03) 48%, rgba(5,5,5,.44) 100%),
     url("https://commons.wikimedia.org/wiki/Special:Redirect/file/NASA%E2%80%99s_SpaceX_Crew-11_Launch_%28NHQ202508010063%29.jpg") !important;
   background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-size: cover, cover, cover !important;
-  background-position: center, center, right center !important;
+  background-size: cover, cover, 122% auto !important;
+  background-position: center, center, 112% center !important;
+  background-blend-mode: normal, normal, luminosity !important;
 }
 
-/* O background anterior em data URI é desativado. A imagem agora está diretamente na section. */
+/* As pseudo-camadas são usadas exclusivamente para a fumaça rosa.
+   O foguete e o fogo permanecem estáticos. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child::before,
 .internal-page-main .marketing-niteroi-route > div > section:first-child::after {
   content: "" !important;
@@ -25,43 +28,47 @@
   z-index: 1 !important;
   border-radius: 50% !important;
   transform-origin: center bottom !important;
+  will-change: transform, opacity !important;
 }
 
-/* Fumaça principal. Rosa institucional #FD3661, sem animar o fogo/foguete. */
+/* Fumaça frontal: mais densa e próxima do usuário. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child::before {
-  left: 38% !important;
-  right: -12% !important;
-  bottom: -20% !important;
-  height: 53% !important;
+  left: 31% !important;
+  right: -18% !important;
+  bottom: -22% !important;
+  height: 58% !important;
   background:
-    radial-gradient(circle at 18% 58%, rgba(253,54,97,.26), transparent 18%),
-    radial-gradient(circle at 34% 48%, rgba(253,54,97,.40), transparent 19%),
-    radial-gradient(circle at 49% 62%, rgba(253,54,97,.32), transparent 19%),
-    radial-gradient(circle at 64% 46%, rgba(253,54,97,.44), transparent 20%),
-    radial-gradient(circle at 79% 60%, rgba(253,54,97,.32), transparent 18%),
-    radial-gradient(circle at 92% 48%, rgba(253,54,97,.24), transparent 16%) !important;
-  filter: blur(34px) !important;
-  opacity: .92 !important;
-  animation: coutNiteroiSmokePrimary 8.8s ease-in-out infinite !important;
+    radial-gradient(circle at 10% 62%, rgba(253,54,97,.25), transparent 17%),
+    radial-gradient(circle at 22% 48%, rgba(253,54,97,.46), transparent 19%),
+    radial-gradient(circle at 35% 68%, rgba(253,54,97,.34), transparent 18%),
+    radial-gradient(circle at 48% 46%, rgba(253,54,97,.54), transparent 21%),
+    radial-gradient(circle at 61% 64%, rgba(253,54,97,.40), transparent 19%),
+    radial-gradient(circle at 74% 44%, rgba(253,54,97,.50), transparent 20%),
+    radial-gradient(circle at 86% 62%, rgba(253,54,97,.35), transparent 18%),
+    radial-gradient(circle at 96% 48%, rgba(253,54,97,.25), transparent 16%) !important;
+  filter: blur(32px) !important;
+  opacity: .94 !important;
+  animation: coutNiteroiSmokePrimary 8.4s cubic-bezier(.45,.05,.35,1) infinite !important;
 }
 
-/* Segunda massa de fumaça para criar profundidade e movimento orgânico. */
+/* Fumaça de profundidade: movimento em velocidade diferente para criar parallax orgânico. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child::after {
-  left: 48% !important;
-  right: -8% !important;
-  bottom: -13% !important;
-  height: 39% !important;
+  left: 43% !important;
+  right: -13% !important;
+  bottom: -10% !important;
+  height: 43% !important;
   background:
-    radial-gradient(circle at 16% 64%, rgba(253,54,97,.18), transparent 18%),
-    radial-gradient(circle at 38% 44%, rgba(253,54,97,.30), transparent 19%),
-    radial-gradient(circle at 59% 61%, rgba(253,54,97,.24), transparent 18%),
-    radial-gradient(circle at 81% 48%, rgba(253,54,97,.27), transparent 18%) !important;
-  filter: blur(45px) !important;
-  opacity: .76 !important;
-  animation: coutNiteroiSmokeSecondary 6.9s ease-in-out infinite !important;
+    radial-gradient(circle at 14% 62%, rgba(253,54,97,.16), transparent 18%),
+    radial-gradient(circle at 34% 42%, rgba(253,54,97,.32), transparent 20%),
+    radial-gradient(circle at 52% 64%, rgba(253,54,97,.24), transparent 18%),
+    radial-gradient(circle at 70% 40%, rgba(253,54,97,.30), transparent 19%),
+    radial-gradient(circle at 88% 58%, rgba(253,54,97,.20), transparent 17%) !important;
+  filter: blur(48px) !important;
+  opacity: .74 !important;
+  animation: coutNiteroiSmokeSecondary 11s cubic-bezier(.45,.05,.35,1) infinite !important;
 }
 
-/* A camada decorativa original do CityMarketingPage permanece transparente e não cobre a foto. */
+/* A camada decorativa original do componente permanece transparente. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child {
   position: absolute !important;
   inset: 0 !important;
@@ -70,7 +77,7 @@
   pointer-events: none !important;
 }
 
-/* Remove fumaça antiga aplicada ao div para não competir com as novas camadas. */
+/* Remove efeitos antigos aplicados aos containers internos. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child::before,
 .internal-page-main .marketing-niteroi-route > div > section:first-child > div:first-child::after,
 .internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2)::before,
@@ -79,37 +86,72 @@
   display: none !important;
 }
 
-/* Conteúdo sempre acima da fotografia e da fumaça. */
+/* Conteúdo acima da fotografia e da fumaça. */
 .internal-page-main .marketing-niteroi-route > div > section:first-child > div:nth-child(2) {
   position: relative !important;
   z-index: 3 !important;
 }
 
 @keyframes coutNiteroiSmokePrimary {
-  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: .84; }
-  35% { transform: translate3d(-1.1%,-10px,0) scale(1.035); opacity: .94; }
-  68% { transform: translate3d(1.3%,-18px,0) scale(1.065); opacity: .88; }
+  0%, 100% {
+    transform: translate3d(0,0,0) scale(1.02);
+    opacity: .88;
+  }
+  28% {
+    transform: translate3d(-1.4%,-10px,0) scale(1.055);
+    opacity: .96;
+  }
+  62% {
+    transform: translate3d(1.6%,-24px,0) scale(1.09);
+    opacity: 1;
+  }
+  82% {
+    transform: translate3d(.4%,-12px,0) scale(1.06);
+    opacity: .93;
+  }
 }
 
 @keyframes coutNiteroiSmokeSecondary {
-  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: .68; }
-  50% { transform: translate3d(1.8%,-15px,0) scale(1.08); opacity: .82; }
+  0%, 100% {
+    transform: translate3d(0,0,0) scale(1);
+    opacity: .66;
+  }
+  42% {
+    transform: translate3d(2.1%,-13px,0) scale(1.07);
+    opacity: .80;
+  }
+  72% {
+    transform: translate3d(-.8%,-22px,0) scale(1.11);
+    opacity: .75;
+  }
+}
+
+@media (max-width: 1280px) {
+  .internal-page-main .marketing-niteroi-route > div > section:first-child {
+    background-size: cover, cover, 132% auto !important;
+    background-position: center, center, 116% center !important;
+  }
 }
 
 @media (max-width: 900px) {
   .internal-page-main .marketing-niteroi-route > div > section:first-child {
-    background-position: center, center, 74% center !important;
+    min-height: 78vh !important;
+    background-size: cover, cover, auto 108% !important;
+    background-position: center, center, 78% center !important;
   }
 
   .internal-page-main .marketing-niteroi-route > div > section:first-child::before {
-    left: 20% !important;
-    right: -38% !important;
+    left: 8% !important;
+    right: -42% !important;
+    bottom: -18% !important;
     height: 48% !important;
   }
 
   .internal-page-main .marketing-niteroi-route > div > section:first-child::after {
-    left: 32% !important;
-    right: -34% !important;
+    left: 24% !important;
+    right: -36% !important;
+    bottom: -8% !important;
+    height: 34% !important;
   }
 }
 
