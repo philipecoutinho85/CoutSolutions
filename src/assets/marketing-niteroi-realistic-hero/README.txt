@@ -1,0 +1,1 @@
+Asset binário do hero realista materializado diretamente em public/images/marketing-niteroi-realistic-hero.webp.
