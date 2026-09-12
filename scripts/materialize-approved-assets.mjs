@@ -9,6 +9,26 @@ const approvedAssets = [
     ],
     output: join('public', 'cases', 'case-01-funil-digital.webp'),
     minimumBytes: 25_000
+  },
+  {
+    parts: [
+      'src/assets/marketing-niteroi-orbit/part01.txt',
+      'src/assets/marketing-niteroi-orbit/part02.txt',
+      'src/assets/marketing-niteroi-orbit/part03.txt',
+      'src/assets/marketing-niteroi-orbit/part04.txt',
+      'src/assets/marketing-niteroi-orbit/part05.txt',
+      'src/assets/marketing-niteroi-orbit/part06.txt',
+      'src/assets/marketing-niteroi-orbit/part07.txt',
+      'src/assets/marketing-niteroi-orbit/part08.txt',
+      'src/assets/marketing-niteroi-orbit/part09.txt',
+      'src/assets/marketing-niteroi-orbit/part10.txt',
+      'src/assets/marketing-niteroi-orbit/part11.txt',
+      'src/assets/marketing-niteroi-orbit/part12.txt',
+      'src/assets/marketing-niteroi-orbit/part13.txt'
+    ],
+    output: join('public', 'images', 'marketing-niteroi-orbita-hero.webp'),
+    minimumBytes: 120_000,
+    partLength: 12_958
   }
 ];
 
@@ -27,9 +47,23 @@ function validateWebp(buffer, minimumBytes, output) {
 }
 
 for (const asset of approvedAssets) {
-  const encoded = (await Promise.all(asset.parts.map((path) => readFile(path, 'utf8'))))
-    .join('')
-    .replace(/\s+/g, '');
+  const encodedParts = await Promise.all(
+    asset.parts.map(async (path, index) => {
+      const content = (await readFile(path, 'utf8')).replace(/\s+/g, '');
+
+      if (!asset.partLength || index === asset.parts.length - 1) {
+        return content;
+      }
+
+      if (content.length < asset.partLength) {
+        throw new Error(`Parte incompleta: ${path} possui ${content.length} caracteres; esperado ao menos ${asset.partLength}.`);
+      }
+
+      return content.slice(0, asset.partLength);
+    })
+  );
+
+  const encoded = encodedParts.join('');
   const buffer = Buffer.from(encoded, 'base64');
 
   validateWebp(buffer, asset.minimumBytes, asset.output);
