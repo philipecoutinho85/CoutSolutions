@@ -4,8 +4,6 @@ import App from './App.tsx'
 import './index.css'
 import './styles/internal-pages.css'
 import './styles/marketing-niteroi-premium.css'
-import './styles/marketing-niteroi-rocket-bg.css'
-import './styles/marketing-niteroi-rocket-fix.css'
 import './styles/marketing-niteroi-orbit-approved.css'
 import { initializeAnalytics } from './lib/analytics'
 
