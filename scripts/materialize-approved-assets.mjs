@@ -29,6 +29,13 @@ const approvedAssets = [
     output: join('public', 'images', 'marketing-niteroi-orbita-hero.webp'),
     minimumBytes: 120_000,
     partLength: 12_958
+  },
+  {
+    parts: [
+      'src/assets/marketing-niteroi-realistic-hero/base64.txt'
+    ],
+    output: join('public', 'images', 'marketing-niteroi-realistic-hero.webp'),
+    minimumBytes: 70_000
   }
 ];
 
