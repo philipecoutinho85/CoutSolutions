@@ -76,13 +76,13 @@
 
 .mn-hollywood .mn-context-layout h2{
   width:100%;
-  max-width:21ch;
+  max-width:24ch;
   margin:0;
   color:#f5f5f2;
-  font-size:clamp(2rem,2.55vw,2.8rem);
-  font-weight:450;
-  line-height:1.08;
-  letter-spacing:-.04em;
+  font-size:clamp(1.55rem,1.85vw,2.15rem);
+  font-weight:520;
+  line-height:1.16;
+  letter-spacing:-.026em;
   text-wrap:balance;
 }
 
@@ -91,7 +91,7 @@
   flex-wrap:wrap;
   align-items:center;
   gap:12px;
-  margin-top:clamp(38px,4vw,58px);
+  margin-top:clamp(34px,3.5vw,50px);
   color:#8d8f98;
   font-size:9px;
   font-weight:600;
@@ -183,7 +183,7 @@
     grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);
     gap:48px;
   }
-  .mn-hollywood .mn-context-layout h2{max-width:22ch}
+  .mn-hollywood .mn-context-layout h2{max-width:24ch}
   .mn-hollywood .mn-editorial-panel{max-width:500px}
 }
 
@@ -195,9 +195,11 @@
   }
   .mn-hollywood .mn-context-layout>div:first-child{max-width:100%;padding-top:0}
   .mn-hollywood .mn-context-layout h2{
-    max-width:26ch;
-    font-size:clamp(1.8rem,6.4vw,2.55rem);
-    line-height:1.1;
+    max-width:25ch;
+    font-size:clamp(1.45rem,4.9vw,1.9rem);
+    font-weight:520;
+    line-height:1.17;
+    letter-spacing:-.024em;
   }
   .mn-hollywood .mn-editorial-panel{
     justify-self:start;
@@ -218,10 +220,12 @@
   .mn-hollywood .mn-context-layout{gap:34px}
   .mn-hollywood .mn-context-layout h2{
     max-width:100%;
-    font-size:clamp(1.65rem,7.6vw,2.1rem);
-    letter-spacing:-.032em;
+    font-size:clamp(1.35rem,5.9vw,1.7rem);
+    font-weight:520;
+    line-height:1.18;
+    letter-spacing:-.022em;
   }
-  .mn-hollywood .mn-context-flow{margin-top:30px;gap:9px;font-size:8px}
+  .mn-hollywood .mn-context-flow{margin-top:28px;gap:9px;font-size:8px}
   .mn-hollywood .mn-context-flow i{width:20px}
   .mn-hollywood .mn-editorial-panel{padding:25px 22px}
   .mn-hollywood .mn-editorial-panel p{font-size:14px;line-height:1.75}
