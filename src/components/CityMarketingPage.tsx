@@ -61,7 +61,7 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
   const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
   const breadcrumbName = getBreadcrumbName(cityName);
   const hasHeroVisual = Boolean(heroVisual);
-  const usesNiteroiArtwork = routePath === '/agencia-de-marketing-em-niteroi';
+  const usesNiteroiLayout = routePath === '/agencia-de-marketing-em-niteroi';
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
@@ -115,14 +115,37 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
 
   return (
     <div className="flex flex-col w-full">
-      {usesNiteroiArtwork ? (
-        <section id="marketing-niteroi-artwork-hero" className="marketing-niteroi-artwork-hero" aria-labelledby="marketing-niteroi-artwork-title">
-          <div className="marketing-niteroi-mobile-copy">
-            <span className="marketing-niteroi-mobile-badge"><MapPin className="h-4 w-4" />{badge}</span>
-            <h1 id="marketing-niteroi-artwork-title" dangerouslySetInnerHTML={{ __html: heroTitle }} />
-            <p>{heroDescription}</p>
-            <Link to="/#contact" className="marketing-niteroi-mobile-cta">Fale com um Especialista <ArrowRight className="h-5 w-5" /></Link>
-            <p className="marketing-niteroi-mobile-note">{heroNote}</p>
+      {usesNiteroiLayout ? (
+        <section id="marketing-niteroi-hero" className="marketing-niteroi-hero-v2" aria-labelledby="marketing-niteroi-hero-title">
+          <div className="marketing-niteroi-hero-grid">
+            <div className="marketing-niteroi-hero-copy">
+              <span className="marketing-niteroi-hero-badge"><MapPin className="h-4 w-4" />{badge}</span>
+              <h1 id="marketing-niteroi-hero-title" dangerouslySetInnerHTML={{ __html: heroTitle }} />
+              <p className="marketing-niteroi-hero-description">{heroDescription}</p>
+              <div className="marketing-niteroi-hero-actions">
+                <Link to="/#contact" className="marketing-niteroi-hero-primary">Fale com um Especialista <ArrowRight className="h-5 w-5" /></Link>
+                <a href="#conteudo-marketing-niteroi" className="marketing-niteroi-hero-secondary">Entenda a abordagem <ArrowRight className="h-4 w-4" /></a>
+              </div>
+              <p className="marketing-niteroi-hero-note">{heroNote}</p>
+            </div>
+
+            <aside className="marketing-niteroi-hero-proof" aria-label="Destaques da Cout Solutions">
+              <div className="marketing-niteroi-proof-eyebrow">Cout Solutions · Niterói</div>
+              <div className="marketing-niteroi-proof-grid">
+                <div className="marketing-niteroi-proof-card">
+                  <strong>2015</strong>
+                  <span>Fundada em Niterói</span>
+                </div>
+                <div className="marketing-niteroi-proof-card">
+                  <strong>100%</strong>
+                  <span>Operação digital</span>
+                </div>
+                <div className="marketing-niteroi-proof-card marketing-niteroi-proof-card-wide">
+                  <strong>Marketing + tecnologia</strong>
+                  <span>Estratégia, experiência, dados e automação conectados à jornada comercial.</span>
+                </div>
+              </div>
+            </aside>
           </div>
         </section>
       ) : (
@@ -141,7 +164,7 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
         </section>
       )}
 
-      <section id={usesNiteroiArtwork ? 'conteudo-marketing-niteroi' : undefined} className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto max-w-4xl text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">{contextTitle}</h2><p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{contextText}</p></div></section>
+      <section id={usesNiteroiLayout ? 'conteudo-marketing-niteroi' : undefined} className="bg-white px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-900"><div className="mx-auto max-w-4xl text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white mb-6">{contextTitle}</h2><p className="text-lg leading-relaxed text-slate-600 dark:text-slate-400">{contextText}</p></div></section>
 
       {decisionSection}
 
