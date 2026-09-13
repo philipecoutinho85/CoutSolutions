@@ -1,0 +1,88 @@
+/* Segunda dobra — explicação dos quatro módulos da jornada.
+   Complemento visual sem alterar a copy principal/SEO. */
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+  min-height:96px!important;
+  padding:16px 18px 16px 16px!important;
+  grid-template-columns:30px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-content:center!important;
+  column-gap:10px!important;
+  row-gap:6px!important;
+  font-size:12px!important;
+  font-weight:720!important;
+  letter-spacing:.055em!important;
+  line-height:1.15!important;
+  text-transform:none!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span::before{
+  grid-column:1!important;
+  grid-row:1 / span 2!important;
+  align-self:start!important;
+  padding-top:1px!important;
+  font-size:9px!important;
+  line-height:1!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span::after{
+  position:static!important;
+  display:block!important;
+  width:auto!important;
+  height:auto!important;
+  transform:none!important;
+  opacity:1!important;
+  background:none!important;
+  color:#6d6f76!important;
+  font-size:11px!important;
+  font-weight:430!important;
+  line-height:1.45!important;
+  letter-spacing:-.006em!important;
+  text-transform:none!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(1)::after{
+  content:"SEO, mídia e presença digital para colocar sua empresa diante da demanda certa."!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(2)::after{
+  content:"Site e páginas que transformam visita em interesse, confiança e próximo passo."!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(3)::after{
+  content:"Tracking, GA4, CRM e mensuração para entender origem, comportamento e qualidade."!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(4)::after{
+  content:"Integração e automação para levar contatos ao atendimento e acompanhar oportunidades."!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:hover{
+  transform:translateY(-4px)!important;
+  border-color:rgba(253,54,97,.55)!important;
+  box-shadow:0 16px 34px rgba(23,24,28,.08)!important;
+  background:#fff!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:hover::after{
+  color:#4b4d53!important;
+}
+
+@media(max-width:760px){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+    min-height:104px!important;
+    font-size:12px!important;
+  }
+}
+
+@media(max-width:520px){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+    min-height:92px!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+    transition:none!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:hover{
+    transform:none!important;
+  }
+}
