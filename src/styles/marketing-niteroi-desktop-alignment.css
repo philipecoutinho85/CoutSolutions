@@ -38,4 +38,13 @@
     line-height:1.12!important;
     letter-spacing:-.032em!important;
   }
+
+  /* 04–08: títulos principais com a mesma escala tipográfica da primeira dobra. */
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-capabilities-head h2,
+  html body main.internal-page-main .mn-hollywood section.mn-system .mn-system-copy h2,
+  html body main.internal-page-main .mn-hollywood section.mn-origin .mn-origin-copy h2,
+  html body main.internal-page-main .mn-hollywood section.mn-faq .mn-faq-layout h2,
+  html body main.internal-page-main .mn-hollywood section.mn-final .mn-final-layout h2{
+    font-size:clamp(2rem,3.2vw,3.35rem)!important;
+  }
 }
