@@ -1,0 +1,38 @@
+/* Niterói — refinamento exclusivo de espaçamento mobile
+   1) aproxima a primeira dobra do header
+   2) cria respiro claro entre a segunda e a terceira dobra */
+
+@media (max-width:760px){
+  /* Primeira dobra: reduz apenas o vazio entre header e conteúdo */
+  html body main.internal-page-main .mn-hollywood section.mn-hero{
+    min-height:auto!important;
+    align-items:flex-start!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-hero .mn-hero-layout{
+    min-height:auto!important;
+    align-items:start!important;
+    padding-top:34px!important;
+    padding-bottom:116px!important;
+  }
+
+  /* Segunda dobra: mantém mais área clara antes da terceira seção */
+  html body main.internal-page-main .mn-hollywood section.mn-context{
+    padding-bottom:112px!important;
+  }
+
+  /* evita que a terceira dobra reintroduza espaço excessivo logo no início */
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic{
+    margin-top:0!important;
+  }
+}
+
+@media (max-width:520px){
+  html body main.internal-page-main .mn-hollywood section.mn-hero .mn-hero-layout{
+    padding-top:28px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-context{
+    padding-bottom:104px!important;
+  }
+}
