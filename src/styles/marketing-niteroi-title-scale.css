@@ -1,16 +1,54 @@
-/* Ajuste pontual: reduz em 50% a escala do H1 da primeira dobra em /agencia-de-marketing-em-niteroi. */
+/* Ajustes tipográficos pontuais de /agencia-de-marketing-em-niteroi.
+   Mantém a escala reduzida do hero, melhora hierarquia/peso e reduz em 50% o H2 da segunda dobra. */
+
+/* Primeira dobra: escala preservada, com hierarquia editorial mais refinada. */
 html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
   font-size: clamp(2rem, 3.1vw, 3.725rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -.048em !important;
+  max-width: 15.5ch !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 span {
+  font-weight: 620 !important;
+  letter-spacing: -.055em !important;
+}
+
+/* Segunda dobra: redução exata de 50% da escala anterior
+   clamp(2.65rem, 4.3vw, 5rem) -> clamp(1.325rem, 2.15vw, 2.5rem). */
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
+  font-size: clamp(1.325rem, 2.15vw, 2.5rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.04em !important;
+  max-width: 15ch !important;
 }
 
 @media (max-width: 900px) {
   html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
     font-size: clamp(1.75rem, 5vw, 2.75rem) !important;
+    line-height: 1.04 !important;
+    max-width: 14.5ch !important;
   }
 }
 
 @media (max-width: 580px) {
   html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
     font-size: clamp(1.6rem, 6vw, 2.25rem) !important;
+    font-weight: 510 !important;
+    line-height: 1.05 !important;
+    letter-spacing: -.04em !important;
+    max-width: 13.5ch !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 span {
+    font-weight: 630 !important;
+    letter-spacing: -.045em !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
+    font-size: clamp(1.325rem, 6vw, 1.7rem) !important;
+    line-height: 1.14 !important;
+    max-width: 18ch !important;
   }
 }
