@@ -3,7 +3,8 @@
 
 @media (min-width:1001px){
   html body main.internal-page-main .mn-hollywood{
-    --mn-desktop-gutter:clamp(32px,5vw,96px);
+    --mn-desktop-gutter:clamp(64px,6vw,128px);
+    --mn-desktop-container:1840px;
     --mn-desktop-section-y:clamp(96px,7vw,120px);
     --mn-desktop-label-gap:clamp(44px,3.8vw,58px);
   }
@@ -16,9 +17,10 @@
 
   html body main.internal-page-main .mn-hollywood section.mn-hero .mn-hero-layout{
     width:100%!important;
-    max-width:none!important;
+    max-width:var(--mn-desktop-container)!important;
     min-height:clamp(620px,72svh,760px)!important;
-    margin:0!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
     padding-left:var(--mn-desktop-gutter)!important;
     padding-right:var(--mn-desktop-gutter)!important;
     padding-top:clamp(64px,6vh,88px)!important;
@@ -27,7 +29,8 @@
     align-items:start!important;
   }
 
-  /* Todas as seções passam a compartilhar exatamente o mesmo eixo lateral. */
+  /* Todas as seções compartilham um container editorial centralizado.
+     O fundo continua full-width; apenas o conteúdo ganha respiro lateral premium. */
   html body main.internal-page-main .mn-hollywood section.mn-context>.mn-wrap,
   html body main.internal-page-main .mn-hollywood section.mn-diagnostic>.mn-wrap,
   html body main.internal-page-main .mn-hollywood section.mn-criteria>.mn-wrap,
@@ -37,9 +40,9 @@
   html body main.internal-page-main .mn-hollywood section.mn-faq>.mn-wrap,
   html body main.internal-page-main .mn-hollywood section.mn-final>.mn-wrap{
     width:100%!important;
-    max-width:none!important;
-    margin-left:0!important;
-    margin-right:0!important;
+    max-width:var(--mn-desktop-container)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
     padding-left:var(--mn-desktop-gutter)!important;
     padding-right:var(--mn-desktop-gutter)!important;
   }
@@ -56,7 +59,6 @@
     padding-bottom:var(--mn-desktop-section-y)!important;
   }
 
-  /* Diagnosis mantém a faixa full-width, mas entra e sai com a mesma cadência. */
   html body main.internal-page-main .mn-hollywood section.mn-diagnostic{
     padding-top:var(--mn-desktop-section-y)!important;
     padding-bottom:var(--mn-desktop-section-y)!important;
@@ -66,6 +68,13 @@
   html body main.internal-page-main .mn-hollywood section.mn-context{
     padding-left:0!important;
     padding-right:0!important;
+  }
+
+  /* A faixa de Diagnosis deixa de encostar nas bordas e respeita o mesmo container. */
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-diagnostic-track{
+    width:100%!important;
+    margin-left:0!important;
+    margin-right:0!important;
   }
 
   /* Labels 01–08 passam a iniciar e respirar sempre da mesma maneira. */
