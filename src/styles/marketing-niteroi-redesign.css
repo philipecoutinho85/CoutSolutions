@@ -1,738 +1,900 @@
-/* Cout Solutions · Marketing em Niterói
-   Redesign editorial alinhado à Home.
-   Sem imagem no hero. Hierarquia, respiro, contraste e escala tipográfica controlados. */
+/* Cout Solutions · Agência de Marketing em Niterói
+   Sistema visual inspirado na Home atual.
+   Escopo: somente /agencia-de-marketing-em-niteroi.
+   Conteúdo, semântica, SEO e comportamento permanecem no componente React. */
 
 .marketing-niteroi-route {
-  --mnr-ink:#050505;
-  --mnr-panel:#0d0e11;
-  --mnr-panel-2:#111318;
-  --mnr-paper:#f0f0eb;
-  --mnr-white:#f5f5f2;
-  --mnr-muted:#a5a5ad;
-  --mnr-dark:#17181c;
-  --mnr-dark-muted:#62646b;
-  --mnr-pink:#fd3661;
-  --mnr-line:rgba(255,255,255,.16);
-  --mnr-line-dark:rgba(21,22,25,.14);
-  --mnr-pad:clamp(24px,5vw,96px);
-  --mnr-max:1600px;
-  background:var(--mnr-ink)!important;
-  color:var(--mnr-white)!important;
+  --mn-ink: #050505;
+  --mn-ink-soft: #090a0d;
+  --mn-panel: #0e1015;
+  --mn-panel-2: #13151b;
+  --mn-paper: #f1f1ec;
+  --mn-paper-2: #e7e7e1;
+  --mn-white: #f7f7f3;
+  --mn-text: #17181c;
+  --mn-muted: #9b9da5;
+  --mn-muted-dark: #666971;
+  --mn-pink: #fd3661;
+  --mn-pink-soft: rgba(253, 54, 97, .12);
+  --mn-line: rgba(255,255,255,.12);
+  --mn-line-strong: rgba(255,255,255,.2);
+  --mn-line-dark: rgba(18,19,23,.16);
+  --mn-gutter: clamp(22px, 5vw, 92px);
+  --mn-max: 1540px;
+  width: 100%;
+  overflow: clip;
+  background: var(--mn-ink) !important;
+  color: var(--mn-white) !important;
 }
 
-.marketing-niteroi-route *{box-sizing:border-box}
+.marketing-niteroi-route *,
+.marketing-niteroi-route *::before,
+.marketing-niteroi-route *::after { box-sizing: border-box; }
 
 .marketing-niteroi-route h1,
 .marketing-niteroi-route h2,
-.marketing-niteroi-route h3{
-  margin:0!important;
-  font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif!important;
-  font-weight:450!important;
-  letter-spacing:-.05em!important;
+.marketing-niteroi-route h3,
+.marketing-niteroi-route h4 {
+  margin: 0 !important;
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 460 !important;
+  letter-spacing: -.052em !important;
 }
 
 .marketing-niteroi-route p,
 .marketing-niteroi-route li,
 .marketing-niteroi-route a,
 .marketing-niteroi-route button,
-.marketing-niteroi-route span{
-  font-family:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+.marketing-niteroi-route span {
+  font-family: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 
 .marketing-niteroi-route a:focus-visible,
-.marketing-niteroi-route button:focus-visible{
-  outline:2px solid var(--mnr-pink)!important;
-  outline-offset:5px!important;
+.marketing-niteroi-route button:focus-visible {
+  outline: 2px solid var(--mn-pink) !important;
+  outline-offset: 5px !important;
 }
 
-body:has(#marketing-niteroi-hero) .internal-header{
-  display:block!important;
-  background:rgba(5,5,5,.90)!important;
-  border-color:rgba(255,255,255,.08)!important;
-  backdrop-filter:blur(14px)!important;
-  -webkit-backdrop-filter:blur(14px)!important;
+/* Header: mesma atmosfera escura da Home, sem alterar estrutura ou navegação. */
+body:has(#marketing-niteroi-hero) .internal-header {
+  background: rgba(5,5,5,.82) !important;
+  border-color: rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(120%) !important;
+  backdrop-filter: blur(18px) saturate(120%) !important;
 }
 
-html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2{
-  position:relative!important;
-  display:flex!important;
-  align-items:center!important;
-  min-height:min(860px,calc(100svh - 72px))!important;
-  width:100%!important;
-  margin:0!important;
-  padding:clamp(5rem,9vh,7.5rem) var(--mnr-pad)!important;
-  overflow:hidden!important;
-  isolation:isolate!important;
-  border:0!important;
-  border-bottom:1px solid rgba(255,255,255,.09)!important;
-  background:#050505!important;
-  background-image:none!important;
-  color:var(--mnr-white)!important;
+body:has(#marketing-niteroi-hero) .internal-header a,
+body:has(#marketing-niteroi-hero) .internal-header button {
+  letter-spacing: -.01em;
 }
 
-html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::before{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  z-index:0!important;
-  pointer-events:none!important;
+/* HERO --------------------------------------------------------------------- */
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: min(920px, calc(100svh - 72px)) !important;
+  margin: 0 !important;
+  padding: clamp(6rem, 10vh, 9rem) var(--mn-gutter) clamp(5.25rem, 9vh, 8rem) !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+  background: var(--mn-ink) !important;
+  background-image: none !important;
+  color: var(--mn-white) !important;
+}
+
+/* Campo de luz inspirado no portal da Home. É abstrato, leve e 100% CSS. */
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -18% -6% -12% 42% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
   background:
-    radial-gradient(circle at 78% 30%,rgba(253,54,97,.08),transparent 23rem),
-    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),
-    linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px)!important;
-  background-size:auto,88px 88px,88px 88px!important;
-  background-image:
-    radial-gradient(circle at 78% 30%,rgba(253,54,97,.08),transparent 23rem),
-    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px),
-    linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px)!important;
-  opacity:.72!important;
-  transform:none!important;
+    radial-gradient(ellipse at 72% 47%, rgba(253,54,97,.19) 0, rgba(253,54,97,.07) 19%, transparent 46%),
+    radial-gradient(ellipse at 74% 48%, transparent 0 29%, rgba(255,255,255,.08) 29.2% 29.5%, transparent 29.8% 39%, rgba(253,54,97,.16) 39.2% 39.6%, transparent 39.9%),
+    linear-gradient(112deg, transparent 0 51%, rgba(255,255,255,.035) 51.1% 51.3%, transparent 51.4%),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.014) 1px, transparent 1px) !important;
+  background-size: auto, auto, auto, 84px 84px, 84px 84px !important;
+  filter: saturate(108%);
+  opacity: .96 !important;
+  transform: perspective(1200px) rotateY(-8deg) !important;
+  transform-origin: center right !important;
+  animation: mnPortalPulse 9s ease-in-out infinite alternate;
 }
 
-html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::after{
-  content:""!important;
-  position:absolute!important;
-  left:var(--mnr-pad)!important;
-  right:var(--mnr-pad)!important;
-  bottom:2rem!important;
-  height:1px!important;
-  z-index:1!important;
-  background:linear-gradient(90deg,var(--mnr-pink) 0 56px,rgba(255,255,255,.12) 56px 100%)!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  opacity:1!important;
-  transform:none!important;
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  left: var(--mn-gutter) !important;
+  right: var(--mn-gutter) !important;
+  bottom: 2rem !important;
+  z-index: 3 !important;
+  height: 1px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, var(--mn-pink) 0 54px, rgba(255,255,255,.14) 54px 100%) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
-.marketing-niteroi-hero-grid{
-  position:relative!important;
-  z-index:2!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1.22fr) minmax(310px,.58fr)!important;
-  gap:clamp(3rem,7vw,8rem)!important;
-  align-items:center!important;
-  width:100%!important;
-  max-width:var(--mnr-max)!important;
-  margin:0 auto!important;
-  padding:0!important;
+.marketing-niteroi-hero-grid {
+  position: relative !important;
+  z-index: 2 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .55fr) !important;
+  align-items: center !important;
+  gap: clamp(4rem, 8vw, 9rem) !important;
+  width: 100% !important;
+  max-width: var(--mn-max) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
 }
 
-.marketing-niteroi-hero-copy{
-  width:100%!important;
-  max-width:860px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  text-align:left!important;
+.marketing-niteroi-hero-copy,
+.marketing-niteroi-hero-proof { position: relative !important; z-index: 2 !important; }
+
+.marketing-niteroi-hero-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  text-align: left !important;
 }
 
-.marketing-niteroi-hero-badge{
-  display:flex!important;
-  align-items:center!important;
-  gap:.65rem!important;
-  margin:0 0 1.35rem!important;
-  color:#d5d6dc!important;
-  font-size:11px!important;
-  font-weight:550!important;
-  letter-spacing:.18em!important;
-  line-height:1.4!important;
-  text-transform:uppercase!important;
+.marketing-niteroi-hero-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .7rem !important;
+  margin: 0 0 1.45rem !important;
+  padding: 0 !important;
+  color: #c0c1c7 !important;
+  font-size: 10px !important;
+  font-weight: 580 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
 }
 
-.marketing-niteroi-hero-badge svg{
-  width:15px!important;
-  height:15px!important;
-  color:var(--mnr-pink)!important;
+.marketing-niteroi-hero-badge::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--mn-pink);
 }
 
-.marketing-niteroi-hero-copy h1{
-  max-width:14ch!important;
-  color:var(--mnr-white)!important;
-  font-size:clamp(3.15rem,5.45vw,5.9rem)!important;
-  line-height:.99!important;
-  letter-spacing:-.062em!important;
-  text-wrap:balance!important;
+.marketing-niteroi-hero-badge svg { display: none !important; }
+
+.marketing-niteroi-hero-copy h1 {
+  max-width: 12.5ch !important;
+  color: var(--mn-white) !important;
+  font-size: clamp(3.75rem, 6.2vw, 7.2rem) !important;
+  font-weight: 430 !important;
+  line-height: .93 !important;
+  letter-spacing: -.07em !important;
+  text-wrap: balance !important;
 }
 
-.marketing-niteroi-hero-copy h1 span{color:var(--mnr-pink)!important}
-
-.marketing-niteroi-hero-description{
-  max-width:720px!important;
-  margin:1.55rem 0 0!important;
-  color:#b7b9c1!important;
-  font-size:clamp(1rem,1.25vw,1.18rem)!important;
-  line-height:1.65!important;
+.marketing-niteroi-hero-copy h1 span {
+  display: inline !important;
+  color: var(--mn-white) !important;
 }
 
-.marketing-niteroi-hero-actions{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  align-items:center!important;
-  gap:1rem 1.5rem!important;
-  margin-top:1.9rem!important;
+.marketing-niteroi-hero-copy h1 span::after {
+  content: ".";
+  color: var(--mn-pink) !important;
+}
+
+.marketing-niteroi-hero-description {
+  max-width: 650px !important;
+  margin: 1.65rem 0 0 !important;
+  color: #b4b6bd !important;
+  font-size: clamp(1rem, 1.18vw, 1.16rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
+}
+
+.marketing-niteroi-hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 1rem 1.6rem !important;
+  margin-top: 2rem !important;
 }
 
 .marketing-niteroi-hero-primary,
-.marketing-niteroi-hero-secondary{
-  min-height:50px!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:.7rem!important;
-  font-size:13px!important;
-  font-weight:550!important;
-  text-decoration:none!important;
+.marketing-niteroi-hero-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .7rem !important;
+  min-height: 52px !important;
+  font-size: 13px !important;
+  font-weight: 560 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
 }
 
-.marketing-niteroi-hero-primary{
-  padding:0 1.35rem!important;
-  border:1px solid var(--mnr-white)!important;
-  border-radius:2px!important;
-  background:var(--mnr-white)!important;
-  color:var(--mnr-ink)!important;
-  transition:background .3s,border-color .3s,transform .3s!important;
+.marketing-niteroi-hero-primary {
+  padding: 0 1.45rem !important;
+  border: 1px solid var(--mn-white) !important;
+  border-radius: 2px !important;
+  background: var(--mn-white) !important;
+  color: var(--mn-ink) !important;
+  box-shadow: none !important;
+  transition: transform .3s ease, background .3s ease, border-color .3s ease !important;
 }
 
-.marketing-niteroi-hero-primary:hover{
-  transform:translateY(-2px)!important;
-  background:var(--mnr-pink)!important;
-  border-color:var(--mnr-pink)!important;
+.marketing-niteroi-hero-primary:hover {
+  transform: translateY(-2px) !important;
+  background: var(--mn-pink) !important;
+  border-color: var(--mn-pink) !important;
 }
 
-.marketing-niteroi-hero-secondary{
-  padding:0!important;
-  border:0!important;
-  border-bottom:1px solid rgba(255,255,255,.22)!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:#c9cbd1!important;
+.marketing-niteroi-hero-secondary {
+  padding: 0 0 .18rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #c8cad0 !important;
 }
 
-.marketing-niteroi-hero-secondary:hover{
-  color:#fff!important;
-  border-color:var(--mnr-pink)!important;
+.marketing-niteroi-hero-secondary:hover {
+  color: #fff !important;
+  border-bottom-color: var(--mn-pink) !important;
 }
 
-.marketing-niteroi-hero-note{
-  max-width:680px!important;
-  margin:1rem 0 0!important;
-  color:#858891!important;
-  font-size:12px!important;
-  line-height:1.55!important;
+.marketing-niteroi-hero-note {
+  max-width: 610px !important;
+  margin: 1rem 0 0 !important;
+  color: #777a83 !important;
+  font-size: 11px !important;
+  line-height: 1.65 !important;
 }
 
-.marketing-niteroi-hero-proof{
-  width:100%!important;
-  max-width:390px!important;
-  justify-self:end!important;
-  padding-top:1rem!important;
-  border-top:1px solid rgba(255,255,255,.16)!important;
+.marketing-niteroi-hero-proof {
+  justify-self: end !important;
+  width: min(100%, 405px) !important;
+  padding: 1.1rem !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  border-radius: 0 !important;
+  background: rgba(7,8,11,.58) !important;
+  box-shadow: 0 24px 90px rgba(0,0,0,.3), 0 0 70px rgba(253,54,97,.055) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
 }
 
-.marketing-niteroi-proof-eyebrow{
-  margin-bottom:1rem!important;
-  color:#858891!important;
-  font-size:10px!important;
-  font-weight:550!important;
-  letter-spacing:.18em!important;
-  text-transform:uppercase!important;
+.marketing-niteroi-proof-eyebrow {
+  padding: .25rem .1rem 1rem !important;
+  color: #747780 !important;
+  font-size: 9px !important;
+  font-weight: 580 !important;
+  letter-spacing: .21em !important;
+  text-transform: uppercase !important;
 }
 
-.marketing-niteroi-proof-grid{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  border-top:1px solid rgba(255,255,255,.10)!important;
-  border-left:1px solid rgba(255,255,255,.10)!important;
+.marketing-niteroi-proof-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  border-top: 1px solid rgba(255,255,255,.1) !important;
+  border-left: 1px solid rgba(255,255,255,.1) !important;
 }
 
-.marketing-niteroi-proof-card{
-  min-height:126px!important;
-  display:flex!important;
-  flex-direction:column!important;
-  justify-content:space-between!important;
-  gap:.8rem!important;
-  padding:1rem!important;
-  border-right:1px solid rgba(255,255,255,.10)!important;
-  border-bottom:1px solid rgba(255,255,255,.10)!important;
-  background:rgba(255,255,255,.015)!important;
+.marketing-niteroi-proof-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 1.2rem !important;
+  min-height: 126px !important;
+  padding: 1.05rem !important;
+  border-right: 1px solid rgba(255,255,255,.1) !important;
+  border-bottom: 1px solid rgba(255,255,255,.1) !important;
+  background: rgba(255,255,255,.012) !important;
 }
 
-.marketing-niteroi-proof-card strong{
-  color:var(--mnr-white)!important;
-  font-size:clamp(1.65rem,2.35vw,2.6rem)!important;
-  font-weight:450!important;
-  line-height:1!important;
-  letter-spacing:-.055em!important;
+.marketing-niteroi-proof-card strong {
+  color: var(--mn-white) !important;
+  font-size: clamp(1.75rem, 2.35vw, 2.7rem) !important;
+  font-weight: 430 !important;
+  line-height: .95 !important;
+  letter-spacing: -.06em !important;
 }
 
-.marketing-niteroi-proof-card span{
-  color:#90939b!important;
-  font-size:11px!important;
-  line-height:1.45!important;
+.marketing-niteroi-proof-card span {
+  color: #858892 !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
 }
 
-.marketing-niteroi-proof-card-wide{
-  grid-column:1/-1!important;
-  min-height:132px!important;
+.marketing-niteroi-proof-card-wide {
+  grid-column: 1 / -1 !important;
+  min-height: 142px !important;
 }
 
-.marketing-niteroi-proof-card-wide strong{
-  max-width:13ch!important;
-  color:var(--mnr-pink)!important;
-  font-size:1.15rem!important;
-  line-height:1.08!important;
+.marketing-niteroi-proof-card-wide strong {
+  max-width: 14ch !important;
+  color: var(--mn-pink) !important;
+  font-size: 1.22rem !important;
+  line-height: 1.08 !important;
 }
 
-#conteudo-marketing-niteroi{scroll-margin-top:82px!important}
+#conteudo-marketing-niteroi { scroll-margin-top: 84px !important; }
 
-html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero){
-  position:relative!important;
-  overflow:hidden!important;
-  padding:clamp(5.25rem,7.4vw,7.4rem) var(--mnr-pad)!important;
-  border-top:1px solid rgba(255,255,255,.055)!important;
+/* SISTEMA DE SEÇÕES -------------------------------------------------------- */
+html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: clamp(5.5rem, 8vw, 8.5rem) var(--mn-gutter) !important;
+  border-top: 1px solid rgba(255,255,255,.055) !important;
 }
 
-html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) > div[class*="max-w"]{
-  width:100%!important;
-  max-width:1320px!important;
-  margin-inline:auto!important;
+html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero)::before {
+  position: absolute;
+  top: 2rem;
+  left: var(--mn-gutter);
+  z-index: 2;
+  color: rgba(255,255,255,.34);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  pointer-events: none;
 }
 
-.marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2{
-  font-size:clamp(2.25rem,3.8vw,4.25rem)!important;
-  line-height:1.04!important;
-  letter-spacing:-.055em!important;
-  text-wrap:balance!important;
+.marketing-niteroi-route > div > section:nth-of-type(2)::before { content: "01 / CONTEXTO"; }
+.marketing-niteroi-route > div > section:nth-of-type(3)::before { content: "02 / DIAGNÓSTICO"; }
+.marketing-niteroi-route > div > section:nth-of-type(4)::before { content: "03 / CRITÉRIO"; }
+.marketing-niteroi-route > div > section:nth-of-type(5)::before { content: "04 / SOLUÇÕES"; }
+.marketing-niteroi-route > div > section:nth-of-type(6)::before { content: "05 / SISTEMA"; }
+.marketing-niteroi-route > div > section:nth-of-type(7)::before { content: "06 / ORIGEM"; }
+.marketing-niteroi-route > div > section:nth-of-type(8)::before { content: "07 / FAQ"; }
+
+html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) > div[class*="max-w"] {
+  width: 100% !important;
+  max-width: 1320px !important;
+  margin-inline: auto !important;
 }
 
-.marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h3{
-  font-size:clamp(1.18rem,1.6vw,1.55rem)!important;
-  line-height:1.12!important;
-  letter-spacing:-.035em!important;
+.marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2 {
+  font-size: clamp(2.55rem, 4.4vw, 5.15rem) !important;
+  line-height: .98 !important;
+  letter-spacing: -.065em !important;
+  text-wrap: balance !important;
 }
 
-.marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) p[class*="text-lg"]{
-  font-size:clamp(1rem,1.18vw,1.13rem)!important;
-  line-height:1.72!important;
+.marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h3 {
+  font-size: clamp(1.2rem, 1.65vw, 1.65rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(2){
-  background:var(--mnr-paper)!important;
-  color:var(--mnr-dark)!important;
+.marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) p[class*="text-lg"] {
+  font-size: clamp(1rem, 1.16vw, 1.13rem) !important;
+  line-height: 1.75 !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(2) > div{
-  max-width:1160px!important;
-  display:grid!important;
-  grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr)!important;
-  gap:clamp(3rem,7vw,7rem)!important;
-  align-items:start!important;
-  text-align:left!important;
+/* 01 · Contexto: claro, editorial, em duas colunas. */
+.marketing-niteroi-route > div > section:nth-of-type(2) {
+  background: var(--mn-paper) !important;
+  color: var(--mn-text) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(2) h2{
-  color:var(--mnr-dark)!important;
-  font-size:clamp(2.3rem,3.9vw,4.2rem)!important;
+.marketing-niteroi-route > div > section:nth-of-type(2)::before,
+.marketing-niteroi-route > div > section:nth-of-type(5)::before,
+.marketing-niteroi-route > div > section:nth-of-type(8)::before { color: rgba(23,24,28,.42); }
+
+.marketing-niteroi-route > div > section:nth-of-type(2) > div {
+  max-width: 1180px !important;
+  display: grid !important;
+  grid-template-columns: minmax(280px,.74fr) minmax(0,1.26fr) !important;
+  gap: clamp(3rem, 8vw, 8rem) !important;
+  align-items: start !important;
+  text-align: left !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(2) p{
-  max-width:720px!important;
-  margin:.2rem 0 0!important;
-  color:var(--mnr-dark-muted)!important;
-  font-size:clamp(1.02rem,1.28vw,1.18rem)!important;
-  line-height:1.75!important;
+.marketing-niteroi-route > div > section:nth-of-type(2) h2 {
+  color: var(--mn-text) !important;
+  max-width: 11ch !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(3){background:var(--mnr-ink)!important}
-
-.marketing-niteroi-route > div > section:nth-of-type(3) > div{
-  max-width:1080px!important;
-  padding:2.4rem 0!important;
-  border:0!important;
-  border-top:1px solid var(--mnr-pink)!important;
-  border-bottom:1px solid rgba(255,255,255,.12)!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+.marketing-niteroi-route > div > section:nth-of-type(2) p {
+  max-width: 720px !important;
+  margin: .25rem 0 0 !important;
+  color: var(--mn-muted-dark) !important;
+  font-size: clamp(1.04rem, 1.32vw, 1.2rem) !important;
+  line-height: 1.82 !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(3) span[class*="rounded-full"]{
-  padding:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:var(--mnr-pink)!important;
-  font-size:10px!important;
-  letter-spacing:.19em!important;
+/* 02 · Resposta direta: uma faixa de autoridade em preto. */
+.marketing-niteroi-route > div > section:nth-of-type(3) {
+  background: var(--mn-ink) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(4){background:#0a0b0e!important}
-
-.marketing-niteroi-route > div > section:nth-of-type(4) > div{
-  max-width:1320px!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+.marketing-niteroi-route > div > section:nth-of-type(3) > div {
+  position: relative !important;
+  max-width: 1120px !important;
+  padding: 2.65rem 0 2.35rem !important;
+  border: 0 !important;
+  border-top: 1px solid var(--mn-pink) !important;
+  border-bottom: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(4) > div > div{
-  display:grid!important;
-  grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr)!important;
-  gap:clamp(3rem,7vw,7rem)!important;
-  align-items:start!important;
+.marketing-niteroi-route > div > section:nth-of-type(3) > div::after {
+  content: "CLAREZA ANTES DE CANAIS";
+  position: absolute;
+  right: 0;
+  bottom: .8rem;
+  color: rgba(255,255,255,.1);
+  font-size: 9px;
+  letter-spacing: .22em;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(4) span[class*="rounded-full"]{
-  padding:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  color:var(--mnr-pink)!important;
-  font-size:10px!important;
-  letter-spacing:.18em!important;
+.marketing-niteroi-route > div > section:nth-of-type(3) span[class*="rounded-full"] {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--mn-pink) !important;
+  font-size: 9px !important;
+  letter-spacing: .2em !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"]{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:0!important;
-  border-top:1px solid rgba(255,255,255,.12)!important;
-  border-left:1px solid rgba(255,255,255,.12)!important;
+.marketing-niteroi-route > div > section:nth-of-type(3) h2 {
+  max-width: 880px !important;
+  margin-top: .9rem !important;
+  color: var(--mn-white) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] > div{
-  min-height:185px!important;
-  padding:1.35rem!important;
-  border:0!important;
-  border-right:1px solid rgba(255,255,255,.12)!important;
-  border-bottom:1px solid rgba(255,255,255,.12)!important;
-  border-radius:0!important;
-  background:rgba(255,255,255,.018)!important;
-  box-shadow:none!important;
-  transition:background .25s ease!important;
+.marketing-niteroi-route > div > section:nth-of-type(3) p {
+  max-width: 830px !important;
+  color: #a8abb4 !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] > div:hover{
-  transform:none!important;
-  background:rgba(253,54,97,.045)!important;
+/* 03 · Critério: fundo escuro + grade técnica. */
+.marketing-niteroi-route > div > section:nth-of-type(4) {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(253,54,97,.07), transparent 30rem),
+    var(--mn-ink-soft) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(5){
-  background:var(--mnr-paper)!important;
-  color:var(--mnr-dark)!important;
+.marketing-niteroi-route > div > section:nth-of-type(4) > div {
+  max-width: 1320px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(4) > div > div {
+  display: grid !important;
+  grid-template-columns: minmax(290px,.78fr) minmax(0,1.22fr) !important;
+  gap: clamp(3rem, 8vw, 8rem) !important;
+  align-items: start !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(4) h2,
+.marketing-niteroi-route > div > section:nth-of-type(4) h3 { color: var(--mn-white) !important; }
+
+.marketing-niteroi-route > div > section:nth-of-type(4) p { color: #9da0a9 !important; }
+
+.marketing-niteroi-route > div > section:nth-of-type(4) span[class*="rounded-full"] {
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--mn-pink) !important;
+  font-size: 9px !important;
+  letter-spacing: .2em !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--mn-line) !important;
+  border-left: 1px solid var(--mn-line) !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] > div {
+  min-height: 205px !important;
+  padding: 1.45rem !important;
+  border: 0 !important;
+  border-right: 1px solid var(--mn-line) !important;
+  border-bottom: 1px solid var(--mn-line) !important;
+  border-radius: 0 !important;
+  background: rgba(255,255,255,.015) !important;
+  box-shadow: none !important;
+  transition: background .28s ease !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] > div:hover {
+  transform: none !important;
+  background: rgba(253,54,97,.045) !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(4) div[class*="h-10"][class*="w-10"] {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1px solid rgba(253,54,97,.28) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+
+/* 04 · Soluções: papel claro + bento editorial. */
+.marketing-niteroi-route > div > section:nth-of-type(5) {
+  background: var(--mn-paper) !important;
+  color: var(--mn-text) !important;
 }
 
 .marketing-niteroi-route > div > section:nth-of-type(5) h2,
-.marketing-niteroi-route > div > section:nth-of-type(5) h3{color:var(--mnr-dark)!important}
+.marketing-niteroi-route > div > section:nth-of-type(5) h3 { color: var(--mn-text) !important; }
 
 .marketing-niteroi-route > div > section:nth-of-type(5) p,
-.marketing-niteroi-route > div > section:nth-of-type(5) li{color:var(--mnr-dark-muted)!important}
+.marketing-niteroi-route > div > section:nth-of-type(5) li { color: var(--mn-muted-dark) !important; }
 
-.marketing-niteroi-route > div > section:nth-of-type(5) > div > div:first-child{
-  max-width:820px!important;
-  margin:0 0 3rem!important;
-  text-align:left!important;
+.marketing-niteroi-route > div > section:nth-of-type(5) > div > div:first-child {
+  max-width: 840px !important;
+  margin: 0 0 3.4rem !important;
+  text-align: left !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"]{
-  display:grid!important;
-  grid-template-columns:repeat(12,minmax(0,1fr))!important;
-  gap:0!important;
-  border-top:1px solid var(--mnr-line-dark)!important;
-  border-left:1px solid var(--mnr-line-dark)!important;
+.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] {
+  display: grid !important;
+  grid-template-columns: repeat(12,minmax(0,1fr)) !important;
+  gap: 0 !important;
+  border-top: 1px solid var(--mn-line-dark) !important;
+  border-left: 1px solid var(--mn-line-dark) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div{
-  grid-column:span 4!important;
-  min-height:250px!important;
-  padding:1.6rem!important;
-  border:0!important;
-  border-right:1px solid var(--mnr-line-dark)!important;
-  border-bottom:1px solid var(--mnr-line-dark)!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  transition:background .25s ease!important;
+.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div {
+  grid-column: span 4 !important;
+  min-height: 260px !important;
+  padding: 1.7rem !important;
+  border: 0 !important;
+  border-right: 1px solid var(--mn-line-dark) !important;
+  border-bottom: 1px solid var(--mn-line-dark) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background .3s ease !important;
 }
 
 .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(1),
-.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(2){grid-column:span 6!important}
+.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(2) { grid-column: span 6 !important; }
 
-.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:hover{
-  transform:none!important;
-  background:rgba(255,255,255,.42)!important;
-  border-color:var(--mnr-line-dark)!important;
+.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:hover {
+  transform: none !important;
+  background: rgba(255,255,255,.48) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="h-12"][class*="w-12"]{
-  width:42px!important;
-  height:42px!important;
-  border-radius:2px!important;
-  background:rgba(253,54,97,.08)!important;
-  color:var(--mnr-pink)!important;
+.marketing-niteroi-route > div > section:nth-of-type(5) div[class*="h-12"][class*="w-12"] {
+  width: 42px !important;
+  height: 42px !important;
+  border: 1px solid rgba(23,24,28,.12) !important;
+  border-radius: 2px !important;
+  background: transparent !important;
+  color: var(--mn-pink) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(6){background:var(--mnr-ink)!important}
-
-.marketing-niteroi-route > div > section:nth-of-type(6) > div{
-  gap:clamp(3rem,7vw,7rem)!important;
-  align-items:start!important;
+/* 05 · Sistema: dois manifestos lado a lado, fundo preto. */
+.marketing-niteroi-route > div > section:nth-of-type(6) {
+  background: var(--mn-ink) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(6) > div > div{
-  padding:1.35rem 0 0!important;
-  border-top:1px solid rgba(255,255,255,.14)!important;
-  background:transparent!important;
+.marketing-niteroi-route > div > section:nth-of-type(6) > div {
+  gap: clamp(3rem, 8vw, 8rem) !important;
+  align-items: start !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(6) > div > div::before{
-  content:"";
-  display:block;
-  width:52px;
-  height:1px;
-  margin-top:-1.35rem;
-  margin-bottom:1.35rem;
-  background:var(--mnr-pink);
+.marketing-niteroi-route > div > section:nth-of-type(6) > div > div {
+  position: relative !important;
+  padding: 1.6rem 0 0 !important;
+  border-top: 1px solid rgba(255,255,255,.14) !important;
+  background: transparent !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(6) div[class*="h-12"][class*="w-12"]{
-  width:42px!important;
-  height:42px!important;
-  border:1px solid rgba(255,255,255,.12)!important;
-  border-radius:2px!important;
-  background:rgba(255,255,255,.025)!important;
-  color:var(--mnr-pink)!important;
+.marketing-niteroi-route > div > section:nth-of-type(6) > div > div::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 58px;
+  height: 1px;
+  background: var(--mn-pink);
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(7){background:#0a0b0e!important}
+.marketing-niteroi-route > div > section:nth-of-type(6) h2 { color: var(--mn-white) !important; }
+.marketing-niteroi-route > div > section:nth-of-type(6) p { color: #999ca5 !important; }
 
-.marketing-niteroi-route > div > section:nth-of-type(7) > div{
-  gap:clamp(3rem,7vw,7rem)!important;
-  align-items:start!important;
+.marketing-niteroi-route > div > section:nth-of-type(6) div[class*="h-12"][class*="w-12"] {
+  width: 42px !important;
+  height: 42px !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--mn-pink) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(7) > div > div:last-child{
-  padding:0!important;
-  border:0!important;
-  border-top:1px solid rgba(255,255,255,.13)!important;
-  border-radius:0!important;
-  background:transparent!important;
-  backdrop-filter:none!important;
+/* 06 · Origem: Niterói como assinatura, sem virar página local genérica. */
+.marketing-niteroi-route > div > section:nth-of-type(7) {
+  background:
+    linear-gradient(110deg, rgba(253,54,97,.035), transparent 34%),
+    var(--mn-ink-soft) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(7) ul{gap:0!important}
-
-.marketing-niteroi-route > div > section:nth-of-type(7) li{
-  padding:1rem 0!important;
-  border-bottom:1px solid rgba(255,255,255,.1)!important;
-  font-size:.96rem!important;
+.marketing-niteroi-route > div > section:nth-of-type(7)::after {
+  content: "NITERÓI";
+  position: absolute;
+  right: -1.5vw;
+  bottom: -1.2rem;
+  color: rgba(255,255,255,.028);
+  font-size: clamp(7rem, 18vw, 18rem);
+  font-weight: 600;
+  line-height: .8;
+  letter-spacing: -.08em;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(7)::after{
-  content:"NITERÓI / BRAZIL / WORLDWIDE";
-  position:absolute;
-  right:var(--mnr-pad);
-  bottom:2rem;
-  color:rgba(255,255,255,.14);
-  font-size:10px;
-  letter-spacing:.2em;
-  pointer-events:none;
+.marketing-niteroi-route > div > section:nth-of-type(7) > div {
+  position: relative !important;
+  z-index: 2 !important;
+  gap: clamp(3rem, 8vw, 8rem) !important;
+  align-items: start !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8){
-  background:var(--mnr-paper)!important;
-  color:var(--mnr-dark)!important;
+.marketing-niteroi-route > div > section:nth-of-type(7) h2,
+.marketing-niteroi-route > div > section:nth-of-type(7) h3 { color: var(--mn-white) !important; }
+
+.marketing-niteroi-route > div > section:nth-of-type(7) p,
+.marketing-niteroi-route > div > section:nth-of-type(7) li { color: #a5a8b1 !important; }
+
+.marketing-niteroi-route > div > section:nth-of-type(7) > div > div:last-child {
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) > div{max-width:980px!important}
+.marketing-niteroi-route > div > section:nth-of-type(7) ul { gap: 0 !important; }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) > div > div:first-child{
-  margin-bottom:2.4rem!important;
-  text-align:left!important;
+.marketing-niteroi-route > div > section:nth-of-type(7) li {
+  padding: 1.05rem 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.095) !important;
+  font-size: .96rem !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(7) li svg {
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--mn-pink) !important;
+}
+
+/* 07 · FAQ: final claro e silencioso, como fechamento editorial. */
+.marketing-niteroi-route > div > section:nth-of-type(8) {
+  background: var(--mn-paper) !important;
+  color: var(--mn-text) !important;
+}
+
+.marketing-niteroi-route > div > section:nth-of-type(8) > div { max-width: 1000px !important; }
+
+.marketing-niteroi-route > div > section:nth-of-type(8) > div > div:first-child {
+  margin-bottom: 2.6rem !important;
+  text-align: left !important;
 }
 
 .marketing-niteroi-route > div > section:nth-of-type(8) h2,
 .marketing-niteroi-route > div > section:nth-of-type(8) h3,
 .marketing-niteroi-route > div > section:nth-of-type(8) button,
-.marketing-niteroi-route > div > section:nth-of-type(8) button span{color:var(--mnr-dark)!important}
+.marketing-niteroi-route > div > section:nth-of-type(8) button span { color: var(--mn-text) !important; }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) > div > div:last-child{
-  gap:0!important;
-  border-top:1px solid var(--mnr-line-dark)!important;
+.marketing-niteroi-route > div > section:nth-of-type(8) > div > div:last-child {
+  gap: 0 !important;
+  border-top: 1px solid var(--mn-line-dark) !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) > div > div:last-child > div{
-  border:0!important;
-  border-bottom:1px solid var(--mnr-line-dark)!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
+.marketing-niteroi-route > div > section:nth-of-type(8) > div > div:last-child > div {
+  border: 0 !important;
+  border-bottom: 1px solid var(--mn-line-dark) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) button{
-  min-height:68px!important;
-  padding:1.25rem 0!important;
+.marketing-niteroi-route > div > section:nth-of-type(8) button {
+  min-height: 72px !important;
+  padding: 1.3rem 0 !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) button span{
-  font-size:1rem!important;
-  font-weight:600!important;
-  letter-spacing:-.015em!important;
+.marketing-niteroi-route > div > section:nth-of-type(8) button span {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -.018em !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) button + div > div{
-  padding:0 0 1.35rem!important;
-  border-top:0!important;
-  color:var(--mnr-dark-muted)!important;
+.marketing-niteroi-route > div > section:nth-of-type(8) button + div > div {
+  padding: 0 0 1.45rem !important;
+  border-top: 0 !important;
+  color: var(--mn-muted-dark) !important;
+  line-height: 1.7 !important;
 }
 
-.marketing-niteroi-route > div > section:nth-of-type(8) button svg{color:var(--mnr-pink)!important}
+.marketing-niteroi-route > div > section:nth-of-type(8) button svg { color: var(--mn-pink) !important; }
 
-.marketing-niteroi-route a[class*="underline"]{
-  color:var(--mnr-pink)!important;
-  text-decoration-color:rgba(253,54,97,.32)!important;
-  text-underline-offset:4px!important;
+.marketing-niteroi-route a[class*="underline"] {
+  color: var(--mn-pink) !important;
+  text-decoration-color: rgba(253,54,97,.34) !important;
+  text-underline-offset: 4px !important;
 }
 
-@media(max-width:1024px){
-  .marketing-niteroi-hero-grid{
-    grid-template-columns:1fr!important;
-    gap:3.25rem!important;
-    align-items:start!important;
+/* Movimento sutil. O conteúdo continua totalmente legível sem animação. */
+@keyframes mnPortalPulse {
+  0% { opacity: .78; background-position: center, center, center, 0 0, 0 0; }
+  100% { opacity: 1; background-position: center, center, center, 34px 0, 0 24px; }
+}
+
+@keyframes mnSectionReveal {
+  from { opacity: .42; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@supports (animation-timeline: view()) {
+  .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) > div[class*="max-w"] {
+    animation: mnSectionReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 8% cover 26%;
+  }
+}
+
+/* RESPONSIVO --------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .marketing-niteroi-hero-grid {
+    grid-template-columns: minmax(0,1fr) minmax(285px,.46fr) !important;
+    gap: 3.5rem !important;
   }
 
-  .marketing-niteroi-hero-copy{max-width:800px!important}
-  .marketing-niteroi-hero-proof{justify-self:start!important;max-width:620px!important}
+  .marketing-niteroi-hero-copy h1 { font-size: clamp(3.6rem, 7vw, 6rem) !important; }
 
-  .marketing-niteroi-route > div > section:nth-of-type(4) > div > div{
-    grid-template-columns:1fr!important;
-    gap:2.5rem!important;
+  .marketing-niteroi-route > div > section:nth-of-type(4) > div > div {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
   }
+}
+
+@media (max-width: 900px) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 {
+    min-height: auto !important;
+    padding-top: 6.6rem !important;
+    padding-bottom: 5.8rem !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::before {
+    inset: -10% -34% 18% 20% !important;
+    opacity: .5 !important;
+  }
+
+  .marketing-niteroi-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3.4rem !important;
+  }
+
+  .marketing-niteroi-hero-copy { max-width: 780px !important; }
+  .marketing-niteroi-hero-copy h1 { max-width: 14ch !important; font-size: clamp(3.4rem, 10vw, 5.7rem) !important; }
+  .marketing-niteroi-hero-proof { justify-self: start !important; width: min(100%, 620px) !important; }
+
+  .marketing-niteroi-route > div > section:nth-of-type(2) > div {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .marketing-niteroi-route > div > section:nth-of-type(2) h2 { max-width: 14ch !important; }
 
   .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div,
   .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(1),
-  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(2){grid-column:span 6!important}
-}
-
-@media(max-width:900px){
-  body:has(#marketing-niteroi-hero) .internal-header nav,
-  body:has(#marketing-niteroi-hero) .internal-header a[href="/#contact"]{display:none!important}
-
-  body:has(#marketing-niteroi-hero) .internal-header > div{justify-content:center!important}
-
-  body:has(#marketing-niteroi-hero) .internal-header > div > a:first-child{
-    position:absolute!important;
-    left:50%!important;
-    top:50%!important;
-    transform:translate(-50%,-50%)!important;
-  }
-
-  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2{
-    min-height:auto!important;
-    padding-top:5.8rem!important;
-    padding-bottom:5.5rem!important;
-  }
-
-  .marketing-niteroi-hero-copy h1{
-    max-width:15ch!important;
-    font-size:clamp(2.9rem,10.8vw,4.6rem)!important;
-  }
-
-  .marketing-niteroi-route > div > section:nth-of-type(2) > div{
-    grid-template-columns:1fr!important;
-    gap:1.8rem!important;
-  }
-}
-
-@media(max-width:680px){
-  .marketing-niteroi-route{--mnr-pad:20px}
-
-  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2{
-    padding-top:4.8rem!important;
-    padding-bottom:4.5rem!important;
-  }
-
-  .marketing-niteroi-hero-badge{
-    margin-bottom:1rem!important;
-    font-size:9px!important;
-    letter-spacing:.14em!important;
-  }
-
-  .marketing-niteroi-hero-copy h1{
-    font-size:clamp(2.55rem,12.8vw,3.75rem)!important;
-    line-height:.98!important;
-  }
-
-  .marketing-niteroi-hero-description{
-    margin-top:1.15rem!important;
-    font-size:.98rem!important;
-  }
-
-  .marketing-niteroi-hero-actions{
-    width:100%!important;
-    align-items:flex-start!important;
-    margin-top:1.55rem!important;
-  }
-
-  .marketing-niteroi-hero-primary{width:100%!important}
-
-  .marketing-niteroi-hero-note{font-size:11px!important}
-
-  .marketing-niteroi-proof-grid{grid-template-columns:1fr 1fr!important}
-  .marketing-niteroi-proof-card{min-height:112px!important;padding:.95rem!important}
-  .marketing-niteroi-proof-card-wide{min-height:120px!important}
-
-  html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero){
-    padding-top:4.4rem!important;
-    padding-bottom:4.4rem!important;
-  }
-
-  .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2,
-  .marketing-niteroi-route > div > section:nth-of-type(2) h2{
-    font-size:clamp(2.05rem,9.5vw,3rem)!important;
-  }
-
-  .marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"]{
-    grid-template-columns:1fr!important;
-    border-left:0!important;
-  }
-
-  .marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] > div{
-    min-height:auto!important;
-    border-left:0!important;
-    border-right:0!important;
-  }
-
-  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"]{
-    grid-template-columns:1fr!important;
-    border-left:0!important;
-  }
-
-  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div,
-  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(1),
-  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(2){
-    grid-column:auto!important;
-    min-height:auto!important;
-    border-left:0!important;
-  }
+  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(2) { grid-column: span 6 !important; }
 
   .marketing-niteroi-route > div > section:nth-of-type(6) > div,
-  .marketing-niteroi-route > div > section:nth-of-type(7) > div{gap:2.75rem!important}
+  .marketing-niteroi-route > div > section:nth-of-type(7) > div { grid-template-columns: 1fr !important; }
+}
 
-  .marketing-niteroi-route > div > section:nth-of-type(7)::after{display:none!important}
+@media (max-width: 680px) {
+  .marketing-niteroi-route { --mn-gutter: 20px; }
 
-  .marketing-niteroi-route > div > section:nth-of-type(8) button{
-    min-height:64px!important;
-    padding:1.1rem 0!important;
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 {
+    padding-top: 5.4rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::after { bottom: 1.3rem !important; }
+
+  .marketing-niteroi-hero-badge {
+    margin-bottom: 1rem !important;
+    font-size: 8.5px !important;
+    letter-spacing: .16em !important;
+  }
+
+  .marketing-niteroi-hero-copy h1 {
+    max-width: 13.7ch !important;
+    font-size: clamp(2.9rem, 13.8vw, 4.5rem) !important;
+    line-height: .96 !important;
+  }
+
+  .marketing-niteroi-hero-description {
+    margin-top: 1.25rem !important;
+    font-size: .97rem !important;
+    line-height: 1.68 !important;
+  }
+
+  .marketing-niteroi-hero-actions {
+    width: 100% !important;
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    margin-top: 1.7rem !important;
+  }
+
+  .marketing-niteroi-hero-primary { width: min(100%, 360px) !important; }
+  .marketing-niteroi-hero-note { font-size: 10px !important; }
+
+  .marketing-niteroi-hero-proof { padding: .75rem !important; }
+  .marketing-niteroi-proof-card { min-height: 110px !important; padding: .85rem !important; }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) {
+    padding-top: 5rem !important;
+    padding-bottom: 5rem !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero)::before {
+    top: 1.4rem;
+    font-size: 8px;
+  }
+
+  .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2 {
+    font-size: clamp(2.35rem, 11vw, 3.55rem) !important;
+  }
+
+  .marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] { grid-template-columns: 1fr !important; }
+
+  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div,
+  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(1),
+  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div:nth-child(2) {
+    grid-column: 1 / -1 !important;
+    min-height: auto !important;
+  }
+
+  .marketing-niteroi-route > div > section:nth-of-type(7)::after {
+    right: -3rem;
+    bottom: 0;
+    font-size: 7.5rem;
   }
 }
 
-@media(prefers-reduced-motion:reduce){
-  .marketing-niteroi-route *{
-    scroll-behavior:auto!important;
-    transition-duration:.01ms!important;
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
+@media (prefers-reduced-motion: reduce) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::before {
+    animation: none !important;
+  }
+
+  .marketing-niteroi-hero-primary,
+  .marketing-niteroi-route > div > section:nth-of-type(4) div[class*="sm:grid-cols-2"] > div,
+  .marketing-niteroi-route > div > section:nth-of-type(5) div[class*="lg:grid-cols-3"] > div {
+    transition: none !important;
+  }
+
+  @supports (animation-timeline: view()) {
+    .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) > div[class*="max-w"] {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 }
