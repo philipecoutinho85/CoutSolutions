@@ -8,6 +8,7 @@ import LegacyArticleEnhancements from './LegacyArticleEnhancements';
 export default function Layout() {
   const location = useLocation();
   const isHome = location.pathname === '/';
+  const hideInternalFooterCta = location.pathname === '/agencia-de-marketing-em-niteroi';
   const headerRef = useRef<HTMLElement>(null);
   const previousPathRef = useRef(location.pathname);
 
@@ -106,14 +107,14 @@ export default function Layout() {
 
       {!isHome && <footer className="internal-footer mt-auto border-t pb-12 pt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <div className="internal-footer-cta mb-16 grid gap-8 rounded-[2rem] p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
+          {!hideInternalFooterCta && <div className="internal-footer-cta mb-16 grid gap-8 rounded-[2rem] p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:p-11">
             <div>
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#fd3661]"><Building2 className="h-4 w-4" /> Marketing e tecnologia</span>
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">Seu próximo desafio digital precisa de uma visão integrada?</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-zinc-400">Estratégia, experiência, marketing, tecnologia, dados e automação conectados ao mesmo objetivo de negócio.</p>
             </div>
             <Link to="/#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-slate-950">Conversar com a Cout Solutions <ArrowRight className="h-4 w-4" /></Link>
-          </div>
+          </div>}
 
           <div className="grid gap-12 lg:grid-cols-4">
             <div>
