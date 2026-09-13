@@ -7,8 +7,10 @@ import './styles/marketing-niteroi-hollywood.css'
 import './styles/marketing-niteroi-final-polish.css'
 import './styles/marketing-niteroi-context-explain.css'
 import { initializeAnalytics } from './lib/analytics'
+import { initializeMarketingNiteroiContextAccordion } from './lib/marketingNiteroiContextAccordion'
 
 initializeAnalytics()
+initializeMarketingNiteroiContextAccordion()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
