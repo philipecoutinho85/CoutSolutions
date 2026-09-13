@@ -9,6 +9,7 @@ import './styles/marketing-niteroi-context-explain.css'
 import './styles/marketing-niteroi-diagnostic-fullwidth.css'
 import './styles/marketing-niteroi-mobile-spacing.css'
 import './styles/marketing-niteroi-faq-readability.css'
+import './styles/marketing-niteroi-origin-number-circles.css'
 import { initializeAnalytics } from './lib/analytics'
 import { initializeMarketingNiteroiContextAccordion } from './lib/marketingNiteroiContextAccordion'
 
