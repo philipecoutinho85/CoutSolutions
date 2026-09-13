@@ -6,6 +6,7 @@ import './styles/internal-pages.css'
 import './styles/marketing-niteroi-hollywood.css'
 import './styles/marketing-niteroi-context-reorg.css'
 import './styles/marketing-niteroi-context-force.css'
+import './styles/marketing-niteroi-context-v4.css'
 import { initializeAnalytics } from './lib/analytics'
 
 initializeAnalytics()
