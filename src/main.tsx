@@ -6,6 +6,7 @@ import './styles/internal-pages.css'
 import './styles/marketing-niteroi-hollywood.css'
 import './styles/marketing-niteroi-final-polish.css'
 import './styles/marketing-niteroi-context-explain.css'
+import './styles/marketing-niteroi-diagnostic-fullwidth.css'
 import { initializeAnalytics } from './lib/analytics'
 import { initializeMarketingNiteroiContextAccordion } from './lib/marketingNiteroiContextAccordion'
 
