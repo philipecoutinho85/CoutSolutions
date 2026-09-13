@@ -1,0 +1,16 @@
+/* Ajuste pontual: reduz em 50% a escala do H1 da primeira dobra em /agencia-de-marketing-em-niteroi. */
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
+  font-size: clamp(2rem, 3.1vw, 3.725rem) !important;
+}
+
+@media (max-width: 900px) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
+    font-size: clamp(1.75rem, 5vw, 2.75rem) !important;
+  }
+}
+
+@media (max-width: 580px) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
+    font-size: clamp(1.6rem, 6vw, 2.25rem) !important;
+  }
+}
