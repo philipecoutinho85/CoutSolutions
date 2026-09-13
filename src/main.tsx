@@ -5,6 +5,7 @@ import './index.css'
 import './styles/internal-pages.css'
 import './styles/marketing-niteroi-redesign.css'
 import './styles/marketing-niteroi-hero-cleanup.css'
+import './styles/marketing-niteroi-title-scale.css'
 import { initializeAnalytics } from './lib/analytics'
 
 initializeAnalytics()
