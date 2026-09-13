@@ -2,18 +2,18 @@
    Não altera tablet/mobile. */
 
 @media (min-width:1001px){
-  /* Primeira dobra: aproxima o conteúdo do header sem alterar tipografia/copy. */
+  /* Primeira dobra: mantém o conteúdo próximo ao header e reduz o vazio inferior. */
   html body main.internal-page-main .mn-hollywood section.mn-hero{
-    min-height:calc(100svh - 72px)!important;
+    min-height:clamp(620px,72svh,760px)!important;
     align-items:flex-start!important;
   }
 
   html body main.internal-page-main .mn-hollywood section.mn-hero .mn-hero-layout{
-    min-height:calc(100svh - 72px)!important;
+    min-height:clamp(620px,72svh,760px)!important;
     align-content:start!important;
     align-items:start!important;
     padding-top:clamp(64px,6vh,88px)!important;
-    padding-bottom:clamp(96px,9vh,128px)!important;
+    padding-bottom:clamp(48px,5vh,64px)!important;
   }
 
   /* 03 / Governance: mesma largura útil da seção 02 / Diagnosis. */
@@ -27,5 +27,15 @@
 
   html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-layout{
     width:100%!important;
+  }
+
+  /* 3ª e 4ª dobras: mesma escala de título utilizada na 2ª dobra. */
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro h2,
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-copy h2{
+    max-width:760px!important;
+    font-size:clamp(30px,2.15vw,40px)!important;
+    font-weight:510!important;
+    line-height:1.12!important;
+    letter-spacing:-.032em!important;
   }
 }
