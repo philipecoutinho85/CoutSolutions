@@ -1,0 +1,218 @@
+/* Niterói — terceira dobra / diagnóstico full-width
+   Usa toda a largura útil do viewport e distribui a narrativa em duas faixas. */
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic{
+  position:relative!important;
+  width:100%!important;
+  min-height:100svh!important;
+  padding:clamp(88px,7vw,124px) 0 0!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(253,54,97,.075),transparent 34%),
+    linear-gradient(180deg,#07080a 0%,#090a0d 100%)!important;
+  border-top:1px solid rgba(255,255,255,.06)!important;
+}
+
+/* remove o limite de largura do wrapper somente nesta dobra */
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic>.mn-wrap{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0 clamp(32px,5vw,96px)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-section-label{
+  margin-bottom:clamp(54px,5vw,82px)!important;
+}
+
+/* headline e explicação passam a ocupar a largura inteira em uma grade de 12 colunas */
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro{
+  display:grid!important;
+  grid-template-columns:repeat(12,minmax(0,1fr))!important;
+  column-gap:clamp(18px,2vw,34px)!important;
+  row-gap:42px!important;
+  align-items:end!important;
+  width:100%!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro>div:first-child{
+  grid-column:1 / span 7!important;
+  width:100%!important;
+  max-width:none!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-kicker{
+  display:block!important;
+  margin:0 0 22px!important;
+  color:#f18da6!important;
+  font-size:clamp(18px,1.35vw,27px)!important;
+  font-weight:650!important;
+  line-height:1.12!important;
+  letter-spacing:.10em!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro h2{
+  width:100%!important;
+  max-width:14ch!important;
+  margin:0!important;
+  color:#f5f5f2!important;
+  font-size:clamp(3rem,4.2vw,5rem)!important;
+  font-weight:510!important;
+  line-height:1.01!important;
+  letter-spacing:-.048em!important;
+  text-wrap:balance!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro>p{
+  grid-column:9 / -1!important;
+  width:100%!important;
+  max-width:none!important;
+  justify-self:stretch!important;
+  margin:0!important;
+  padding:0 0 10px clamp(22px,2.2vw,40px)!important;
+  border-left:1px solid rgba(253,54,97,.5)!important;
+  color:#aeb0b7!important;
+  font-size:clamp(15px,1.02vw,18px)!important;
+  line-height:1.78!important;
+}
+
+/* faixa inferior: 4 etapas ocupando toda a largura disponível */
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-diagnostic-track{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:calc(100% + (clamp(32px,5vw,96px) * 2))!important;
+  margin:clamp(72px,7vw,110px) calc(clamp(32px,5vw,96px) * -1) 0!important;
+  border-top:1px solid rgba(255,255,255,.10)!important;
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+  background:rgba(255,255,255,.01)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step{
+  position:relative!important;
+  min-height:clamp(230px,22vw,330px)!important;
+  padding:clamp(30px,3vw,52px)!important;
+  border-right:1px solid rgba(255,255,255,.075)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  background:transparent!important;
+  transition:background .32s ease,transform .32s cubic-bezier(.2,.72,.18,1)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step:last-child{
+  border-right:0!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step>span{
+  position:absolute!important;
+  top:clamp(28px,2.8vw,48px)!important;
+  left:clamp(30px,3vw,52px)!important;
+  color:#fd6687!important;
+  font-size:clamp(22px,1.7vw,31px)!important;
+  font-weight:700!important;
+  line-height:1!important;
+  letter-spacing:-.035em!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step>i{
+  position:absolute!important;
+  top:-1px!important;
+  left:0!important;
+  width:0!important;
+  height:2px!important;
+  background:#fd3661!important;
+  transition:width .45s cubic-bezier(.2,.72,.18,1)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step strong{
+  color:#f0f1f3!important;
+  font-size:clamp(18px,1.45vw,25px)!important;
+  font-weight:520!important;
+  line-height:1.15!important;
+  letter-spacing:-.03em!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step p{
+  max-width:32ch!important;
+  margin-top:12px!important;
+  color:#898b93!important;
+  font-size:clamp(13px,.88vw,15px)!important;
+  line-height:1.55!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step:hover{
+  transform:translateY(-4px)!important;
+  background:linear-gradient(180deg,rgba(253,54,97,.035),rgba(255,255,255,.018))!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step:hover>i{
+  width:100%!important;
+}
+
+@media(max-width:1000px){
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic{
+    min-height:auto!important;
+    padding-top:88px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro{
+    grid-template-columns:1fr!important;
+    gap:36px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro>div:first-child,
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro>p{
+    grid-column:1!important;
+    max-width:900px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro>p{
+    padding-left:24px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-diagnostic-track{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step{
+    min-height:220px!important;
+    border-bottom:1px solid rgba(255,255,255,.075)!important;
+  }
+}
+
+@media(max-width:620px){
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic>.mn-wrap{
+    padding-inline:24px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-kicker{
+    font-size:16px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro h2{
+    max-width:100%!important;
+    font-size:clamp(2.2rem,11vw,3.1rem)!important;
+    line-height:1.04!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-diagnostic-track{
+    width:calc(100% + 48px)!important;
+    margin:58px -24px 0!important;
+    grid-template-columns:1fr!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step{
+    min-height:180px!important;
+    border-right:0!important;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step,
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step>i{
+    transition:none!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step:hover{
+    transform:none!important;
+  }
+}
