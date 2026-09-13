@@ -1,0 +1,325 @@
+/* Niterói — segunda dobra V4
+   Reconstrução integral da composição: faixa editorial ampla + painel horizontal de conteúdo. */
+
+html body main.internal-page-main .mn-hollywood section.mn-context{
+  position:relative!important;
+  min-height:auto!important;
+  padding:clamp(92px,8vw,132px) var(--mn-pad)!important;
+  overflow:hidden!important;
+  color:#f5f5f2!important;
+  background:
+    radial-gradient(ellipse at 80% 24%,rgba(253,54,97,.13),transparent 30%),
+    radial-gradient(ellipse at 15% 92%,rgba(253,54,97,.055),transparent 28%),
+    linear-gradient(112deg,#070607 0%,#10080c 46%,#090709 100%)!important;
+  border-top:1px solid rgba(253,54,97,.13)!important;
+  border-bottom:1px solid rgba(255,255,255,.06)!important;
+  isolation:isolate!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-2!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px)!important;
+  background-size:64px 64px!important;
+  opacity:.45!important;
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.22) 72%,transparent)!important;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.22) 72%,transparent)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context::after{
+  content:""!important;
+  position:absolute!important;
+  inset:auto 5vw 0 5vw!important;
+  height:1px!important;
+  z-index:2!important;
+  background:linear-gradient(90deg,#fd3661 0 72px,rgba(255,255,255,.10) 72px 100%)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context>.mn-wrap{
+  position:relative!important;
+  z-index:3!important;
+  width:100%!important;
+  max-width:1600px!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-section-label{
+  margin:0 0 clamp(46px,4.8vw,70px)!important;
+  color:#858790!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-section-label span{color:#f18da6!important}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-section-label strong{color:#a0a2aa!important}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-section-label i{background:rgba(255,255,255,.16)!important}
+
+/* composição deixa de ser duas colunas concorrentes e vira narrativa horizontal */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:clamp(46px,5.2vw,76px)!important;
+  width:100%!important;
+  align-items:stretch!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout>div:first-child{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.55fr) minmax(320px,.72fr)!important;
+  gap:clamp(44px,6vw,100px)!important;
+  align-items:end!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  padding:0!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout h2{
+  width:100%!important;
+  max-width:980px!important;
+  min-width:0!important;
+  margin:0!important;
+  color:#f5f5f2!important;
+  font-size:clamp(30px,2.35vw,42px)!important;
+  font-weight:500!important;
+  line-height:1.10!important;
+  letter-spacing:-.032em!important;
+  text-align:left!important;
+  text-wrap:balance!important;
+  word-break:normal!important;
+  overflow-wrap:normal!important;
+  hyphens:none!important;
+}
+
+/* fluxo passa a ser uma régua editorial, não uma legenda perdida */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:0!important;
+  width:100%!important;
+  max-width:420px!important;
+  justify-self:end!important;
+  margin:0!important;
+  padding:0 0 3px!important;
+  border-top:1px solid rgba(255,255,255,.11)!important;
+  color:#9a9ca4!important;
+  font-size:9px!important;
+  font-weight:620!important;
+  letter-spacing:.14em!important;
+  text-transform:uppercase!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-height:38px!important;
+  border-bottom:1px solid rgba(255,255,255,.065)!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span::after{
+  content:"↗"!important;
+  color:#fd6b8b!important;
+  font-size:11px!important;
+  letter-spacing:0!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow i{display:none!important}
+
+/* painel vira uma faixa horizontal de conteúdo */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.65fr) minmax(360px,.72fr)!important;
+  gap:clamp(42px,5vw,88px)!important;
+  align-items:center!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:220px!important;
+  justify-self:stretch!important;
+  margin:0!important;
+  padding:clamp(32px,3.2vw,48px) clamp(34px,4vw,64px)!important;
+  overflow:hidden!important;
+  border:1px solid rgba(255,255,255,.105)!important;
+  border-radius:0!important;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 70%),
+    radial-gradient(circle at 100% 0%,rgba(253,54,97,.10),transparent 38%)!important;
+  box-shadow:0 30px 90px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  backdrop-filter:blur(18px)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel::before{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  bottom:0!important;
+  width:3px!important;
+  background:linear-gradient(180deg,#fd3661 0%,#fd3661 36%,rgba(253,54,97,.15) 80%,transparent 100%)!important;
+  box-shadow:0 0 24px rgba(253,54,97,.24)!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel::after{
+  content:"01 / CONTEXT"!important;
+  position:absolute!important;
+  right:22px!important;
+  top:18px!important;
+  color:rgba(255,255,255,.18)!important;
+  font-size:8px!important;
+  font-weight:620!important;
+  letter-spacing:.17em!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel p{
+  width:100%!important;
+  max-width:820px!important;
+  margin:0!important;
+  color:#b9bac1!important;
+  font-size:clamp(14px,.95vw,16px)!important;
+  font-weight:390!important;
+  line-height:1.84!important;
+  letter-spacing:-.006em!important;
+}
+
+/* três pilares visuais */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:0!important;
+  width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  border-top:1px solid rgba(255,255,255,.10)!important;
+  border-bottom:1px solid rgba(255,255,255,.10)!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  min-height:46px!important;
+  padding-left:20px!important;
+  border-bottom:1px solid rgba(255,255,255,.065)!important;
+  color:#d4d5da!important;
+  font-size:9px!important;
+  font-weight:620!important;
+  letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span:last-child{border-bottom:0!important}
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span::before{
+  content:""!important;
+  position:absolute!important;
+  left:0!important;
+  width:6px!important;
+  height:6px!important;
+  border-radius:50%!important;
+  background:#fd3661!important;
+  box-shadow:0 0 12px rgba(253,54,97,.52)!important;
+}
+
+/* 01 monumental deixa de competir com a leitura e vira assinatura de fundo */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-number{
+  position:absolute!important;
+  right:-.04em!important;
+  bottom:-.21em!important;
+  z-index:-1!important;
+  color:rgba(253,54,97,.018)!important;
+  -webkit-text-stroke:1px rgba(253,54,97,.28)!important;
+  text-shadow:0 0 80px rgba(253,54,97,.055)!important;
+  font-size:clamp(18rem,30vw,34rem)!important;
+  font-weight:620!important;
+  line-height:.78!important;
+  letter-spacing:-.10em!important;
+  pointer-events:none!important;
+  user-select:none!important;
+}
+
+@media(max-width:1000px){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout>div:first-child{
+    grid-template-columns:1fr!important;
+    gap:32px!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+    max-width:none!important;
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    border-bottom:1px solid rgba(255,255,255,.10)!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+    min-height:44px!important;
+    padding-right:14px!important;
+    border-right:1px solid rgba(255,255,255,.065)!important;
+    border-bottom:0!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:last-child{border-right:0!important}
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel{
+    grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr)!important;
+    gap:34px!important;
+  }
+}
+
+@media(max-width:760px){
+  html body main.internal-page-main .mn-hollywood section.mn-context{
+    padding:72px 24px 78px!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-section-label{margin-bottom:36px!important}
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout{gap:38px!important}
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout h2{
+    max-width:100%!important;
+    font-size:clamp(27px,6vw,34px)!important;
+    line-height:1.12!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+    border-bottom:1px solid rgba(255,255,255,.065)!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel{
+    grid-template-columns:1fr!important;
+    min-height:0!important;
+    padding:28px 24px!important;
+    gap:28px!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span{
+    justify-content:center!important;
+    padding:0 8px!important;
+    border-right:1px solid rgba(255,255,255,.065)!important;
+    border-bottom:0!important;
+    text-align:center!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span:last-child{border-right:0!important}
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span::before{display:none!important}
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-number{
+    right:-2rem!important;
+    bottom:-.08em!important;
+    font-size:13rem!important;
+  }
+}
+
+@media(max-width:520px){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-layout h2{
+    font-size:clamp(25px,7.2vw,31px)!important;
+    letter-spacing:-.028em!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+    grid-template-columns:1fr 1fr!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel p{
+    font-size:14px!important;
+    line-height:1.76!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta{
+    grid-template-columns:1fr!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span{
+    justify-content:flex-start!important;
+    padding-left:0!important;
+    border-right:0!important;
+    border-bottom:1px solid rgba(255,255,255,.065)!important;
+  }
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta span:last-child{border-bottom:0!important}
+}
