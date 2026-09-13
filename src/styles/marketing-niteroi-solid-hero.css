@@ -1,0 +1,42 @@
+/* Stable solid hero for /agencia-de-marketing-em-niteroi.
+   Mirrors the Home ink background (#050505) and intentionally uses no image. */
+
+body:has(#marketing-niteroi-artwork-hero) .internal-header {
+  background: rgba(5,5,5,.92) !important;
+  border-color: rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero {
+  background: #050505 !important;
+  background-image: none !important;
+  background-color: #050505 !important;
+  background-repeat: no-repeat !important;
+  background-size: auto !important;
+  background-position: center !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::before,
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Keep the existing approved typography and layout, only remove image-dependent shadows. */
+.marketing-niteroi-mobile-copy h1,
+.marketing-niteroi-mobile-copy > p,
+.marketing-niteroi-mobile-badge,
+.marketing-niteroi-mobile-note {
+  text-shadow: none !important;
+}
+
+@media (max-width: 900px) {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-artwork-hero {
+    background: #050505 !important;
+    background-image: none !important;
+  }
+}
