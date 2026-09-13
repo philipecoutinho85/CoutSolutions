@@ -1,88 +1,150 @@
-/* Segunda dobra — explicação dos quatro módulos da jornada.
-   Complemento visual sem alterar a copy principal/SEO. */
+/* Segunda dobra — accordion progressivo dos quatro módulos da jornada.
+   Mantém a seção limpa: número + título sempre visíveis; explicação aparece ao clique. */
 
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
-  min-height:96px!important;
-  padding:16px 18px 16px 16px!important;
-  grid-template-columns:30px minmax(0,1fr)!important;
-  grid-template-rows:auto auto!important;
-  align-content:center!important;
-  column-gap:10px!important;
-  row-gap:6px!important;
-  font-size:12px!important;
-  font-weight:720!important;
-  letter-spacing:.055em!important;
-  line-height:1.15!important;
-  text-transform:none!important;
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  max-width:700px!important;
 }
 
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span::before{
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  column-gap:14px!important;
+  row-gap:10px!important;
+  min-height:78px!important;
+  padding:18px 54px 18px 18px!important;
+  border:1px solid #dfded8!important;
+  background:rgba(255,255,255,.76)!important;
+  color:#202126!important;
+  cursor:pointer!important;
+  font-size:clamp(15px,1.02vw,17px)!important;
+  font-weight:700!important;
+  line-height:1.18!important;
+  letter-spacing:-.018em!important;
+  text-transform:none!important;
+  transition:
+    transform .28s cubic-bezier(.2,.72,.18,1),
+    border-color .28s ease,
+    box-shadow .28s ease,
+    background .28s ease!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span::before{
+  content:"0" counter(mnContextStep)!important;
   grid-column:1!important;
   grid-row:1 / span 2!important;
   align-self:start!important;
   padding-top:1px!important;
-  font-size:9px!important;
+  color:#fd3661!important;
+  font-size:clamp(15px,.95vw,17px)!important;
+  font-weight:800!important;
   line-height:1!important;
+  letter-spacing:-.02em!important;
 }
 
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span::after{
+/* fechado: apenas um sinal de abertura */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span::after{
+  content:"+"!important;
+  position:absolute!important;
+  right:18px!important;
+  top:50%!important;
+  width:auto!important;
+  height:auto!important;
+  transform:translateY(-50%)!important;
+  background:none!important;
+  color:#fd3661!important;
+  opacity:1!important;
+  font-size:22px!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  transition:transform .28s ease,color .28s ease!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span:hover,
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span:focus-visible{
+  transform:translateY(-3px)!important;
+  border-color:rgba(253,54,97,.55)!important;
+  background:#fff!important;
+  box-shadow:0 14px 30px rgba(23,24,28,.07)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span:focus-visible{
+  outline:2px solid rgba(253,54,97,.32)!important;
+  outline-offset:3px!important;
+}
+
+/* aberto: a explicação aparece abaixo do título */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span.is-open{
+  min-height:124px!important;
+  align-items:start!important;
+  border-color:rgba(253,54,97,.5)!important;
+  background:#fff!important;
+  box-shadow:0 16px 36px rgba(23,24,28,.075)!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span.is-open::after{
+  content:attr(data-description)!important;
   position:static!important;
-  display:block!important;
+  grid-column:2!important;
+  grid-row:2!important;
   width:auto!important;
   height:auto!important;
   transform:none!important;
-  opacity:1!important;
-  background:none!important;
-  color:#6d6f76!important;
-  font-size:11px!important;
+  color:#696b72!important;
+  font-size:12.5px!important;
   font-weight:430!important;
-  line-height:1.45!important;
+  line-height:1.5!important;
   letter-spacing:-.006em!important;
   text-transform:none!important;
 }
 
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(1)::after{
-  content:"SEO, mídia e presença digital para colocar sua empresa diante da demanda certa."!important;
-}
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(2)::after{
-  content:"Site e páginas que transformam visita em interesse, confiança e próximo passo."!important;
-}
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(3)::after{
-  content:"Tracking, GA4, CRM e mensuração para entender origem, comportamento e qualidade."!important;
-}
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:nth-of-type(4)::after{
-  content:"Integração e automação para levar contatos ao atendimento e acompanhar oportunidades."!important;
-}
-
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:hover{
-  transform:translateY(-4px)!important;
-  border-color:rgba(253,54,97,.55)!important;
-  box-shadow:0 16px 34px rgba(23,24,28,.08)!important;
-  background:#fff!important;
-}
-
-html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:hover::after{
-  color:#4b4d53!important;
+/* troca o sinal de + por uma linha discreta quando aberto */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span.is-open{
+  background-image:linear-gradient(90deg,#fd3661 0 34px,transparent 34px)!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 2px!important;
+  background-position:left bottom!important;
 }
 
 @media(max-width:760px){
-  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
-    min-height:104px!important;
-    font-size:12px!important;
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+    grid-template-columns:1fr 1fr!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span{
+    min-height:76px!important;
+    font-size:15px!important;
   }
 }
 
-@media(max-width:520px){
-  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
-    min-height:92px!important;
+@media(max-width:560px){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
+    grid-template-columns:1fr!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span{
+    min-height:70px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span.is-open{
+    min-height:116px!important;
   }
 }
 
 @media(prefers-reduced-motion:reduce){
-  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span{
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span,
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span::after{
     transition:none!important;
   }
-  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow span:hover{
+
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span:hover,
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span:focus-visible{
     transform:none!important;
   }
 }
