@@ -77,6 +77,28 @@
     margin-right:0!important;
   }
 
+  /* 02 / Diagnosis — o efeito de fundo passa a ocupar a dobra inteira. */
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic{
+    isolation:isolate!important;
+    background:
+      radial-gradient(ellipse 82% 68% at 82% 12%,rgba(253,54,97,.115) 0%,rgba(253,54,97,.035) 34%,transparent 68%),
+      radial-gradient(ellipse 72% 62% at 12% 88%,rgba(255,255,255,.028) 0%,transparent 68%),
+      linear-gradient(180deg,#07080a 0%,#090a0d 54%,#07080a 100%)!important;
+    background-repeat:no-repeat!important;
+    background-size:cover!important;
+  }
+
+  /* 03 / Governance — atmosfera contínua do topo ao rodapé da seção. */
+  html body main.internal-page-main .mn-hollywood section.mn-criteria{
+    isolation:isolate!important;
+    background:
+      radial-gradient(ellipse 78% 66% at 88% 18%,rgba(253,54,97,.09) 0%,rgba(253,54,97,.025) 36%,transparent 68%),
+      radial-gradient(ellipse 64% 58% at 8% 82%,rgba(255,255,255,.022) 0%,transparent 70%),
+      linear-gradient(180deg,#050505 0%,#08080a 50%,#050505 100%)!important;
+    background-repeat:no-repeat!important;
+    background-size:cover!important;
+  }
+
   /* Labels 01–08 passam a iniciar e respirar sempre da mesma maneira. */
   html body main.internal-page-main .mn-hollywood section .mn-section-label{
     margin-top:0!important;
@@ -96,6 +118,39 @@
     font-weight:510!important;
     line-height:1.12!important;
     letter-spacing:-.032em!important;
+  }
+
+  /* 04 / Capabilities — composição editorial 7/5 + 4/4/4. */
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-grid{
+    display:grid!important;
+    grid-template-columns:repeat(12,minmax(0,1fr))!important;
+    gap:clamp(16px,1.35vw,24px)!important;
+    align-items:stretch!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card{
+    min-height:280px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card:nth-child(1){
+    grid-column:span 7!important;
+    min-height:330px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card:nth-child(2){
+    grid-column:span 5!important;
+    min-height:330px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card:nth-child(3),
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card:nth-child(4),
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card:nth-child(5){
+    grid-column:span 4!important;
+    min-height:270px!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-capabilities .mn-bento-card h3{
+    max-width:30ch!important;
   }
 
   /* 04–08: títulos principais com a mesma escala tipográfica da primeira dobra. */
