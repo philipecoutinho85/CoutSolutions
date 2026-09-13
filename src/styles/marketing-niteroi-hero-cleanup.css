@@ -1,0 +1,15 @@
+/* Ajustes finais do hero de /agencia-de-marketing-em-niteroi.
+   Remove o painel lateral de autoridade e a linha vertical decorativa à direita. */
+
+.marketing-niteroi-hero-proof {
+  display: none !important;
+}
+
+.marketing-niteroi-hero-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: start !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero::before {
+  background: radial-gradient(ellipse at 76% 45%, rgba(253,54,97,.075), transparent 47%) !important;
+}
