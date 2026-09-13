@@ -6,7 +6,7 @@ import './styles/internal-pages.css'
 import './styles/marketing-niteroi-premium.css'
 import './styles/marketing-niteroi-orbit-approved.css'
 import './styles/marketing-niteroi-faq-fix.css'
-import './styles/marketing-niteroi-realistic-hero.css'
+import './styles/marketing-niteroi-solid-hero.css'
 import { initializeAnalytics } from './lib/analytics'
 
 initializeAnalytics()
