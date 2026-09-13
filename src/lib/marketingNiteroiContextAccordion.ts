@@ -5,18 +5,26 @@ const contextStageDescriptions = [
   'Integração e automação para levar contatos ao atendimento e acompanhar oportunidades.',
 ];
 
+const contextPillarDescriptions = [
+  'Conecta marketing, site, mídia, CRM e automação para que as frentes trabalhem como um único sistema.',
+  'Organiza prioridades, responsabilidades e próximos passos para que a estratégia seja compreensível e executável.',
+  'Acompanha origem, eventos, contatos e oportunidades para transformar atividade digital em decisão de negócio.',
+];
+
 const flowSelector = '.mn-hollywood section.mn-context .mn-context-flow';
+const pillarSelector = '.mn-hollywood section.mn-context .mn-panel-meta';
 
-function enhanceContextFlow() {
-  document.querySelectorAll<HTMLElement>(flowSelector).forEach((flow) => {
-    flow.removeAttribute('aria-hidden');
+function enhanceItems(groupSelector: string, descriptions: string[], itemType: string) {
+  document.querySelectorAll<HTMLElement>(groupSelector).forEach((group) => {
+    group.removeAttribute('aria-hidden');
 
-    const items = Array.from(flow.querySelectorAll<HTMLElement>(':scope > span'));
+    const items = Array.from(group.querySelectorAll<HTMLElement>(':scope > span'));
     items.forEach((item, index) => {
-      if (!contextStageDescriptions[index]) return;
+      if (!descriptions[index]) return;
 
-      item.dataset.description = contextStageDescriptions[index];
-      item.dataset.contextStage = String(index);
+      item.dataset.description = descriptions[index];
+      item.dataset.contextItem = itemType;
+      item.dataset.contextIndex = String(index);
       item.setAttribute('role', 'button');
       item.setAttribute('tabindex', '0');
       item.setAttribute('aria-expanded', item.classList.contains('is-open') ? 'true' : 'false');
@@ -26,13 +34,18 @@ function enhanceContextFlow() {
   });
 }
 
-function toggleContextItem(item: HTMLElement) {
-  const flow = item.closest<HTMLElement>('.mn-context-flow');
-  if (!flow) return;
+function enhanceContextInteractions() {
+  enhanceItems(flowSelector, contextStageDescriptions, 'stage');
+  enhanceItems(pillarSelector, contextPillarDescriptions, 'pillar');
+}
+
+function toggleItem(item: HTMLElement) {
+  const group = item.parentElement;
+  if (!group) return;
 
   const willOpen = !item.classList.contains('is-open');
 
-  flow.querySelectorAll<HTMLElement>(':scope > span').forEach((other) => {
+  group.querySelectorAll<HTMLElement>(':scope > span').forEach((other) => {
     other.classList.remove('is-open');
     other.setAttribute('aria-expanded', 'false');
   });
@@ -43,27 +56,29 @@ function toggleContextItem(item: HTMLElement) {
   }
 }
 
-export function initializeMarketingNiteroiContextAccordion() {
-  enhanceContextFlow();
+function getInteractiveItem(target: HTMLElement | null) {
+  return target?.closest<HTMLElement>(`${flowSelector} > span, ${pillarSelector} > span`) ?? null;
+}
 
-  const observer = new MutationObserver(() => enhanceContextFlow());
+export function initializeMarketingNiteroiContextAccordion() {
+  enhanceContextInteractions();
+
+  const observer = new MutationObserver(() => enhanceContextInteractions());
   observer.observe(document.body, { childList: true, subtree: true });
 
   document.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement | null;
-    const item = target?.closest<HTMLElement>(`${flowSelector} > span`);
+    const item = getInteractiveItem(event.target as HTMLElement | null);
     if (!item) return;
-    toggleContextItem(item);
+    toggleItem(item);
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
 
-    const target = event.target as HTMLElement | null;
-    const item = target?.closest<HTMLElement>(`${flowSelector} > span`);
+    const item = getInteractiveItem(event.target as HTMLElement | null);
     if (!item) return;
 
     event.preventDefault();
-    toggleContextItem(item);
+    toggleItem(item);
   });
 }
