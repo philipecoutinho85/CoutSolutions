@@ -1,5 +1,5 @@
 /* Segunda dobra — accordions progressivos da jornada e dos pilares.
-   Mantém a seção limpa: número + título sempre visíveis; explicação aparece ao clique. */
+   Mantém a seção limpa e o painel editorial alinhado à altura real da coluna esquerda. */
 
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow{
   display:grid!important;
@@ -106,30 +106,52 @@ html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-f
   text-transform:none!important;
 }
 
-/* Integração / Clareza / Mensuração — mesma lógica, com menos ruído visual. */
+/* Painel editorial: altura sincronizada por JS com a coluna Busca/Experiência/Dados/Comercial. */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-start!important;
+  align-self:start!important;
+  padding:24px 28px!important;
+  overflow:hidden!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel p{
+  max-width:none!important;
+  margin:0!important;
+  padding:6px 0 0!important;
+  color:#5c5e65!important;
+  font-size:14px!important;
+  line-height:1.58!important;
+}
+
+/* Integração / Clareza / Mensuração ficam compactos em uma única linha.
+   A explicação aparece em uma área comum, sem aumentar o retângulo. */
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta{
   display:grid!important;
-  grid-template-columns:1fr!important;
-  gap:10px!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  width:100%!important;
+  margin:18px 0 0!important;
+  padding:0!important;
   border:0!important;
 }
 
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span{
   position:relative!important;
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) 30px!important;
-  grid-template-rows:auto auto!important;
+  display:flex!important;
   align-items:center!important;
-  min-height:62px!important;
-  padding:16px 48px 16px 18px!important;
+  justify-content:flex-start!important;
+  min-height:48px!important;
+  padding:10px 34px 10px 12px!important;
   border:1px solid #e0dfd9!important;
   background:#fff!important;
   color:#222329!important;
   cursor:pointer!important;
-  font-size:clamp(13px,.9vw,15px)!important;
+  font-size:12px!important;
   font-weight:720!important;
   line-height:1.2!important;
-  letter-spacing:-.012em!important;
+  letter-spacing:-.01em!important;
   text-transform:none!important;
   transition:
     transform .28s cubic-bezier(.2,.72,.18,1),
@@ -146,14 +168,14 @@ html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-met
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span::after{
   content:"+"!important;
   position:absolute!important;
-  right:18px!important;
+  right:12px!important;
   top:50%!important;
   width:auto!important;
   height:auto!important;
   transform:translateY(-50%)!important;
   color:#fd3661!important;
   background:none!important;
-  font-size:21px!important;
+  font-size:18px!important;
   font-weight:400!important;
   line-height:1!important;
   box-shadow:none!important;
@@ -163,7 +185,7 @@ html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-met
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span:focus-visible{
   transform:translateY(-2px)!important;
   border-color:rgba(253,54,97,.52)!important;
-  box-shadow:0 12px 28px rgba(23,24,28,.065)!important;
+  box-shadow:0 10px 24px rgba(23,24,28,.06)!important;
 }
 
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span:focus-visible{
@@ -172,43 +194,63 @@ html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-met
 }
 
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span.is-open{
-  min-height:112px!important;
-  align-items:start!important;
-  border-color:rgba(253,54,97,.48)!important;
+  border-color:rgba(253,54,97,.55)!important;
   background:#fff!important;
-  background-image:linear-gradient(90deg,#fd3661 0 36px,transparent 36px)!important;
-  background-repeat:no-repeat!important;
-  background-size:100% 2px!important;
-  background-position:left bottom!important;
+  box-shadow:inset 0 -2px 0 #fd3661!important;
 }
 
 html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span.is-open::after{
-  content:attr(data-description)!important;
-  position:static!important;
-  grid-column:1 / -1!important;
-  grid-row:2!important;
-  width:auto!important;
-  height:auto!important;
-  margin-top:9px!important;
-  transform:none!important;
-  color:#696b72!important;
-  background:none!important;
-  font-size:12.5px!important;
-  font-weight:430!important;
-  line-height:1.5!important;
-  letter-spacing:-.006em!important;
-  text-transform:none!important;
-  box-shadow:none!important;
+  content:"−"!important;
 }
 
-/* Terceira dobra — reduz aproximadamente pela metade o headline principal,
-   mantendo peso, contraste e legibilidade do texto corrido. */
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-detail{
+  grid-column:1 / -1!important;
+  min-height:48px!important;
+  margin:0!important;
+  padding:11px 14px 10px 16px!important;
+  border-left:2px solid #fd3661!important;
+  background:#f8f7f3!important;
+  color:#666870!important;
+  font-size:12px!important;
+  font-weight:430!important;
+  line-height:1.45!important;
+  letter-spacing:-.004em!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-detail[hidden]{
+  display:none!important;
+}
+
+/* Terceira dobra — volta a ganhar presença: aproximadamente 3x a escala anterior. */
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-kicker{
+  margin-bottom:22px!important;
+  color:#f18da6!important;
+  font-size:clamp(20px,1.45vw,30px)!important;
+  font-weight:650!important;
+  line-height:1.15!important;
+  letter-spacing:.10em!important;
+}
+
 html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro h2{
-  max-width:34ch!important;
-  font-size:clamp(1rem,1.25vw,1.4rem)!important;
+  max-width:15ch!important;
+  font-size:clamp(3rem,3.75vw,4.2rem)!important;
   font-weight:520!important;
-  line-height:1.22!important;
-  letter-spacing:-.025em!important;
+  line-height:1.04!important;
+  letter-spacing:-.04em!important;
+}
+
+html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step>span{
+  color:#f18da6!important;
+  font-size:18px!important;
+  font-weight:720!important;
+  line-height:1!important;
+  letter-spacing:.04em!important;
+}
+
+@media(max-width:960px){
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-editorial-panel{
+    height:auto!important;
+  }
 }
 
 @media(max-width:760px){
@@ -221,13 +263,27 @@ html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-
     font-size:15px!important;
   }
 
+  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta{
+    grid-template-columns:1fr!important;
+  }
+
   html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span{
+    min-height:46px!important;
     font-size:13px!important;
   }
 
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-kicker{
+    font-size:clamp(16px,4.8vw,20px)!important;
+  }
+
   html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-intro h2{
-    font-size:clamp(1rem,3.6vw,1.25rem)!important;
-    line-height:1.24!important;
+    max-width:100%!important;
+    font-size:clamp(2rem,9vw,3rem)!important;
+    line-height:1.06!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-step>span{
+    font-size:16px!important;
   }
 }
 
@@ -242,10 +298,6 @@ html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-split-
 
   html body main.internal-page-main .mn-hollywood section.mn-context .mn-context-flow>span.is-open{
     min-height:116px!important;
-  }
-
-  html body main.internal-page-main .mn-hollywood section.mn-context .mn-panel-meta>span.is-open{
-    min-height:106px!important;
   }
 }
 
