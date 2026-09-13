@@ -23,6 +23,7 @@ type ContactPayload = {
 };
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const BREVO_CONTACTS_ENDPOINT = 'https://api.brevo.com/v3/contacts';
 
 function sanitize(value: unknown, maxLength = 1000) {
   return String(value ?? '').replace(/[<>]/g, '').trim().slice(0, maxLength);
@@ -50,6 +51,73 @@ function getSmtpConfig() {
   }
 
   return { host, port, user, pass, to, from };
+}
+
+function getBrevoConfig() {
+  const apiKey = process.env.BREVO_API_KEY;
+  const listId = Number(process.env.BREVO_CONTACT_LIST_ID);
+
+  if (!apiKey || !Number.isInteger(listId) || listId <= 0) {
+    return null;
+  }
+
+  return { apiKey, listId };
+}
+
+async function sendBrevoPayload(payload: Record<string, unknown>, apiKey: string) {
+  const response = await fetch(BREVO_CONTACTS_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      accept: 'application/json',
+      'content-type': 'application/json',
+      'api-key': apiKey
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await response.json().catch(() => ({}));
+  return { ok: response.ok, status: response.status, data };
+}
+
+async function syncContactToBrevo(name: string, email: string) {
+  const brevo = getBrevoConfig();
+
+  if (!brevo) {
+    console.warn('CONTACT_BREVO_SKIPPED', 'BREVO_API_KEY ou BREVO_CONTACT_LIST_ID não configurado.');
+    return false;
+  }
+
+  const basePayload = {
+    email,
+    listIds: [brevo.listId],
+    updateEnabled: true
+  };
+
+  let result = await sendBrevoPayload(
+    {
+      ...basePayload,
+      attributes: {
+        FIRSTNAME: name
+      }
+    },
+    brevo.apiKey
+  );
+
+  // Caso o atributo não exista ou esteja incompatível na conta, ainda garante
+  // a criação/atualização do contato e a inclusão na lista correta.
+  if (!result.ok) {
+    result = await sendBrevoPayload(basePayload, brevo.apiKey);
+  }
+
+  if (!result.ok) {
+    console.error('CONTACT_BREVO_ERROR', {
+      status: result.status,
+      data: result.data
+    });
+    return false;
+  }
+
+  return true;
 }
 
 function getClientIp(req: VercelRequest) {
@@ -219,7 +287,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       throw new Error('SMTP_DELIVERY_NOT_ACCEPTED');
     }
 
-    return res.status(200).json({ ok: true });
+    const brevoSynced = await syncContactToBrevo(name, email);
+
+    return res.status(200).json({ ok: true, brevoSynced });
   } catch (error) {
     console.error('CONTACT_EMAIL_ERROR', error);
     return res.status(500).json({
