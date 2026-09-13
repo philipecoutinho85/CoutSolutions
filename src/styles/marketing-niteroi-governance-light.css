@@ -1,0 +1,83 @@
+/* Niterói — Governance claro somente no desktop.
+   Cria uma quebra visual entre Diagnosis e Governance sem alterar o mobile. */
+
+@media (min-width:1001px){
+  html body main.internal-page-main .mn-hollywood section.mn-criteria{
+    background:#f5f4ef!important;
+    background-image:none!important;
+    color:#17181c!important;
+    color-scheme:light!important;
+    border-top:1px solid #e4e2dc!important;
+    border-bottom:1px solid #dedcd5!important;
+    box-shadow:none!important;
+    isolation:isolate!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria::before,
+  html body main.internal-page-main .mn-hollywood section.mn-criteria::after{
+    content:none!important;
+    display:none!important;
+    background:none!important;
+    box-shadow:none!important;
+    filter:none!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-section-label{
+    color:#76787e!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-section-label span{
+    color:#fd3661!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-section-label strong{
+    color:#686a70!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-section-label i{
+    background:#cbc9c3!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-kicker{
+    color:#c62d50!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-copy h2,
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-matrix h3{
+    color:#17181c!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-copy>p,
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-matrix p{
+    color:#62646b!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-inline-links a{
+    color:#303137!important;
+    border-color:#cbc9c3!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-inline-links a:hover{
+    color:#c62d50!important;
+    border-color:#fd3661!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-matrix{
+    border-color:#d7d5cf!important;
+    background:#d7d5cf!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-matrix article{
+    background:#fbfaf6!important;
+    color:#17181c!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criterion-head,
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criterion-head span{
+    color:#7b7d83!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criterion-head svg{
+    color:#d33155!important;
+  }
+}
