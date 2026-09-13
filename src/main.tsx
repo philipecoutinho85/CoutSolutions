@@ -3,10 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 import './styles/internal-pages.css'
-import './styles/marketing-niteroi-premium.css'
-import './styles/marketing-niteroi-orbit-approved.css'
-import './styles/marketing-niteroi-faq-fix.css'
-import './styles/marketing-niteroi-solid-hero.css'
+import './styles/marketing-niteroi-redesign.css'
 import { initializeAnalytics } from './lib/analytics'
 
 initializeAnalytics()
