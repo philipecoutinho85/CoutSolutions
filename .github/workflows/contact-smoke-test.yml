@@ -1,0 +1,31 @@
+name: Contact smoke test
+
+on:
+  push:
+    branches:
+      - tmp/brevo-smoke-test
+
+jobs:
+  test-contact-form:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit simulated contact form to production endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          STARTED_AT=$(($(date +%s%3N)-3000))
+          RESPONSE=$(curl -sS -w '\n%{http_code}' \
+            -X POST 'https://www.coutsolutions.com.br/api/contact' \
+            -H 'content-type: application/json' \
+            -H 'origin: https://www.coutsolutions.com.br' \
+            --data '{"name":"Teste Formulario CoutSolutions","phone":"21999990000","email":"philipecoutinhor@gmail.com","serviceInterest":"Growth & Marketing","message":"Teste tecnico do formulario de contato em producao. Favor desconsiderar.","communicationConsent":true,"website":"","source":"site","pagePath":"/","pageTitle":"CoutSolutions","landingPage":"https://www.coutsolutions.com.br/","referrer":"","utmSource":"teste-chatgpt","utmMedium":"smoke-test","utmCampaign":"contact-form-check","startedAt":'"$STARTED_AT"'}')
+          BODY=$(printf '%s\n' "$RESPONSE" | sed '$d')
+          STATUS=$(printf '%s\n' "$RESPONSE" | tail -n 1)
+          echo "HTTP_STATUS=$STATUS"
+          echo "RESPONSE_BODY=$BODY"
+          if [ "$STATUS" != "200" ]; then
+            echo "Contact smoke test failed"
+            exit 1
+          fi
+          printf '%s' "$BODY" | grep -q '"ok":true'
+          echo "Contact smoke test passed"
