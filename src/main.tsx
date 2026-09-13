@@ -4,7 +4,7 @@ import App from './App.tsx'
 import './index.css'
 import './styles/internal-pages.css'
 import './styles/marketing-niteroi-hollywood.css'
-import './styles/marketing-niteroi-context-v4.css'
+import './styles/marketing-niteroi-final-polish.css'
 import { initializeAnalytics } from './lib/analytics'
 
 initializeAnalytics()
