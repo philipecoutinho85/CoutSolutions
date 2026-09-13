@@ -1,0 +1,31 @@
+/* Niterói — ajustes exclusivos de desktop.
+   Não altera tablet/mobile. */
+
+@media (min-width:1001px){
+  /* Primeira dobra: aproxima o conteúdo do header sem alterar tipografia/copy. */
+  html body main.internal-page-main .mn-hollywood section.mn-hero{
+    min-height:calc(100svh - 72px)!important;
+    align-items:flex-start!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-hero .mn-hero-layout{
+    min-height:calc(100svh - 72px)!important;
+    align-content:start!important;
+    align-items:start!important;
+    padding-top:clamp(64px,6vh,88px)!important;
+    padding-bottom:clamp(96px,9vh,128px)!important;
+  }
+
+  /* 03 / Governance: mesma largura útil da seção 02 / Diagnosis. */
+  html body main.internal-page-main .mn-hollywood section.mn-criteria>.mn-wrap{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding-left:clamp(32px,5vw,96px)!important;
+    padding-right:clamp(32px,5vw,96px)!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-criteria .mn-criteria-layout{
+    width:100%!important;
+  }
+}
