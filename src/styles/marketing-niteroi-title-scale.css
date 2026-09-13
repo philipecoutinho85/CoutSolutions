@@ -1,5 +1,5 @@
 /* Ajustes tipográficos pontuais de /agencia-de-marketing-em-niteroi.
-   Mantém a escala reduzida do hero, melhora hierarquia/peso e reduz em 50% o H2 da segunda dobra. */
+   Mantém a escala reduzida do hero e reforça a hierarquia editorial da segunda dobra. */
 
 /* Primeira dobra: escala preservada, com hierarquia editorial mais refinada. */
 html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
@@ -15,13 +15,81 @@ html body main.internal-page-main .marketing-niteroi-route > div > section#marke
   letter-spacing: -.055em !important;
 }
 
-/* Segunda dobra: redução exata de 50% da escala anterior
-   clamp(2.65rem, 4.3vw, 5rem) -> clamp(1.325rem, 2.15vw, 2.5rem). */
+/* Segunda dobra: composição editorial premium com contraste de peso. */
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) {
+  position: relative !important;
+  background:
+    linear-gradient(90deg, #050505 0%, #070709 56%, #0a0a0d 100%) !important;
+  border-top: 1px solid rgba(255,255,255,.07) !important;
+  border-bottom: 1px solid rgba(255,255,255,.07) !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2)::before {
+  content: "01 / CONTEXT" !important;
+  color: rgba(255,255,255,.42) !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  letter-spacing: .22em !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) > div {
+  display: grid !important;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.22fr) !important;
+  gap: clamp(3rem, 7vw, 8.5rem) !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1320px !important;
+  margin: 0 auto !important;
+}
+
 html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
+  position: relative !important;
+  max-width: 14ch !important;
+  margin: 0 !important;
+  padding-top: 1.35rem !important;
+  color: #f5f5f2 !important;
   font-size: clamp(1.325rem, 2.15vw, 2.5rem) !important;
-  line-height: 1.12 !important;
-  letter-spacing: -.04em !important;
-  max-width: 15ch !important;
+  font-weight: 650 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.045em !important;
+  text-align: left !important;
+  text-wrap: balance !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 44px !important;
+  height: 2px !important;
+  background: #fd3661 !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) p {
+  position: relative !important;
+  max-width: 760px !important;
+  margin: 0 !important;
+  padding: clamp(1.7rem, 3vw, 2.45rem) clamp(1.5rem, 3vw, 2.5rem) !important;
+  border: 1px solid rgba(255,255,255,.11) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.012)) !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035) !important;
+  color: #a8aab1 !important;
+  font-size: clamp(.98rem, 1.12vw, 1.08rem) !important;
+  font-weight: 365 !important;
+  line-height: 1.82 !important;
+  letter-spacing: -.012em !important;
+  text-align: left !important;
+}
+
+html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) p::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  width: 2px !important;
+  border-radius: 18px 0 0 18px !important;
+  background: linear-gradient(180deg, #fd3661 0%, rgba(253,54,97,.18) 62%, transparent 100%) !important;
 }
 
 @media (max-width: 900px) {
@@ -29,6 +97,20 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
     font-size: clamp(1.75rem, 5vw, 2.75rem) !important;
     line-height: 1.04 !important;
     max-width: 14.5ch !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) > div {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+    align-items: start !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
+    max-width: 18ch !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) p {
+    max-width: 100% !important;
   }
 }
 
@@ -48,7 +130,15 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
 
   html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
     font-size: clamp(1.325rem, 6vw, 1.7rem) !important;
-    line-height: 1.14 !important;
+    font-weight: 640 !important;
+    line-height: 1.1 !important;
     max-width: 18ch !important;
+  }
+
+  html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) p {
+    padding: 1.35rem 1.25rem 1.4rem 1.35rem !important;
+    border-radius: 14px !important;
+    font-size: .98rem !important;
+    line-height: 1.72 !important;
   }
 }
