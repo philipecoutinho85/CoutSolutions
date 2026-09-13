@@ -1,7 +1,7 @@
-/* Ajustes tipográficos pontuais de /agencia-de-marketing-em-niteroi.
-   Mantém a escala reduzida do hero e refina a segunda dobra com uma hierarquia premium, leve e elegante. */
+/* Ajustes tipográficos de /agencia-de-marketing-em-niteroi.
+   Padroniza os títulos principais pela mesma escala editorial da primeira dobra. */
 
-/* Primeira dobra: escala preservada, com hierarquia editorial mais refinada. */
+/* Primeira dobra: referência tipográfica da página. */
 html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
   font-size: clamp(2rem, 3.1vw, 3.725rem) !important;
   font-weight: 500 !important;
@@ -13,6 +13,16 @@ html body main.internal-page-main .marketing-niteroi-route > div > section#marke
 html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 span {
   font-weight: 620 !important;
   letter-spacing: -.055em !important;
+}
+
+/* Todos os H2 principais passam a usar a mesma escala da primeira dobra. */
+html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2 {
+  font-size: clamp(2rem, 3.1vw, 3.725rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -.048em !important;
+  text-align: left !important;
+  text-wrap: balance !important;
 }
 
 /* Segunda dobra: elegante, premium e coerente com a identidade Cout Solutions. */
@@ -45,16 +55,10 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
 
 html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
   position: relative !important;
-  max-width: 17ch !important;
+  max-width: 15.5ch !important;
   margin: 0 !important;
   padding-top: 1.1rem !important;
   color: #f5f5f2 !important;
-  font-size: clamp(1.15rem, 1.65vw, 1.9rem) !important;
-  font-weight: 470 !important;
-  line-height: 1.18 !important;
-  letter-spacing: -.025em !important;
-  text-align: left !important;
-  text-wrap: balance !important;
 }
 
 html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2::before {
@@ -101,7 +105,8 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
 }
 
 @media (max-width: 900px) {
-  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1,
+  html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2 {
     font-size: clamp(1.75rem, 5vw, 2.75rem) !important;
     line-height: 1.04 !important;
     max-width: 14.5ch !important;
@@ -114,7 +119,7 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
   }
 
   html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
-    max-width: 22ch !important;
+    max-width: 18ch !important;
   }
 
   html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) p {
@@ -123,7 +128,8 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
 }
 
 @media (max-width: 580px) {
-  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1 {
+  html body main.internal-page-main .marketing-niteroi-route > div > section#marketing-niteroi-hero.marketing-niteroi-hero-v2 .marketing-niteroi-hero-copy h1,
+  html body main.internal-page-main .marketing-niteroi-route > div > section:not(#marketing-niteroi-hero) h2 {
     font-size: clamp(1.6rem, 6vw, 2.25rem) !important;
     font-weight: 510 !important;
     line-height: 1.05 !important;
@@ -137,11 +143,7 @@ html body main.internal-page-main .marketing-niteroi-route > div > section:nth-o
   }
 
   html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) h2 {
-    font-size: clamp(1.12rem, 5vw, 1.45rem) !important;
-    font-weight: 470 !important;
-    line-height: 1.2 !important;
-    letter-spacing: -.02em !important;
-    max-width: 22ch !important;
+    max-width: 18ch !important;
   }
 
   html body main.internal-page-main .marketing-niteroi-route > div > section:nth-of-type(2) p {
