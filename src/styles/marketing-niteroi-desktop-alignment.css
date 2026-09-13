@@ -77,8 +77,47 @@
     margin-right:0!important;
   }
 
-  /* 02 / Diagnosis e 03 / Governance — mesmo tratamento de fundo da 05 / System. */
-  html body main.internal-page-main .mn-hollywood section.mn-diagnostic,
+  /* 02 / Diagnosis — fundo fosco full-bleed: 100vw x 100% da altura real da seção.
+     O conteúdo continua dentro do container editorial. */
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic{
+    position:relative!important;
+    isolation:isolate!important;
+    overflow:visible!important;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    background:transparent!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic::before{
+    content:""!important;
+    position:absolute!important;
+    top:0!important;
+    bottom:0!important;
+    left:50%!important;
+    width:100vw!important;
+    height:auto!important;
+    transform:translateX(-50%)!important;
+    z-index:0!important;
+    display:block!important;
+    pointer-events:none!important;
+    background:#08090b!important;
+    box-shadow:none!important;
+    filter:none!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic::after{
+    content:none!important;
+    display:none!important;
+  }
+
+  html body main.internal-page-main .mn-hollywood section.mn-diagnostic>.mn-wrap{
+    position:relative!important;
+    z-index:1!important;
+  }
+
+  /* 03 / Governance mantém o mesmo tratamento sólido da 05 / System. */
   html body main.internal-page-main .mn-hollywood section.mn-criteria{
     position:relative!important;
     isolation:auto!important;
@@ -86,8 +125,6 @@
     background:#08090b!important;
   }
 
-  html body main.internal-page-main .mn-hollywood section.mn-diagnostic::before,
-  html body main.internal-page-main .mn-hollywood section.mn-diagnostic::after,
   html body main.internal-page-main .mn-hollywood section.mn-criteria::before,
   html body main.internal-page-main .mn-hollywood section.mn-criteria::after{
     content:none!important;
@@ -97,7 +134,6 @@
     filter:none!important;
   }
 
-  html body main.internal-page-main .mn-hollywood section.mn-diagnostic>.mn-wrap,
   html body main.internal-page-main .mn-hollywood section.mn-criteria>.mn-wrap{
     position:relative!important;
     z-index:auto!important;
