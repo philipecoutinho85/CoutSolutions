@@ -8,7 +8,10 @@ import LegacyArticleEnhancements from './LegacyArticleEnhancements';
 export default function Layout() {
   const location = useLocation();
   const isHome = location.pathname === '/';
-  const hideInternalFooterCta = location.pathname === '/agencia-de-marketing-em-niteroi';
+  const hideInternalFooterCta = [
+    '/agencia-de-marketing-em-niteroi',
+    '/criacao-de-sites-em-niteroi'
+  ].includes(location.pathname);
   const headerRef = useRef<HTMLElement>(null);
   const previousPathRef = useRef(location.pathname);
 
