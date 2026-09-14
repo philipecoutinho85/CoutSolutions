@@ -137,6 +137,16 @@ const commercialPages = [
     serviceType: ['Cloud computing', 'Arquitetura em nuvem', 'Integrações', 'Infraestrutura digital'],
     keyPoints: ['Diagnóstico de requisitos e riscos.', 'Arquitetura proporcional à operação.', 'Monitoramento, segurança e continuidade.']
   }),
+  servicePage({
+    route: '/marketing-para-advogados',
+    title: 'Marketing para Advogados | Estratégia e Growth | Cout Solutions',
+    description: 'Marketing para advogados e escritórios com estratégia, site, SEO, tráfego, dados e automação, respeitando os limites éticos da publicidade jurídica.',
+    heading: 'Marketing para advogados com estratégia, tecnologia e presença digital',
+    summary: 'A Cout Solutions conecta posicionamento, site, SEO, mídia, dados, CRM e automação para escritórios que querem transformar competência jurídica em uma presença digital mais clara, confiável e mensurável.',
+    serviceName: 'Marketing para advogados',
+    serviceType: ['Marketing para advogados', 'Marketing jurídico', 'SEO para advogados', 'Criação de sites para advogados', 'Tráfego pago para advogados', 'Automação para escritórios de advocacia'],
+    keyPoints: ['Diagnóstico antes da escolha de canais.', 'Experiência digital compatível com a reputação do escritório.', 'Integração entre marketing, tecnologia, dados e atendimento.', 'Estratégia construída considerando os limites éticos da publicidade na advocacia.']
+  }),
   localAgencyPage('São Gonçalo', '/agencia-de-marketing-em-sao-goncalo', ['Centro de São Gonçalo', 'Alcântara']),
   localAgencyPage('Maricá', '/agencia-de-marketing-em-marica', ['Centro de Maricá', 'Itaipuaçu', 'Inoã']),
   localAgencyPage('Rio de Janeiro', '/agencia-de-marketing-no-rio-de-janeiro', ['Centro', 'Zona Sul', 'Barra da Tijuca']),

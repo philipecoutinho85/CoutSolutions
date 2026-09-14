@@ -171,6 +171,7 @@
     { "source": "/servicos/automacao-com-ia", "destination": "/servicos/automacao-com-ia/index.html" },
     { "source": "/servicos/aplicativos-mobile", "destination": "/servicos/aplicativos-mobile/index.html" },
     { "source": "/servicos/solucoes-em-nuvem", "destination": "/servicos/solucoes-em-nuvem/index.html" },
+    { "source": "/marketing-para-advogados", "destination": "/marketing-para-advogados/index.html" },
     { "source": "/agencia-de-marketing-em-sao-goncalo", "destination": "/agencia-de-marketing-em-sao-goncalo/index.html" },
     { "source": "/agencia-de-marketing-em-marica", "destination": "/agencia-de-marketing-em-marica/index.html" },
     { "source": "/agencia-de-marketing-no-rio-de-janeiro", "destination": "/agencia-de-marketing-no-rio-de-janeiro/index.html" },
