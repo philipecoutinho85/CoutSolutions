@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MarketingBrandPortal from '../components/MarketingBrandPortal';
+import { initializeMarketingSectionMotion } from '../lib/marketingSectionMotion';
 import {
   ArrowRight,
   ChevronDown,
@@ -123,6 +124,8 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 
 export default function MarketingNiteroi() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => initializeMarketingSectionMotion(), []);
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({

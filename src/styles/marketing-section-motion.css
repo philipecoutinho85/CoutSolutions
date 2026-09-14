@@ -1,0 +1,80 @@
+/* Motion only: existing copy, dimensions, grids and spacing remain unchanged. */
+@media (prefers-reduced-motion: no-preference) {
+  .mn-agency-portal-route.mn-motion-enabled .mn-origin-mark,
+  .mn-agency-portal-route.mn-motion-enabled .mn-final-light {
+    translate: 0 var(--mn-scroll-offset, 0px);
+  }
+
+  /* A soft highlight passes through the existing diagnostic step numbers. */
+  .mn-agency-portal-route.mn-motion-enabled .mn-diagnostic .mn-track-step > span {
+    animation: mnSectionNumberLight 6s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-diagnostic.mn-motion-in-view .mn-track-step > span {
+    animation-play-state: running;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-track-step:nth-child(2) > span { animation-delay: -.8s; }
+  .mn-agency-portal-route.mn-motion-enabled .mn-track-step:nth-child(3) > span { animation-delay: -1.6s; }
+  .mn-agency-portal-route.mn-motion-enabled .mn-track-step:nth-child(4) > span { animation-delay: -2.4s; }
+
+  /* Light moves behind the existing capabilities cards. */
+  .mn-agency-portal-route.mn-motion-enabled .mn-capabilities .mn-card-glow {
+    opacity: .45;
+    animation: mnSectionCardLight 8s ease-in-out infinite alternate;
+    animation-play-state: paused;
+    pointer-events: none;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-capabilities.mn-motion-in-view .mn-card-glow {
+    animation-play-state: running;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-bento-card:nth-child(even) .mn-card-glow {
+    animation-delay: -4s;
+  }
+
+  /* Flow travels along the existing integration spine. */
+  .mn-agency-portal-route.mn-motion-enabled .mn-system .mn-system-spine {
+    background-image: linear-gradient(180deg, transparent, rgba(253,54,97,.2) 30%, #fd3661 48%, #ffd1dc 50%, rgba(253,54,97,.15) 65%, transparent);
+    background-size: 100% 220%;
+    animation: mnSectionFlow 7s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-system.mn-motion-in-view .mn-system-spine {
+    animation-play-state: running;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-final-light {
+    animation: mnSectionClosingLight 8s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .mn-agency-portal-route.mn-motion-enabled .mn-final.mn-motion-in-view .mn-final-light {
+    animation-play-state: running;
+  }
+  .mn-agency-portal-route.mn-motion-enabled.mn-motion-paused .mn-track-step > span,
+  .mn-agency-portal-route.mn-motion-enabled.mn-motion-paused .mn-card-glow,
+  .mn-agency-portal-route.mn-motion-enabled.mn-motion-paused .mn-system-spine,
+  .mn-agency-portal-route.mn-motion-enabled.mn-motion-paused .mn-final-light {
+    animation-play-state: paused !important;
+  }
+}
+@keyframes mnSectionNumberLight {
+  0%, 35%, 100% { text-shadow: 0 0 0 transparent; }
+  55% { text-shadow: 0 0 18px rgba(253,54,97,.55); }
+}
+@keyframes mnSectionCardLight {
+  from { translate: 0 0; opacity: .25; }
+  to { translate: -22px 24px; opacity: .75; }
+}
+@keyframes mnSectionFlow {
+  0%, 100% { background-position: 0 0; }
+  50% { background-position: 0 100%; }
+}
+@keyframes mnSectionClosingLight {
+  from { opacity: .45; }
+  to { opacity: .95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-agency-portal-route .mn-origin-mark,
+  .mn-agency-portal-route .mn-final-light,
+  .mn-agency-portal-route .mn-card-glow {
+    translate: none !important;
+  }
+}
