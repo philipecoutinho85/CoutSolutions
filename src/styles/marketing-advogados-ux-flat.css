@@ -1,0 +1,184 @@
+/*
+ * Marketing para Advogados — UX / visual polish
+ * Escopo isolado pela presença do CTA interno #porque-cout.
+ * Objetivos: alinhamento consistente, contraste legível, tipografia responsiva
+ * e linguagem visual mais flat/premium sem interferir nas demais páginas.
+ */
+
+body:has(main a[href="#porque-cout"]) .internal-header {
+  background: #090b0e !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: none !important;
+}
+
+body:has(main a[href="#porque-cout"]) .internal-mobile-nav {
+  background: #111418 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: none !important;
+}
+
+/* Evita CTA global repetido depois do CTA de fechamento da landing. */
+body:has(main a[href="#porque-cout"]) .internal-footer-cta {
+  display: none !important;
+}
+
+/* Mesma régua horizontal do header/footer em desktop. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 1024px) {
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section {
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+}
+
+/* Hero: preserva o espaço do lado direito, mas sem placeholder visual. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:first-child div[aria-hidden="true"] > div {
+  display: none !important;
+}
+
+/* Flat: retira decoração difusa, blur e sombras de cards. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section > .pointer-events-none {
+  display: none !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Menos arredondamento nos grandes blocos para aparência mais arquitetônica. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main .rounded-3xl,
+body:has(main a[href="#porque-cout"]) main.internal-page-main [class~="rounded-[2rem]"],
+body:has(main a[href="#porque-cout"]) main.internal-page-main [class~="rounded-[2.5rem]"] {
+  border-radius: 1rem !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main a.rounded-full {
+  border-radius: 0.75rem !important;
+}
+
+/* Hierarquia tipográfica consistente em todos os breakpoints. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main h1 {
+  max-width: 48rem;
+  font-size: clamp(2.55rem, 4.5vw, 4.25rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main h2 {
+  font-size: clamp(2rem, 3.25vw, 2.85rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.028em !important;
+  text-wrap: balance;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main h3 {
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main p {
+  line-height: 1.7;
+}
+
+/* Contraste: textos secundários não podem desaparecer sobre fundos escuros. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/42 {
+  color: rgba(245, 245, 242, 0.68) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/52,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/54,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/56,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/58 {
+  color: rgba(245, 245, 242, 0.74) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/66 {
+  color: rgba(245, 245, 242, 0.80) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/72 {
+  color: rgba(245, 245, 242, 0.84) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-white\/84 {
+  color: rgba(245, 245, 242, 0.92) !important;
+}
+
+/* Contraste equivalente nas seções claras. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-black\/58,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-black\/62,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .text-black\/64 {
+  color: rgba(16, 18, 22, 0.78) !important;
+}
+
+/* Rosa original como acento em fundo escuro; variante mais escura em fundos claros. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main section[class*="bg-[#f4f1eb]"] [class~="text-[#fd3661]"],
+body:has(main a[href="#porque-cout"]) main.internal-page-main section[class*="bg-[#ece8e1]"] [class~="text-[#fd3661]"],
+body:has(main a[href="#porque-cout"]) main.internal-page-main section[class*="bg-[#f6f3ee]"] [class~="text-[#fd3661]"] {
+  color: #b51f43 !important;
+}
+
+/* CTA principal com contraste maior sem perder a identidade da marca. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main a[class~="bg-[#fd3661]"] {
+  background: #c32249 !important;
+  color: #ffffff !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main a[class~="bg-[#fd3661]"]:hover {
+  background: #a91b3d !important;
+}
+
+/* Bordas um pouco mais nítidas para cards flat. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main .border-white\/8,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main .border-black\/7,
+body:has(main a[href="#porque-cout"]) main.internal-page-main .border-black\/8 {
+  border-color: rgba(16, 18, 22, 0.13) !important;
+}
+
+/* Foco de teclado perceptível. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main a:focus-visible,
+body:has(main a[href="#porque-cout"]) main.internal-page-main button:focus-visible {
+  outline: 3px solid #fd3661 !important;
+  outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main h1 {
+    font-size: clamp(2.35rem, 11vw, 3.2rem) !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main h2 {
+    font-size: clamp(1.9rem, 8.5vw, 2.4rem) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(main a[href="#porque-cout"]) main.internal-page-main *,
+  body:has(main a[href="#porque-cout"]) main.internal-page-main *::before,
+  body:has(main a[href="#porque-cout"]) main.internal-page-main *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
