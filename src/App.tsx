@@ -30,6 +30,7 @@ const MarketingRioDeJaneiro = lazy(() => import('./pages/MarketingRioDeJaneiro')
 const MarketingPetropolis = lazy(() => import('./pages/MarketingPetropolis'));
 const MarketingTeresopolis = lazy(() => import('./pages/MarketingTeresopolis'));
 const MarketingClinicas = lazy(() => import('./pages/MarketingClinicas'));
+const MarketingAdvogados = lazy(() => import('./pages/MarketingAdvogados'));
 const SeoService = lazy(() => import('./pages/SeoService'));
 const TrafficService = lazy(() => import('./pages/TrafficService'));
 const SitesService = lazy(() => import('./pages/SitesService'));
@@ -68,6 +69,7 @@ function App() {
           <Route path="servicos/automacao-com-ia" element={<LazyRoute><AutomationService /></LazyRoute>} />
           <Route path="servicos/aplicativos-mobile" element={<LazyRoute><MobileAppsService /></LazyRoute>} />
           <Route path="servicos/solucoes-em-nuvem" element={<LazyRoute><CloudService /></LazyRoute>} />
+          <Route path="marketing-para-advogados" element={<LazyRoute><MarketingAdvogados /></LazyRoute>} />
           <Route path="agencia-de-marketing-em-niteroi" element={<div className="marketing-niteroi-route"><LazyRoute><MarketingNiteroi /></LazyRoute></div>} />
           <Route path="marketing-digital-em-niteroi" element={<Navigate to="/agencia-de-marketing-em-niteroi" replace />} />
           <Route path="criacao-de-sites-em-niteroi" element={<LazyRoute><CriacaoDeSitesNiteroi /></LazyRoute>} />
