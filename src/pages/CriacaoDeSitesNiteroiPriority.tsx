@@ -188,7 +188,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
         <section className="mn-hero" id="inicio" aria-labelledby="sites-niteroi-hero-title">
           <div className="sites-hero-artwork" aria-hidden="true">
             <img
-              src="/images/sites-niteroi-immersive-hero.png"
+              src="/images/sites-niteroi-commercial-hero.png"
               width={1536}
               height={1024}
               alt=""

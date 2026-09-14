@@ -46,19 +46,19 @@
   }
   html body main.internal-page-main .sites-niteroi-route .mn-hollywood section.mn-hero .mn-hero-layout {
     min-height: auto !important;
-    padding-top: 64px !important;
+    padding-top: 24px !important;
     padding-bottom: 20px !important;
   }
   .sites-niteroi-route .sites-hero-artwork {
     position: relative;
-    order: 2;
+    order: -1;
     inset: auto;
     width: 100%;
     height: auto;
     aspect-ratio: 3 / 2;
-    max-width: 760px;
+    max-width: 640px;
     align-self: center;
-    margin-top: 4px;
+    margin-top: 20px;
   }
   .sites-niteroi-route .sites-hero-artwork img {
     object-position: center;
