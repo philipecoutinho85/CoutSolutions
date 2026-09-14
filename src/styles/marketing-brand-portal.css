@@ -1,0 +1,156 @@
+/* Only the approved marketing-agency hero uses this scene. */
+.mn-agency-portal-route .mn-brand-portal {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 0;
+  width: min(64%, 1200px);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+.mn-agency-portal-route .mn-brand-portal-scene {
+  --portal-x: 0px;
+  --portal-y: 0px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 98%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 24%, #000 98%, transparent);
+}
+.mn-agency-portal-route .mn-brand-portal-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translate3d(var(--portal-x), var(--portal-y), 0);
+  transition: transform .45s ease-out;
+}
+.mn-agency-portal-route .mn-brand-portal-aura,
+.mn-agency-portal-route .mn-brand-portal-light,
+.mn-agency-portal-route .mn-brand-portal-reflection {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mn-agency-portal-route .mn-brand-portal-aura {
+  background: radial-gradient(ellipse at 65% 47%, rgba(253,54,97,.16), transparent 42%);
+  opacity: .45;
+  mix-blend-mode: screen;
+  transform: translate3d(calc(var(--portal-x) * -.6), calc(var(--portal-y) * -.6), 0);
+  transition: transform .65s ease-out;
+}
+.mn-agency-portal-route .mn-brand-portal-light {
+  transform: translate3d(calc(var(--portal-x) * 1.25), calc(var(--portal-y) * 1.25), 0);
+  transition: transform .45s ease-out;
+  opacity: .7;
+  overflow: visible;
+}
+.mn-agency-portal-route .mn-brand-portal-trace {
+  stroke: url(#mn-brand-portal-edge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 8 92;
+  filter: drop-shadow(0 0 5px #fd3661);
+}
+.mn-agency-portal-route .mn-brand-portal-trace-inner {
+  stroke-width: 1.5;
+  opacity: .65;
+}
+.mn-agency-portal-route .mn-brand-portal-trace-floor {
+  stroke-width: 2.5;
+  opacity: .55;
+}
+.mn-agency-portal-route .mn-brand-portal-reflection {
+  background: radial-gradient(ellipse at 65% 86%, rgba(253,54,97,.13), transparent 26%);
+  mix-blend-mode: screen;
+  opacity: .35;
+  transform: translate3d(calc(var(--portal-x) * -1), 0, 0);
+  transition: transform .7s ease-out;
+}
+@media (min-width: 1001px) {
+  html body main.internal-page-main .mn-agency-portal-route section.mn-hero .mn-hero-copy {
+    position: relative;
+    z-index: 3;
+    max-width: 47% !important;
+  }
+  html body main.internal-page-main .mn-agency-portal-route section.mn-hero .mn-hero-layout {
+    padding-bottom: 100px !important;
+  }
+}
+@media (max-width: 1000px) {
+  html body main.internal-page-main .mn-agency-portal-route section.mn-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 92px;
+    min-height: auto !important;
+  }
+  html body main.internal-page-main .mn-agency-portal-route section.mn-hero .mn-hero-layout {
+    min-height: auto !important;
+    padding-top: 24px !important;
+    padding-bottom: 20px !important;
+  }
+  .mn-agency-portal-route .mn-brand-portal {
+    position: relative;
+    order: -1;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    max-width: 640px;
+    align-self: center;
+    margin-top: 20px;
+    transform: none;
+  }
+  .mn-agency-portal-route .mn-brand-portal-scene {
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mn-agency-portal-route .mn-brand-portal-aura {
+    animation: mnBrandPortalBreathe 7s ease-in-out infinite alternate;
+  }
+  .mn-agency-portal-route .mn-brand-portal-reflection {
+    animation: mnBrandPortalBreathe 9s ease-in-out -3s infinite alternate;
+  }
+  .mn-agency-portal-route .mn-brand-portal-trace {
+    animation: mnBrandPortalTrace 11s linear infinite;
+  }
+  .mn-agency-portal-route .mn-brand-portal-trace-inner {
+    animation-duration: 14s;
+    animation-delay: -5s;
+  }
+  .mn-agency-portal-route .mn-brand-portal-trace-floor {
+    animation-duration: 13s;
+    animation-delay: -8s;
+  }
+}
+@keyframes mnBrandPortalBreathe {
+  from { opacity: .25; }
+  to { opacity: .8; }
+}
+@keyframes mnBrandPortalTrace {
+  to { stroke-dashoffset: -100; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-agency-portal-route .mn-brand-portal-image,
+  .mn-agency-portal-route .mn-brand-portal-aura,
+  .mn-agency-portal-route .mn-brand-portal-light,
+  .mn-agency-portal-route .mn-brand-portal-reflection {
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .mn-agency-portal-route .mn-brand-portal-trace {
+    animation: none !important;
+    stroke-dasharray: none;
+    opacity: .2;
+  }
+}

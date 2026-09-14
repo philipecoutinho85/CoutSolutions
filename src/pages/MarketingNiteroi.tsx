@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import MarketingBrandPortal from '../components/MarketingBrandPortal';
 import {
   ArrowRight,
   ChevronDown,
@@ -178,7 +179,7 @@ export default function MarketingNiteroi() {
   }, []);
 
   return (
-    <div className="mn-hollywood">
+    <div className="mn-hollywood mn-agency-portal-route">
       <aside className="mn-chapter-rail" aria-label="Navegação por capítulos">
         {['inicio', 'contexto', 'diagnostico', 'criterios', 'capacidades', 'sistema', 'origem', 'faq'].map((id, index) => (
           <a key={id} href={`#${id}`} aria-label={`Capítulo ${index + 1}`}><span>{String(index + 1).padStart(2, '0')}</span></a>
@@ -186,6 +187,7 @@ export default function MarketingNiteroi() {
       </aside>
 
       <section className="mn-hero" id="inicio" aria-labelledby="mn-hero-title">
+        <MarketingBrandPortal />
         <div className="mn-hero-grid" aria-hidden="true" />
         <div className="mn-hero-glow" aria-hidden="true" />
         <div className="mn-wrap mn-hero-layout">
