@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import '../styles/sites-niteroi-immersive-hero.css';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -185,6 +186,17 @@ export default function CriacaoDeSitesNiteroiPriority() {
         </aside>
 
         <section className="mn-hero" id="inicio" aria-labelledby="sites-niteroi-hero-title">
+          <div className="sites-hero-artwork" aria-hidden="true">
+            <img
+              src="/images/sites-niteroi-immersive-hero.png"
+              width={1536}
+              height={1024}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              draggable={false}
+            />
+          </div>
           <div className="mn-hero-grid" aria-hidden="true" />
           <div className="mn-hero-glow" aria-hidden="true" />
           <div className="mn-wrap mn-hero-layout">
