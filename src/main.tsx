@@ -12,6 +12,7 @@ import './styles/marketing-niteroi-faq-readability.css'
 import './styles/marketing-niteroi-origin-number-circles.css'
 import './styles/marketing-niteroi-desktop-alignment.css'
 import './styles/marketing-niteroi-governance-light.css'
+import './styles/marketing-advogados-ux-flat.css'
 import { initializeAnalytics } from './lib/analytics'
 import { initializeMarketingNiteroiContextAccordion } from './lib/marketingNiteroiContextAccordion'
 
