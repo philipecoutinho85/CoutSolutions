@@ -1,0 +1,102 @@
+/* Marketing para Advogados — bloco "A diferença precisa ser perceptível"
+ * Releitura editorial flat: mais presença, menos aparência de card.
+ */
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child {
+  margin-top: clamp(3.5rem, 6vw, 5.5rem) !important;
+  padding: clamp(2rem, 4vw, 3.25rem) 0 0 !important;
+  border-radius: 0 !important;
+  border-top: 1px solid #c9c8c1 !important;
+  background: transparent !important;
+  color: #17181c !important;
+  box-shadow: none !important;
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 2rem !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child > div {
+  max-width: 48rem !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child span[class*="uppercase"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .8rem !important;
+  color: #fd3661 !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  letter-spacing: .16em !important;
+  line-height: 1.4 !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child span[class*="uppercase"]::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: #fd3661;
+  flex: 0 0 auto;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child p {
+  margin-top: 1.15rem !important;
+  max-width: 31ch !important;
+  color: #17181c !important;
+  font-size: clamp(1.55rem, 2.35vw, 2.35rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.032em !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child > a {
+  width: fit-content !important;
+  min-height: 3.5rem !important;
+  margin: 0 !important;
+  padding: 0 1.35rem !important;
+  border: 1px solid #17181c !important;
+  border-radius: .7rem !important;
+  background: #17181c !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.01em !important;
+  text-decoration: none !important;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child > a svg {
+  color: #fd3661 !important;
+  transition: transform 180ms ease, color 180ms ease !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child > a:hover {
+  background: #fd3661 !important;
+  border-color: #fd3661 !important;
+  color: #fff !important;
+  transform: translateY(-2px) !important;
+}
+
+body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child > a:hover svg {
+  color: #fff !important;
+  transform: translateX(3px) !important;
+}
+
+@media (min-width: 1024px) {
+  body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: end !important;
+    gap: clamp(3rem, 7vw, 7rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child p {
+    font-size: clamp(1.4rem, 7vw, 1.9rem) !important;
+    line-height: 1.16 !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) #porque-cout > div.relative > div:last-child > a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
