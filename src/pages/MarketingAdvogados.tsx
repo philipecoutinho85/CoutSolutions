@@ -15,6 +15,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { motion } from 'motion/react';
+import LegalOfficeExperience from '../components/LegalOfficeExperience';
 import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
 
 const pillars = [
@@ -225,9 +226,7 @@ export default function MarketingAdvogados() {
             </p>
           </motion.div>
 
-          <div className="relative hidden min-h-[620px] lg:block" aria-hidden="true">
-            <div className="absolute inset-0 rounded-[2.5rem] border border-white/[0.055] bg-[radial-gradient(circle_at_50%_50%,rgba(253,54,97,0.045),transparent_58%)]" />
-          </div>
+          <LegalOfficeExperience />
         </div>
       </section>
 
@@ -483,3 +482,4 @@ export default function MarketingAdvogados() {
     </div>
   );
 }
+
