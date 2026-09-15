@@ -1,50 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
 import '../styles/legal-office-experience.css';
 
-/** Editorial photograph: one entrance, then pointer-driven light and depth. */
+/** Full-bleed cinematic hero backdrop. Content remains in the page's original grid. */
 export default function LegalOfficeExperience() {
   const scene = useRef<HTMLDivElement>(null);
-  const reduced = useRef(false);
-  const [desktop, setDesktop] = useState(false);
+  const picture = useRef<HTMLImageElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [enhanced, setEnhanced] = useState(false);
+  const [source, setSource] = useState('');
   useEffect(() => {
-    const large = window.matchMedia('(min-width: 1024px)');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => {
-      setDesktop(large.matches);
-      reduced.current = reduce.matches;
-      if (reduce.matches) {
-        scene.current?.style.setProperty('--legal-x', '0px');
-        scene.current?.style.setProperty('--legal-y', '0px');
-      }
-    };
-    sync();
-    large.addEventListener('change', sync);
-    reduce.addEventListener('change', sync);
+    const large = matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setEnhanced(large.matches && !reduce.matches);
+    sync(); large.addEventListener('change', sync); reduce.addEventListener('change', sync);
     return () => { large.removeEventListener('change', sync); reduce.removeEventListener('change', sync); };
   }, []);
+  useEffect(() => {
+    if (!enhanced || !source) return;
+    let cancelled = false;
+    let cleanup: undefined | (() => void);
+    import('../lib/legalOfficeDepth').then(({ initializeLegalOfficeDepth }) => {
+      if (!cancelled && scene.current && picture.current && canvas.current) {
+        const hero = scene.current.closest('section');
+        cleanup = initializeLegalOfficeDepth(scene.current, picture.current, canvas.current, hero || scene.current);
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; cleanup?.(); };
+  }, [enhanced, source]);
   return (
-    <div ref={scene} className="relative hidden min-h-[620px] lg:block legal-office"
-      onPointerMove={(event) => {
-        if (reduced.current || event.pointerType !== 'mouse') return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty('--legal-x', `${((event.clientX - bounds.left) / bounds.width - 0.5) * 7}px`);
-        event.currentTarget.style.setProperty('--legal-y', `${((event.clientY - bounds.top) / bounds.height - 0.5) * 4}px`);
-      }}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.setProperty('--legal-x', '0px');
-        event.currentTarget.style.setProperty('--legal-y', '0px');
-      }}>
-      {desktop && <div className="legal-office__blend">
-        <div className="legal-office__entrance">
-          <div className="legal-office__parallax">
-            <img className="legal-office__image" src="/images/legal-partner-office-1024.webp"
-              srcSet="/images/legal-partner-office-640.webp 640w, /images/legal-partner-office-1024.webp 1024w"
-              sizes="(min-width: 1440px) 560px, 44vw" width="1024" height="1536"
+    <div ref={scene} className="legal-office">
+      <div className="legal-office__entrance">
+        <div className="legal-office__stage">
+          <picture className="legal-office__picture">
+            <source media="(max-width: 1023px)" srcSet="/images/legal-cinema-office-960.webp" />
+            <img ref={picture} className="legal-office__image" src="/images/legal-cinema-office-1672.webp"
+              width="1672" height="941" onLoad={(event) => setSource(event.currentTarget.currentSrc)}
               alt="" aria-hidden="true" decoding="async" fetchPriority="high" draggable="false" />
-            <span className="legal-office__light" aria-hidden="true" />
-          </div>
+          </picture>
+          {enhanced && <canvas ref={canvas} className="legal-office__depth" aria-hidden="true" />}
+          <span className="legal-office__glass" aria-hidden="true" />
         </div>
-      </div>}
+      </div>
+      <span className="legal-office__shade" aria-hidden="true" />
     </div>
   );
 }

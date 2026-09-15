@@ -193,7 +193,8 @@ export default function MarketingAdvogados() {
 
   return (
     <div ref={page} className="w-full bg-[#090b0e] text-white legal-marketing-page">
-      <section className="relative min-h-[88vh] overflow-hidden border-b border-white/10 bg-[#090b0e] px-6 py-20 lg:px-20 lg:py-24">
+      <section className="legal-cinema-hero relative min-h-[88vh] overflow-hidden border-b border-white/10 bg-[#090b0e] px-6 py-20 lg:px-20 lg:py-24">
+        <LegalOfficeExperience />
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_28%,rgba(253,54,97,0.12),transparent_28%),linear-gradient(115deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[length:auto,42px_42px]" />
         <div className="relative z-10 mx-auto grid min-h-[72vh] max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
           <motion.div
@@ -232,7 +233,7 @@ export default function MarketingAdvogados() {
             </p>
           </motion.div>
 
-          <LegalOfficeExperience />
+          <div className="relative hidden min-h-[620px] lg:block" aria-hidden="true" />
         </div>
       </section>
 
@@ -488,5 +489,6 @@ export default function MarketingAdvogados() {
     </div>
   );
 }
+
 
 

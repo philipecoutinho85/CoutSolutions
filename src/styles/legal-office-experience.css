@@ -1,24 +1,34 @@
-/* The existing right hero slot keeps its dimensions and blends into the page. */
-.legal-office { --legal-x: 0px; --legal-y: 0px; isolation: isolate; }
-.legal-office__blend {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(0deg, transparent, #000 10%, #000 91%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(0deg, transparent, #000 10%, #000 91%, transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+/* Panoramic background only; the original copy grid, spacing and typography remain. */
+.internal-page-main .legal-marketing-page > section.legal-cinema-hero { background: #080b0e !important; isolation: isolate; }
+.legal-cinema-hero > .legal-office {
+  --legal-light-x: 0px;
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; overflow: hidden; pointer-events: none;
 }
-.legal-office__entrance, .legal-office__parallax { position: absolute; inset: -2%; }
-.legal-office__entrance { animation: legal-office-settle 3.8s cubic-bezier(.16,1,.3,1) both; }
-.legal-office__parallax { transform: translate3d(var(--legal-x), var(--legal-y), 0); transition: transform 1400ms cubic-bezier(.2,.6,.3,1); }
-.legal-office__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.legal-office__light {
+.legal-office__entrance { position: absolute; inset: 0; animation: legal-cinema-arrival 4.6s cubic-bezier(.16,1,.3,1) both; }
+.legal-office__stage { position: absolute; inset: 0; overflow: hidden; }
+.legal-office__picture { display: block; width: 100%; height: 100%; }
+.legal-office__image { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; transform: scale(1.04); }
+.legal-office__depth { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 400ms ease; }
+.legal-office[data-depth="ready"] .legal-office__depth { opacity: 1; }
+.legal-office__glass {
+  position: absolute; inset: -4%; opacity: .45;
+  background: linear-gradient(110deg, transparent 49%, rgba(219,231,246,.025) 61%, rgba(255,237,209,.05) 62%, transparent 79%);
+  mix-blend-mode: screen; transform: translate3d(var(--legal-light-x),0,0);
+  transition: transform 1700ms cubic-bezier(.2,.6,.3,1);
+}
+.legal-office__shade {
   position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 18%, rgba(255,223,175,.085) 45%, transparent 70%);
-  mix-blend-mode: screen;
-  transform: translate3d(calc(var(--legal-x) * -3), calc(var(--legal-y) * -2), 0);
-  transition: transform 1800ms ease;
-  animation: legal-office-daylight 3.8s ease-out both;
+  background: linear-gradient(90deg,rgba(2,5,8,.87) 0%,rgba(2,5,8,.78) 27%,rgba(2,5,8,.64) 44%,rgba(2,5,8,.27) 63%,rgba(2,5,8,.06) 86%),linear-gradient(0deg,rgba(5,7,9,.78),transparent 28%,transparent 87%,rgba(3,5,7,.13));
 }
-@keyframes legal-office-settle { from { opacity: .4; transform: translate3d(0,8px,0) scale(1.025); } to { opacity: 1; transform: none; } }
-@keyframes legal-office-daylight { from { opacity: .05; } to { opacity: .65; } }
-@media (prefers-reduced-motion: reduce) { .legal-office * { animation: none !important; transition: none !important; transform: none !important; } }
-@media (max-width: 1023px) { .legal-office { display: none; } }
+@keyframes legal-cinema-arrival { from { opacity: .6; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+@media (max-width: 1023px) {
+  .legal-office__image { object-position: 66% 50%; }
+  .legal-office__entrance { animation: none; }
+  .legal-office__glass { display: none; }
+  .legal-office__shade { background: linear-gradient(90deg,rgba(2,5,8,.92),rgba(2,5,8,.74)),linear-gradient(0deg,rgba(5,7,9,.75),transparent 40%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal-office * { animation: none !important; transition: none !important; transform: none !important; }
+  .legal-office__depth, .legal-office__glass { display: none; }
+}
