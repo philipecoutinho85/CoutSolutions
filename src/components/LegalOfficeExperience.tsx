@@ -23,6 +23,7 @@ export default function LegalOfficeExperience() {
   };
 
   useEffect(() => {
+    let inView = true;
     const large = window.matchMedia('(min-width: 1024px)');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
@@ -31,12 +32,13 @@ export default function LegalOfficeExperience() {
       if (!large.matches) stopSound();
     };
     const visibility = () => {
-      setVisible(!document.hidden);
+      setVisible(inView && !document.hidden);
       if (document.hidden) stopSound();
     };
     sync();
     const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.isIntersecting && !document.hidden);
+      inView = entry.isIntersecting;
+      setVisible(inView && !document.hidden);
       if (!entry.isIntersecting) stopSound();
     }, { threshold: 0.1 });
     if (scene.current) observer.observe(scene.current);
