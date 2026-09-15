@@ -40,14 +40,15 @@ body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nt
   flex: 0 0 auto;
 }
 
+/* Mesma escala tipográfica das demais seções da página. */
 body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(9) h2 {
   color: #17181c !important;
-  max-width: 13ch !important;
+  max-width: 18ch !important;
   margin: 0 !important;
-  font-size: clamp(2.25rem, 4.6vw, 5.15rem) !important;
+  font-size: clamp(1.75rem, 2.45vw, 2.75rem) !important;
   font-weight: 460 !important;
-  line-height: 0.98 !important;
-  letter-spacing: -0.052em !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.035em !important;
 }
 
 body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(9) p {
@@ -110,7 +111,6 @@ body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nt
   body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(9) p {
     grid-column: 2 !important;
     grid-row: 2 !important;
-    padding-top: 0.3rem !important;
     border-top: 1px solid #cfcfc9 !important;
     padding-top: 1.7rem !important;
   }
@@ -133,8 +133,8 @@ body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nt
 
 @media (max-width: 640px) {
   body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(9) h2 {
-    font-size: clamp(2.1rem, 11vw, 3.35rem) !important;
-    line-height: 1.02 !important;
+    font-size: clamp(1.75rem, 7vw, 2.25rem) !important;
+    line-height: 1.08 !important;
   }
 
   body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(9) a {
