@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/materialize-experience-assets.mjs && node scripts/materialize-approved-assets.mjs && node scripts/materialize-sales-growth-cover.mjs && vite --port=3000 --host=0.0.0.0",
-    "build": "node scripts/materialize-experience-assets.mjs && node scripts/materialize-approved-assets.mjs && node scripts/materialize-sales-growth-cover.mjs && vite build && node scripts/generate-seo-pages.mjs && node scripts/enhance-priority-static-seo.mjs && node scripts/patch-priority-seo-pages.mjs && node scripts/patch-agencia-niteroi-static.mjs && node scripts/generate-entity-pages.mjs && node scripts/generate-authority-pages.mjs && node scripts/generate-lead-qualification-static.mjs && node scripts/generate-sales-growth-static.mjs && node scripts/generate-claude-watermark-static.mjs && node scripts/patch-sales-growth-cover.mjs && node scripts/patch-sales-growth-social-meta.mjs && node scripts/generate-commercial-proof-page.mjs && node scripts/patch-approved-article-cover.mjs && node scripts/generate-homepage-static.mjs",
+    "build": "node scripts/materialize-experience-assets.mjs && node scripts/materialize-approved-assets.mjs && node scripts/materialize-sales-growth-cover.mjs && vite build && node scripts/generate-seo-pages.mjs && node scripts/enhance-priority-static-seo.mjs && node scripts/patch-priority-seo-pages.mjs && node scripts/patch-agencia-niteroi-static.mjs && node scripts/generate-entity-pages.mjs && node scripts/generate-authority-pages.mjs && node scripts/generate-site-price-niteroi-static.mjs && node scripts/generate-lead-qualification-static.mjs && node scripts/generate-sales-growth-static.mjs && node scripts/generate-claude-watermark-static.mjs && node scripts/patch-sales-growth-cover.mjs && node scripts/patch-sales-growth-social-meta.mjs && node scripts/generate-commercial-proof-page.mjs && node scripts/patch-approved-article-cover.mjs && node scripts/generate-homepage-static.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
@@ -31,7 +31,7 @@
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
-    "@types/nodemailer": "^6.4.17",
+    "@types/nodemailer": "^6.9.16",
     "@vercel/node": "^5.3.24",
     "autoprefixer": "^10.4.21",
     "tailwindcss": "^4.1.14",
