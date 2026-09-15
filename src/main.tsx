@@ -14,6 +14,7 @@ import './styles/marketing-niteroi-desktop-alignment.css'
 import './styles/marketing-niteroi-governance-light.css'
 import './styles/marketing-advogados-ux-flat.css'
 import './styles/marketing-advogados-faq-contrast.css'
+import './styles/marketing-advogados-final-cta.css'
 import { initializeAnalytics } from './lib/analytics'
 import { initializeMarketingNiteroiContextAccordion } from './lib/marketingNiteroiContextAccordion'
 
