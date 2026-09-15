@@ -6,17 +6,20 @@ import { leadQualificationArticle } from '../data/leadQualificationArticle.mjs';
 import { enhanceLeadQualificationArticle } from '../data/leadQualificationEnhancements.mjs';
 import { salesGrowthArticle } from '../data/salesGrowthArticle.mjs';
 import { claudeWatermarkArticle } from '../data/claudeWatermarkArticle.mjs';
+import { sitePriceNiteroiArticle } from '../data/sitePriceNiteroiArticle.mjs';
 import { applyArticleVisualOverride } from '../data/articleVisualOverrides.mjs';
 
 export default function EditorialArticleRoute() {
   const { id = '' } = useParams();
-  const sourceArticle = id === leadQualificationArticle.slug
-    ? enhanceLeadQualificationArticle(leadQualificationArticle)
-    : id === salesGrowthArticle.slug
-      ? salesGrowthArticle
-      : id === claudeWatermarkArticle.slug
-        ? claudeWatermarkArticle
-        : getEditorialArticle(id);
+  const sourceArticle = id === sitePriceNiteroiArticle.slug
+    ? sitePriceNiteroiArticle
+    : id === leadQualificationArticle.slug
+      ? enhanceLeadQualificationArticle(leadQualificationArticle)
+      : id === salesGrowthArticle.slug
+        ? salesGrowthArticle
+        : id === claudeWatermarkArticle.slug
+          ? claudeWatermarkArticle
+          : getEditorialArticle(id);
   const article = applyArticleVisualOverride(sourceArticle) as EditorialArticle | null;
 
   if (!article) {

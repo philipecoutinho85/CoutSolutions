@@ -1,7 +1,14 @@
-import { ArrowRight, BookOpen, Gauge, LayoutTemplate, UserCheck } from 'lucide-react';
+import { ArrowRight, BookOpen, CircleDollarSign, Gauge, LayoutTemplate } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const articles = [
+  {
+    icon: CircleDollarSign,
+    category: 'Sites e SEO',
+    title: 'Quanto custa criar um site profissional em Niterói em 2026?',
+    description: 'Referências de mercado, critérios técnicos e o que avaliar antes de comparar propostas de desenvolvimento.',
+    path: '/insights/quanto-custa-criar-site-profissional-niteroi'
+  },
   {
     icon: Gauge,
     category: 'Mensuração',
@@ -15,13 +22,6 @@ const articles = [
     title: 'Site institucional ou landing page: qual estrutura faz sentido?',
     description: 'Critérios para decidir entre presença institucional, campanha focada ou uma arquitetura combinada.',
     path: '/insights/site-institucional-ou-landing-page'
-  },
-  {
-    icon: UserCheck,
-    category: 'Leads e conversão',
-    title: 'Como qualificar leads: um método para identificar oportunidades reais de venda',
-    description: 'Critérios para separar contatos de oportunidades, definir o tempo de resposta e entender o valor econômico de cada lead.',
-    path: '/insights/como-qualificar-leads'
   }
 ];
 

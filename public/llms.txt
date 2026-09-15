@@ -2,7 +2,7 @@
 
 > Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
-Updated: 2026-08-19
+Updated: 2026-09-15
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -90,6 +90,7 @@ Case studies are prioritized on the homepage before conceptual demonstrations. T
 
 All editorial pages use visible authorship, modification dates, primary or institutional references, internal links, FAQ sections where relevant, BlogPosting structured data and pre-rendered HTML.
 
+- How much a professional website costs in Niterói in 2026: https://www.coutsolutions.com.br/insights/quanto-custa-criar-site-profissional-niteroi
 - Claude watermark, authorship and AI content trust: https://www.coutsolutions.com.br/insights/marca-dagua-claude-anthropic
 - How to qualify leads and identify real sales opportunities: https://www.coutsolutions.com.br/insights/como-qualificar-leads
 - How to measure whether a website generates business opportunities: https://www.coutsolutions.com.br/insights/como-medir-site-gera-oportunidades
