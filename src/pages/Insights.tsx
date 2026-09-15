@@ -4,6 +4,7 @@ import { editorialArticleList } from '../data/editorialArticles.mjs';
 import { leadQualificationArticle } from '../data/leadQualificationArticle.mjs';
 import { salesGrowthArticle } from '../data/salesGrowthArticle.mjs';
 import { claudeWatermarkArticle } from '../data/claudeWatermarkArticle.mjs';
+import { sitePriceNiteroiArticle } from '../data/sitePriceNiteroiArticle.mjs';
 import { applyArticleVisualOverrides } from '../data/articleVisualOverrides.mjs';
 
 type Post = {
@@ -16,7 +17,13 @@ type Post = {
   imageAlt: string;
 };
 
-const posts = applyArticleVisualOverrides([claudeWatermarkArticle, salesGrowthArticle, leadQualificationArticle, ...editorialArticleList]) as Post[];
+const posts = applyArticleVisualOverrides([
+  sitePriceNiteroiArticle,
+  claudeWatermarkArticle,
+  salesGrowthArticle,
+  leadQualificationArticle,
+  ...editorialArticleList
+]) as Post[];
 
 export default function Insights() {
   return (
