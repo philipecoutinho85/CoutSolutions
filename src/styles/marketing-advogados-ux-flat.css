@@ -244,6 +244,119 @@ body:has(main a[href="#porque-cout"]) main.internal-page-main button:focus-visib
   outline-offset: 5px;
 }
 
+/* =========================================================
+   REORGANIZAÇÃO EDITORIAL — LEGAL GROWTH SYSTEM + FAQ
+   Segue a lógica da página de referência: narrativa à esquerda,
+   sistema/ações à direita, com leitura mais clara e premium.
+   ========================================================= */
+
+/* Legal Growth System — 4ª seção da landing. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div {
+  width: 100% !important;
+  max-width: 1280px !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:first-child {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:first-child h2 {
+  max-width: 14ch !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:first-child p {
+  max-width: 34rem !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:nth-child(2) {
+  border-radius: 0 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:nth-child(2) > div {
+  min-height: 0 !important;
+  padding: 1.75rem !important;
+}
+
+/* FAQ — 8ª seção da landing. */
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div {
+  width: 100% !important;
+  max-width: 1280px !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:first-child {
+  text-align: left !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:first-child h2 {
+  max-width: 13ch !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:nth-child(2) {
+  margin-top: 0 !important;
+  counter-reset: advFaq;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:nth-child(2) > div {
+  counter-increment: advFaq;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) button > span {
+  display: grid !important;
+  grid-template-columns: 2.25rem minmax(0, 1fr) !important;
+  align-items: baseline !important;
+  gap: 0.9rem !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) button > span::before {
+  content: "0" counter(advFaq);
+  color: #fd3661;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+@media (min-width: 1024px) {
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr) !important;
+    gap: clamp(4rem, 7vw, 7rem) !important;
+    align-items: start !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:first-child {
+    position: sticky !important;
+    top: 7.5rem !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:nth-child(2) {
+    margin-top: 0 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1px !important;
+    align-self: start !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) !important;
+    gap: clamp(4rem, 7vw, 7rem) !important;
+    align-items: start !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:first-child {
+    position: sticky !important;
+    top: 7.5rem !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:nth-child(2),
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:nth-child(2) {
+    margin-top: 3rem !important;
+  }
+}
+
 @media (max-width: 760px) {
   body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section {
     padding-left: 1.5rem !important;
@@ -256,15 +369,13 @@ body:has(main a[href="#porque-cout"]) main.internal-page-main button:focus-visib
     font-size: clamp(27px, 6.5vw, 34px) !important;
     line-height: 1.13 !important;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  body:has(main a[href="#porque-cout"]) main.internal-page-main *,
-  body:has(main a[href="#porque-cout"]) main.internal-page-main *::before,
-  body:has(main a[href="#porque-cout"]) main.internal-page-main *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(4) > div > div:nth-child(2) {
+    grid-template-columns: 1fr !important;
+  }
+
+  body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) button > span {
+    grid-template-columns: 1.9rem minmax(0, 1fr) !important;
+    gap: 0.65rem !important;
   }
 }
