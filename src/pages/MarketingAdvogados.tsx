@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import LegalOfficeExperience from '../components/LegalOfficeExperience';
+import { initializeLegalPageMotion } from '../lib/legalPageMotion';
 import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
 
 const pillars = [
@@ -127,6 +128,11 @@ const faqs = [
 ];
 
 export default function MarketingAdvogados() {
+  const page = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (page.current) return initializeLegalPageMotion(page.current);
+  }, []);
+
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -186,7 +192,7 @@ export default function MarketingAdvogados() {
   }, []);
 
   return (
-    <div className="w-full bg-[#090b0e] text-white">
+    <div ref={page} className="w-full bg-[#090b0e] text-white legal-marketing-page">
       <section className="relative min-h-[88vh] overflow-hidden border-b border-white/10 bg-[#090b0e] px-6 py-20 lg:px-20 lg:py-24">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_28%,rgba(253,54,97,0.12),transparent_28%),linear-gradient(115deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[length:auto,42px_42px]" />
         <div className="relative z-10 mx-auto grid min-h-[72vh] max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-20">
@@ -482,4 +488,5 @@ export default function MarketingAdvogados() {
     </div>
   );
 }
+
 
