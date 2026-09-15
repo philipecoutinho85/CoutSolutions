@@ -1,9 +1,11 @@
 import '../styles/marketing-section-motion.css';
+import { initializeMarketingImmersion } from './marketingImmersion';
 
 /** Enhances existing elements without inserting markup or changing layout. */
 export function initializeMarketingSectionMotion() {
   const root = document.querySelector<HTMLElement>('.mn-agency-portal-route');
   if (!root || !('IntersectionObserver' in window)) return () => {};
+  const cleanupImmersion = initializeMarketingImmersion(root);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = window.matchMedia('(min-width: 1001px) and (pointer: fine)');
   const animations = new Set<Animation>();
@@ -110,6 +112,7 @@ export function initializeMarketingSectionMotion() {
   root.addEventListener('focusin', settleFocus);
   return () => {
     disposed = true;
+    cleanupImmersion();
     window.cancelAnimationFrame(frame);
     revealObserver.disconnect();
     sectionObserver.disconnect();
@@ -125,3 +128,4 @@ export function initializeMarketingSectionMotion() {
     sections.forEach((section) => section.classList.remove('mn-motion-in-view'));
   };
 }
+
