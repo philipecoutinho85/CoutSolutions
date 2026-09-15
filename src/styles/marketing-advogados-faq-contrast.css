@@ -1,0 +1,44 @@
+/* Marketing para Advogados — FAQ contrast fix
+ * Mantém a seção alinhada à referência /agencia-de-marketing-em-niteroi:
+ * fundo escuro, tipografia clara, acento rosa e divisórias discretas.
+ */
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) {
+  background: #050505 !important;
+  color: #f5f5f2 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) h2 {
+  color: #f5f5f2 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) [class*="uppercase"][class*="tracking-"] {
+  color: #fd3661 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:nth-child(2) {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) > div > div:nth-child(2) > div {
+  border-color: rgba(255, 255, 255, 0.11) !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) button {
+  color: #f5f5f2 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) button > span {
+  color: #f5f5f2 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) p {
+  color: #a6a7ad !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) svg {
+  color: #9a9ca3 !important;
+}
+
+body:has(main a[href="#porque-cout"]) main.internal-page-main > div > section:nth-of-type(8) [aria-expanded="true"] svg {
+  color: #fd3661 !important;
+}
