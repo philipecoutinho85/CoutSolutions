@@ -37,7 +37,10 @@ export default function LegalOfficeExperience() {
               width="1672" height="941" onLoad={(event) => setSource(event.currentTarget.currentSrc)}
               alt="" aria-hidden="true" decoding="async" fetchPriority="high" draggable="false" />
           </picture>
-          {enhanced && <canvas ref={canvas} className="legal-office__depth" aria-hidden="true" />}
+          {enhanced && <>
+            <img className="legal-office__near" src="/images/legal-cinema-office-1672.webp" width="1672" height="941" alt="" aria-hidden="true" decoding="async" draggable="false" />
+            <canvas ref={canvas} className="legal-office__depth" aria-hidden="true" />
+          </>}
           <span className="legal-office__glass" aria-hidden="true" />
         </div>
       </div>

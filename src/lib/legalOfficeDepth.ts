@@ -2,9 +2,34 @@
 export function initializeLegalOfficeDepth(root: HTMLElement, picture: HTMLImageElement, canvas: HTMLCanvasElement, interaction: HTMLElement = root) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const fallback = (reason: string) => {
+    root.dataset.depth = 'layers';
+    root.dataset.depthFallback = reason;
+    const move = (event: PointerEvent) => {
+      if (reduce.matches || !fine.matches || event.pointerType !== 'mouse') return;
+      const box = root.getBoundingClientRect();
+      const x = ((event.clientX-box.left)/box.width-.5)*9;
+      const y = ((event.clientY-box.top)/box.height-.5)*5;
+      root.style.setProperty('--legal-fallback-x', `${x}px`);
+      root.style.setProperty('--legal-fallback-y', `${y}px`);
+      root.style.setProperty('--legal-light-x', `${x*4}px`);
+    };
+    const reset = () => {
+      root.style.setProperty('--legal-fallback-x','0px');
+      root.style.setProperty('--legal-fallback-y','0px');
+      root.style.setProperty('--legal-light-x','0px');
+    };
+    interaction.addEventListener('pointermove',move);
+    interaction.addEventListener('pointerleave',reset);
+    reduce.addEventListener('change',reset);
+    return () => {
+      interaction.removeEventListener('pointermove',move); interaction.removeEventListener('pointerleave',reset);
+      reduce.removeEventListener('change',reset); reset(); delete root.dataset.depth; delete root.dataset.depthFallback;
+    };
+  };
   if (reduce.matches || !fine.matches || !picture.complete || !picture.naturalWidth) return () => {};
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
-  if (!gl) return () => {};
+  if (!gl) return fallback('context-unavailable');
   const shaders: WebGLShader[] = [];
   const compile = (type: number, code: string) => {
     const shader = gl.createShader(type);
@@ -18,7 +43,7 @@ export function initializeLegalOfficeDepth(root: HTMLElement, picture: HTMLImage
   const texture = gl.createTexture();
   if (!program || !buffer || !texture) {
     gl.deleteProgram(program); gl.deleteBuffer(buffer); gl.deleteTexture(texture);
-    return () => {};
+    return fallback('resources-unavailable');
   }
   try {
     gl.attachShader(program, compile(gl.VERTEX_SHADER, `
@@ -64,7 +89,7 @@ export function initializeLegalOfficeDepth(root: HTMLElement, picture: HTMLImage
   } catch {
     shaders.forEach(shader => gl.deleteShader(shader));
     gl.deleteProgram(program); gl.deleteTexture(texture); gl.deleteBuffer(buffer);
-    return () => {};
+    return fallback('shader-unavailable');
   }
   const pointerUniform = gl.getUniformLocation(program, 'pointer');
   const coverUniform = gl.getUniformLocation(program, 'cover');
