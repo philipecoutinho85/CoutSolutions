@@ -72,7 +72,11 @@ export function loadAnalytics() {
     window.gtag?.('js', new Date());
     window.gtag?.('config', GA_MEASUREMENT_ID, {
       send_page_view: false,
-      anonymize_ip: true
+      anonymize_ip: true,
+      ...(window.location.pathname.startsWith('/ferramentas') ? {
+        page_location: window.location.origin + window.location.pathname,
+        page_referrer: (() => { try { return new URL(document.referrer).origin; } catch { return ''; } })()
+      } : {})
     });
     hasInitializedGtag = true;
   }

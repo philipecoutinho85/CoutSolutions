@@ -12,8 +12,9 @@ test('growth lead: SMTP, Brevo attributes, validation and provider outages',asyn
   let emails=[];let requests=[];let failSmtp=false;let failBrevo=false;
   t.mock.method(console,'warn',()=>{});t.mock.method(console,'error',()=>{});
   t.mock.method(nodemailer,'createTransport',()=>({sendMail:async mail=>{if(failSmtp)throw Error('outage');emails.push(mail);return{accepted:['inbox@example.test']};}}));
-  t.mock.method(globalThis,'fetch',async(url,options)=>{requests.push({url,options});if(failBrevo)throw Error('outage');return{ok:true,status:201,json:async()=>String(url).endsWith('/attributes')?{attributes:names.map(name=>({name,category:'normal',type:'text'}))}:{} };});
+  t.mock.method(globalThis,'fetch',async(url,options)=>{requests.push({url,options});if(failBrevo)throw Error('outage');return{ok:true,status:201,json:async()=>String(url).endsWith('/attributes')?{attributes:[]}:{} };});
   const r=await request(lead());assert.equal(r.status,200);assert.deepEqual(r.body,{ok:true,brevoSynced:true});assert.equal(emails.length,1);
+  const creates=requests.filter(x=>x.url.includes('/attributes/normal/'));assert.equal(creates.length,names.length);for(const entry of creates)assert.deepEqual(JSON.parse(entry.options.body),{type:'text'});
   const payload=JSON.parse(requests.find(x=>x.url==='https://api.brevo.com/v3/contacts').options.body);
   assert.equal(payload.attributes.COUT_SOURCE,'Growth Calculator');assert.equal(payload.attributes.COUT_COMPANY,'QA Company');assert.equal(payload.attributes.COUT_TOOL,'Calculadora CAC');assert.equal(payload.attributes.COUT_UTM_SOURCE,'google');assert.equal(payload.attributes.COUT_INTENT,'Growth/Performance');assert.equal(payload.attributes.COUT_PHONE,'21999990000');assert.ok(payload.attributes.COUT_CONTACT_CONSENT_AT);assert.deepEqual(payload.listIds,[1]);
   for(const key of ['cac','marketing','sales','revenue','customers'])assert.equal(key in payload.attributes,false);
