@@ -1,0 +1,7 @@
+@media (min-width: 1001px) {
+  .growth-core label > span:first-child {
+    display: flex;
+    align-items: flex-end;
+    min-height: 42px;
+  }
+}
