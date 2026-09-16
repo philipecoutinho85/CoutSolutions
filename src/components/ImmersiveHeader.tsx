@@ -11,6 +11,7 @@ export default function ImmersiveHeader() {
       <nav aria-label="Navegação principal" className="immersive-nav">
         <Link to={homeLink('#home')}>Início</Link>
         <Link to={homeLink('#services')}>Soluções</Link>
+        <Link to="/ferramentas">Ferramentas</Link>
         <Link to="/cases">Cases</Link>
         <Link to={homeLink('#about')}>Sobre</Link>
         <Link to={homeLink('#content')}>Insights</Link>
