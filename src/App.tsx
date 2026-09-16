@@ -8,6 +8,8 @@ import RequiredLeadCapture from './components/RequiredLeadCapture';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 
+const ToolsRoute = lazy(() => import('./tools/ToolsRoute'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 const Insights = lazy(() => import('./pages/Insights'));
 const EditorialArticleRoute = lazy(() => import('./pages/EditorialArticleRoute'));
 const Search = lazy(() => import('./pages/Search'));
@@ -49,8 +51,11 @@ function App() {
       <AnalyticsInteractionTracker />
       <SeoRouteOverrides />
       <Routes>
+        <Route path="/ferramentas" element={<LazyRoute><ToolsRoute /></LazyRoute>} />
+        <Route path="/ferramentas/calculadora-cac" element={<LazyRoute><ToolsRoute calculator /></LazyRoute>} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="*" element={<LazyRoute><NotFound /></LazyRoute>} />
           <Route path="sobre-a-cout-solutions" element={<LazyRoute><AboutCoutSolutions /></LazyRoute>} />
           <Route path="autor/philipe-coutinho" element={<LazyRoute><PhilipeCoutinhoAuthor /></LazyRoute>} />
           <Route path="cases" element={<LazyRoute><Cases /></LazyRoute>} />
@@ -89,3 +94,4 @@ function App() {
 }
 
 export default App;
+

@@ -1,8 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import nodemailer from 'nodemailer';
+import { ensureGrowthAttributes } from '../server/growth-brevo';
 
 type ContactPayload = {
   name?: string;
+  company?: string;
+  tool?: string;
   phone?: string;
   email?: string;
   serviceInterest?: string;
@@ -72,14 +75,15 @@ async function sendBrevoPayload(payload: Record<string, unknown>, apiKey: string
       'content-type': 'application/json',
       'api-key': apiKey
     },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(4000)
   });
 
   const data = await response.json().catch(() => ({}));
   return { ok: response.ok, status: response.status, data };
 }
 
-async function syncContactToBrevo(name: string, email: string) {
+async function syncContactToBrevo(name: string, email: string, growthAttributes?: Record<string, string>) {
   const brevo = getBrevoConfig();
 
   if (!brevo) {
@@ -93,11 +97,17 @@ async function syncContactToBrevo(name: string, email: string) {
     updateEnabled: true
   };
 
+  if (growthAttributes && !(await ensureGrowthAttributes(brevo.apiKey))) {
+    console.warn('CONTACT_BREVO_ATTRIBUTES_UNAVAILABLE');
+    return false;
+  }
+
   let result = await sendBrevoPayload(
     {
       ...basePayload,
       attributes: {
-        FIRSTNAME: name
+        FIRSTNAME: name,
+        ...growthAttributes
       }
     },
     brevo.apiKey
@@ -105,14 +115,15 @@ async function syncContactToBrevo(name: string, email: string) {
 
   // Caso o atributo não exista ou esteja incompatível na conta, ainda garante
   // a criação/atualização do contato e a inclusão na lista correta.
-  if (!result.ok) {
+  if (!result.ok && !growthAttributes) {
     result = await sendBrevoPayload(basePayload, brevo.apiKey);
   }
 
   if (!result.ok) {
     console.error('CONTACT_BREVO_ERROR', {
       status: result.status,
-      data: result.data
+      // Do not log contact PII returned by a provider.
+      code: result.data?.code
     });
     return false;
   }
@@ -174,6 +185,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const name = sanitize(payload.name, 120);
+  const company = sanitize(payload.company, 180);
+  const isGrowth = payload.source === 'Growth Calculator';
   const phone = sanitize(payload.phone, 40);
   const email = sanitize(payload.email, 180).toLowerCase();
   const serviceInterest = sanitize(payload.serviceInterest, 180);
@@ -182,6 +195,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!name || !phone || !email || !serviceInterest || !message) {
     return res.status(400).json({ ok: false, error: 'Preencha nome, telefone, e-mail, principal interesse e mensagem.' });
+  }
+
+  if (isGrowth && (!company || payload.tool !== 'Calculadora CAC')) {
+    return res.status(400).json({ ok: false, error: 'Informe a empresa e uma ferramenta válida.' });
   }
 
   if (!emailRegex.test(email)) {
@@ -198,6 +215,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const metadata = {
     source: sanitize(payload.source, 120) || 'site',
+    company,
+    tool: isGrowth ? 'Calculadora CAC' : '',
     pagePath: sanitize(payload.pagePath, 500),
     pageTitle: sanitize(payload.pageTitle, 240),
     landingPage: sanitize(payload.landingPage, 500),
@@ -216,6 +235,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     host: smtp.host,
     port: smtp.port,
     secure: smtp.port === 465,
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
     auth: {
       user: smtp.user,
       pass: smtp.pass
@@ -249,6 +271,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Consentimento</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">Sim</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Recebido em</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.receivedAt}</td></tr>
       </table>
+      ${isGrowth ? `<p><strong>Empresa:</strong> ${safe.company}<br><strong>Ferramenta:</strong> ${safe.tool}<br><strong>Origem:</strong> Growth Calculator<br><strong>UTM content / term:</strong> ${safe.utmContent} / ${safe.utmTerm}</p>` : ''}
       <h3 style="margin: 24px 0 8px;">Contexto do projeto</h3>
       <div style="padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; max-width: 760px;">${safe.message}</div>
       <p style="margin-top: 24px; color: #6b7280; font-size: 12px;">Fonte técnica: ${safe.source}. IP: ${safe.clientIp || 'não identificado'}.</p>
@@ -262,6 +285,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     `Telefone: ${phone}`,
     `E-mail: ${email}`,
     `Serviço: ${serviceInterest}`,
+    ...(isGrowth ? [`Empresa: ${company}`, `Ferramenta: ${metadata.tool}`, `Origem: ${metadata.source}`, `UTM content: ${metadata.utmContent}`, `UTM term: ${metadata.utmTerm}`] : []),
     `Página do envio: ${metadata.pagePath || 'Não identificada'}`,
     `Landing page: ${metadata.landingPage || 'Não identificada'}`,
     `Origem / mídia: ${metadata.utmSource || 'direto'} / ${metadata.utmMedium || 'não informado'}`,
@@ -287,7 +311,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       throw new Error('SMTP_DELIVERY_NOT_ACCEPTED');
     }
 
-    const brevoSynced = await syncContactToBrevo(name, email);
+    // Email acceptance is the lead-success gate. A CRM outage must not cause duplicate emails on retry.
+    let brevoSynced = false;
+    try {
+      brevoSynced = await syncContactToBrevo(name, email, isGrowth ? {
+        COUT_SOURCE: 'Growth Calculator', COUT_TOOL: 'Calculadora CAC', COUT_INTENT: 'Growth/Performance',
+        COUT_COMPANY: company, COUT_PHONE: phone, COUT_LANDING_PAGE: metadata.landingPage,
+        COUT_REFERRER: metadata.referrer, COUT_UTM_SOURCE: metadata.utmSource,
+        COUT_UTM_MEDIUM: metadata.utmMedium, COUT_UTM_CAMPAIGN: metadata.utmCampaign,
+        COUT_UTM_CONTENT: metadata.utmContent, COUT_UTM_TERM: metadata.utmTerm,
+        COUT_CONTACT_CONSENT_AT: metadata.receivedAt,
+      } : undefined);
+    } catch { console.warn('CONTACT_BREVO_UNAVAILABLE'); }
 
     return res.status(200).json({ ok: true, brevoSynced });
   } catch (error) {
@@ -298,3 +333,4 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 }
+

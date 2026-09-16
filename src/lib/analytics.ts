@@ -1,4 +1,4 @@
-const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-24Z7DQ8Z9Z';
+const GA_MEASUREMENT_ID = import.meta.env?.VITE_GA_MEASUREMENT_ID || 'G-24Z7DQ8Z9Z';
 const COOKIE_CONSENT_KEY = 'cout_cookie_consent_v2';
 
 declare global {
@@ -15,7 +15,7 @@ let hasScheduledAnalyticsLoad = false;
 
 export function getCookieConsent() {
   if (typeof window === 'undefined') return null;
-  return window.localStorage.getItem(COOKIE_CONSENT_KEY);
+  try { return window.localStorage.getItem(COOKIE_CONSENT_KEY); } catch { return null; }
 }
 
 export function hasAnalyticsConsent() {
@@ -72,7 +72,11 @@ export function loadAnalytics() {
     window.gtag?.('js', new Date());
     window.gtag?.('config', GA_MEASUREMENT_ID, {
       send_page_view: false,
-      anonymize_ip: true
+      anonymize_ip: true,
+      ...(window.location.pathname.startsWith('/ferramentas') ? {
+        page_location: window.location.origin + window.location.pathname,
+        page_referrer: (() => { try { return new URL(document.referrer).origin; } catch { return ''; } })()
+      } : {})
     });
     hasInitializedGtag = true;
   }
@@ -134,8 +138,8 @@ export function trackPageView(path: string, title?: string) {
   configureAnalytics();
   window.gtag?.('event', 'page_view', {
     page_title: title || document.title,
-    page_location: window.location.href,
-    page_path: path
+    page_location: window.location.pathname.startsWith('/ferramentas') ? window.location.origin + window.location.pathname : window.location.href,
+    page_path: window.location.pathname.startsWith('/ferramentas') ? window.location.pathname : path
   });
 }
 
@@ -155,3 +159,4 @@ export function resetAnalyticsConsent() {
 }
 
 export { COOKIE_CONSENT_KEY, GA_MEASUREMENT_ID };
+

@@ -132,6 +132,7 @@ export default function Layout() {
                 <li><Link to="/sobre-a-cout-solutions" className="hover:text-[#fd3661]">Sobre</Link></li>
                 <li><Link to="/cases" className="hover:text-[#fd3661]">Cases</Link></li>
                 <li><Link to="/provas-comerciais" className="hover:text-[#fd3661]">Resultados e evidências</Link></li>
+                <li><a href="/ferramentas" className="hover:text-[#fd3661]">Ferramentas de Growth</a></li>
                 <li><Link to="/insights" className="hover:text-[#fd3661]">Conteúdo</Link></li>
                 <li><Link to="/#contact" className="hover:text-[#fd3661]">Contato</Link></li>
               </ul>
@@ -164,3 +165,4 @@ export default function Layout() {
     </div>
   );
 }
+

@@ -46,7 +46,7 @@ test('successful SMTP delivery keeps the lead, recipient, reply-to and campaign 
   const transport = smtpFixture(t, async message => { sent.push(message); return { accepted: ['inbox@example.test'] }; });
   const result = await request(validLead());
   assert.equal(result.status, 200);
-  assert.deepEqual(result.body, { ok: true });
+  assert.deepEqual(result.body, { ok: true, brevoSynced: false });
   assert.equal(sent.length, 1);
   assert.equal(sent[0].to, 'inbox@example.test');
   assert.equal(sent[0].replyTo, 'lead@example.test');
@@ -127,3 +127,4 @@ test('OPTIONS and unsupported methods send nothing; port 465 enables TLS', async
   assert.equal((await request(validLead())).status, 200);
   assert.equal(transport.mock.calls[0].arguments[0].secure, true);
 });
+

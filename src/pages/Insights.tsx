@@ -36,6 +36,8 @@ export default function Insights() {
         <p className="max-w-xl text-lg leading-relaxed text-zinc-400 lg:justify-self-end">Análises sobre marketing, SEO, inteligência artificial, sites, dados e mensuração para decisões mais claras.</p>
       </header>
 
+      <p className="mt-8 text-zinc-300">Para aplicar a leitura aos seus números, explore as <a href="/ferramentas" className="text-[#fd3661] underline">ferramentas de Growth</a> e a <a href="/ferramentas/calculadora-cac" className="text-[#fd3661] underline">calculadora de CAC</a>.</p>
+
       <div className="mt-12 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((post, index) => (
           <Link key={post.slug} to={`/insights/${post.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.03] transition-all hover:-translate-y-1 hover:border-[#fd3661]/45 hover:bg-white/[0.05]">
@@ -59,3 +61,4 @@ export default function Insights() {
     </div>
   );
 }
+
