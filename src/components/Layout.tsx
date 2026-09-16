@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Building2, Facebook, Home, Instagram, Linkedin, Mail, Settings } from 'lucide-react';
+import { ArrowRight, BookOpen, Building2, Calculator, Facebook, Home, Instagram, Linkedin, Mail, Settings } from 'lucide-react';
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
@@ -41,6 +41,7 @@ export default function Layout() {
   const desktopLinks = useMemo(() => [
     { name: 'Home', path: '/#inicio' },
     { name: 'Serviços', path: '/#solucoes' },
+    { name: 'Ferramentas', path: '/ferramentas' },
     { name: 'Sobre', path: '/#sobre' },
     { name: 'Conteúdo', path: '/#insights' },
     { name: 'Contato', path: '/#contact' }
@@ -49,6 +50,7 @@ export default function Layout() {
   const mobileLinks = useMemo(() => [
     { name: 'Home', path: '/#inicio', icon: Home },
     { name: 'Serviços', path: '/#solucoes', icon: Settings },
+    { name: 'Ferramentas', path: '/ferramentas', icon: Calculator },
     { name: 'Sobre', path: '/#sobre', icon: Building2 },
     { name: 'Conteúdo', path: '/#insights', icon: BookOpen },
     { name: 'Contato', path: '/#contact', icon: Mail }
@@ -96,7 +98,7 @@ export default function Layout() {
           const Icon = link.icon;
           const active = isActive(link.path);
           return (
-            <Link key={link.path} to={link.path} aria-label={link.name} className="group flex h-full min-w-14 flex-col items-center justify-center gap-1">
+            <Link key={link.path} to={link.path} aria-label={link.name} className="group flex h-full min-w-12 flex-col items-center justify-center gap-1">
               <div className={`flex h-8 w-8 items-center justify-center rounded-xl transition-all ${active ? 'bg-[#fd3661] text-white shadow-md shadow-[#fd3661]/25' : 'text-zinc-400 group-hover:bg-white/10 group-hover:text-white'}`}><Icon className="h-4 w-4" /></div>
               <span className={`text-[10px] font-medium ${active ? 'text-[#fd3661]' : 'text-zinc-400'}`}>{link.name}</span>
             </Link>
@@ -165,4 +167,3 @@ export default function Layout() {
     </div>
   );
 }
-
