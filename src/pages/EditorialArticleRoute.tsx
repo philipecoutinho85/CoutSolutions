@@ -1,4 +1,5 @@
-import { Navigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import NotFound from './NotFound';
 import EditorialArticlePage from '../components/EditorialArticlePage';
 import type { EditorialArticle } from '../components/EditorialArticlePage';
 import { getEditorialArticle } from '../data/editorialArticles.mjs';
@@ -23,8 +24,9 @@ export default function EditorialArticleRoute() {
   const article = applyArticleVisualOverride(sourceArticle) as EditorialArticle | null;
 
   if (!article) {
-    return <Navigate to="/insights" replace />;
+    return <NotFound />;
   }
 
   return <EditorialArticlePage article={article} />;
 }
+

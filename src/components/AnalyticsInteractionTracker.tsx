@@ -67,7 +67,7 @@ export default function AnalyticsInteractionTracker() {
       if (!(target instanceof Element)) return;
 
       const clickable = target.closest('a, button');
-      if (!clickable || clickable.getAttribute('data-analytics-ignore') === 'true') return;
+      if (!clickable || clickable.closest('[data-analytics-ignore="true"]')) return;
       if (clickable.getAttribute('data-analytics-source') === 'floating_cta') return;
 
       const text = getElementText(clickable);
@@ -108,3 +108,4 @@ export default function AnalyticsInteractionTracker() {
 
   return null;
 }
+
