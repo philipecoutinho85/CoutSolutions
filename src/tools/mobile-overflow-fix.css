@@ -1,0 +1,20 @@
+body:has(.growth-app){width:100%;max-width:100%;overflow-x:hidden}
+.growth-app{width:100%;max-width:100%;overflow-x:clip}
+.growth-main,.growth-header,.growth-footer,.growth-workspace,.growth-card,.growth-simulation,.growth-projection,.growth-guide,.growth-guide-title,.growth-guide-content,.growth-lead,.growth-lead-form,.growth-table-wrap{min-width:0;max-width:100%}
+.growth-app :where(h1,h2,h3,p,li,a,span,strong,small,label,summary){overflow-wrap:break-word;word-break:normal}
+.growth-table-wrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:760px){
+  .growth-main{width:100%;max-width:100%;padding-left:16px;padding-right:16px}
+  .growth-workspace,.growth-guide,.growth-simulation,.growth-lead,.growth-card,.growth-guide-content{width:100%;max-width:100%}
+  .growth-card,.growth-lead{padding-left:min(22px,5vw);padding-right:min(22px,5vw)}
+  .growth-header{width:100%;max-width:100%;box-sizing:border-box}
+  .growth-header nav{min-width:0;flex-shrink:1}
+  .growth-header nav a{white-space:nowrap}
+  .growth-footer nav{min-width:0;max-width:100%}
+  .growth-check{min-width:0;max-width:100%}
+}
+@media(max-width:380px){
+  .growth-header{padding-left:16px;padding-right:16px}
+  .growth-brand span{display:none}
+  .growth-header nav{margin-left:auto}
+}
