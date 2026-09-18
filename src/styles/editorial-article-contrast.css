@@ -1,0 +1,84 @@
+/* Guarda de contraste para todos os artigos renderizados por EditorialArticlePage.
+   Corrige conflitos do tema escuro global com o corpo editorial claro. */
+
+/* O tema interno alterna sections pares para fundo escuro. Dentro do corpo
+   editorial isso deve permanecer claro/transparente para não criar trechos
+   escuros com tipografia configurada para leitura em fundo claro. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose > section,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose > section:nth-of-type(even),
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* O índice herdava texto claro do tema escuro enquanto o card passou a ser branco. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] li,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] a,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] a > span:last-child {
+  color: #30343b !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] a:hover,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] a:hover > span:last-child {
+  color: #b91f43 !important;
+}
+
+/* Elementos editoriais menos frequentes também recebem contraste seguro. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose blockquote,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose figcaption,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose table,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose th,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose td {
+  color: #353941 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose code:not(pre code) {
+  background: #eceff3 !important;
+  color: #17191d !important;
+  border-radius: .35rem;
+  padding: .12em .32em;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose pre {
+  background: #111318 !important;
+  color: #f4f5f7 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose pre code {
+  color: inherit !important;
+}
+
+/* FAQs e cartões de próximas leituras não podem herdar superfícies escuras do shell. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details[class*="bg-white"] {
+  background: #ffffff !important;
+  color: #202329 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details[class*="bg-white"] summary {
+  color: #17191d !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details[class*="bg-white"] p {
+  color: #3f444c !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) a[class*="border"] {
+  background: #ffffff !important;
+  border-color: #d9dce2 !important;
+  color: #23262c !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) a[class*="border"]:hover {
+  border-color: rgba(253,54,97,.5) !important;
+  color: #b91f43 !important;
+}
+
+/* Mantém contraste explícito nos blocos escuros, inclusive para links internos. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] strong,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] li {
+  color: #f7f7f5 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] a:not([class*="bg-[#fd3661]"]):not([class*="bg-\[\#fd3661\]"]) {
+  color: #ff9ab0 !important;
+}
