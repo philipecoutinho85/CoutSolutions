@@ -1,0 +1,176 @@
+/* Ajustes visuais exclusivos dos posts editoriais.
+   Mantém o topo e CTAs de destaque escuros, sem alterar copy, SEO ou estrutura de conteúdo. */
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  background: #fafafa !important;
+  color: #191b1f !important;
+}
+
+/* Topo editorial: preserva a linguagem premium escura. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Navegação estrutural"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header {
+  width: min(100%, 900px);
+  margin-inline: auto;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Navegação estrutural"] {
+  color: #6b7280 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Navegação estrutural"] a {
+  color: #4b5563 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Navegação estrutural"] a:hover {
+  color: #fd3661 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header {
+  padding: clamp(28px, 4vw, 46px);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 82% 14%, rgba(253,54,97,.18), transparent 23rem),
+    linear-gradient(180deg, #070709 0%, #101116 100%) !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header h1 {
+  color: #f7f7f5 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header p,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header div,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header span {
+  color: #b7bbc4 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header div > span:first-child,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header svg {
+  color: #fd3661 !important;
+}
+
+/* Coluna de leitura: 740 px no desktop, fluida no mobile. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose {
+  width: min(100%, 740px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Corpo claro e contraste confortável. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]),
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details {
+  border-color: #e2e4e8 !important;
+  color: #1a1c20 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-white"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-50"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details[class*="bg-white"] {
+  background: #ffffff !important;
+  box-shadow: none !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-[#fd3661]"],
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-\[\#fd3661\]"] {
+  background: #fff4f6 !important;
+  border-color: rgba(253,54,97,.24) !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) h2,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) h3,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] h2,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details summary,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose :is(h2,h3,h4,strong) {
+  color: #17191d !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) p,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) li,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details p,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose p,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose li {
+  color: #292c31 !important;
+}
+
+/* Ritmo editorial mais arejado. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose p {
+  margin-top: 0 !important;
+  margin-bottom: 1.65rem !important;
+  line-height: 1.85 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose section + section {
+  margin-top: 4rem;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose h2 {
+  margin-top: 0 !important;
+  margin-bottom: 1.35rem !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose ul {
+  margin-top: .75rem;
+  margin-bottom: 1.75rem;
+}
+
+/* Blocos de destaque seguem escuros. */
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(253,54,97,.16), transparent 18rem),
+    #111216 !important;
+  border-color: rgba(255,255,255,.1) !important;
+  color: #f7f7f5 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] h2 {
+  color: #ffffff !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] p {
+  color: #c6cad2 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) a {
+  text-decoration-color: rgba(253,54,97,.35);
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose a,
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) a {
+  color: #b91f43 !important;
+}
+
+@media (max-width: 760px) {
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) .prose p {
+    margin-bottom: 1.45rem !important;
+    line-height: 1.8 !important;
+  }
+}
