@@ -5,6 +5,7 @@ import { leadQualificationArticle } from '../data/leadQualificationArticle.mjs';
 import { salesGrowthArticle } from '../data/salesGrowthArticle.mjs';
 import { claudeWatermarkArticle } from '../data/claudeWatermarkArticle.mjs';
 import { sitePriceNiteroiArticle } from '../data/sitePriceNiteroiArticle.mjs';
+import { googleAdsBudgetNiteroiArticle } from '../data/googleAdsBudgetNiteroiArticle.mjs';
 import { applyArticleVisualOverrides } from '../data/articleVisualOverrides.mjs';
 
 type Post = {
@@ -18,6 +19,7 @@ type Post = {
 };
 
 const posts = applyArticleVisualOverrides([
+  googleAdsBudgetNiteroiArticle,
   sitePriceNiteroiArticle,
   claudeWatermarkArticle,
   salesGrowthArticle,
@@ -61,4 +63,3 @@ export default function Insights() {
     </div>
   );
 }
-
