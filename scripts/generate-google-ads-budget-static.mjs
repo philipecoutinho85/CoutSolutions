@@ -22,7 +22,7 @@ function rich(p) {
   return out + esc(p.text.slice(cursor));
 }
 const sectionId = (title, i) => `${title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}-${i+1}`;
-const ids = article.sections.map(sectionId);
+const ids = article.sections.map((section, index) => sectionId(section.title, index));
 const words = [article.title, article.introduction, article.directAnswer, ...article.sections.flatMap(s => [s.title, ...s.paragraphs.map(text), ...(s.bullets||[])])].join(' ').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(4, Math.ceil(words / 210));
 const sections = article.sections.map((s,i) => `<section aria-labelledby="${ids[i]}" style="margin-top:52px"><h2 id="${ids[i]}" style="font-size:30px;line-height:1.2;margin:0 0 20px;color:#111827">${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p style="font-size:17px;line-height:1.85;color:#292d33;margin:0 0 24px">${rich(p)}</p>`).join('')}${s.bullets?.length?`<ul style="font-size:17px;line-height:1.75;color:#292d33;padding-left:24px">${s.bullets.map(b=>`<li style="margin-bottom:10px">${esc(b)}</li>`).join('')}</ul>`:''}</section>`).join('');
