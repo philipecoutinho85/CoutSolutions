@@ -8,19 +8,22 @@ import { enhanceLeadQualificationArticle } from '../data/leadQualificationEnhanc
 import { salesGrowthArticle } from '../data/salesGrowthArticle.mjs';
 import { claudeWatermarkArticle } from '../data/claudeWatermarkArticle.mjs';
 import { sitePriceNiteroiArticle } from '../data/sitePriceNiteroiArticle.mjs';
+import { googleAdsBudgetNiteroiArticle } from '../data/googleAdsBudgetNiteroiArticle.mjs';
 import { applyArticleVisualOverride } from '../data/articleVisualOverrides.mjs';
 
 export default function EditorialArticleRoute() {
   const { id = '' } = useParams();
-  const sourceArticle = id === sitePriceNiteroiArticle.slug
-    ? sitePriceNiteroiArticle
-    : id === leadQualificationArticle.slug
-      ? enhanceLeadQualificationArticle(leadQualificationArticle)
-      : id === salesGrowthArticle.slug
-        ? salesGrowthArticle
-        : id === claudeWatermarkArticle.slug
-          ? claudeWatermarkArticle
-          : getEditorialArticle(id);
+  const sourceArticle = id === googleAdsBudgetNiteroiArticle.slug
+    ? googleAdsBudgetNiteroiArticle
+    : id === sitePriceNiteroiArticle.slug
+      ? sitePriceNiteroiArticle
+      : id === leadQualificationArticle.slug
+        ? enhanceLeadQualificationArticle(leadQualificationArticle)
+        : id === salesGrowthArticle.slug
+          ? salesGrowthArticle
+          : id === claudeWatermarkArticle.slug
+            ? claudeWatermarkArticle
+            : getEditorialArticle(id);
   const article = applyArticleVisualOverride(sourceArticle) as EditorialArticle | null;
 
   if (!article) {
@@ -29,4 +32,3 @@ export default function EditorialArticleRoute() {
 
   return <EditorialArticlePage article={article} />;
 }
-
