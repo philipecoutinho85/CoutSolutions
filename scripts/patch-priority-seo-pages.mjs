@@ -31,6 +31,29 @@ const niteroiAgencyFaqs = [
   }
 ];
 
+const seoNiteroiFaqs = [
+  {
+    question: 'SEO em Niterói funciona para empresas locais?',
+    answer: 'Sim. SEO local funciona quando a empresa possui páginas específicas, conteúdo útil, estrutura técnica correta, boa experiência mobile, links internos e consistência na presença digital. O objetivo é aparecer para pessoas que já pesquisam soluções na região.'
+  },
+  {
+    question: 'O que avaliar ao contratar uma agência de SEO em Niterói?',
+    answer: 'Avalie se a empresa começa por diagnóstico, separa as intenções de busca, trabalha SEO técnico e conteúdo, mede resultados pelo Search Console e mantém transparência sobre dados e prioridades. Promessas de posição garantida ou prazo fixo para chegar ao topo não são um critério confiável de contratação.'
+  },
+  {
+    question: 'Quanto tempo leva para ranquear no Google?',
+    answer: 'Não existe prazo garantido. Em buscas locais menos competitivas, sinais iniciais podem surgir em semanas. Resultados consistentes costumam depender de conteúdo, autoridade, indexação, concorrência e otimizações contínuas.'
+  },
+  {
+    question: 'SEO substitui anúncios pagos?',
+    answer: 'Não obrigatoriamente. SEO constrói presença orgânica e autoridade no médio prazo. Tráfego pago acelera aquisição enquanto o SEO amadurece. A melhor estratégia geralmente combina os dois canais.'
+  },
+  {
+    question: 'A Cout Solutions faz SEO técnico e conteúdo?',
+    answer: 'Sim. A atuação envolve auditoria técnica, estrutura de páginas, conteúdo estratégico, SEO local, linkagem interna, dados estruturados e acompanhamento pelo Google Search Console.'
+  }
+];
+
 const priorityPages = [
   {
     route: '/criacao-de-sites-em-niteroi',
@@ -45,6 +68,60 @@ const priorityPages = [
     title: 'Criação de Sites Profissionais e Landing Pages | Cout Solutions',
     previousDescription: 'Serviço de criação de sites profissionais, sites empresariais e landing pages com SEO, velocidade, UX, autoridade de marca e conversão.',
     description: 'Sites profissionais e landing pages para empresas, com arquitetura comercial, SEO técnico, experiência mobile, formulários e mensuração de conversões.'
+  },
+  {
+    route: '/seo-em-niteroi',
+    previousTitle: 'SEO em Niterói | Apareça no Google e Gere Leads Qualificados',
+    title: 'SEO em Niterói | Apareça no Google e Gere Leads Qualificados',
+    previousDescription: 'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença digital e gerar oportunidades qualificadas.',
+    description: 'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença digital e gerar oportunidades qualificadas.',
+    bodyReplacements: [
+      [
+        'Como estruturamos SEO para empresas em Niterói',
+        'Como uma agência de SEO em Niterói estrutura aquisição orgânica'
+      ],
+      [
+        'Pesquisa de intenção local: mapeamento de termos comerciais e consultas relacionadas aos serviços da empresa.',
+        'Pesquisa de intenção local: mapeamento de termos de contratação, dúvidas e consultas relacionadas aos serviços da empresa, separando cada intenção para evitar sobreposição entre páginas.'
+      ]
+    ],
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          '@id': `${BASE_URL}/seo-em-niteroi#service`,
+          name: 'SEO em Niterói',
+          url: `${BASE_URL}/seo-em-niteroi`,
+          description: 'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença digital e gerar oportunidades qualificadas.',
+          serviceType: ['SEO em Niterói', 'Agência de SEO em Niterói', 'Consultoria de SEO em Niterói', 'SEO local', 'SEO técnico'],
+          areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro'],
+          provider: {
+            '@id': `${BASE_URL}/#organization`,
+            '@type': 'Organization',
+            name: 'Cout Solutions',
+            url: `${BASE_URL}/`
+          }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${BASE_URL}/seo-em-niteroi#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'SEO em Niterói', item: `${BASE_URL}/seo-em-niteroi` }
+          ]
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${BASE_URL}/seo-em-niteroi#faq`,
+          mainEntity: seoNiteroiFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+          }))
+        }
+      ]
+    }
   },
   {
     route: '/agencia-de-marketing-em-niteroi',

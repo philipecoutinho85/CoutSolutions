@@ -68,8 +68,9 @@ export default function TrafficService() {
         }
       ]}
       relatedLinks={[
+        { label: 'Tráfego Pago em Niterói', path: '/trafego-pago-em-niteroi' },
         { label: 'Criação de Sites', path: '/servicos/criacao-de-sites' },
-        { label: 'SEO Local', path: '/servicos/seo' },
+        { label: 'SEO', path: '/servicos/seo' },
         { label: 'Automação com IA', path: '/servicos/automacao-com-ia' }
       ]}
     />
