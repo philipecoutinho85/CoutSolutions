@@ -8,6 +8,7 @@ export const googleAdsBudgetNiteroiArticle = {
   datePublished: '2026-09-18',
   dateModified: '2026-09-18',
   image: '/images/editorial/google-ads-orcamento-niteroi.svg',
+  imageMobile: '/images/editorial/google-ads-orcamento-niteroi-mobile.svg',
   imageAlt: 'Dashboard editorial sobre Google Ads em Niterói conectando orçamento, CPC, cliques, conversões, leads, CAC e decisão de investimento',
   introduction: 'A pergunta “quanto devo investir em Google Ads?” parece pedir um número, mas a resposta útil é um método. Para uma empresa em Niterói, o orçamento precisa ser compatível com a demanda que existe, o custo dos cliques, a capacidade da página de converter e, principalmente, o valor econômico de uma oportunidade comercial.',
   directAnswer: 'Não existe um investimento mínimo universal que torne Google Ads viável em Niterói. O orçamento deve ser dimensionado a partir do custo por clique observado ou estimado, do volume de buscas relevantes, da taxa de conversão da página e do CAC que o negócio consegue sustentar. Começar com um valor arbitrário pode produzir poucos dados para decidir ou gastar mais do que a operação consegue absorver.',
