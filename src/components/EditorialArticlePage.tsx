@@ -59,6 +59,7 @@ export type EditorialArticle = {
   datePublished: string;
   dateModified: string;
   image: string;
+  imageMobile?: string;
   imageAlt: string;
   introduction: string;
   directAnswer: string;
@@ -312,16 +313,26 @@ export default function EditorialArticlePage({ article }: { article: EditorialAr
         </div>
 
         <figure className="mt-10 overflow-hidden rounded-3xl border border-slate-200 bg-slate-100">
-          <img
-            src={article.image}
-            alt={article.imageAlt}
-            width="1200"
-            height="675"
-            className="aspect-video h-auto w-full object-cover"
-            fetchPriority="high"
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
+          <picture>
+            {article.imageMobile && (
+              <source
+                media="(max-width: 640px)"
+                srcSet={article.imageMobile}
+                width="800"
+                height="1000"
+              />
+            )}
+            <img
+              src={article.image}
+              alt={article.imageAlt}
+              width="1200"
+              height="675"
+              className={article.imageMobile ? 'h-auto w-full object-cover' : 'aspect-video h-auto w-full object-cover'}
+              fetchPriority="high"
+              decoding="async"
+              referrerPolicy="no-referrer"
+            />
+          </picture>
         </figure>
       </header>
 

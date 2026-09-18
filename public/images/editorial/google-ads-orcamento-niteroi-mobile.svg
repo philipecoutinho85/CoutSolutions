@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Método de orçamento para Google Ads em Niterói</title>
+  <desc id="desc">Versão mobile do dashboard editorial com fluxo de orçamento, CPC e cliques, conversões, leads, CAC e decisão.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f5f6f8"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fd3661"/>
+      <stop offset="1" stop-color="#e72150"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#171a24"/>
+      <stop offset="1" stop-color="#090b10"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fd3661" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fd3661" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="710" cy="70" r="250" fill="url(#glow)"/>
+
+  <g transform="translate(52 46)">
+    <rect width="214" height="54" rx="27" fill="#fff" stroke="#dfe3e8"/>
+    <path d="M28 27h17" stroke="#4285f4" stroke-width="7" stroke-linecap="round"/>
+    <path d="M36.5 18.5v17" stroke="#34a853" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="36.5" cy="27" r="12" fill="none" stroke="#fbbc04" stroke-width="4" stroke-dasharray="19 60" transform="rotate(32 36.5 27)"/>
+    <text x="60" y="35" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="#151824">GOOGLE ADS</text>
+    <g transform="translate(230 0)">
+      <rect width="174" height="54" rx="27" fill="#fff4f7" stroke="#fd3661" stroke-opacity=".28"/>
+      <path d="M25 19a9 9 0 0 1 18 0c0 8-9 16-9 16s-9-8-9-16Z" fill="#fd3661"/>
+      <circle cx="34" cy="19" r="3" fill="#fff"/>
+      <text x="54" y="35" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="#b91f43">NITERÓI</text>
+    </g>
+
+    <text x="0" y="108" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="800" letter-spacing="3" fill="#fd3661">PLANEJAMENTO DE MÍDIA PAGA</text>
+    <text x="0" y="166" font-family="Inter,Arial,sans-serif" font-size="45" font-weight="850" letter-spacing="-1.2" fill="#11131a">Quanto investir?</text>
+    <text x="0" y="204" font-family="Inter,Arial,sans-serif" font-size="22" fill="#667085">Método, não palpite.</text>
+  </g>
+
+  <g transform="translate(52 286)">
+    <rect x="8" y="14" width="680" height="578" rx="34" fill="#111827" opacity=".07"/>
+    <rect width="696" height="578" rx="34" fill="#fff" stroke="#e0e4e9"/>
+    <text x="34" y="48" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="2.2" fill="#7b8290">CADEIA DE DECISÃO</text>
+    <path d="M74 110V466" stroke="#fd3661" stroke-width="4" stroke-dasharray="7 13"/>
+
+    <g transform="translate(34 72)">
+      <circle cx="40" cy="40" r="40" fill="url(#dark)"/>
+      <path d="M30 40h20M40 30v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <text x="104" y="33" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" letter-spacing="1.8" fill="#fd3661">ENTRADA</text>
+      <text x="104" y="64" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="850" fill="#171a22">Orçamento disponível</text>
+    </g>
+
+    <g transform="translate(34 176)">
+      <circle cx="40" cy="40" r="40" fill="#fff4f7" stroke="#fd3661" stroke-opacity=".32"/>
+      <text x="40" y="47" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="850" fill="#d92550">01</text>
+      <text x="104" y="33" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="850" fill="#171a22">CPC × Cliques</text>
+      <text x="104" y="61" font-family="Inter,Arial,sans-serif" font-size="17" fill="#717784">custo e volume possível</text>
+    </g>
+
+    <g transform="translate(34 280)">
+      <circle cx="40" cy="40" r="40" fill="#fff4f7" stroke="#fd3661" stroke-opacity=".32"/>
+      <text x="40" y="47" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="850" fill="#d92550">02</text>
+      <text x="104" y="33" font-family="Inter,Arial,sans-serif" font-size="27" font-weight="850" fill="#171a22">Conversões → Leads</text>
+      <text x="104" y="61" font-family="Inter,Arial,sans-serif" font-size="17" fill="#717784">ações confirmadas e qualidade</text>
+    </g>
+
+    <g transform="translate(34 384)">
+      <circle cx="40" cy="40" r="40" fill="#fff4f7" stroke="#fd3661" stroke-opacity=".32"/>
+      <text x="40" y="47" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="850" fill="#d92550">03</text>
+      <text x="104" y="33" font-family="Inter,Arial,sans-serif" font-size="29" font-weight="850" fill="#171a22">CAC</text>
+      <text x="104" y="61" font-family="Inter,Arial,sans-serif" font-size="17" fill="#717784">custo real de aquisição</text>
+    </g>
+
+    <g transform="translate(34 488)">
+      <rect width="628" height="64" rx="20" fill="url(#accent)"/>
+      <text x="24" y="26" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="1.6" fill="#ffd6df">DECISÃO</text>
+      <text x="24" y="49" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="850" fill="#fff">Aumentar, redistribuir, ajustar ou reduzir</text>
+    </g>
+  </g>
+
+  <g transform="translate(52 906)">
+    <path d="M13 18a9 9 0 0 1 18 0c0 8-9 16-9 16s-9-8-9-16Z" fill="#fd3661"/>
+    <circle cx="22" cy="18" r="3" fill="#fff"/>
+    <text x="48" y="25" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="#1c2028">Niterói ajusta a segmentação.</text>
+    <text x="0" y="66" font-family="Inter,Arial,sans-serif" font-size="18" fill="#596171">Intenção, página e mensuração protegem o orçamento.</text>
+  </g>
+</svg>

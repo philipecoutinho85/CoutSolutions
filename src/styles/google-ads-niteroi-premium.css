@@ -193,3 +193,28 @@ body:has(img[src="/images/editorial/google-ads-orcamento-niteroi.svg"]) #cout-ne
     padding: 20px !important;
   }
 }
+
+
+/* Author metadata — explicit contrast and interaction states on this light hero.
+   Scoped to this article so other editorial pages keep their existing theme. */
+body:has(img[src="/images/editorial/google-ads-orcamento-niteroi.svg"]) .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header a[href="/autor/philipe-coutinho"] {
+  color: #18202d !important;
+  font-weight: 800 !important;
+  text-decoration-color: rgba(253, 54, 97, .48) !important;
+  text-decoration-thickness: 1.5px !important;
+  text-underline-offset: 4px !important;
+  transition: color .2s ease, text-decoration-color .2s ease, background-color .2s ease, box-shadow .2s ease !important;
+}
+
+body:has(img[src="/images/editorial/google-ads-orcamento-niteroi.svg"]) .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header a[href="/autor/philipe-coutinho"]:hover {
+  color: #c51f47 !important;
+  text-decoration-color: #fd3661 !important;
+}
+
+body:has(img[src="/images/editorial/google-ads-orcamento-niteroi.svg"]) .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header a[href="/autor/philipe-coutinho"]:focus-visible {
+  color: #9f1239 !important;
+  text-decoration-color: #fd3661 !important;
+  outline: 3px solid rgba(253, 54, 97, .28) !important;
+  outline-offset: 4px !important;
+  border-radius: 4px !important;
+}
