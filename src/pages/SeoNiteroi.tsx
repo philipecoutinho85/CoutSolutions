@@ -11,7 +11,7 @@ const benefits = [
 
 const process = [
   ['Diagnóstico técnico', 'Analisamos indexação, canonical, sitemap, robots, headings, performance, links internos e barreiras que impedem o Google de rastrear melhor o site.'],
-  ['Pesquisa de intenção local', 'Mapeamos termos como SEO em Niterói, agência de marketing em Niterói, criação de sites em Niterói e buscas relacionadas ao seu segmento.'],
+  ['Pesquisa de intenção local', 'Mapeamos termos de contratação, dúvidas e consultas locais relacionadas aos serviços da empresa, separando cada intenção para evitar sobreposição entre páginas.'],
   ['Arquitetura de páginas', 'Organizamos páginas comerciais, páginas locais, artigos de apoio e links internos para criar relevância temática.'],
   ['Otimização contínua', 'Acompanhamos Search Console, consultas, impressões, CTR, páginas indexadas e oportunidades de melhoria.']
 ];
@@ -20,6 +20,10 @@ const faq = [
   {
     question: 'SEO em Niterói funciona para empresas locais?',
     answer: 'Sim. SEO local funciona quando a empresa possui páginas específicas, conteúdo útil, estrutura técnica correta, boa experiência mobile, links internos e consistência na presença digital. O objetivo é aparecer para pessoas que já pesquisam soluções na região.'
+  },
+  {
+    question: 'O que avaliar ao contratar uma agência de SEO em Niterói?',
+    answer: 'Avalie se a empresa começa por diagnóstico, separa as intenções de busca, trabalha SEO técnico e conteúdo, mede resultados pelo Search Console e mantém transparência sobre dados e prioridades. Promessas de posição garantida ou prazo fixo para chegar ao topo não são um critério confiável de contratação.'
   },
   {
     question: 'Quanto tempo leva para ranquear no Google?',
@@ -93,7 +97,7 @@ export default function SeoNiteroi() {
           name: 'SEO em Niterói',
           description,
           url: canonicalUrl,
-          serviceType: 'SEO local e técnico',
+          serviceType: ['SEO em Niterói', 'Agência de SEO em Niterói', 'Consultoria de SEO em Niterói', 'SEO local', 'SEO técnico'],
           provider: {
             '@type': 'ProfessionalService',
             name: 'Cout Solutions',
@@ -175,16 +179,53 @@ export default function SeoNiteroi() {
       </section>
 
       <section className="bg-slate-50 px-6 py-20 lg:px-20 dark:bg-slate-950/50">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+          <div>
+            <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Contratação especializada</span>
+            <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+              Agência de SEO em Niterói: quando faz sentido contratar uma operação focada em busca
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              Quando o principal gargalo é ser encontrado por pessoas que já procuram um serviço, uma operação especializada em SEO precisa ir além de publicar artigos. O trabalho envolve diagnóstico técnico, arquitetura de páginas, intenção de busca, conteúdo comercial, links internos e mensuração contínua.
+            </p>
+            <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              Uma agência de marketing digital pode coordenar vários canais ao mesmo tempo. Já uma agência ou consultoria de SEO deve concentrar o trabalho na descoberta orgânica, na qualidade das páginas que respondem às buscas e na evolução mensurável de consultas, cliques e oportunidades.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link to="/servicos/seo" className="inline-flex items-center gap-2 font-bold text-[#fd3661] hover:underline">
+                Ver serviço de SEO <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link to="/agencia-de-marketing-em-niteroi" className="inline-flex items-center gap-2 font-bold text-slate-700 hover:text-[#fd3661] dark:text-slate-200">
+                Ver estratégia integrada <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <Search className="mb-4 h-8 w-8 text-[#fd3661]" />
+              <h3 className="text-xl font-black text-slate-900 dark:text-white">Quando SEO deve ser prioridade</h3>
+              <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-400">Quando existe demanda de busca, o site já possui uma oferta clara, páginas importantes ainda não ganham visibilidade e a empresa quer construir aquisição orgânica sem depender de cada clique pago.</p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <TrendingUp className="mb-4 h-8 w-8 text-[#fd3661]" />
+              <h3 className="text-xl font-black text-slate-900 dark:text-white">O que precisa ser mensurado</h3>
+              <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-400">Consultas relevantes, páginas que aparecem, posição média com contexto, cliques, CTR, sessões orgânicas, ações de contato e oportunidades confirmadas — sem reduzir a análise a uma única palavra-chave.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-20 lg:px-20 dark:bg-slate-900">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 max-w-3xl">
             <span className="text-sm font-bold uppercase tracking-[0.25em] text-[#fd3661]">Método</span>
             <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-              Como estruturamos SEO para empresas em Niterói
+              Como uma agência de SEO em Niterói estrutura aquisição orgânica
             </h2>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {process.map(([title, description], index) => (
-              <div key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-950">
                 <div className="mb-5 text-3xl font-black text-[#fd3661]">0{index + 1}</div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">{title}</h3>
                 <p className="mt-3 leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
@@ -194,19 +235,19 @@ export default function SeoNiteroi() {
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 lg:px-20 dark:bg-slate-900">
+      <section className="bg-slate-50 px-6 py-20 lg:px-20 dark:bg-slate-950/50">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-950/60">
+          <div className="rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
             <Search className="mb-5 h-10 w-10 text-[#fd3661]" />
             <h2 className="text-2xl font-black text-slate-900 dark:text-white">SEO técnico</h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Correção de indexação, canonical, sitemap, headings, performance, links internos e dados estruturados.</p>
           </div>
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-950/60">
+          <div className="rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
             <Target className="mb-5 h-10 w-10 text-[#fd3661]" />
             <h2 className="text-2xl font-black text-slate-900 dark:text-white">Conteúdo estratégico</h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Criação de páginas e artigos conectados à intenção de busca, serviços, localização e jornada de decisão.</p>
           </div>
-          <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-950/60">
+          <div className="rounded-3xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900">
             <BarChart3 className="mb-5 h-10 w-10 text-[#fd3661]" />
             <h2 className="text-2xl font-black text-slate-900 dark:text-white">Mensuração</h2>
             <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Acompanhamento por Search Console e GA4 para analisar impressões, cliques, consultas, eventos e geração de leads.</p>
@@ -241,10 +282,11 @@ export default function SeoNiteroi() {
             ))}
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link to="/servicos/seo" className="rounded-2xl border border-slate-200 p-5 font-bold text-slate-900 hover:border-[#fd3661] hover:text-[#fd3661] dark:border-slate-800 dark:text-white">Serviço de SEO</Link>
-            <Link to="/agencia-de-marketing-em-niteroi" className="rounded-2xl border border-slate-200 p-5 font-bold text-slate-900 hover:border-[#fd3661] hover:text-[#fd3661] dark:border-slate-800 dark:text-white">Agência em Niterói</Link>
+            <Link to="/agencia-de-marketing-em-niteroi" className="rounded-2xl border border-slate-200 p-5 font-bold text-slate-900 hover:border-[#fd3661] hover:text-[#fd3661] dark:border-slate-800 dark:text-white">Agência de marketing em Niterói</Link>
             <Link to="/criacao-de-sites-em-niteroi" className="rounded-2xl border border-slate-200 p-5 font-bold text-slate-900 hover:border-[#fd3661] hover:text-[#fd3661] dark:border-slate-800 dark:text-white">Criação de sites em Niterói</Link>
+            <Link to="/trafego-pago-em-niteroi" className="rounded-2xl border border-slate-200 p-5 font-bold text-slate-900 hover:border-[#fd3661] hover:text-[#fd3661] dark:border-slate-800 dark:text-white">Tráfego pago em Niterói</Link>
           </div>
         </div>
       </section>
