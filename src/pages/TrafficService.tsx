@@ -1,78 +1,387 @@
-import { BarChart3, Target, TrendingUp } from 'lucide-react';
-import ServicePageTemplate from '../components/ServicePageTemplate';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ArrowRight,
+  BarChart3,
+  Check,
+  ChevronDown,
+  CircleDollarSign,
+  Crosshair,
+  Gauge,
+  Layers3,
+  Megaphone,
+  MousePointerClick,
+  Radar,
+  ScanSearch,
+  Sparkles,
+  UsersRound,
+  Workflow,
+} from 'lucide-react';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import '../styles/traffic-service-premium.css';
+
+const canonicalUrl = 'https://www.coutsolutions.com.br/servicos/trafego-pago';
+const metaTitle = 'Tráfego Pago para Empresas | Google Ads e Meta Ads — Cout Solutions';
+const metaDescription = 'Gestão de tráfego pago para empresas que precisam gerar leads, vendas e oportunidades com campanhas estruturadas em Google Ads e Meta Ads.';
+
+const chapters = ['inicio', 'diagnostico', 'sistema', 'mensuracao', 'metodo', 'autoridade', 'faq', 'contato'];
+
+const architecture = [
+  ['01', 'Intenção', 'Entender a demanda e a decisão que precisa acontecer.'],
+  ['02', 'Campanha', 'Conectar público, oferta, mensagem, criativo e verba.'],
+  ['03', 'Experiência', 'Conduzir o clique por uma página coerente e objetiva.'],
+  ['04', 'Oportunidade', 'Validar origem, qualidade do contato e avanço comercial.'],
+];
+
+const capabilities = [
+  {
+    index: '01',
+    icon: ScanSearch,
+    title: 'Estratégia de mídia',
+    description: 'Objetivo, canais, intenção, público, orçamento e critérios de decisão definidos antes da campanha entrar no ar.',
+  },
+  {
+    index: '02',
+    icon: Megaphone,
+    title: 'Criativos e mensagem',
+    description: 'Anúncios construídos para gerar entendimento e interesse real, não apenas aumentar volume de cliques.',
+  },
+  {
+    index: '03',
+    icon: MousePointerClick,
+    title: 'Landing pages',
+    description: 'Páginas alinhadas à promessa do anúncio, com hierarquia clara, velocidade, prova e próximo passo objetivo.',
+  },
+  {
+    index: '04',
+    icon: BarChart3,
+    title: 'Tracking e leitura comercial',
+    description: 'Eventos, origem e qualidade dos leads conectados para diferenciar interação, contato e oportunidade.',
+  },
+];
+
+const operatingLoop = [
+  ['01', 'Diagnosticar', 'Oferta, dados, histórico, processo comercial e capacidade de atendimento.'],
+  ['02', 'Estruturar', 'Conta, campanhas, públicos, criativos, páginas e eventos de conversão.'],
+  ['03', 'Ativar', 'Distribuição de verba com controle, hipóteses claras e sinais de aprendizagem.'],
+  ['04', 'Interpretar', 'Leitura conjunta de mídia, comportamento, qualidade dos leads e vendas.'],
+  ['05', 'Otimizar', 'Ajustes de verba, segmentação, mensagem, página e processo conforme evidências.'],
+];
+
+const reasons = [
+  'Operação digital desde 2015',
+  'Campanha tratada como parte de um sistema comercial',
+  'Google Ads, Meta Ads, páginas e mensuração na mesma estratégia',
+  'Critérios de decisão documentados antes de ampliar investimento',
+  'Leitura de qualidade além do volume de leads',
+  'Estrutura preparada para CRM, automações e evolução contínua',
+];
+
+const faqs = [
+  {
+    question: 'Tráfego pago gera resultado rápido?',
+    answer: 'Pode produzir sinais mais rápidos do que canais orgânicos, mas velocidade não substitui estrutura. Oferta, página, criativos, segmentação, verba, mensuração e atendimento influenciam diretamente o resultado.',
+  },
+  {
+    question: 'A Cout Solutions trabalha com Google Ads e Meta Ads?',
+    answer: 'Sim. A estratégia pode combinar Google Ads e Meta Ads conforme a intenção do público, o ciclo de compra, a oferta e o objetivo comercial da empresa.',
+  },
+  {
+    question: 'Preciso de uma landing page para anunciar?',
+    answer: 'Na maioria dos projetos, uma página dedicada aumenta a coerência entre anúncio e oferta, reduz dispersão e facilita a mensuração. A decisão depende da qualidade da estrutura atual e do objetivo da campanha.',
+  },
+  {
+    question: 'Como saber se a campanha está funcionando?',
+    answer: 'Além de custo por clique e custo por lead, é preciso acompanhar taxa de conversão, origem, qualidade dos contatos, avanço no funil e impacto comercial. Métricas de mídia isoladas não contam a história completa.',
+  },
+  {
+    question: 'É possível começar com uma verba menor?',
+    answer: 'Sim, desde que a expectativa seja proporcional e exista volume suficiente para aprender. O orçamento deve considerar mercado, região, objetivo, concorrência, ciclo de venda e capacidade de atendimento.',
+  },
+  {
+    question: 'A Cout Solutions também cuida da mensuração?',
+    answer: 'Sim. Eventos de conversão, origem, formulários, páginas e leitura do funil fazem parte da estrutura necessária para tomar decisões com mais segurança.',
+  },
+];
+
+function SectionLabel({ index, children }: { index: string; children: string }) {
+  return (
+    <div className="tp-section-label" aria-hidden="true">
+      <span>{index}</span>
+      <i />
+      <strong>{children}</strong>
+    </div>
+  );
+}
 
 export default function TrafficService() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
+    const cleanupJsonLd = createJsonLdScript('json-ld-traffic-service-premium', {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          '@id': `${canonicalUrl}#service`,
+          name: 'Gestão de Tráfego Pago e Performance',
+          url: canonicalUrl,
+          description: metaDescription,
+          serviceType: ['Google Ads', 'Meta Ads', 'Gestão de tráfego pago', 'Mídia de performance', 'Otimização de conversão'],
+          areaServed: ['Brasil'],
+          provider: {
+            '@id': 'https://www.coutsolutions.com.br/#organization',
+            '@type': 'Organization',
+            name: 'Cout Solutions',
+            url: 'https://www.coutsolutions.com.br/',
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' },
+            { '@type': 'ListItem', position: 2, name: 'Tráfego Pago', item: canonicalUrl },
+          ],
+        },
+      ],
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('.traffic-premium-route [data-reveal]'));
+    let observer: IntersectionObserver | null = null;
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealNodes.forEach((node) => node.classList.add('is-visible'));
+    } else {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer?.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      revealNodes.forEach((node) => observer?.observe(node));
+    }
+
+    return () => {
+      observer?.disconnect();
+      cleanupJsonLd();
+      cleanupSeo();
+      restoreDefaultSeoMeta();
+    };
+  }, []);
+
   return (
-    <ServicePageTemplate
-      eyebrow="Performance e mídia paga"
-      icon={Target}
-      title="Tráfego pago para empresas que precisam vender com previsibilidade"
-      description="Planejamos campanhas com estratégia, segmentação, criativos, landing pages e leitura de dados para reduzir desperdício e aumentar conversão."
-      canonicalUrl="https://www.coutsolutions.com.br/servicos/trafego-pago"
-      metaTitle="Tráfego Pago para Empresas | Google Ads e Meta Ads — Cout Solutions"
-      metaDescription="Gestão de tráfego pago para empresas que precisam gerar leads, vendas e oportunidades com campanhas estruturadas em Google Ads e Meta Ads."
-      ctaLabel="Solicitar diagnóstico de mídia"
-      features={[
-        {
-          icon: Target,
-          title: 'Campanhas com objetivo',
-          description: 'Cada campanha precisa de público, oferta, mensagem, página de destino e métrica de decisão.'
-        },
-        {
-          icon: TrendingUp,
-          title: 'Otimização contínua',
-          description: 'Acompanhamos dados para ajustar verba, públicos, criativos, posicionamentos e páginas de conversão.'
-        },
-        {
-          icon: BarChart3,
-          title: 'Leitura comercial',
-          description: 'Não olhamos só cliques. O foco é oportunidade qualificada, custo por lead, conversão e retorno comercial.'
-        }
-      ]}
-      included={[
-        'Planejamento de campanhas em Google Ads e Meta Ads',
-        'Estruturação de funil, públicos, criativos e páginas de destino',
-        'Mensuração de conversões e leitura de dados comerciais',
-        'Otimização de CPL, CPA, CTR e qualidade dos leads',
-        'Integração entre tráfego pago, site, landing page e atendimento',
-        'Relatórios objetivos para tomada de decisão'
-      ]}
-      audience={[
-        'Empresas que precisam gerar leads com previsibilidade e mensuração',
-        'Negócios que já anunciam, mas não sabem onde estão desperdiçando verba',
-        'Empresas que precisam integrar campanhas com landing pages e atendimento',
-        'Times comerciais que precisam de oportunidades mais qualificadas'
-      ]}
-      problems={[
-        'Campanhas com cliques, mas sem conversão comercial relevante',
-        'Ausência de rastreamento claro de leads, formulários, WhatsApp e eventos',
-        'Criativos, públicos e páginas desalinhados com a intenção do cliente',
-        'Decisões tomadas por achismo em vez de dados de campanha e funil'
-      ]}
-      faq={[
-        {
-          question: 'Tráfego pago gera resultado rápido?',
-          answer: 'Pode gerar sinais mais rápidos do que SEO, mas depende da oferta, página, criativos, segmentação, verba e acompanhamento. Campanha sem estrutura tende a desperdiçar investimento.'
-        },
-        {
-          question: 'A Cout Solutions trabalha com Google Ads e Meta Ads?',
-          answer: 'Sim. A gestão pode considerar Google Ads, Meta Ads, páginas de destino, mensuração de conversões, leitura de funil e ajustes contínuos.'
-        },
-        {
-          question: 'Preciso de landing page para anunciar?',
-          answer: 'Na maioria dos casos, sim. Uma página alinhada à campanha aumenta clareza, reduz dispersão e melhora a chance de conversão.'
-        },
-        {
-          question: 'Como saber se a campanha está dando certo?',
-          answer: 'É necessário acompanhar métricas como custo por lead, taxa de conversão, qualidade dos contatos, origem das oportunidades e impacto no processo comercial.'
-        }
-      ]}
-      relatedLinks={[
-        { label: 'Tráfego Pago em Niterói', path: '/trafego-pago-em-niteroi' },
-        { label: 'Criação de Sites', path: '/servicos/criacao-de-sites' },
-        { label: 'SEO', path: '/servicos/seo' },
-        { label: 'Automação com IA', path: '/servicos/automacao-com-ia' }
-      ]}
-    />
+    <div className="traffic-premium-route">
+      <aside className="tp-chapter-rail" aria-label="Navegação por capítulos">
+        {chapters.map((id, index) => (
+          <a key={id} href={`#${id}`} aria-label={`Ir ao capítulo ${index + 1}`}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+          </a>
+        ))}
+      </aside>
+
+      <section className="tp-hero" id="inicio" aria-labelledby="traffic-hero-title">
+        <div className="tp-hero-grid" aria-hidden="true" />
+        <div className="tp-hero-scan" aria-hidden="true" />
+        <div className="tp-wrap tp-hero-content">
+          <div className="tp-eyebrow"><span /> Performance e mídia paga</div>
+          <h1 id="traffic-hero-title">Tráfego pago para transformar <em>atenção em oportunidade.</em></h1>
+          <div className="tp-hero-bottom">
+            <p>A Cout Solutions conecta estratégia, campanha, landing page, mensuração e atendimento para que o investimento em mídia seja lido pelo que realmente produz para o negócio.</p>
+            <div className="tp-hero-actions">
+              <a href="/#contact" className="tp-button tp-button-primary">Solicitar diagnóstico de mídia <ArrowRight size={17} /></a>
+              <a href="#diagnostico" className="tp-button tp-button-ghost">Conhecer a estrutura <span>↓</span></a>
+            </div>
+          </div>
+
+          <div className="tp-signal-system" aria-label="Fluxo da estratégia de performance">
+            <div className="tp-signal-live"><i /> Sistema de aquisição ativo</div>
+            <div className="tp-signal-track">
+              {['INTENÇÃO', 'CAMPANHA', 'PÁGINA', 'LEAD', 'RECEITA'].map((item, index) => (
+                <div key={item} className="tp-signal-node"><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong></div>
+              ))}
+              <div className="tp-signal-line" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+        <div className="tp-hero-footer"><span>Scroll to explore</span><i /><span>01 — 08</span></div>
+      </section>
+
+      <section className="tp-diagnosis tp-light" id="diagnostico">
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="01">DIAGNOSIS</SectionLabel>
+          <div className="tp-editorial-intro">
+            <div>
+              <span className="tp-kicker">Resposta direta</span>
+              <h2>Comprar cliques não é o mesmo que construir demanda.</h2>
+            </div>
+            <p>Campanhas podem gerar movimento sem gerar negócio. A diferença aparece quando intenção, oferta, criativo, página, rastreamento e atendimento funcionam como partes do mesmo sistema — e cada decisão tem um critério claro.</p>
+          </div>
+          <div className="tp-architecture">
+            {architecture.map(([index, title, text]) => (
+              <article key={index}>
+                <div className="tp-architecture-head"><span>{index}</span><Crosshair size={17} /></div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="tp-system tp-dark" id="sistema">
+        <div className="tp-system-aura" aria-hidden="true" />
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="02">SYSTEM</SectionLabel>
+          <div className="tp-system-intro">
+            <div>
+              <span className="tp-kicker">Arquitetura de performance</span>
+              <h2>O que a Cout Solutions estrutura na operação de mídia.</h2>
+            </div>
+            <p>O escopo é definido a partir do objetivo real da empresa. Canal, criativo e verba são escolhas dentro da estratégia — não a estratégia inteira.</p>
+          </div>
+          <div className="tp-capability-grid">
+            {capabilities.map(({ index, icon: Icon, title, description }) => (
+              <article key={index}>
+                <div className="tp-capability-top"><span>{index}</span><Icon size={21} /></div>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="tp-measurement tp-light" id="mensuracao">
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="03">MEASUREMENT</SectionLabel>
+          <div className="tp-measure-layout">
+            <div className="tp-measure-copy">
+              <span className="tp-kicker">Leitura de negócio</span>
+              <h2>O clique inicia a conversa. O resultado acontece depois.</h2>
+              <p>A análise precisa atravessar a jornada inteira: anúncio, página, formulário, atendimento, qualificação e venda. Só assim é possível decidir onde manter, corrigir ou ampliar investimento.</p>
+              <Link to="/ferramentas/calculadora-cac" className="tp-inline-link">Calcule o seu CAC <ArrowRight size={15} /></Link>
+            </div>
+            <div className="tp-measure-console" aria-label="Camadas de mensuração">
+              {[
+                [Radar, 'Aquisição', 'Impressões, alcance, cliques e intenção'],
+                [Gauge, 'Eficiência', 'CTR, CPC, conversão, CPL e CPA'],
+                [UsersRound, 'Qualidade', 'Contato válido, perfil e avanço comercial'],
+                [CircleDollarSign, 'Negócio', 'Cliente, receita, CAC e retorno'],
+              ].map(([Icon, label, text], index) => {
+                const MetricIcon = Icon as typeof Radar;
+                return (
+                  <div className="tp-metric-row" key={label as string}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <MetricIcon size={19} />
+                    <strong>{label as string}</strong>
+                    <p>{text as string}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="tp-method tp-dark" id="metodo">
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="04">OPERATING LOOP</SectionLabel>
+          <div className="tp-method-heading">
+            <div>
+              <span className="tp-kicker">Otimização contínua</span>
+              <h2>Performance é um ciclo de decisões, não uma configuração inicial.</h2>
+            </div>
+            <Workflow size={44} strokeWidth={1.2} aria-hidden="true" />
+          </div>
+          <div className="tp-loop">
+            {operatingLoop.map(([index, title, text]) => (
+              <article key={index}>
+                <span>{index}</span>
+                <div><h3>{title}</h3><p>{text}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="tp-authority tp-dark" id="autoridade">
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="05">GOVERNANCE</SectionLabel>
+          <div className="tp-authority-frame">
+            <div className="tp-authority-copy">
+              <span className="tp-kicker">Operação digital / Brasil</span>
+              <h2>Mídia com visão de crescimento e responsabilidade sobre a decisão.</h2>
+              <p>Desde 2015, a Cout Solutions conecta marketing, tecnologia e inteligência para construir operações digitais mais claras, mensuráveis e preparadas para evoluir.</p>
+              <div className="tp-platforms"><span>GOOGLE ADS</span><span>META ADS</span><span>GA4</span><span>CRM</span></div>
+            </div>
+            <div className="tp-reasons">
+              <div className="tp-reasons-head"><Layers3 size={18} /><span>Critérios da operação</span></div>
+              {reasons.map((reason, index) => (
+                <div key={reason}><span>{String(index + 1).padStart(2, '0')}</span><p>{reason}</p><Check size={15} /></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="tp-faq tp-dark" id="faq">
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="06">FAQ</SectionLabel>
+          <div className="tp-faq-layout">
+            <div className="tp-faq-copy">
+              <span className="tp-kicker">Esclarecimentos comerciais</span>
+              <h2>Perguntas frequentes sobre tráfego pago.</h2>
+              <p>Respostas objetivas sobre canais, investimento, página, mensuração e expectativa de resultado.</p>
+            </div>
+            <div className="tp-faq-list">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <article className={isOpen ? 'is-open' : ''} key={faq.question}>
+                    <button type="button" onClick={() => setOpenFaq(isOpen ? null : index)} aria-expanded={isOpen}>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <strong>{faq.question}</strong>
+                      <ChevronDown size={18} />
+                    </button>
+                    <div className="tp-faq-answer" aria-hidden={!isOpen}><p>{faq.answer}</p></div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="tp-cta tp-dark" id="contato">
+        <div className="tp-cta-glow" aria-hidden="true" />
+        <div className="tp-wrap" data-reveal>
+          <SectionLabel index="07">NEXT CHAPTER</SectionLabel>
+          <div className="tp-cta-layout">
+            <h2>Sua empresa precisa de mais tráfego ou de uma operação que transforme mídia em oportunidade?</h2>
+            <div>
+              <Sparkles size={22} aria-hidden="true" />
+              <p>Diagnóstico de campanha, página, mensuração e processo comercial em uma única visão.</p>
+              <a href="/#contact" className="tp-button tp-button-primary">Solicitar diagnóstico de mídia <ArrowRight size={17} /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
