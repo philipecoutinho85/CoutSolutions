@@ -12,10 +12,8 @@ import {
   Megaphone,
   MousePointerClick,
   Radar,
-  Route,
   ScanSearch,
   Sparkles,
-  Target,
   UsersRound,
   Workflow,
 } from 'lucide-react';
