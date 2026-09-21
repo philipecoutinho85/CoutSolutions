@@ -11,7 +11,8 @@ export default function Layout() {
   const hideInternalFooterCta = [
     '/agencia-de-marketing-em-niteroi',
     '/criacao-de-sites-em-niteroi',
-    '/servicos/criacao-de-sites'
+    '/servicos/criacao-de-sites',
+    '/servicos/trafego-pago'
   ].includes(location.pathname);
   const headerRef = useRef<HTMLElement>(null);
   const previousPathRef = useRef(location.pathname);
