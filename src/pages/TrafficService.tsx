@@ -333,13 +333,13 @@ export default function TrafficService() {
         </div>
         <div className="tp-hero-footer">
           <a href="#diagnostico">Explore a estratégia <ChevronDown size={14} /></a><i />
-          {!reducedMotion && (
-            <button type="button" className="tp-motion-toggle" onClick={() => setMotionPaused((paused) => !paused)}>
-              {motionPaused ? <Play size={13} /> : <Pause size={13} />}
-              {motionPaused ? 'Ativar animação' : 'Pausar animação'}
-            </button>
-          )}
         </div>
+        {!reducedMotion && (
+          <button type="button" className="tp-motion-toggle" onClick={() => setMotionPaused((paused) => !paused)}>
+            {motionPaused ? <Play size={13} /> : <Pause size={13} />}
+            {motionPaused ? 'Ativar animação' : 'Pausar animação'}
+          </button>
+        )}
       </section>
 
       <div className="tp-acquisition-band">
