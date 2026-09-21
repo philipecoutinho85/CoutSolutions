@@ -260,7 +260,7 @@
 .tp-hero-footer { position: absolute; right: clamp(2rem,5vw,5rem); bottom: 30px; left: clamp(2rem,5vw,5rem); display: flex; align-items: center; gap: 16px; color: #b0b1ba; font-size: .59rem; letter-spacing: .14em; text-transform: uppercase; }
 .tp-hero-footer a { display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; min-height: 44px; }
 .tp-hero-footer i { height: 1px; flex: 1; background: rgba(255,255,255,.1); }
-.tp-motion-toggle { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 3px; color: #e3e3e8; background: rgba(7,8,10,.64); font: inherit; font-size: .65rem; letter-spacing: .02em; cursor: pointer; }
+.tp-motion-toggle { position: absolute; z-index: 3; top: 1.5rem; right: clamp(2rem,5vw,5rem); display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .55rem .8rem; border: 1px solid rgba(255,255,255,.2); border-radius: 3px; color: #e3e3e8; background: rgba(7,8,10,.64); font: inherit; font-size: .65rem; letter-spacing: .02em; cursor: pointer; }
 .tp-motion-toggle:hover { border-color: var(--tp-pink); background: #131318; }
 
 .tp-editorial-intro,
@@ -381,7 +381,8 @@
   .tp-wrap { width: min(calc(100% - 2.5rem), 1280px); }
   .tp-light, .tp-dark { padding: 5rem 0; }
   .tp-section-label { margin-bottom: 3.2rem; }
-  .internal-page-main .traffic-premium-route section.tp-hero { min-height: calc(100svh - 72px); padding: 3.2rem 0 6.5rem; }
+  .internal-page-main .traffic-premium-route section.tp-hero { min-height: calc(100svh - 72px); padding: 5rem 0 6.5rem; }
+  .tp-motion-toggle { top: 1rem; right: 1.25rem; }
   .internal-page-main .traffic-premium-route .tp-hero h1 { font-size: clamp(2.45rem, 7.8vw, 3.8rem) !important; margin-top: 1.4rem; line-height: 1.07; }
   .tp-hero-shade { background: linear-gradient(90deg, rgba(7,8,10,.88), rgba(7,8,10,.6) 65%, rgba(7,8,10,.3)), linear-gradient(0deg, #07080a, transparent 45%); }
   .tp-eyebrow { font-size: .56rem; letter-spacing: .12em; gap: 8px; }
