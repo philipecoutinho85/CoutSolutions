@@ -3,6 +3,7 @@
   "redirects": [
     { "source": "/ferramentas/index.html", "destination": "/ferramentas", "permanent": true },
     { "source": "/ferramentas/calculadora-cac/index.html", "destination": "/ferramentas/calculadora-cac", "permanent": true },
+    { "source": "/ferramentas/google-ads-budget-planner/index.html", "destination": "/ferramentas/google-ads-budget-planner", "permanent": true },
     {
       "source": "/marketing-digital-em-niteroi",
       "destination": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
@@ -148,6 +149,7 @@
   "rewrites": [
     { "source": "/ferramentas", "destination": "/ferramentas/index.html" },
     { "source": "/ferramentas/calculadora-cac", "destination": "/ferramentas/calculadora-cac/index.html" },
+    { "source": "/ferramentas/google-ads-budget-planner", "destination": "/ferramentas/google-ads-budget-planner/index.html" },
     { "source": "/sobre-a-cout-solutions", "destination": "/sobre-a-cout-solutions/index.html" },
     { "source": "/autor/philipe-coutinho", "destination": "/autor/philipe-coutinho/index.html" },
     { "source": "/cases", "destination": "/cases/index.html" },
@@ -208,4 +210,3 @@
     }
   ]
 }
-
