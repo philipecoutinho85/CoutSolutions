@@ -11,6 +11,8 @@ import {
   Layers3,
   Megaphone,
   MousePointerClick,
+  Pause,
+  Play,
   Radar,
   ScanSearch,
   Sparkles,
@@ -116,6 +118,10 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 
 export default function TrafficService() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [motionPaused, setMotionPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
   const heroRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
 
@@ -129,46 +135,77 @@ export default function TrafficService() {
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
+    let inView = true;
+
+    // Size the photograph and its light layers together so they remain aligned
+    // at every aspect ratio. Small overscan avoids the previous 16% enlargement.
+    const fitScene = () => {
+      const width = Math.max(hero.clientWidth, hero.clientHeight * (1672 / 941)) + 48;
+      const height = width * (941 / 1672);
+      const horizontalFocus = hero.clientWidth <= 760 ? 0.7 : 0.62;
+      scene.style.width = `${width}px`;
+      scene.style.height = `${height}px`;
+      scene.style.left = `${(hero.clientWidth - width) * horizontalFocus}px`;
+      scene.style.top = `${(hero.clientHeight - height) / 2}px`;
+    };
+    const canAnimate = () => !motionPaused && !preference.matches && !document.hidden && inView;
+    const syncPlayback = () => {
+      hero.dataset.motion = canAnimate() ? 'running' : 'paused';
+      if (!canAnimate()) scene.style.transform = '';
+    };
 
     const render = () => {
       frame = 0;
-      if (preference.matches || document.hidden) {
-        scene.style.transform = '';
-        return;
-      }
+      if (!canAnimate()) return;
       const bounds = hero.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
-      const scrollDepth = Math.min(36, Math.max(0, -bounds.top * 0.07));
-      scene.style.transform = `translate3d(${pointerX}px, ${scrollDepth + pointerY}px, 0) scale(1.06)`;
+      const scrollDepth = Math.min(7, Math.max(0, -bounds.top * 0.018));
+      scene.style.transform = `translate3d(${pointerX}px, ${scrollDepth + pointerY}px, 0)`;
     };
     const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(render);
+      if (canAnimate() && !frame) frame = window.requestAnimationFrame(render);
     };
     const move = (event: PointerEvent) => {
-      if (!finePointer.matches || preference.matches) return;
+      if (!finePointer.matches || !canAnimate()) return;
       const bounds = hero.getBoundingClientRect();
-      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * -12;
-      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
+      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * -10;
+      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -6;
       schedule();
     };
     const reset = () => { pointerX = 0; pointerY = 0; schedule(); };
+    const syncPreference = () => { setReducedMotion(preference.matches); reset(); syncPlayback(); };
+    const syncVisibility = () => { syncPlayback(); schedule(); };
+    const resize = () => { fitScene(); schedule(); };
+    const visibilityObserver = 'IntersectionObserver' in window
+      ? new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncVisibility(); })
+      : null;
+    const resizeObserver = 'ResizeObserver' in window ? new ResizeObserver(resize) : null;
+
+    fitScene();
+    syncPlayback();
+    visibilityObserver?.observe(hero);
+    resizeObserver?.observe(hero);
 
     hero.addEventListener('pointermove', move, { passive: true });
     hero.addEventListener('pointerleave', reset);
     window.addEventListener('scroll', schedule, { passive: true });
-    preference.addEventListener('change', reset);
-    document.addEventListener('visibilitychange', schedule);
+    window.addEventListener('resize', resize, { passive: true });
+    preference.addEventListener('change', syncPreference);
+    document.addEventListener('visibilitychange', syncVisibility);
     schedule();
     return () => {
       window.cancelAnimationFrame(frame);
       hero.removeEventListener('pointermove', move);
       hero.removeEventListener('pointerleave', reset);
       window.removeEventListener('scroll', schedule);
-      preference.removeEventListener('change', reset);
-      document.removeEventListener('visibilitychange', schedule);
+      window.removeEventListener('resize', resize);
+      preference.removeEventListener('change', syncPreference);
+      document.removeEventListener('visibilitychange', syncVisibility);
+      visibilityObserver?.disconnect();
+      resizeObserver?.disconnect();
       scene.style.transform = '';
     };
-  }, []);
+  }, [motionPaused]);
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
@@ -246,12 +283,13 @@ export default function TrafficService() {
         ))}
       </aside>
 
-      <section ref={heroRef} className="tp-hero" id="inicio" aria-labelledby="traffic-hero-title">
+      <section ref={heroRef} className="tp-hero" id="inicio" aria-labelledby="traffic-hero-title" data-motion="paused">
         <div ref={sceneRef} className="tp-hero-scene" aria-hidden="true">
+          <div className="tp-hero-artwork">
           <img
-            src="/images/traffic-immersive-hero-1672.webp"
-            srcSet="/images/traffic-immersive-hero-960.webp 960w, /images/traffic-immersive-hero-1672.webp 1672w"
-            sizes="100vw"
+            src="/images/traffic-immersive-hq-1672.webp"
+            srcSet="/images/traffic-immersive-hq-960.webp 960w, /images/traffic-immersive-hq-1672.webp 1672w"
+            sizes="(max-aspect-ratio: 1672/941) 180vh, 102vw"
             width="1672"
             height="941"
             alt=""
@@ -259,6 +297,22 @@ export default function TrafficService() {
             fetchPriority="high"
             decoding="async"
           />
+          <svg className="tp-hero-lights" viewBox="0 0 1672 941" fill="none" focusable="false">
+            <defs>
+              <radialGradient id="tp-gateway-light"><stop stopColor="#ffadbd" stopOpacity=".8" /><stop offset=".35" stopColor="#fd3661" stopOpacity=".34" /><stop offset="1" stopColor="#fd3661" stopOpacity="0" /></radialGradient>
+              <linearGradient id="tp-floor-light" x1="1238" y1="580" x2="1238" y2="941" gradientUnits="userSpaceOnUse"><stop stopColor="#ffd8e1" stopOpacity=".1" /><stop offset=".4" stopColor="#ff6386" stopOpacity=".5" /><stop offset="1" stopColor="#fd3661" stopOpacity="0" /></linearGradient>
+            </defs>
+            <ellipse className="tp-light-breath" cx="1230" cy="540" rx="190" ry="240" fill="url(#tp-gateway-light)" />
+            <path className="tp-light-reflection" d="M1218 574 L1248 574 L1445 941 L1030 941 Z" fill="url(#tp-floor-light)" />
+            <g className="tp-light-edges" stroke="#ff6e91" strokeWidth="2">
+              <path d="M812 0 V504 M1034 470 V552 M1435 495 V560 M1630 349 V478" />
+            </g>
+            <g strokeLinecap="round">
+              <path className="tp-light-travel tp-light-travel-left" pathLength="100" d="M-100 961 C295 922 730 835 1010 719 C1172 651 1226 622 1173 607 C1122 594 1138 581 1233 568" />
+              <path className="tp-light-travel tp-light-travel-right" pathLength="100" d="M1770 795 C1543 720 1370 660 1277 612 C1238 591 1240 580 1233 568" />
+            </g>
+          </svg>
+          </div>
         </div>
         <div className="tp-hero-shade" aria-hidden="true" />
         <div className="tp-wrap tp-hero-content">
@@ -277,7 +331,15 @@ export default function TrafficService() {
             </div>
           </div>
         </div>
-        <div className="tp-hero-footer"><a href="#diagnostico">Explore a estratégia <ChevronDown size={14} /></a><i /><span>Da atenção à oportunidade</span></div>
+        <div className="tp-hero-footer">
+          <a href="#diagnostico">Explore a estratégia <ChevronDown size={14} /></a><i />
+          {!reducedMotion && (
+            <button type="button" className="tp-motion-toggle" onClick={() => setMotionPaused((paused) => !paused)}>
+              {motionPaused ? <Play size={13} /> : <Pause size={13} />}
+              {motionPaused ? 'Ativar animação' : 'Pausar animação'}
+            </button>
+          )}
+        </div>
       </section>
 
       <div className="tp-acquisition-band">
