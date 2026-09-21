@@ -41,6 +41,56 @@
 .tp-light { background: var(--tp-light); color: var(--tp-text); }
 .tp-dark { background: var(--tp-ink); color: var(--tp-white); }
 
+/* The shared internal-page theme is intentionally dark and uses !important.
+   These route-scoped rules restore the editorial light/dark rhythm without
+   changing any other page. */
+.internal-page-main .traffic-premium-route section.tp-light {
+  background: var(--tp-light) !important;
+  color: var(--tp-text) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-light h1,
+.internal-page-main .traffic-premium-route section.tp-light h2,
+.internal-page-main .traffic-premium-route section.tp-light h3,
+.internal-page-main .traffic-premium-route section.tp-light strong {
+  color: var(--tp-text) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-light p {
+  color: var(--tp-muted) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-dark,
+.internal-page-main .traffic-premium-route section.tp-hero {
+  color: var(--tp-white) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-dark h1,
+.internal-page-main .traffic-premium-route section.tp-dark h2,
+.internal-page-main .traffic-premium-route section.tp-dark h3,
+.internal-page-main .traffic-premium-route section.tp-dark strong,
+.internal-page-main .traffic-premium-route section.tp-hero h1,
+.internal-page-main .traffic-premium-route section.tp-hero h2,
+.internal-page-main .traffic-premium-route section.tp-hero h3 {
+  color: var(--tp-white) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-dark p,
+.internal-page-main .traffic-premium-route section.tp-hero p {
+  color: var(--tp-dark-muted) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-measurement {
+  background: #eeede8 !important;
+}
+.internal-page-main .traffic-premium-route section.tp-system {
+  background: linear-gradient(180deg, #08090b, #0b0d10) !important;
+}
+.internal-page-main .traffic-premium-route section.tp-method,
+.internal-page-main .traffic-premium-route section.tp-cta {
+  background: #090a0c !important;
+}
+.internal-page-main .traffic-premium-route section.tp-authority {
+  background: #050506 !important;
+}
+.internal-page-main .traffic-premium-route section.tp-faq {
+  background: #08090b !important;
+}
+
 .tp-light,
 .tp-dark { position: relative; padding: clamp(6.5rem, 9vw, 9.5rem) 0; border-top: 1px solid var(--tp-dark-line); }
 .tp-light { border-top-color: var(--tp-line); }
