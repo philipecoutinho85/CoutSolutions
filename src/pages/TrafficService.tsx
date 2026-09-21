@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -116,6 +116,59 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 
 export default function TrafficService() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const scene = sceneRef.current;
+    if (!hero || !scene) return;
+
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const render = () => {
+      frame = 0;
+      if (preference.matches || document.hidden) {
+        scene.style.transform = '';
+        return;
+      }
+      const bounds = hero.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      const scrollDepth = Math.min(36, Math.max(0, -bounds.top * 0.07));
+      scene.style.transform = `translate3d(${pointerX}px, ${scrollDepth + pointerY}px, 0) scale(1.06)`;
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(render);
+    };
+    const move = (event: PointerEvent) => {
+      if (!finePointer.matches || preference.matches) return;
+      const bounds = hero.getBoundingClientRect();
+      pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * -12;
+      pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * -8;
+      schedule();
+    };
+    const reset = () => { pointerX = 0; pointerY = 0; schedule(); };
+
+    hero.addEventListener('pointermove', move, { passive: true });
+    hero.addEventListener('pointerleave', reset);
+    window.addEventListener('scroll', schedule, { passive: true });
+    preference.addEventListener('change', reset);
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      hero.removeEventListener('pointermove', move);
+      hero.removeEventListener('pointerleave', reset);
+      window.removeEventListener('scroll', schedule);
+      preference.removeEventListener('change', reset);
+      document.removeEventListener('visibilitychange', schedule);
+      scene.style.transform = '';
+    };
+  }, []);
 
   useEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
@@ -171,7 +224,7 @@ export default function TrafficService() {
             observer?.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+      }, { threshold: 0.01, rootMargin: '0px 0px -24px 0px' });
       revealNodes.forEach((node) => observer?.observe(node));
     }
 
@@ -193,22 +246,43 @@ export default function TrafficService() {
         ))}
       </aside>
 
-      <section className="tp-hero" id="inicio" aria-labelledby="traffic-hero-title">
-        <div className="tp-hero-grid" aria-hidden="true" />
-        <div className="tp-hero-scan" aria-hidden="true" />
+      <section ref={heroRef} className="tp-hero" id="inicio" aria-labelledby="traffic-hero-title">
+        <div ref={sceneRef} className="tp-hero-scene" aria-hidden="true">
+          <img
+            src="/images/traffic-immersive-hero-1672.webp"
+            srcSet="/images/traffic-immersive-hero-960.webp 960w, /images/traffic-immersive-hero-1672.webp 1672w"
+            sizes="100vw"
+            width="1672"
+            height="941"
+            alt=""
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </div>
+        <div className="tp-hero-shade" aria-hidden="true" />
         <div className="tp-wrap tp-hero-content">
-          <div className="tp-eyebrow"><span /> Performance e mídia paga</div>
-          <h1 id="traffic-hero-title">Tráfego pago para transformar <em>atenção em oportunidade.</em></h1>
+          <div className="tp-eyebrow"><span /> Cout Solutions · Mídia de performance</div>
+          <h1 id="traffic-hero-title"><span>Tráfego pago.</span><span>Sua marca na</span><em>hora da decisão.</em></h1>
           <div className="tp-hero-bottom">
-            <p>A Cout Solutions conecta estratégia, campanha, landing page, mensuração e atendimento para que o investimento em mídia seja lido pelo que realmente produz para o negócio.</p>
+            <p>Google Ads e Meta Ads conectados a páginas e dados. Para atrair pessoas com intenção e criar oportunidades reais para o seu negócio.</p>
             <div className="tp-hero-actions">
-              <a href="/#contact" className="tp-button tp-button-primary">Solicitar diagnóstico de mídia <ArrowRight size={17} /></a>
-              <a href="#diagnostico" className="tp-button tp-button-ghost">Conhecer a estrutura <span>↓</span></a>
+              <a href="/#contact" className="tp-button tp-button-primary">Quero atrair mais clientes <ArrowRight size={17} /></a>
+              <a href="#metodo" className="tp-hero-explore">Conheça o método <ArrowRight size={16} /></a>
+            </div>
+            <div className="tp-hero-pillars" aria-label="Pilares da estratégia">
+              <span><Check size={14} /> Estratégia</span>
+              <span><Check size={14} /> Criativos</span>
+              <span><Check size={14} /> Mensuração</span>
             </div>
           </div>
+        </div>
+        <div className="tp-hero-footer"><a href="#diagnostico">Explore a estratégia <ChevronDown size={14} /></a><i /><span>Da atenção à oportunidade</span></div>
+      </section>
 
-          <div className="tp-signal-system" aria-label="Fluxo da estratégia de performance">
-            <div className="tp-signal-live"><i /> Sistema de aquisição ativo</div>
+      <div className="tp-acquisition-band">
+          <div className="tp-wrap tp-signal-system" aria-label="Fluxo da estratégia de performance">
+            <div className="tp-signal-live"><i /> Uma estratégia. Toda a jornada.</div>
             <div className="tp-signal-track">
               {['INTENÇÃO', 'CAMPANHA', 'PÁGINA', 'LEAD', 'RECEITA'].map((item, index) => (
                 <div key={item} className="tp-signal-node"><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong></div>
@@ -216,9 +290,7 @@ export default function TrafficService() {
               <div className="tp-signal-line" aria-hidden="true" />
             </div>
           </div>
-        </div>
-        <div className="tp-hero-footer"><span>Scroll to explore</span><i /><span>01 — 08</span></div>
-      </section>
+      </div>
 
       <section className="tp-diagnosis tp-light" id="diagnostico">
         <div className="tp-wrap" data-reveal>
