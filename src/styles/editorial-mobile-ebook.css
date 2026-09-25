@@ -1,0 +1,265 @@
+/* Mobile e-book treatment for every editorial Insight.
+   Keeps article content and desktop layout intact while turning the narrow
+   viewport into a continuous, chapter-based reading experience. */
+
+@media (max-width: 760px) {
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) {
+    position: relative;
+    padding: 38px 14px 68px !important;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(253, 54, 97, .07), transparent 22rem),
+      linear-gradient(180deg, #f2f4f7 0%, #f7f7f8 52%, #eef1f4 100%) !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Navegação estrutural"] {
+    width: 100%;
+    padding-inline: 8px;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  /* Cover */
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header {
+    position: relative;
+    width: 100%;
+    margin-top: 18px !important;
+    padding: 28px 22px 22px !important;
+    border: 1px solid #dfe3e9 !important;
+    border-radius: 24px !important;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(253, 54, 97, .11), transparent 16rem),
+      linear-gradient(145deg, #ffffff 0%, #fbfbfc 100%) !important;
+    box-shadow:
+      0 22px 48px rgba(15, 23, 42, .12),
+      inset 5px 0 0 rgba(253, 54, 97, .92) !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header::after {
+    content: "COUT INSIGHTS";
+    position: absolute;
+    top: 14px;
+    right: 17px;
+    color: #9aa3b1;
+    font-size: .58rem;
+    font-weight: 900;
+    letter-spacing: .2em;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header > div:first-child {
+    padding-right: 74px;
+    font-size: .66rem;
+    line-height: 1.5;
+    letter-spacing: .15em !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header h1 {
+    margin-top: 20px !important;
+    font-size: clamp(2rem, 9.3vw, 2.55rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.045em !important;
+    text-wrap: balance;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header > p {
+    margin-top: 22px !important;
+    font-size: 1.05rem !important;
+    line-height: 1.72 !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header > div:nth-of-type(2) {
+    margin-top: 20px !important;
+    gap: 8px 10px !important;
+    font-size: .75rem !important;
+    line-height: 1.55;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header > figure {
+    width: calc(100% + 44px);
+    margin: 28px -22px -22px !important;
+    border-width: 1px 0 0 !important;
+    border-radius: 0 0 23px 23px !important;
+    background: #eef1f4 !important;
+  }
+
+  /* Front matter and closing pages */
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]):not(#cout-newsletter-capture),
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] {
+    width: 100%;
+    margin-top: 18px !important;
+    padding: 22px 20px !important;
+    border: 1px solid #dfe3e9 !important;
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, .96) !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .075) !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[aria-labelledby="direct-answer-title"] {
+    border-color: rgba(253, 54, 97, .3) !important;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(253, 54, 97, .1), transparent 13rem),
+      #fff !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) h2,
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] h2 {
+    letter-spacing: -.025em;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] {
+    padding-bottom: 24px !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] ol {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] a {
+    display: flex !important;
+    width: 100%;
+    padding: 10px 0;
+    font-size: .9rem !important;
+  }
+
+  /* Chapters */
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose {
+    width: 100%;
+    margin-top: 18px !important;
+    font-size: 1.025rem !important;
+    line-height: 1.86 !important;
+    counter-reset: ebook-chapter;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose > section,
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose > section:nth-of-type(even) {
+    position: relative;
+    margin: 0 0 18px !important;
+    padding: 27px 20px 25px;
+    border: 1px solid #dfe3e9;
+    border-radius: 20px;
+    background:
+      linear-gradient(90deg, rgba(253, 54, 97, .82) 0 3px, transparent 3px),
+      #fff !important;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .075);
+    counter-increment: ebook-chapter;
+    scroll-margin-top: 92px;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose > section > h2::before {
+    content: "Capítulo " counter(ebook-chapter, decimal-leading-zero);
+    display: block;
+    margin-bottom: 9px;
+    color: #d92550;
+    font-family: inherit;
+    font-size: .67rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose h2 {
+    margin-bottom: 1.15rem !important;
+    font-size: clamp(1.55rem, 7vw, 1.9rem) !important;
+    line-height: 1.13 !important;
+    letter-spacing: -.035em !important;
+    text-wrap: balance;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose p {
+    margin-bottom: 1.35rem !important;
+    line-height: 1.86 !important;
+    hyphens: auto;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose li {
+    margin-block: .55rem;
+    line-height: 1.75;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose figure {
+    margin: 1.6rem -8px !important;
+    border-radius: 16px !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose :is(table, pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* FAQ, references and related readings behave like the final pages of the book. */
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[aria-labelledby="faq-title"] > h2,
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[aria-labelledby="references-title"] > h2,
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([aria-labelledby]) > h2 {
+    font-size: 1.6rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) details[class*="bg-white"] {
+    padding: 18px !important;
+    border-radius: 15px !important;
+    background: #f8f9fb !important;
+    box-shadow: none !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section:not([class*="bg-slate-900"]) a[class*="border"] {
+    padding: 16px !important;
+    border-radius: 14px !important;
+    background: #f8f9fb !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] {
+    width: 100%;
+    margin-top: 18px !important;
+    padding: 24px 20px !important;
+    border: 1px solid rgba(255, 255, 255, .1) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 18px 38px rgba(15, 23, 42, .18) !important;
+  }
+
+  /* Newsletter becomes the subscription page at the end of the reading flow. */
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) #cout-newsletter-capture {
+    width: 100% !important;
+    margin-top: 18px !important;
+    padding: 24px 20px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, .09) !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) #cout-newsletter-capture > div {
+    gap: 22px !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) #cout-newsletter-capture h2 {
+    font-size: 1.8rem !important;
+    line-height: 1.08 !important;
+  }
+
+  .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) #cout-newsletter-capture form {
+    padding: 18px !important;
+    border-radius: 16px !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header,
+    .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > .prose > section,
+    .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section,
+    .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Índice do artigo"] {
+      animation: ebook-page-reveal .48s ease both;
+    }
+  }
+}
+
+@keyframes ebook-page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
