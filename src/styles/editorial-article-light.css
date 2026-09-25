@@ -1,5 +1,6 @@
 /* Ajustes visuais exclusivos dos posts editoriais.
-   Mantém o topo e CTAs de destaque escuros, sem alterar copy, SEO ou estrutura de conteúdo. */
+   Regra de design: o topo editorial nunca usa fundo preto/escuro.
+   Mantém a estrutura aprovada, com superfície clara, alto contraste e acento Cout. */
 
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) {
   width: 100% !important;
@@ -9,7 +10,7 @@
   color: #191b1f !important;
 }
 
-/* Topo editorial: preserva a linguagem premium escura. */
+/* Topo editorial: sempre claro. Não reintroduzir fundo preto nesta área. */
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > nav[aria-label="Navegação estrutural"],
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header {
   width: min(100%, 900px);
@@ -30,27 +31,39 @@
 
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header {
   padding: clamp(28px, 4vw, 46px);
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid #e5e7eb !important;
   border-radius: 28px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 82% 14%, rgba(253,54,97,.18), transparent 23rem),
-    linear-gradient(180deg, #070709 0%, #101116 100%) !important;
+    radial-gradient(circle at 92% 10%, rgba(253, 54, 97, .08), transparent 24rem),
+    linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%) !important;
+  box-shadow: 0 22px 60px rgba(15, 23, 42, .08) !important;
 }
 
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header h1 {
-  color: #f7f7f5 !important;
+  color: #0f172a !important;
 }
 
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header p,
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header div,
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header span {
-  color: #b7bbc4 !important;
+  color: #64748b !important;
 }
 
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header div > span:first-child,
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header svg {
   color: #fd3661 !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header a[href="/autor/philipe-coutinho"] {
+  color: #18202d !important;
+  font-weight: 800 !important;
+  text-decoration-color: rgba(253, 54, 97, .42) !important;
+}
+
+.internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > header a[href="/autor/philipe-coutinho"]:hover {
+  color: #c51f47 !important;
+  text-decoration-color: #fd3661 !important;
 }
 
 /* Coluna de leitura: 740 px no desktop, fluida no mobile. */
@@ -127,7 +140,7 @@
   margin-bottom: 1.75rem;
 }
 
-/* Blocos de destaque seguem escuros. */
+/* Blocos de destaque podem permanecer escuros; a restrição vale para o topo editorial. */
 .internal-page-main > article:has(nav[aria-label="Índice do artigo"]) > section[class*="bg-slate-900"] {
   background:
     radial-gradient(circle at 86% 12%, rgba(253,54,97,.16), transparent 18rem),
