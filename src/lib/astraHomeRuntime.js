@@ -67,6 +67,7 @@ export function initAstraHome(scope, onContact) {
 
   const portalBackdrop = q('.portal-backdrop');
   const sourceImage = q('.portal-backdrop img');
+  const portalPlane = q('.portal-image-plane');
   const portalMap = document.createElement('div');
   portalMap.className = 'portal-map';
   portalMap.setAttribute('aria-hidden', 'true');
@@ -122,7 +123,10 @@ export function initAstraHome(scope, onContact) {
   wallRight.className = 'portal-wall portal-wall-right';
   wallRight.innerHTML = '<p>Um futuro extraordinário começa com boas escolhas.</p>';
   portalMap.append(wallLeft, wallRight);
-  portalBackdrop?.append(portalMap);
+  const surfaceLight = document.createElement('div');
+  surfaceLight.className = 'portal-surface-light';
+  portalMap.append(surfaceLight);
+  (portalPlane || portalBackdrop)?.append(portalMap);
 
   function requestTick() {
     if (!raf && !document.hidden && !destroyed) raf = nextFrame(tick);
@@ -132,6 +136,18 @@ export function initAstraHome(scope, onContact) {
     if (destroyed) return;
     vh = innerHeight;
     heroH = hero.offsetHeight;
+    if (portalBackdrop && portalPlane) {
+      const width = portalBackdrop.clientWidth;
+      const compactRoom = mobile.matches || width / portalBackdrop.clientHeight <= 1.4;
+      const planeWidth = compactRoom ? width : Math.max(width, portalBackdrop.clientHeight * 2);
+      const left = compactRoom ? 0 : (width - planeWidth) * .72;
+      portalBackdrop.style.setProperty('--portal-plane-width', `${planeWidth}px`);
+      portalBackdrop.style.setProperty('--portal-plane-left', `${left}px`);
+      // Keep the existing right-hand inscription on the visible portion of its wall.
+      const wallLeft = Math.min(planeWidth * .855, width - left - 110);
+      portalBackdrop.style.setProperty('--portal-wall-right', `${wallLeft / planeWidth * 100}%`);
+      portalBackdrop.style.setProperty('--portal-wall-width', `${Math.max(85, Math.min(planeWidth * .1, width - left - wallLeft - 22))}px`);
+    }
     caseTop = caseEl.offsetTop;
     caseH = caseEl.offsetHeight;
     aboutTop = about.offsetTop;
@@ -144,6 +160,7 @@ export function initAstraHome(scope, onContact) {
 
   function setMotion() {
     if (reduced.matches) paused = true;
+    if (paused) { px = 0; py = 0; }
     motionButton.disabled = reduced.matches;
     scope.classList.toggle('no-motion', paused);
     motionButton.setAttribute('aria-pressed', String(paused));
@@ -192,12 +209,15 @@ export function initAstraHome(scope, onContact) {
       const hy = py * motion;
 
       if (heroVisible || paused) {
-        scene.style.setProperty('--farx', `${(-hx * 2).toFixed(2)}px`);
+        const approach = clamp(y / Math.max(heroH, 1), 0, 1);
+        scene.style.setProperty('--portal-scale', (paused ? 1 : 1.025 + approach * .035 * motion).toFixed(4));
+        scene.style.setProperty('--portal-light-x', `${(69 + hx * 4).toFixed(2)}%`);
+        scene.style.setProperty('--farx', `${(hx * 3).toFixed(2)}px`);
         scene.style.setProperty('--fary', `${(-hy * 1.5).toFixed(2)}px`);
         scene.style.setProperty('--edgex', `${(hx * 1.2).toFixed(2)}px`);
         scene.style.setProperty('--edgey', `${(hy * .7).toFixed(2)}px`);
-        scene.style.setProperty('--bgx', `${(-hx * 7).toFixed(2)}px`);
-        scene.style.setProperty('--bgy', `${(hy * 3).toFixed(2)}px`);
+        scene.style.setProperty('--bgx', `${(-hx * 11).toFixed(2)}px`);
+        scene.style.setProperty('--bgy', `${(-hy * 5).toFixed(2)}px`);
         scene.style.setProperty('--airx', `${(-hx * 15).toFixed(2)}px`);
         scene.style.setProperty('--airy', `${(-hy * 9).toFixed(2)}px`);
         scene.style.setProperty('--lx', `${(hx * 22).toFixed(2)}px`);
@@ -227,8 +247,9 @@ export function initAstraHome(scope, onContact) {
   on(window, 'resize', measure, { passive: true });
   on(hero, 'pointermove', (event) => {
     if (!fine.matches || mobile.matches || paused) return;
-    targetX = (event.clientX / innerWidth - .5) * 2;
-    targetY = (event.clientY / vh - .5) * 2;
+    const bounds = hero.getBoundingClientRect();
+    targetX = clamp(((event.clientX - bounds.left) / bounds.width - .5) * 2, -1, 1);
+    targetY = clamp(((event.clientY - bounds.top) / bounds.height - .5) * 2, -1, 1);
     requestTick();
   }, { passive: true });
   on(hero, 'pointerleave', () => {
@@ -313,7 +334,12 @@ export function initAstraHome(scope, onContact) {
       }
     }
   });
-  onMedia(mobile, (event) => { if (!event.matches) closeMenu(); });
+  onMedia(mobile, (event) => {
+    if (!event.matches) closeMenu();
+    targetX = 0; targetY = 0; px = 0; py = 0;
+    measure();
+  });
+  onMedia(fine, () => { targetX = 0; targetY = 0; dirty = true; requestTick(); });
 
   const serviceTabs = qa('.service-tab');
   const servicePanels = qa('.service-panel');
