@@ -1,0 +1,112 @@
+/* Preserve the approved hero. One proportional image plane keeps the photo,
+   doorway lighting and wall lettering registered at every viewport size. */
+html.cout-astra-active .hero .portal-backdrop {
+  transform: translate3d(var(--bgx, 0px), var(--bgy, 0px), 0) scale(var(--portal-scale, 1.025));
+  transform-origin: 68% 55%;
+}
+html.cout-astra-active .hero .portal-image-plane {
+  position: absolute;
+  width: var(--portal-plane-width, max(100%, 200svh));
+  aspect-ratio: 2;
+  left: var(--portal-plane-left, calc((100% - 200svh) * .72));
+  top: 50%;
+  transform: translateY(-50%);
+}
+html.cout-astra-active .hero .portal-image-plane > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+  animation: none;
+  filter: none;
+}
+html.cout-astra-active .hero .portal-far img {
+  display: block;
+  aspect-ratio: 2;
+  object-fit: cover;
+  animation: none;
+  transform: translate3d(var(--farx, 0px), var(--fary, 0px), 0) scale(1.025);
+  transform-origin: 68% 55%;
+}
+html.cout-astra-active .hero .portal-trace {
+  stroke-width: .7;
+  stroke: #fff0f3;
+  filter: drop-shadow(0 0 3px #fd366180);
+  animation: portalSoftLight 12s ease-in-out infinite alternate;
+}
+html.cout-astra-active .hero .portal-trace .light-run {
+  stroke-width: 1;
+  stroke-dasharray: 7 93;
+  animation-duration: 14s;
+  opacity: .35;
+}
+html.cout-astra-active .hero .portal-reflection { display: none; }
+html.cout-astra-active .hero .portal-bloom {
+  opacity: .2;
+  filter: blur(15px);
+  background: radial-gradient(ellipse, transparent 46%, #fd366122 66%, transparent 80%);
+  animation: portalSoftLight 12s ease-in-out infinite alternate;
+}
+html.cout-astra-active .hero .portal-surface-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .48;
+  background: radial-gradient(ellipse 17% 34% at var(--portal-light-x, 69%) 61%, #ffc5d514, transparent 75%),
+    radial-gradient(ellipse 24% 16% at var(--portal-light-x, 69%) 85%, #ff849916, transparent 78%);
+  transform: translate3d(var(--edgex, 0px), var(--edgey, 0px), 0);
+}
+html.cout-astra-active .hero .portal-light { display: none; }
+html.cout-astra-active .hero .portal-air { opacity: .18; animation-duration: 18s; }
+html.cout-astra-active .hero .portal-floor { opacity: .22; animation-duration: 18s; }
+html.cout-astra-active .hero .hero-shade {
+  background: linear-gradient(90deg, #020506b3 0%, #02050652 24%, transparent 53%),
+    linear-gradient(180deg, #02050666, transparent 20%, transparent 88%, #020506b3);
+}
+html.cout-astra-active .hero .portal-wall {
+  color: #d2d9df;
+  text-shadow: 0 1px 2px #000c, 0 -1px 1px #ffffff12;
+}
+html.cout-astra-active .hero .portal-wall-right {
+  left: var(--portal-wall-right, 85.5%);
+  width: var(--portal-wall-width, 10%);
+  letter-spacing: .1em;
+}
+html.cout-astra-active .hero .action.primary {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 #ffffff35, 0 8px 30px #fd366123;
+  transition: transform .25s ease-out, background .25s, box-shadow .25s;
+}
+html.cout-astra-active .hero .action.primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 32%, #ffffff20 50%, transparent 68%);
+  transform: translateX(-105%);
+  transition: transform .7s ease;
+  pointer-events: none;
+}
+html.cout-astra-active .hero .action.primary:hover::after,
+html.cout-astra-active .hero .action.primary:focus-visible::after { transform: translateX(105%); }
+@keyframes portalSoftLight { from { opacity: .25; } to { opacity: .5; } }
+@media (max-width: 760px) {
+  html.cout-astra-active .hero .portal-image-plane { width: 100%; left: 0; }
+  html.cout-astra-active .hero .hero-shade {
+    background: linear-gradient(180deg, #020506 0%, #020506 26%, #020506dd 39%, transparent 57%, transparent 87%, #020506 100%);
+  }
+  html.cout-astra-active .hero .portal-wall-right { left: 85.5%; width: 13.2%; }
+  html.cout-astra-active .hero .portal-surface-light { opacity: .25; }
+}
+html.cout-astra-active .no-motion .hero .portal-backdrop,
+html.cout-astra-active .no-motion .hero .portal-far img { transform: none; }
+html.cout-astra-active .no-motion .hero .portal-trace .light-run { display: none; }
+html.cout-astra-active .no-motion .hero .action.primary,
+html.cout-astra-active .no-motion .hero .action.primary::after { transition: none; }
+html.cout-astra-active .no-motion .hero .action.primary::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html.cout-astra-active .hero .portal-far img { transform: none; }
+  html.cout-astra-active .hero .action.primary::after { display: none; }
+}
