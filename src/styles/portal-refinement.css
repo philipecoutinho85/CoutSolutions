@@ -8,7 +8,7 @@ html.cout-astra-active .hero .portal-image-plane {
   position: absolute;
   width: var(--portal-plane-width, max(100%, 200svh));
   aspect-ratio: 2;
-  left: var(--portal-plane-left, calc((100% - 200svh) * .72));
+  left: var(--portal-plane-left, min(0px, calc((100% - 200svh) * .72)));
   top: 50%;
   transform: translateY(-50%);
 }
@@ -92,6 +92,9 @@ html.cout-astra-active .hero .action.primary::after {
 html.cout-astra-active .hero .action.primary:hover::after,
 html.cout-astra-active .hero .action.primary:focus-visible::after { transform: translateX(105%); }
 @keyframes portalSoftLight { from { opacity: .25; } to { opacity: .5; } }
+@media (min-width: 761px) and (max-aspect-ratio: 7/5) {
+  html.cout-astra-active .hero .portal-image-plane { width: 100%; left: 0; }
+}
 @media (max-width: 760px) {
   html.cout-astra-active .hero .portal-image-plane { width: 100%; left: 0; }
   html.cout-astra-active .hero .hero-shade {

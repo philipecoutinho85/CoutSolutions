@@ -138,8 +138,9 @@ export function initAstraHome(scope, onContact) {
     heroH = hero.offsetHeight;
     if (portalBackdrop && portalPlane) {
       const width = portalBackdrop.clientWidth;
-      const planeWidth = mobile.matches ? width : Math.max(width, portalBackdrop.clientHeight * 2);
-      const left = mobile.matches ? 0 : (width - planeWidth) * .72;
+      const compactRoom = mobile.matches || width / portalBackdrop.clientHeight <= 1.4;
+      const planeWidth = compactRoom ? width : Math.max(width, portalBackdrop.clientHeight * 2);
+      const left = compactRoom ? 0 : (width - planeWidth) * .72;
       portalBackdrop.style.setProperty('--portal-plane-width', `${planeWidth}px`);
       portalBackdrop.style.setProperty('--portal-plane-left', `${left}px`);
       // Keep the existing right-hand inscription on the visible portion of its wall.
