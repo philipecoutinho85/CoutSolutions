@@ -144,9 +144,11 @@ export function initAstraHome(scope, onContact) {
       portalBackdrop.style.setProperty('--portal-plane-width', `${planeWidth}px`);
       portalBackdrop.style.setProperty('--portal-plane-left', `${left}px`);
       // Keep the existing right-hand inscription on the visible portion of its wall.
-      const wallLeft = Math.min(planeWidth * .855, width - left - 110);
+      const inscriptionSpace = compactRoom ? 110 : 180;
+      const inscriptionMargin = compactRoom ? 22 : 36;
+      const wallLeft = Math.min(planeWidth * .855, width - left - inscriptionSpace);
       portalBackdrop.style.setProperty('--portal-wall-right', `${wallLeft / planeWidth * 100}%`);
-      portalBackdrop.style.setProperty('--portal-wall-width', `${Math.max(85, Math.min(planeWidth * .1, width - left - wallLeft - 22))}px`);
+      portalBackdrop.style.setProperty('--portal-wall-width', `${Math.max(compactRoom ? 85 : 128, Math.min(planeWidth * .1, width - left - wallLeft - inscriptionMargin))}px`);
     }
     caseTop = caseEl.offsetTop;
     caseH = caseEl.offsetHeight;
