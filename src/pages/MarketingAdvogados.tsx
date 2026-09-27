@@ -101,6 +101,11 @@ const faqs = [
       'Marketing para advogados é a aplicação planejada de posicionamento, conteúdo, site, SEO, mídia, dados e tecnologia à realidade da advocacia. A estratégia precisa respeitar os limites éticos e regulatórios aplicáveis à publicidade profissional.',
   },
   {
+    question: 'Como funciona uma estratégia de marketing para escritório de advocacia?',
+    answer:
+      'Uma estratégia de marketing para escritório de advocacia conecta posicionamento, site, SEO para advogados, conteúdo, mídia paga, mensuração, CRM e automação. A combinação depende da maturidade do escritório, das áreas de atuação, da jornada de quem procura o serviço e dos limites éticos aplicáveis à publicidade jurídica.',
+  },
+  {
     question: 'Advogado pode fazer marketing digital?',
     answer:
       'Sim. O Provimento 205/2021 da OAB admite marketing jurídico, desde que a comunicação respeite os preceitos éticos da profissão e as limitações previstas nas normas da advocacia, incluindo objetividade, veracidade, discrição e sobriedade.',
@@ -208,10 +213,10 @@ export default function MarketingAdvogados() {
               Marketing para advogados
             </div>
             <h1 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl xl:text-7xl">
-              Seu escritório pode ter excelência jurídica e ainda passar despercebido.
+              Marketing para advogados com estratégia, tecnologia e autoridade digital.
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/66 sm:text-xl">
-              A Cout Solutions estrutura estratégia, tecnologia e presença digital para escritórios que querem ser percebidos com a mesma autoridade que entregam no Direito.
+              A Cout Solutions estrutura marketing jurídico para advogados e escritórios com posicionamento, sites, SEO para advogados, tráfego pago, dados e automação — conectados para construir presença digital com sobriedade e mensuração.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link
@@ -340,11 +345,11 @@ export default function MarketingAdvogados() {
             <div>
               <span className="text-xs font-bold uppercase tracking-[0.28em] text-[#fd3661]">Infraestrutura de crescimento</span>
               <h2 className="mt-5 text-3xl font-black leading-tight tracking-[-0.03em] sm:text-4xl lg:text-5xl">
-                Marketing jurídico não deveria depender de uma única plataforma.
+                Marketing jurídico para advogados: SEO, site, mídia, dados e tecnologia em uma só arquitetura.
               </h2>
             </div>
             <p className="text-lg leading-relaxed text-white/56">
-              O objetivo é construir ativos e processos que continuem produzindo valor: presença no Google, experiência própria, dados de primeira parte, tecnologia e uma operação capaz de aprender.
+              Uma estratégia de marketing para escritórios de advocacia precisa conectar presença no Google, SEO para advogados, site, conteúdo, mídia paga, dados de primeira parte, CRM e automação. O objetivo é criar uma operação própria, mensurável e coerente com a reputação do escritório.
             </p>
           </div>
 
@@ -489,6 +494,5 @@ export default function MarketingAdvogados() {
     </div>
   );
 }
-
 
 
