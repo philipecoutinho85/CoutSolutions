@@ -34,7 +34,7 @@ export function ToolShell({
     window.dispatchEvent(new Event('cout-tools-consent'));
   };
 
-  return <div className="growth-app" data-analytics-ignore="true">
+  return <div className={isFunnel ? 'growth-app growth-funnel' : 'growth-app'} data-analytics-ignore="true">
     <a className="growth-skip" href="#tool-main">Pular para o conteúdo</a>
     <header className="growth-header">
       <a className="growth-brand" href="/" aria-label="Cout Solutions — início"><img src="/logo.svg" width="32" height="32" alt="" /><span>Cout Solutions</span></a>
@@ -61,3 +61,4 @@ export function Breadcrumb({ isCac = false, isFunnel = false }: { isCac?: boolea
     {tool ? <><a href="/ferramentas">Ferramentas</a><span aria-hidden="true">/</span><span aria-current="page">{tool.name}</span></> : <span aria-current="page">Ferramentas</span>}
   </nav>;
 }
+

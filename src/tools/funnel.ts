@@ -109,6 +109,18 @@ export function validateFunnelInputs(input: FunnelInputs) {
   }
   values.cpl = input.cpl.trim() ? cpl : null;
 
+  // Keep whole-person volumes within JavaScript's exact integer range.
+  // This only rejects unsafe scenarios; the reverse-funnel formula is unchanged.
+  if (Object.keys(errors).length === 0) {
+    const volumes = buildVolumes(values);
+    const monetaryValues = [values.revenueGoal, values.ticket, volumes.sales * values.ticket];
+    if (values.cpl !== null) monetaryValues.push(values.cpl, volumes.leads * values.cpl);
+    if (!Object.values(volumes).every(Number.isSafeInteger)
+      || monetaryValues.some(value => !Number.isFinite(value) || value > Number.MAX_SAFE_INTEGER)) {
+      errors.revenueGoal = 'Este cenário excede o limite de precisão. Revise a meta, o ticket e as taxas informadas.';
+    }
+  }
+
   return {
     valid: Object.keys(errors).length === 0,
     errors,
