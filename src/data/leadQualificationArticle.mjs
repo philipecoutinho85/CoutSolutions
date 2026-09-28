@@ -1,18 +1,67 @@
 export const leadQualificationArticle = {
   slug: 'como-qualificar-leads',
-  title: 'Como qualificar leads: um método para identificar oportunidades reais de venda',
-  metaTitle: 'Como qualificar leads: guia prático | Cout Solutions',
-  metaDescription: 'Aprenda como qualificar leads com critérios claros de perfil, necessidade, momento e potencial comercial — e pare de tratar todo contato como oportunidade.',
+  title: 'Qualificação de leads: como identificar oportunidades reais de venda',
+  metaTitle: 'Qualificação de Leads: Como Qualificar na Prática | Cout Solutions',
+  metaDescription: 'Entenda o que é qualificação de leads e como qualificar leads na prática com critérios de fit, intenção, necessidade, momento, MQL, SQL e lead scoring.',
   category: 'LEADS E CONVERSÃO',
   dateLabel: '06 AGO, 2026',
   datePublished: '2026-08-06',
-  dateModified: '2026-08-06',
+  dateModified: '2026-09-28',
   image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&fm=jpg&q=90&w=1600',
   imageAlt: 'Profissionais de marketing e vendas reunidos em uma mesa analisando oportunidades comerciais e qualidade de leads',
-  introduction: 'Receber um formulário preenchido não significa ter uma oportunidade de venda. A pessoa pode estar pesquisando preços, comparando fornecedores, sem orçamento ou simplesmente curiosa. É justamente essa distância entre contato e oportunidade que a qualificação de leads precisa resolver.',
-  directAnswer: 'Qualificar leads significa avaliar se um contato possui aderência à solução, uma necessidade real, condições para avançar e um momento de compra compatível com o processo comercial da empresa. O objetivo não é descobrir quem preencheu mais campos ou clicou mais vezes, mas identificar onde existe possibilidade concreta de negócio.',
+  introduction: 'Qualificação de leads é o processo que separa um simples contato de uma oportunidade comercial com aderência real. Receber um formulário preenchido não significa ter uma oportunidade de venda: a pessoa pode estar pesquisando preços, comparando fornecedores, sem orçamento ou simplesmente curiosa.',
+  directAnswer: 'Qualificar leads significa avaliar se um contato possui aderência à solução, uma necessidade real, condições para avançar e um momento de compra compatível com o processo comercial da empresa. A qualificação de leads não busca descobrir quem preencheu mais campos ou clicou mais vezes, mas identificar onde existe possibilidade concreta de negócio.',
   editorialPerspective: 'Este conteúdo foi construído para aproximar marketing e vendas por meio de critérios verificáveis. O foco está em separar volume de contatos de oportunidade comercial, conectar aquisição à qualidade dos leads e mostrar como a qualificação pode orientar decisões de campanha, página, formulário, CRM e atendimento.',
   sections: [
+    {
+      title: 'O que é qualificação de leads?',
+      paragraphs: [
+        'Qualificação de leads é a avaliação estruturada de um contato para entender se existe compatibilidade entre perfil, problema, intenção, momento e capacidade de avançar em um processo comercial.',
+        'Na prática, a empresa deixa de perguntar apenas quantos leads recebeu e passa a perguntar quais contatos possuem condições reais de se transformar em oportunidade. Isso exige critérios claros e compartilhados entre marketing e vendas.',
+        'Um lead qualificado não é necessariamente alguém pronto para comprar imediatamente. Dependendo do estágio, ele pode ser encaminhado para vendas, permanecer em nutrição ou ser desqualificado por uma razão objetiva.'
+      ]
+    },
+    {
+      title: 'Como qualificar leads em 7 passos',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&fm=jpg&q=90&w=1600',
+      imageAlt: 'Notebook com gráficos e indicadores usados para analisar critérios de qualificação e desempenho comercial',
+      paragraphs: [
+        'Não é necessário transformar o primeiro modelo de qualificação em uma planilha com cinquenta campos. Um processo funcional pode começar avaliando sete dimensões que respondem se o contato faz sentido para a empresa e se existe possibilidade concreta de avanço.',
+        {
+          text: 'Frameworks clássicos, como BANT, organizam parte dessa avaliação em orçamento, autoridade, necessidade e prazo. Eles continuam úteis, mas não precisam ser usados de maneira rígida.',
+          links: [
+            { label: 'BANT', path: 'https://www.salesforce.com/blog/what-is-bant-lead-generation/', external: true }
+          ]
+        },
+        'O modelo deve servir à operação. Uma empresa pode precisar acrescentar localização, número de funcionários, maturidade técnica, urgência ou outro critério que realmente altere a decisão comercial.'
+      ],
+      bullets: [
+        'Aderência: o contato pertence ao público que a empresa consegue atender bem?',
+        'Necessidade: existe um problema real que a solução pode resolver?',
+        'Intenção: a pessoa está buscando uma solução ou apenas consumindo informação?',
+        'Momento: existe uma janela plausível para decisão?',
+        'Capacidade: orçamento, estrutura ou condições permitem avançar?',
+        'Decisão: o contato decide, influencia ou apenas coleta informações?',
+        'Potencial: existe valor comercial suficiente para justificar o esforço necessário?'
+      ]
+    },
+    {
+      title: 'Exemplo prático de qualificação: um modelo simples de 100 pontos',
+      paragraphs: [
+        'Um modelo de pontuação pode ajudar a transformar critérios abstratos em uma rotina replicável, desde que seja tratado como ponto de partida e calibrado com vendas reais. O exemplo abaixo não é uma regra universal: ele serve para mostrar como uma empresa poderia estruturar a primeira versão do seu lead scoring.',
+        'A pontuação deve apoiar a decisão, não substituir a análise comercial. Um contato com nota alta ainda pode exigir validação humana antes de ser tratado como SQL.'
+      ],
+      bullets: [
+        'Perfil ou ICP compatível: até 20 pontos.',
+        'Necessidade real e aderente à solução: até 20 pontos.',
+        'Intenção ativa de resolver o problema: até 15 pontos.',
+        'Momento de decisão compatível, como até 90 dias: até 15 pontos.',
+        'Capacidade ou orçamento compatível: até 15 pontos.',
+        'Decisor ou influência real no processo: até 10 pontos.',
+        'Potencial estratégico ou econômico da oportunidade: até 5 pontos.',
+        'Exemplo de leitura: 0–39 pontos = nutrir ou desqualificar conforme o motivo; 40–69 = MQL para acompanhamento; 70–100 = prioridade para validação comercial e possível evolução a SQL.'
+      ]
+    },
     {
       title: 'O primeiro erro é chamar todo contato de lead qualificado',
       image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&fm=jpg&q=90&w=1600',
@@ -31,30 +80,6 @@ export const leadQualificationArticle = {
         'Sem essa resposta, lead scoring vira matemática aplicada a critérios arbitrários.',
         'Uma empresa que vende contratos anuais de alto valor provavelmente precisa observar tamanho da organização, estrutura, problema, decisor e momento. Uma operação de serviço local pode precisar de localização, tipo de necessidade, disponibilidade e faixa de investimento. Um negócio com alto volume pode priorizar outros sinais.',
         'Por isso, um lead qualificado não existe de forma absoluta. Ele é qualificado para uma determinada empresa, uma determinada solução e um determinado contexto comercial.'
-      ]
-    },
-    {
-      title: 'Os sete critérios que eu usaria para começar',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&fm=jpg&q=90&w=1600',
-      imageAlt: 'Notebook com gráficos e indicadores usados para analisar critérios de qualificação e desempenho comercial',
-      paragraphs: [
-        'Não é necessário transformar o primeiro modelo de qualificação em uma planilha com cinquenta campos. Um processo funcional pode começar avaliando sete dimensões.',
-        {
-          text: 'Frameworks clássicos, como BANT, organizam parte dessa avaliação em orçamento, autoridade, necessidade e prazo. Eles continuam úteis, mas não precisam ser usados de maneira rígida.',
-          links: [
-            { label: 'BANT', path: 'https://www.salesforce.com/blog/what-is-bant-lead-generation/', external: true }
-          ]
-        },
-        'Um negócio pode precisar acrescentar localização. Outro, número de funcionários. Outro, maturidade técnica. Outro, urgência. O modelo deve servir à operação. Não o contrário.'
-      ],
-      bullets: [
-        'Aderência: o contato pertence ao público que a empresa consegue atender bem?',
-        'Necessidade: existe um problema real que a solução pode resolver?',
-        'Intenção: a pessoa está buscando uma solução ou apenas consumindo informação?',
-        'Momento: existe uma janela plausível para decisão?',
-        'Capacidade: orçamento, estrutura ou condições permitem avançar?',
-        'Decisão: o contato decide, influencia ou apenas coleta informações?',
-        'Potencial: existe valor comercial suficiente para justificar o esforço necessário?'
       ]
     },
     {
@@ -198,6 +223,10 @@ export const leadQualificationArticle = {
       answer: 'É um contato que atende aos critérios definidos pela empresa para representar uma oportunidade potencial. Isso não significa necessariamente que esteja pronto para comprar: dependendo do estágio, ele pode ser classificado como MQL ou SQL.'
     },
     {
+      question: 'Quais critérios usar para qualificar leads?',
+      answer: 'Os critérios mais úteis costumam combinar aderência ao perfil ideal, necessidade, intenção, momento de compra, capacidade, participação na decisão e potencial comercial. O peso de cada critério deve ser calibrado com o histórico real de oportunidades e vendas da empresa.'
+    },
+    {
       question: 'Qual a diferença entre MQL e SQL?',
       answer: 'MQL é normalmente um contato que possui aderência e sinais relevantes de interesse, mas pode ainda precisar de nutrição. SQL é um contato que, além do fit, apresenta condições e prontidão suficientes para uma abordagem comercial.'
     },
@@ -219,9 +248,12 @@ export const leadQualificationArticle = {
     { label: 'Automação com inteligência artificial', path: '/servicos/automacao-com-ia' }
   ],
   keywords: [
-    'como qualificar leads',
     'qualificação de leads',
+    'como qualificar leads',
+    'como qualificar um lead',
+    'o que é qualificação de leads',
     'lead qualificado',
+    'o que é lead qualificado',
     'critérios de qualificação de leads',
     'MQL',
     'SQL',
