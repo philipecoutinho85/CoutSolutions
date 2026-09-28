@@ -10,7 +10,7 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "test:contact": "node --import tsx --test tests/contact.test.mjs",
-    "test:tools": "node --import tsx --test tests/cac.test.mjs tests/funnel.test.mjs tests/roi-roas.test.mjs tests/utm.test.mjs tests/growth-contact.test.mjs tests/tools-seo.test.mjs tests/tools-analytics.test.mjs"
+    "test:tools": "node --import tsx --test tests/cac.test.mjs tests/funnel.test.mjs tests/roi-roas.test.mjs tests/utm.test.mjs tests/tool-route.test.mjs tests/growth-contact.test.mjs tests/tools-seo.test.mjs tests/tools-analytics.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
