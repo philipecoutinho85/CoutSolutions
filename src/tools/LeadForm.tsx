@@ -2,6 +2,25 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { attribution, trackTool } from './tracking';
 import { getToolMeta, type ToolId } from './catalog';
 
+const toolContext: Record<ToolId, { serviceInterest: string; message: string }> = {
+  cac: {
+    serviceInterest: 'Growth/Performance',
+    message: 'Solicitação de diagnóstico completo de aquisição pela Calculadora CAC. Os números do cálculo não são enviados; alinhar contexto e dados necessários no atendimento.',
+  },
+  funnel: {
+    serviceInterest: 'Growth/Performance',
+    message: 'Solicitação de análise do funil de vendas pela Calculadora de Funil. Os números da simulação não são enviados; alinhar contexto, etapas e dados necessários no atendimento.',
+  },
+  'roi-roas': {
+    serviceInterest: 'Growth/Performance',
+    message: 'Solicitação de análise de performance pela Calculadora de ROI e ROAS. Os números da simulação não são enviados; alinhar mídia, atribuição, margem, CAC e contexto no atendimento.',
+  },
+  utm: {
+    serviceInterest: 'Analytics/Tracking',
+    message: 'Solicitação de revisão de mensuração pelo Gerador de UTM. A URL e os parâmetros gerados não são enviados; alinhar GA4, GTM, UTMs, mídia e conversões no atendimento.',
+  },
+};
+
 export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
@@ -9,6 +28,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
   const startedAt = useRef(Date.now());
   const firstField = useRef<HTMLInputElement>(null);
   const meta = getToolMeta(tool);
+  const context = toolContext[tool];
 
   useEffect(() => { firstField.current?.focus({ preventScroll: true }); }, []);
 
@@ -45,10 +65,8 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
           startedAt: startedAt.current,
           source: 'Growth Calculator',
           tool: meta.name,
-          serviceInterest: 'Growth/Performance',
-          message: tool === 'funnel'
-            ? 'Solicitação de análise do funil de vendas pela Calculadora de Funil. Os números da simulação não são enviados; alinhar contexto, etapas e dados necessários no atendimento.'
-            : 'Solicitação de diagnóstico completo de aquisição pela Calculadora CAC. Os números do cálculo não são enviados; alinhar contexto e dados necessários no atendimento.',
+          serviceInterest: context.serviceInterest,
+          message: context.message,
           pagePath: meta.path,
           pageTitle: meta.name,
           ...attribution(),
@@ -70,7 +88,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
   }
 
   if (status === 'success') {
-    return <div className="growth-success" role="status"><h3>Solicitação recebida.</h3><p>A Cout entrará em contato para entender o contexto e preparar a análise. Os números da sua simulação continuam apenas nesta página.</p></div>;
+    return <div className="growth-success" role="status"><h3>Solicitação recebida.</h3><p>A Cout entrará em contato para entender o contexto e preparar a análise. Os números, URLs e parâmetros usados na ferramenta continuam apenas nesta página.</p></div>;
   }
 
   return <form className="growth-lead-form" noValidate onSubmit={submit} data-analytics-ignore="true" data-lead-form="true">
@@ -82,7 +100,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
     </div>
     <div className="growth-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <label className="growth-check"><input name="consent" type="checkbox" required /><span>Autorizo o contato da Cout Solutions sobre esta solicitação e li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>. Isso não me inscreve em uma newsletter.</span></label>
-    <p className="growth-muted">Enviamos apenas seus contatos e a origem da solicitação. Os valores do cálculo não são enviados.</p>
+    <p className="growth-muted">Enviamos apenas seus contatos e a origem da solicitação. Os valores, URLs e parâmetros usados na ferramenta não são enviados.</p>
     {status === 'error' && <p role="alert" className="growth-error">{error}</p>}
     <button className="growth-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enviando solicitação…' : 'Solicitar análise'}</button>
   </form>;

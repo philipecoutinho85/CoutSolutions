@@ -1,25 +1,27 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { COOKIE_CONSENT_KEY, configureAnalytics, getCookieConsent, updateAnalyticsConsent } from '../lib/analytics';
-import { baseUrl, getToolMeta, toolSchema, type ToolPage } from './catalog';
+import { baseUrl, getToolMeta, toolSchema, type ToolId, type ToolPage } from './catalog';
 import { applySeoMeta, createJsonLdScript } from '../lib/seoMeta';
 
 export function ToolShell({
   children,
   isCac = false,
   isFunnel = false,
+  toolId,
 }: {
   children: ReactNode;
   isCac?: boolean;
   isFunnel?: boolean;
+  toolId?: ToolId;
 }) {
   const [consentNeeded, setConsentNeeded] = useState(false);
-  const page: ToolPage = isFunnel ? 'funnel' : isCac ? 'cac' : 'hub';
+  const page: ToolPage = toolId ?? (isFunnel ? 'funnel' : isCac ? 'cac' : 'hub');
   const tool = page === 'hub' ? null : getToolMeta(page);
 
   useEffect(() => {
     setConsentNeeded(!getCookieConsent());
     const title = tool?.title ?? 'Ferramentas de Growth | Cout Solutions';
-    const description = tool?.description ?? 'Ferramentas gratuitas da Cout Solutions para analisar aquisição, funil de vendas, conversão e crescimento com seus próprios dados.';
+    const description = tool?.description ?? 'Ferramentas gratuitas da Cout Solutions para analisar aquisição, funil de vendas, performance, mensuração e crescimento com seus próprios dados.';
     const canonicalUrl = baseUrl + (tool?.path ?? '/ferramentas');
     const undoMeta = applySeoMeta({ title, description, canonicalUrl });
     const undoSchema = createJsonLdScript('cout-tools-schema', toolSchema(page));
@@ -34,7 +36,9 @@ export function ToolShell({
     window.dispatchEvent(new Event('cout-tools-consent'));
   };
 
-  return <div className={isFunnel ? 'growth-app growth-funnel' : 'growth-app'} data-analytics-ignore="true">
+  const className = page === 'hub' ? 'growth-app' : `growth-app growth-${page}`;
+
+  return <div className={className} data-analytics-ignore="true">
     <a className="growth-skip" href="#tool-main">Pular para o conteúdo</a>
     <header className="growth-header">
       <a className="growth-brand" href="/" aria-label="Cout Solutions — início"><img src="/logo.svg" width="32" height="32" alt="" /><span>Cout Solutions</span></a>
@@ -47,18 +51,18 @@ export function ToolShell({
       <nav aria-label="Links do rodapé"><a href="/ferramentas">Ferramentas</a><a href="/privacy">Privacidade</a><a href="/cookies">Cookies</a><button onClick={() => setConsentNeeded(true)}>Preferências de cookies</button></nav>
     </footer>
     {consentNeeded && <aside className="growth-consent" aria-label="Preferências de cookies">
-      <div><strong>Sua privacidade, sua escolha.</strong><p>Com sua autorização, medimos o uso das ferramentas. Os valores dos cálculos não são enviados ao Analytics. <a href="/cookies">Política de cookies</a>.</p></div>
+      <div><strong>Sua privacidade, sua escolha.</strong><p>Com sua autorização, medimos o uso das ferramentas. Os valores dos cálculos e URLs geradas não são enviados ao Analytics. <a href="/cookies">Política de cookies</a>.</p></div>
       <button onClick={() => consent(false)}>Apenas essenciais</button>
       <button className="growth-button" onClick={() => consent(true)}>Aceitar análise</button>
     </aside>}
   </div>;
 }
 
-export function Breadcrumb({ isCac = false, isFunnel = false }: { isCac?: boolean; isFunnel?: boolean }) {
-  const tool = isFunnel ? getToolMeta('funnel') : isCac ? getToolMeta('cac') : null;
+export function Breadcrumb({ isCac = false, isFunnel = false, toolId }: { isCac?: boolean; isFunnel?: boolean; toolId?: ToolId }) {
+  const resolvedTool = toolId ?? (isFunnel ? 'funnel' : isCac ? 'cac' : null);
+  const tool = resolvedTool ? getToolMeta(resolvedTool) : null;
   return <nav className="growth-breadcrumb" aria-label="Breadcrumb">
     <a href="/">Início</a><span aria-hidden="true">/</span>
     {tool ? <><a href="/ferramentas">Ferramentas</a><span aria-hidden="true">/</span><span aria-current="page">{tool.name}</span></> : <span aria-current="page">Ferramentas</span>}
   </nav>;
 }
-

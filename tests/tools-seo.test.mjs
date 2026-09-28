@@ -2,7 +2,15 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 
-for(const route of ['/ferramentas','/ferramentas/calculadora-cac','/ferramentas/calculadora-funil-de-vendas']) test(`crawlable HTML and metadata ${route}`,async()=>{
+const routes=[
+  '/ferramentas',
+  '/ferramentas/calculadora-cac',
+  '/ferramentas/calculadora-funil-de-vendas',
+  '/ferramentas/calculadora-roi-roas',
+  '/ferramentas/gerador-utm',
+];
+
+for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>{
   const html=await readFile('dist'+route+'/index.html','utf8');
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
@@ -28,7 +36,30 @@ for(const route of ['/ferramentas','/ferramentas/calculadora-cac','/ferramentas/
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));
   }
 
+  if(route.includes('calculadora-roi-roas')){
+    assert.match(html,/Calculadora de ROI e ROAS/);
+    assert.match(html,/O que é ROAS/);
+    assert.match(html,/id="roi-adSpend"/);
+    assert.match(html,/ROAS de equilíbrio/);
+    assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
+    assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));
+  }
+
+  if(route.includes('gerador-utm')){
+    assert.match(html,/Gerador de UTM/);
+    assert.match(html,/O que é UTM/);
+    assert.match(html,/id="utm-destination"/);
+    assert.match(html,/utm_source/);
+    assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
+    assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));
+  }
+
   assert.ok((await readFile('dist/sitemap.xml','utf8')).includes(`<loc>https://www.coutsolutions.com.br${route}</loc>`));
+});
+
+test('tools hub statically links every tool',async()=>{
+  const html=await readFile('dist/ferramentas/index.html','utf8');
+  for(const route of routes.slice(1)) assert.ok(html.includes(`href="${route}"`));
 });
 
 test('404 file is custom, noindex and no SPA rewrite for unknown URLs',async()=>{

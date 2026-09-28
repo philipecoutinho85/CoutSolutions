@@ -1,8 +1,10 @@
 export const baseUrl = 'https://www.coutsolutions.com.br';
 export const cacPath = '/ferramentas/calculadora-cac';
 export const funnelPath = '/ferramentas/calculadora-funil-de-vendas';
+export const roiRoasPath = '/ferramentas/calculadora-roi-roas';
+export const utmPath = '/ferramentas/gerador-utm';
 
-export type ToolId = 'cac' | 'funnel';
+export type ToolId = 'cac' | 'funnel' | 'roi-roas' | 'utm';
 export type ToolPage = 'hub' | ToolId;
 export type ToolFaq = readonly [string, string];
 export type ToolMeta = {
@@ -40,6 +42,28 @@ export const funnelFaqs = [
   ['Meus dados são enviados para a Cout Solutions?', 'Não. Os valores usados na simulação ficam no navegador. Se você solicitar uma análise, o formulário envia apenas os dados de contato e a origem da solicitação.'],
 ] as const;
 
+export const roiRoasFaqs = [
+  ['Como calcular o ROAS?', 'Divida a receita atribuída aos anúncios pelo investimento direto em mídia. Um ROAS de 4x significa R$ 4 de receita atribuída para cada R$ 1 investido em anúncios.'],
+  ['Como calcular o ROI?', 'Nesta ferramenta, o ROI simples compara receita e investimento total. Quando você informa margem de contribuição, o ROI estimado considera a contribuição da receita antes de descontar o investimento analisado.'],
+  ['Qual é a diferença entre ROI e ROAS?', 'ROAS mede eficiência da mídia paga em relação à receita atribuída. ROI mede retorno do investimento considerado e depende de quais custos e ganhos entram no cálculo.'],
+  ['ROAS alto significa lucro?', 'Não necessariamente. Margem, impostos, custos do produto, operação e outros gastos podem fazer uma campanha com ROAS alto ter rentabilidade insuficiente.'],
+  ['O que é ROAS de equilíbrio?', 'É o múltiplo de receita sobre a mídia necessário para que a margem de contribuição cubra o investimento considerado neste recorte. A ferramenta calcula esse valor quando a margem é informada.'],
+  ['Outros custos entram no ROI?', 'Sim, quando você os informa. Use apenas custos diretamente ligados à análise e evite duplicar valores já descontados na margem de contribuição.'],
+  ['Preciso informar número de vendas?', 'Não. Conversões são opcionais e servem para calcular CPA de mídia, custo total por conversão e ticket médio.'],
+  ['Os dados da campanha são enviados para a Cout?', 'Não. Os valores do cálculo ficam no navegador. Se você abrir o formulário comercial, apenas dados de contato e origem da solicitação são enviados.'],
+] as const;
+
+export const utmFaqs = [
+  ['O que é um link UTM?', 'É uma URL com parâmetros de rastreamento que identificam origem, mídia, campanha e, opcionalmente, termo e conteúdo. Esses parâmetros ajudam a organizar aquisição em ferramentas de analytics.'],
+  ['Quais parâmetros UTM são obrigatórios?', 'Para uma convenção útil, use pelo menos utm_source, utm_medium e utm_campaign. utm_term e utm_content são opcionais e ajudam a detalhar segmentações, palavras-chave e criativos.'],
+  ['UTM funciona no Google Analytics 4?', 'Sim. O GA4 pode usar parâmetros UTM para classificar aquisição e campanhas, desde que a implementação e a nomenclatura sejam consistentes.'],
+  ['Posso usar UTM em Google Ads?', 'Sim, mas avalie sua estrutura de auto-tagging e mensuração antes de misturar convenções. O gerador cria URLs manuais e não substitui a configuração da conta de anúncios.'],
+  ['Posso usar UTM em WhatsApp, e-mail e redes sociais?', 'Sim. UTMs podem identificar links distribuídos em canais como e-mail, WhatsApp, redes sociais, influenciadores e parceiros, desde que o destino aceite os parâmetros.'],
+  ['Maiúsculas e minúsculas fazem diferença?', 'Podem fragmentar relatórios quando a mesma origem ou campanha é nomeada de formas diferentes. A padronização desta ferramenta converte valores para minúsculas e remove variações comuns.'],
+  ['O gerador altera minha página de destino?', 'Não. Ele preserva a URL informada e acrescenta ou atualiza apenas os parâmetros UTM. Outros parâmetros e o fragmento da URL são preservados.'],
+  ['A Cout Solutions recebe as URLs que eu gerar?', 'Não. A montagem do link acontece no navegador e a URL digitada não é enviada ao Analytics nem ao formulário comercial.'],
+] as const;
+
 export const faqs = cacFaqs;
 
 export const toolsCatalog: readonly ToolMeta[] = [
@@ -67,6 +91,30 @@ export const toolsCatalog: readonly ToolMeta[] = [
     featureList: ['Planejamento reverso do funil', 'Cálculo de leads e vendas', 'Análise de sensibilidade de conversão'],
     faqs: funnelFaqs,
   },
+  {
+    id: 'roi-roas',
+    path: roiRoasPath,
+    name: 'Calculadora de ROI e ROAS',
+    title: 'Calculadora de ROI e ROAS Grátis: Retorno e Equilíbrio | Cout',
+    description: 'Calcule ROI, ROAS, ROAS de equilíbrio, CPA e ticket médio. Compare receita, mídia, margem e custos da campanha com uma calculadora gratuita.',
+    category: 'PERFORMANCE',
+    summary: 'Compare eficiência de mídia e retorno do investimento com ROAS, ROI, equilíbrio e custos por conversão.',
+    cta: 'Calcular retorno',
+    featureList: ['Cálculo de ROI e ROAS', 'ROAS de equilíbrio', 'CPA e ticket médio', 'Margem de contribuição'],
+    faqs: roiRoasFaqs,
+  },
+  {
+    id: 'utm',
+    path: utmPath,
+    name: 'Gerador de UTM',
+    title: 'Gerador de UTM Grátis para GA4, Google Ads e Meta Ads | Cout',
+    description: 'Crie links UTM grátis para GA4, Google Ads, Meta Ads, LinkedIn, TikTok, e-mail e WhatsApp com presets, padronização e cópia rápida.',
+    category: 'MENSURAÇÃO',
+    summary: 'Crie URLs rastreáveis com padrão consistente para GA4, mídia paga, e-mail, WhatsApp e redes sociais.',
+    cta: 'Gerar UTM',
+    featureList: ['Gerador de URL UTM', 'Presets por canal', 'Padronização de nomenclatura', 'Checklist de consistência'],
+    faqs: utmFaqs,
+  },
 ];
 
 export function getToolMeta(id: ToolId) {
@@ -93,6 +141,7 @@ export function toolSchema(input: ToolPage | boolean = 'hub') {
         '@id': url + '#webpage',
         url,
         name: title,
+        description: tool?.description ?? 'Ferramentas gratuitas de Growth, marketing, vendas e mensuração da Cout Solutions.',
         inLanguage: 'pt-BR',
         isPartOf: { '@id': baseUrl + '/#website' },
       },
@@ -121,9 +170,10 @@ export function toolSchema(input: ToolPage | boolean = 'hub') {
           '@id': url + '#app',
           name: tool.name,
           url,
+          description: tool.description,
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Any',
-          browserRequirements: 'Requires JavaScript for calculations',
+          browserRequirements: 'Requires JavaScript for interactive calculations',
           inLanguage: 'pt-BR',
           isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },

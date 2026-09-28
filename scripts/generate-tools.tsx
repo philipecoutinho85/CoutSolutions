@@ -3,6 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import CacPage from '../src/tools/CacPage';
 import FunnelPage from '../src/tools/FunnelPage';
+import RoiRoasPage from '../src/tools/RoiRoasPage';
+import UtmPage from '../src/tools/UtmPage';
 import ToolsHub from '../src/tools/ToolsHub';
 import { baseUrl, getToolMeta, toolSchema, type ToolPage } from '../src/tools/catalog';
 
@@ -20,7 +22,7 @@ const pages: Array<{
     page: 'hub',
     route: '/ferramentas',
     title: 'Ferramentas de Growth | Cout Solutions',
-    description: 'Ferramentas gratuitas da Cout Solutions para analisar aquisição, funil de vendas, conversão e crescimento com seus próprios dados.',
+    description: 'Ferramentas gratuitas da Cout Solutions para aquisição, funil de vendas, ROI, ROAS, UTM, mensuração e crescimento com seus próprios dados.',
     element: <ToolsHub />,
   },
   {
@@ -36,6 +38,20 @@ const pages: Array<{
     title: getToolMeta('funnel').title,
     description: getToolMeta('funnel').description,
     element: <FunnelPage />,
+  },
+  {
+    page: 'roi-roas',
+    route: getToolMeta('roi-roas').path,
+    title: getToolMeta('roi-roas').title,
+    description: getToolMeta('roi-roas').description,
+    element: <RoiRoasPage />,
+  },
+  {
+    page: 'utm',
+    route: getToolMeta('utm').path,
+    title: getToolMeta('utm').title,
+    description: getToolMeta('utm').description,
+    element: <UtmPage />,
   },
 ];
 
@@ -80,7 +96,7 @@ const insightsPath = 'dist/insights/index.html';
 let insights = await readFile(insightsPath, 'utf8');
 insights = insights.replace(
   '</main>',
-  '<p>Para aplicar a leitura aos seus números, explore as <a href="/ferramentas">ferramentas de Growth</a>, a <a href="/ferramentas/calculadora-cac">calculadora de CAC</a> e a <a href="/ferramentas/calculadora-funil-de-vendas">calculadora de funil de vendas</a>.</p></main>',
+  '<p>Para aplicar a leitura aos seus números, explore as <a href="/ferramentas">ferramentas de Growth</a>, a <a href="/ferramentas/calculadora-cac">calculadora de CAC</a>, a <a href="/ferramentas/calculadora-funil-de-vendas">calculadora de funil de vendas</a>, a <a href="/ferramentas/calculadora-roi-roas">calculadora de ROI e ROAS</a> e o <a href="/ferramentas/gerador-utm">gerador de UTM</a>.</p></main>',
 );
 await writeFile(insightsPath, insights);
 

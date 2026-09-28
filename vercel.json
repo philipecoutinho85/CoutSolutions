@@ -4,6 +4,8 @@
     { "source": "/ferramentas/index.html", "destination": "/ferramentas", "permanent": true },
     { "source": "/ferramentas/calculadora-cac/index.html", "destination": "/ferramentas/calculadora-cac", "permanent": true },
     { "source": "/ferramentas/calculadora-funil-de-vendas/index.html", "destination": "/ferramentas/calculadora-funil-de-vendas", "permanent": true },
+    { "source": "/ferramentas/calculadora-roi-roas/index.html", "destination": "/ferramentas/calculadora-roi-roas", "permanent": true },
+    { "source": "/ferramentas/gerador-utm/index.html", "destination": "/ferramentas/gerador-utm", "permanent": true },
     {
       "source": "/marketing-digital-em-niteroi",
       "destination": "https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi",
@@ -150,6 +152,8 @@
     { "source": "/ferramentas", "destination": "/ferramentas/index.html" },
     { "source": "/ferramentas/calculadora-cac", "destination": "/ferramentas/calculadora-cac/index.html" },
     { "source": "/ferramentas/calculadora-funil-de-vendas", "destination": "/ferramentas/calculadora-funil-de-vendas/index.html" },
+    { "source": "/ferramentas/calculadora-roi-roas", "destination": "/ferramentas/calculadora-roi-roas/index.html" },
+    { "source": "/ferramentas/gerador-utm", "destination": "/ferramentas/gerador-utm/index.html" },
     { "source": "/sobre-a-cout-solutions", "destination": "/sobre-a-cout-solutions/index.html" },
     { "source": "/autor/philipe-coutinho", "destination": "/autor/philipe-coutinho/index.html" },
     { "source": "/cases", "destination": "/cases/index.html" },
