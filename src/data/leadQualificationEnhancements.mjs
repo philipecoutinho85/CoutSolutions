@@ -79,7 +79,7 @@ export const leadQualificationExtraKeywords = [
 export function enhanceLeadQualificationArticle(article) {
   if (!article || article.slug !== 'como-qualificar-leads') return article;
 
-  const insertionIndex = article.sections.findIndex((section) => section.title === 'Não descarte rápido demais');
+  const insertionIndex = article.sections.findIndex((section) => section.title === 'A pergunta que importa não é “quantos leads chegaram?”');
   const sections = [...article.sections];
   sections.splice(insertionIndex >= 0 ? insertionIndex : sections.length, 0, ...leadQualificationExtraSections);
 
