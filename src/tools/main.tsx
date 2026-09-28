@@ -2,7 +2,8 @@ import React from 'react';
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import ToolsRoute from './ToolsRoute';
 import { initializeAnalytics, trackEvent } from '../lib/analytics';
-import { baseUrl, cacPath, funnelPath } from './catalog';
+import { baseUrl } from './catalog';
+import { resolveToolRoute } from './resolveToolRoute';
 
 initializeAnalytics();
 const page = () => trackEvent('page_view', {
@@ -15,10 +16,9 @@ page();
 window.addEventListener('cout-tools-consent', page);
 
 const root = document.getElementById('root')!;
-const path = location.pathname.replace(/\/$/, '');
 const app = (
   <React.StrictMode>
-    <ToolsRoute calculator={path === cacPath} funnel={path === funnelPath} />
+    <ToolsRoute {...resolveToolRoute(location.pathname)} />
   </React.StrictMode>
 );
 
