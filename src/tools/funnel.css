@@ -1,6 +1,5 @@
 /* Funnel-only product styles. Shared CAC and hub surfaces keep their own theme. */
 .growth-funnel { --funnel-text: #202229; --funnel-secondary: #565c66; }
-.growth-funnel .growth-header { background: #fff; color: #202229; border-bottom-color: #e3e5e9; }
 .funnel-intro { position: relative; }
 .funnel-workspace { align-items: start; }
 .funnel-field-group + .funnel-field-group { margin-top: 26px; }
