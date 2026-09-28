@@ -53,6 +53,7 @@ function App() {
       <Routes>
         <Route path="/ferramentas" element={<LazyRoute><ToolsRoute /></LazyRoute>} />
         <Route path="/ferramentas/calculadora-cac" element={<LazyRoute><ToolsRoute calculator /></LazyRoute>} />
+        <Route path="/ferramentas/calculadora-funil-de-vendas" element={<LazyRoute><ToolsRoute funnel /></LazyRoute>} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="*" element={<LazyRoute><NotFound /></LazyRoute>} />
@@ -94,4 +95,3 @@ function App() {
 }
 
 export default App;
-
