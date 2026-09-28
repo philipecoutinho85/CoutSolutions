@@ -15,12 +15,15 @@ test('all tool events require consent and exclude PII, query strings and busines
   const emitted=events.filter(x=>x[0]==='event');assert.deepEqual(emitted.map(x=>x[1]),expected);
   assert.ok(!JSON.stringify(emitted).includes('private@example.test'));assert.ok(!JSON.stringify(emitted).includes('utm_source'));
   for(const event of emitted){assert.equal(event[2].page_location,'https://www.coutsolutions.com.br/ferramentas/calculadora-cac');assert.equal(event[2].page_referrer,'https://www.google.com');}
-  for (const event of ['tool_guide_open', 'tool_example_fill']) {
-    assert.equal(trackTool(event, 'funnel'), true);
+  for (const [event, tool, path] of [
+    ['tool_guide_open','funnel','/ferramentas/calculadora-funil-de-vendas'],
+    ['tool_calculate','roi-roas','/ferramentas/calculadora-roi-roas'],
+    ['tool_calculate','utm','/ferramentas/gerador-utm'],
+  ]) {
+    assert.equal(trackTool(event, tool), true);
     const payload = events.at(-1)[2];
-    assert.equal(payload.page_path, '/ferramentas/calculadora-funil-de-vendas');
+    assert.equal(payload.page_path, path);
     assert.deepEqual(Object.keys(payload).sort(), ['tool_id', 'tool_name', 'source', 'page_path', 'page_location', 'page_referrer'].sort());
   }
   const a=attribution();assert.equal(a.utmSource,'google');assert.equal(a.landingPage,'/ferramentas/calculadora-cac');assert.equal(a.referrer,'https://www.google.com');assert.ok(!stored.includes('private@example.test'));
 });
-

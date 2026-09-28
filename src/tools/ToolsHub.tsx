@@ -7,7 +7,7 @@ export default function ToolsHub() {
     <header className="growth-intro">
       <p className="growth-eyebrow">COUT GROWTH LAB</p>
       <h1>Ferramentas para entender<br />seu crescimento.</h1>
-      <p>Transforme números de marketing e vendas em decisões mais claras. Calcule aquisição, simule o funil e planeje metas com seus próprios dados, sem cadastro para começar.</p>
+      <p>Transforme números de marketing e vendas em decisões mais claras. Calcule CAC, funil, ROI e ROAS, crie UTMs e organize sua mensuração com ferramentas gratuitas e sem cadastro para começar.</p>
     </header>
 
     <section className="growth-tool-list" aria-label="Ferramentas disponíveis">
@@ -22,8 +22,8 @@ export default function ToolsHub() {
     </section>
 
     <section className="growth-hub-note">
-      <h2>Aquisição → Conversão → Comercial → Receita</h2>
-      <p>O crescimento pode perder eficiência em qualquer etapa. As ferramentas da Cout organizam a matemática para você investigar a jornada completa sem confundir projeção com garantia de resultado.</p>
+      <h2>Aquisição → Mensuração → Conversão → Comercial → Receita</h2>
+      <p>O crescimento pode perder eficiência em qualquer etapa. As ferramentas da Cout organizam a matemática e a mensuração para você investigar a jornada completa sem confundir projeção, atribuição e garantia de resultado.</p>
       <a href="/insights">Aprofunde a leitura nos Insights da Cout →</a>
     </section>
   </ToolShell>;
