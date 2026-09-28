@@ -47,7 +47,9 @@ export default function FunnelPage() {
   const [leadOpen, setLeadOpen] = useState(false);
   const [example, setExample] = useState(false);
   const [calculation, setCalculation] = useState(0);
+  const [activeHelp, setActiveHelp] = useState<FunnelField | null>(null);
   const resultRef = useRef<HTMLElement>(null);
+  const cplDetailsRef = useRef<HTMLDetailsElement>(null);
   const started = useRef(false);
   const viewed = useRef(false);
 
@@ -65,6 +67,7 @@ export default function FunnelPage() {
     if (!started.current) started.current = trackTool('tool_start', 'funnel');
     setInput(current => ({ ...current, [key]: value }));
     setErrors(current => ({ ...current, [key]: undefined }));
+    setExample(false);
     setDirty(Boolean(snapshot));
   };
 
@@ -74,6 +77,9 @@ export default function FunnelPage() {
     const checked = validateFunnelInputs(input);
     setErrors(checked.errors);
     if (!checked.valid) {
+      // Reveal the optional input before focus; a collapsed details cannot receive it.
+      if (checked.errors.cpl && cplDetailsRef.current) cplDetailsRef.current.open = true;
+      setActiveHelp(null);
       const first = Object.keys(checked.errors)[0] as FunnelField | undefined;
       if (first) document.getElementById(`funnel-${first}`)?.focus();
       return;
@@ -107,6 +113,7 @@ export default function FunnelPage() {
     setDirty(false);
     setExample(false);
     setLeadOpen(false);
+    setActiveHelp(null);
     document.getElementById('funnel-revenueGoal')?.focus();
   };
 
@@ -118,8 +125,13 @@ export default function FunnelPage() {
       <div key={field.key} className={`funnel-field ${error ? 'has-error' : ''}`}>
         <div className="funnel-label-row">
           <label htmlFor={`funnel-${field.key}`}>{field.label}{field.required && <span className="growth-required"> *</span>}</label>
-          <details className="funnel-field-help" onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.open = false; }}>
-            <summary aria-label={`Ajuda: ${field.label}`}><span aria-hidden="true">?</span></summary>
+          <details className="funnel-field-help" open={activeHelp === field.key} onKeyDown={event => {
+            if (event.key === 'Escape') setActiveHelp(null);
+          }}>
+            <summary aria-label={`Ajuda: ${field.label}`} onClick={event => {
+              event.preventDefault();
+              setActiveHelp(current => current === field.key ? null : field.key);
+            }}><span aria-hidden="true">?</span></summary>
             <p id={`funnel-${field.key}-help`}>{fieldHelp[field.key]}</p>
           </details>
         </div>
@@ -182,7 +194,7 @@ export default function FunnelPage() {
               <div className="growth-fields funnel-fields-two">{fields.slice(2, 6).map(inputField)}</div>
               <p className="growth-hint">Exemplo de leitura: 20% em lead → oportunidade significa que 20 de cada 100 leads avançam para oportunidade. Use seus dados históricos, não os números do placeholder.</p>
             </div>
-            <details className="growth-options">
+            <details ref={cplDetailsRef} className="growth-options">
               <summary>Adicionar custo por lead <span>Opcional</span></summary>
               <p>Se informar seu CPL, o simulador também estima quanto custaria gerar o volume de leads calculado, mantendo o custo atual.</p>
               <div className="growth-fields">{fields.slice(6).map(inputField)}</div>
