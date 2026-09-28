@@ -6,6 +6,8 @@ export type ToolEvent =
   | 'tool_start'
   | 'tool_calculate'
   | 'tool_result_view'
+  | 'tool_guide_open'
+  | 'tool_example_fill'
   | 'tool_goal_simulation'
   | 'tool_lead_open'
   | 'tool_lead_submit_attempt'
@@ -51,3 +53,4 @@ export function attribution() {
   try { sessionStorage.setItem('cout_lead_attribution_v1', JSON.stringify(data)); } catch { /* Continue without storage. */ }
   return data;
 }
+

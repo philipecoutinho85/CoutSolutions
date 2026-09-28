@@ -12,13 +12,16 @@ import {
 import { funnelFaqs } from './catalog';
 import { attribution, trackTool } from './tracking';
 import LeadForm from './LeadForm';
+import FunnelHelp, { fieldHelp } from './FunnelHelp';
 
 const money = (value: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 }).format(value);
 const integer = (value: number) => new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 }).format(value);
 const decimal = (value: number, digits = 2) =>
   new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: digits }).format(value);
-const percent = (value: number) => `${decimal(value, value < 1 ? 3 : 2)}%`;
+const percent = (value: number) => `${value > 0 && value < .001
+  ? new Intl.NumberFormat('pt-BR', { maximumSignificantDigits: 3 }).format(value)
+  : decimal(value, value < 1 ? 3 : 2)}%`;
 
 const fields: Array<{
   key: FunnelField;
@@ -42,6 +45,8 @@ export default function FunnelPage() {
   const [snapshot, setSnapshot] = useState<{ values: FunnelValues; result: FunnelResult } | null>(null);
   const [dirty, setDirty] = useState(false);
   const [leadOpen, setLeadOpen] = useState(false);
+  const [example, setExample] = useState(false);
+  const [calculation, setCalculation] = useState(0);
   const resultRef = useRef<HTMLElement>(null);
   const started = useRef(false);
   const viewed = useRef(false);
@@ -59,6 +64,7 @@ export default function FunnelPage() {
   const update = (key: FunnelField, value: string) => {
     if (!started.current) started.current = trackTool('tool_start', 'funnel');
     setInput(current => ({ ...current, [key]: value }));
+    setErrors(current => ({ ...current, [key]: undefined }));
     setDirty(Boolean(snapshot));
   };
 
@@ -75,13 +81,33 @@ export default function FunnelPage() {
     const result = calculateFunnel(checked.values);
     setSnapshot({ values: checked.values, result });
     setDirty(false);
+    setCalculation(current => current + 1);
     setLeadOpen(false);
     trackTool('tool_calculate', 'funnel');
     window.setTimeout(() => {
       resultRef.current?.focus({ preventScroll: true });
-      if (window.innerWidth < 820) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (window.innerWidth < 820) resultRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       trackTool('tool_result_view', 'funnel');
     }, 0);
+  };
+
+  const fillExample = () => {
+    if (!started.current) started.current = trackTool('tool_start', 'funnel');
+    setInput({ revenueGoal: '100.000', ticket: '5.000', visitorToLead: '5', leadToOpportunity: '20', opportunityToProposal: '40', proposalToSale: '25', cpl: '' });
+    setErrors({});
+    setExample(true);
+    setDirty(Boolean(snapshot));
+    trackTool('tool_example_fill', 'funnel');
+  };
+
+  const clear = () => {
+    setInput({ ...emptyFunnelInputs });
+    setErrors({});
+    setSnapshot(null);
+    setDirty(false);
+    setExample(false);
+    setLeadOpen(false);
+    document.getElementById('funnel-revenueGoal')?.focus();
   };
 
   const result = snapshot?.result ?? null;
@@ -89,8 +115,14 @@ export default function FunnelPage() {
   const inputField = (field: typeof fields[number]) => {
     const error = errors[field.key];
     return (
-      <label key={field.key} className={error ? 'has-error' : ''} htmlFor={`funnel-${field.key}`}>
-        <span>{field.label}{field.required && <span className="growth-required"> *</span>}</span>
+      <div key={field.key} className={`funnel-field ${error ? 'has-error' : ''}`}>
+        <div className="funnel-label-row">
+          <label htmlFor={`funnel-${field.key}`}>{field.label}{field.required && <span className="growth-required"> *</span>}</label>
+          <details className="funnel-field-help" onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.open = false; }}>
+            <summary aria-label={`Ajuda: ${field.label}`}><span aria-hidden="true">?</span></summary>
+            <p id={`funnel-${field.key}-help`}>{fieldHelp[field.key]}</p>
+          </details>
+        </div>
         <span className="funnel-input-wrap">
           {field.suffix === 'R$' && <span className="funnel-affix" aria-hidden="true">R$</span>}
           <input
@@ -105,13 +137,13 @@ export default function FunnelPage() {
             placeholder={field.placeholder}
             value={input[field.key]}
             aria-invalid={Boolean(error)}
-            aria-describedby={error ? `funnel-${field.key}-error` : undefined}
+            aria-describedby={`funnel-${field.key}-help${error ? ` funnel-${field.key}-error` : ''}`}
             onChange={event => update(field.key, event.target.value)}
           />
           {field.suffix === '%' && <span className="funnel-affix funnel-affix-right" aria-hidden="true">%</span>}
         </span>
         {error && <span id={`funnel-${field.key}-error`} className="growth-field-error">{error}</span>}
-      </label>
+      </div>
     );
   };
 
@@ -132,6 +164,14 @@ export default function FunnelPage() {
             <span className="growth-chip">Grátis</span>
           </div>
           <p>Use taxas do mesmo período e da mesma jornada. A calculadora não aplica benchmarks genéricos.</p>
+          <div className="funnel-toolbar">
+            <FunnelHelp />
+            <button type="button" onClick={fillExample}>Preencher exemplo</button>
+            <button type="button" onClick={clear}>Limpar dados</button>
+          </div>
+          <div role="status" className="funnel-example-status">
+            {example && <p>Exemplo hipotético para demonstração. Estas taxas não são benchmarks de mercado; substitua pelos seus dados.</p>}
+          </div>
           <form noValidate onSubmit={run} data-analytics-ignore="true">
             <div className="funnel-field-group">
               <h3>Meta comercial</h3>
@@ -147,9 +187,11 @@ export default function FunnelPage() {
               <p>Se informar seu CPL, o simulador também estima quanto custaria gerar o volume de leads calculado, mantendo o custo atual.</p>
               <div className="growth-fields">{fields.slice(6).map(inputField)}</div>
             </details>
-            <button type="submit" className="growth-button growth-calculate">
-              Calcular meu funil <span aria-hidden="true">↗</span>
-            </button>
+            <div className="funnel-calculate-action">
+              <button type="submit" className="growth-button growth-calculate">
+                Calcular meu funil <span aria-hidden="true">↗</span>
+              </button>
+            </div>
             <p className="growth-local">Os valores ficam apenas no seu navegador e não são enviados ao Analytics.</p>
           </form>
         </section>
@@ -166,48 +208,48 @@ export default function FunnelPage() {
               <p>Preencha a meta e as conversões para transformar receita desejada em volumes de funil.</p>
               <div className="growth-formula">Volume anterior = volume seguinte ÷ taxa de conversão</div>
               <ol className="growth-journey">
-                <li>Visitantes</li><li>Leads</li><li>Oportunidades</li><li>Vendas</li>
+                <li>Visitantes</li><li>Leads</li><li>Oportunidades</li><li>Propostas</li><li>Vendas</li><li>Receita</li>
               </ol>
             </div>
           ) : (
             <>
               {dirty && <p role="status" className="growth-notice">Você alterou os dados. Recalcule para atualizar o cenário.</p>}
               <div className="funnel-summary">
-                <div>
-                  <span>Meta de receita</span>
-                  <strong>{money(snapshot!.values.revenueGoal)}</strong>
-                </div>
-                <div>
-                  <span>Vendas necessárias</span>
-                  <strong>{integer(result.sales)}</strong>
-                </div>
-                <div>
-                  <span>Conversão visitante → venda</span>
-                  <strong>{percent(result.overallConversion)}</strong>
-                </div>
+                <p>Para atingir <strong>{money(snapshot!.values.revenueGoal)}</strong> de receita, este cenário exige aproximadamente:</p>
+                <dl className="funnel-summary-volumes">
+                  {[[result.sales, 'vendas'], [result.proposals, 'propostas'], [result.opportunities, 'oportunidades'], [result.leads, 'leads'], [result.visitors, 'visitantes']].map(([value, label]) => (
+                    <div key={label}><dt>{label}</dt><dd>{integer(Number(value))}</dd></div>
+                  ))}
+                </dl>
               </div>
 
-              <div className="funnel-stages" aria-label="Volumes necessários por etapa do funil de vendas">
-                <FunnelStage className="funnel-stage-1" label="Visitantes" value={result.visitors} detail={`→ lead ${percent(snapshot!.values.visitorToLead)}`} />
-                <FunnelStage className="funnel-stage-2" label="Leads" value={result.leads} detail={`→ oportunidade ${percent(snapshot!.values.leadToOpportunity)}`} />
-                <FunnelStage className="funnel-stage-3" label="Oportunidades" value={result.opportunities} detail={`→ proposta ${percent(snapshot!.values.opportunityToProposal)}`} />
-                <FunnelStage className="funnel-stage-4" label="Propostas" value={result.proposals} detail={`→ venda ${percent(snapshot!.values.proposalToSale)}`} />
-                <FunnelStage className="funnel-stage-5" label="Vendas" value={result.sales} detail={money(result.projectedRevenue)} />
-              </div>
+              <ol key={calculation} className="funnel-stages" aria-label="Volumes necessários por etapa do funil de vendas">
+                <FunnelStage index={0} label="Visitantes" value={integer(result.visitors)} detail={`→ lead ${percent(snapshot!.values.visitorToLead)}`} />
+                <FunnelStage index={1} label="Leads" value={integer(result.leads)} detail={`→ oportunidade ${percent(snapshot!.values.leadToOpportunity)}`} />
+                <FunnelStage index={2} label="Oportunidades" value={integer(result.opportunities)} detail={`→ proposta ${percent(snapshot!.values.opportunityToProposal)}`} />
+                <FunnelStage index={3} label="Propostas" value={integer(result.proposals)} detail={`→ venda ${percent(snapshot!.values.proposalToSale)}`} />
+                <FunnelStage index={4} label="Vendas" value={integer(result.sales)} detail={`Ticket médio de ${money(snapshot!.values.ticket)}`} />
+                <FunnelStage index={5} label="Receita" value={money(result.projectedRevenue)} detail="Projeção com as taxas informadas" />
+              </ol>
 
-              <div className="growth-metrics funnel-metrics">
-                <Metric label="Leads por venda" value={decimal(result.leadsPerSale, 1)} />
-                <Metric label="Receita mínima projetada" value={money(result.projectedRevenue)} />
-                <Metric label="CPL informado" value={snapshot!.values.cpl === null ? null : money(snapshot!.values.cpl)} />
-                <Metric label="Investimento estimado em leads" value={result.estimatedSpend === null ? null : money(result.estimatedSpend)} />
-              </div>
+              <details className="growth-options funnel-result-details">
+                <summary>Ver custos e indicadores <span>Detalhes do cenário</span></summary>
+                <div className="growth-metrics funnel-metrics">
+                  <Metric label="Leads por venda" value={decimal(result.leadsPerSale, 1)} />
+                  <Metric label="Conversão visitante → venda" value={percent(result.overallConversion)} />
+                  <Metric label="CPL informado" value={snapshot!.values.cpl === null ? null : money(snapshot!.values.cpl)} />
+                  <Metric label="Investimento estimado em leads" value={result.estimatedSpend === null ? null : money(result.estimatedSpend)} />
+                </div>
+                {snapshot!.values.cpl === null && <p>Para estimar o investimento, informe o CPL opcional e recalcule.</p>}
+              </details>
 
               <div className="growth-reading funnel-reading">
                 <h3>Onde uma melhora de 1 ponto percentual teria mais impacto?</h3>
                 <p>Este teste altera uma etapa por vez e mantém todo o restante igual. É uma análise matemática de sensibilidade, não um diagnóstico de causa.</p>
                 <div className="funnel-impact-grid">
                   {result.impacts.map(impact => (
-                    <div className={impact.key === result.bestImpact?.key ? 'funnel-impact is-best' : 'funnel-impact'} key={impact.key}>
+                    <div className={impact.reduction > 0 && impact.reduction === result.bestImpact?.reduction ? 'funnel-impact is-best' : 'funnel-impact'} key={impact.key}>
+                      {impact.reduction > 0 && impact.reduction === result.bestImpact?.reduction && <span className="funnel-impact-badge"><span aria-hidden="true">↗</span> Maior impacto potencial</span>}
                       <span>{impact.label}</span>
                       <strong>{percent(impact.currentRate)} → {percent(impact.improvedRate)}</strong>
                       <small>{impact.reduction > 0 ? `${integer(impact.reduction)} visitantes a menos para a mesma meta` : 'Sem redução adicional neste cenário'}</small>
@@ -215,7 +257,7 @@ export default function FunnelPage() {
                   ))}
                 </div>
                 {result.bestImpact && result.bestImpact.reduction > 0 && (
-                  <p className="funnel-best-reading">Maior impacto matemático neste cenário: <strong>{result.bestImpact.label}</strong>. Antes de priorizar essa etapa, confirme se o problema real é volume, qualidade, processo ou capacidade comercial.</p>
+                  <p className="funnel-best-reading">Com as taxas informadas, <strong>{result.bestImpact.label}</strong> está entre as etapas de maior sensibilidade matemática e merece investigação. Isso não identifica a causa de perdas nem mede a facilidade de melhorar essa taxa.</p>
                 )}
               </div>
             </>
@@ -224,9 +266,9 @@ export default function FunnelPage() {
       </div>
 
       {result && (
-        <section className="growth-lead growth-card" aria-labelledby="funnel-lead-title">
+        <section className="growth-lead growth-card funnel-lead" aria-labelledby="funnel-lead-title">
           <p className="growth-eyebrow">03 / PRÓXIMO PASSO</p>
-          <h2 id="funnel-lead-title">Seu funil fecha a conta. Agora precisa fechar vendas.</h2>
+          <h2 id="funnel-lead-title">Seu funil fecha a conta.<br />Agora precisa fechar vendas.</h2>
           <p>A Cout Solutions pode revisar aquisição, qualificação, CRM e processo comercial para entender onde a operação está perdendo eficiência. Os números desta simulação não são enviados no formulário.</p>
           {leadOpen
             ? <LeadForm tool="funnel" />
@@ -239,12 +281,12 @@ export default function FunnelPage() {
   );
 }
 
-function FunnelStage({ className, label, value, detail }: { className: string; label: string; value: number; detail: string }) {
+function FunnelStage({ index, label, value, detail }: { index: number; label: string; value: string; detail: string }) {
   return (
-    <div className={`funnel-stage ${className}`}>
-      <div><span>{label}</span><strong>{integer(value)}</strong></div>
-      <small>{detail}</small>
-    </div>
+    <li className={`funnel-stage funnel-stage-${index + 1}`}>
+      <span className="funnel-stage-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <div className="funnel-stage-content"><span>{label}</span><strong>{value}</strong><small>{detail}</small></div>
+    </li>
   );
 }
 

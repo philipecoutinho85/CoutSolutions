@@ -53,3 +53,40 @@ test('funnel validation rejects invalid percentages and zero targets', () => {
   assert.ok(checked.errors.proposalToSale);
   assert.ok(checked.errors.cpl);
 });
+
+
+const scenario = (changes = {}) => ({
+  revenueGoal: '100000', ticket: '5000', visitorToLead: '5',
+  leadToOpportunity: '20', opportunityToProposal: '40', proposalToSale: '25', cpl: '', ...changes,
+});
+
+test('optional CPL, minimum currency values and 100% rates remain valid', () => {
+  const checked = validateFunnelInputs(scenario({ revenueGoal: '0,01', ticket: '0,01', visitorToLead: '100', leadToOpportunity: '100', opportunityToProposal: '100', proposalToSale: '100' }));
+  assert.equal(checked.valid, true);
+  const result = calculateFunnel(checked.values);
+  assert.equal(result.sales, 1);
+  assert.equal(result.visitors, 1);
+  assert.equal(result.estimatedSpend, null);
+  assert.ok(result.impacts.every(impact => impact.reduction === 0 && impact.improvedRate === 100));
+  assert.equal(calculateFunnel(validateFunnelInputs(scenario({ cpl: '0' })).values).estimatedSpend, 0);
+});
+
+test('low rates and large, safely representable volumes preserve reverse calculation', () => {
+  const checked = validateFunnelInputs(scenario({ revenueGoal: '1000000000', ticket: '10000', visitorToLead: '0,01' }));
+  assert.equal(checked.valid, true);
+  const result = calculateFunnel(checked.values);
+  assert.equal(result.sales, 100000);
+  assert.equal(result.visitors, 50000000000);
+  assert.ok(Number.isSafeInteger(result.visitors));
+});
+
+test('rejects scenarios beyond exact whole-number precision instead of displaying misleading volumes', () => {
+  assert.equal(validateFunnelInputs(scenario({ revenueGoal: '999999999999999999999999', ticket: '0,01', visitorToLead: '0,000000000000000000001' })).valid, false);
+  assert.equal(validateFunnelInputs(scenario({ cpl: '999999999999999999999999' })).valid, false);
+});
+
+test('empty form and invalid optional CPL fail validation without a projection', () => {
+  const empty = Object.fromEntries(Object.keys(scenario()).map(key => [key, '']));
+  assert.equal(Object.keys(validateFunnelInputs(empty).errors).length, 6);
+  assert.ok(validateFunnelInputs(scenario({ cpl: 'inválido' })).errors.cpl);
+});
