@@ -58,6 +58,8 @@ for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>
   if(route.includes('simulador-inside-sales')){
     assert.match(html,/Simulador de Inside Sales/);
     assert.match(html,/O que é Inside Sales/);
+    assert.match(html,/simulador de vendas/i);
+    assert.match(html,/treinamento de vendas/i);
     assert.match(html,/role play de vendas/i);
     assert.match(html,/treinamento de SDR/i);
     assert.match(html,/objeções de vendas/i);
