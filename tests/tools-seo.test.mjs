@@ -8,6 +8,7 @@ const routes=[
   '/ferramentas/calculadora-funil-de-vendas',
   '/ferramentas/calculadora-roi-roas',
   '/ferramentas/gerador-utm',
+  '/ferramentas/simulador-inside-sales',
 ];
 
 for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>{
@@ -50,6 +51,16 @@ for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>
     assert.match(html,/O que é UTM/);
     assert.match(html,/id="utm-destination"/);
     assert.match(html,/utm_source/);
+    assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
+    assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));
+  }
+
+  if(route.includes('simulador-inside-sales')){
+    assert.match(html,/Simulador de Inside Sales/);
+    assert.match(html,/O que é Inside Sales/);
+    assert.match(html,/role play de vendas/i);
+    assert.match(html,/treinamento de SDR/i);
+    assert.match(html,/objeções de vendas/i);
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));
   }

@@ -3,8 +3,9 @@ export const cacPath = '/ferramentas/calculadora-cac';
 export const funnelPath = '/ferramentas/calculadora-funil-de-vendas';
 export const roiRoasPath = '/ferramentas/calculadora-roi-roas';
 export const utmPath = '/ferramentas/gerador-utm';
+export const insideSalesPath = '/ferramentas/simulador-inside-sales';
 
-export type ToolId = 'cac' | 'funnel' | 'roi-roas' | 'utm';
+export type ToolId = 'cac' | 'funnel' | 'roi-roas' | 'utm' | 'inside-sales';
 export type ToolPage = 'hub' | ToolId;
 export type ToolFaq = readonly [string, string];
 export type ToolMeta = {
@@ -64,6 +65,18 @@ export const utmFaqs = [
   ['A Cout Solutions recebe as URLs que eu gerar?', 'Não. A montagem do link acontece no navegador e a URL digitada não é enviada ao Analytics nem ao formulário comercial.'],
 ] as const;
 
+export const insideSalesFaqs = [
+  ['O que é Inside Sales?', 'Inside Sales é um modelo de vendas conduzido remotamente por telefone, videoconferência, e-mail, WhatsApp e outros canais digitais. Ele pode abranger prospecção, qualificação, discovery, negociação e fechamento com apoio de CRM e dados.'],
+  ['O que é role play de vendas?', 'Role play de vendas é uma simulação de conversa comercial usada para treinar situações reais, como discovery, objeções, qualificação e fechamento. O vendedor pratica em ambiente seguro, recebe feedback e repete o cenário.'],
+  ['Como funciona este simulador de Inside Sales?', 'Você escolhe um cenário, responde como faria em uma call e o simulador reage aos sinais do texto. No final, recebe um scorecard de discovery, escuta, qualificação, valor, objeções e próximo passo.'],
+  ['O simulador usa inteligência artificial?', 'A versão atual usa uma engine adaptativa local baseada em sinais de conversa e cenários estruturados. Ela não envia o texto digitado para um modelo externo e não pretende substituir avaliação humana de uma call real.'],
+  ['Como treinar objeções de vendas?', 'Pratique primeiro reconhecer a preocupação e investigar o que existe por trás da frase. Depois conecte a resposta ao impacto e ao contexto que o próprio prospect informou, em vez de partir direto para defesa, desconto ou pressão.'],
+  ['Quais perguntas usar em discovery?', 'Perguntas úteis exploram situação atual, problema, impacto, prioridade, resultado esperado e processo decisório. Prefira perguntas abertas e aprofunde uma resposta antes de empilhar novas perguntas.'],
+  ['Qual é a diferença entre Inside Sales e telemarketing?', 'Inside Sales pode operar de forma consultiva ao longo de um ciclo comercial completo, com qualificação, CRM e múltiplos contatos. Telemarketing costuma ser mais orientado a grande volume de ligações e execução de um fluxo ou oferta padronizada.'],
+  ['O score garante que eu venderia em uma call real?', 'Não. O score é um recurso de treinamento heurístico. Ele analisa sinais do texto e não consegue medir integralmente tom de voz, contexto, produto, relacionamento, timing ou intenção do prospect.'],
+  ['Minhas respostas são enviadas para a Cout Solutions?', 'Não. As respostas do role play ficam nesta sessão do navegador e não são enviadas ao Analytics nem ao formulário comercial. Se você solicitar contato, apenas seus dados de contato e a origem da solicitação são enviados.'],
+] as const;
+
 export const faqs = cacFaqs;
 
 export const toolsCatalog: readonly ToolMeta[] = [
@@ -114,6 +127,18 @@ export const toolsCatalog: readonly ToolMeta[] = [
     cta: 'Gerar UTM',
     featureList: ['Gerador de URL UTM', 'Presets por canal', 'Padronização de nomenclatura', 'Checklist de consistência'],
     faqs: utmFaqs,
+  },
+  {
+    id: 'inside-sales',
+    path: insideSalesPath,
+    name: 'Inside Sales Simulator',
+    title: 'Simulador de Inside Sales Grátis: Role Play de Vendas e SDR | Cout',
+    description: 'Treine Inside Sales, SDR, discovery e objeções em um role play de vendas interativo. Receba score por competência e feedback prático, grátis.',
+    category: 'VENDAS',
+    summary: 'Treine conversas reais de Inside Sales com cenários adaptativos, scorecard e feedback sobre discovery, objeções e qualificação.',
+    cta: 'Treinar vendas',
+    featureList: ['Role play de vendas', 'Treinamento de SDR', 'Cenários de objeções', 'Scorecard de competências', 'Modo guiado e prova cega'],
+    faqs: insideSalesFaqs,
   },
 ];
 
@@ -173,7 +198,7 @@ export function toolSchema(input: ToolPage | boolean = 'hub') {
           description: tool.description,
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Any',
-          browserRequirements: 'Requires JavaScript for interactive calculations',
+          browserRequirements: 'Requires JavaScript for interactive use',
           inLanguage: 'pt-BR',
           isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },

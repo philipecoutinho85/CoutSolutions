@@ -5,6 +5,7 @@ import CacPage from '../src/tools/CacPage';
 import FunnelPage from '../src/tools/FunnelPage';
 import RoiRoasPage from '../src/tools/RoiRoasPage';
 import UtmPage from '../src/tools/UtmPage';
+import InsideSalesPage from '../src/tools/InsideSalesPage';
 import ToolsHub from '../src/tools/ToolsHub';
 import { baseUrl, getToolMeta, toolSchema, type ToolPage } from '../src/tools/catalog';
 
@@ -22,7 +23,7 @@ const pages: Array<{
     page: 'hub',
     route: '/ferramentas',
     title: 'Ferramentas de Growth | Cout Solutions',
-    description: 'Ferramentas gratuitas da Cout Solutions para aquisição, funil de vendas, ROI, ROAS, UTM, mensuração e crescimento com seus próprios dados.',
+    description: 'Ferramentas gratuitas da Cout Solutions para aquisição, funil de vendas, ROI, ROAS, UTM, Inside Sales, mensuração e crescimento com seus próprios dados.',
     element: <ToolsHub />,
   },
   {
@@ -52,6 +53,13 @@ const pages: Array<{
     title: getToolMeta('utm').title,
     description: getToolMeta('utm').description,
     element: <UtmPage />,
+  },
+  {
+    page: 'inside-sales',
+    route: getToolMeta('inside-sales').path,
+    title: getToolMeta('inside-sales').title,
+    description: getToolMeta('inside-sales').description,
+    element: <InsideSalesPage />,
   },
 ];
 
@@ -96,7 +104,7 @@ const insightsPath = 'dist/insights/index.html';
 let insights = await readFile(insightsPath, 'utf8');
 insights = insights.replace(
   '</main>',
-  '<p>Para aplicar a leitura aos seus números, explore as <a href="/ferramentas">ferramentas de Growth</a>, a <a href="/ferramentas/calculadora-cac">calculadora de CAC</a>, a <a href="/ferramentas/calculadora-funil-de-vendas">calculadora de funil de vendas</a>, a <a href="/ferramentas/calculadora-roi-roas">calculadora de ROI e ROAS</a> e o <a href="/ferramentas/gerador-utm">gerador de UTM</a>.</p></main>',
+  '<p>Para aplicar a leitura aos seus números, explore as <a href="/ferramentas">ferramentas de Growth</a>, a <a href="/ferramentas/calculadora-cac">calculadora de CAC</a>, a <a href="/ferramentas/calculadora-funil-de-vendas">calculadora de funil de vendas</a>, a <a href="/ferramentas/calculadora-roi-roas">calculadora de ROI e ROAS</a>, o <a href="/ferramentas/gerador-utm">gerador de UTM</a> e o <a href="/ferramentas/simulador-inside-sales">simulador de Inside Sales</a>.</p></main>',
 );
 await writeFile(insightsPath, insights);
 
@@ -105,7 +113,7 @@ let sitemap = await readFile(sitemapPath, 'utf8');
 for (const route of pages.map(page => page.route)) {
   const loc = `<loc>${baseUrl}${route}</loc>`;
   if (!sitemap.includes(loc)) {
-    sitemap = sitemap.replace('</urlset>', `  <url><loc>${baseUrl}${route}</loc><lastmod>2026-09-28</lastmod></url>\n</urlset>`);
+    sitemap = sitemap.replace('</urlset>', `  <url><loc>${baseUrl}${route}</loc><lastmod>2026-09-29</lastmod></url>\n</urlset>`);
   }
 }
 await writeFile(sitemapPath, sitemap);
