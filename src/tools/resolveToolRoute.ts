@@ -1,10 +1,11 @@
-import { cacPath, funnelPath, roiRoasPath, utmPath } from './catalog';
+import { cacPath, funnelPath, roiRoasPath, utmPath, insideSalesPath } from './catalog';
 
 export type ToolRouteFlags = {
   calculator: boolean;
   funnel: boolean;
   roiRoas: boolean;
   utm: boolean;
+  insideSales: boolean;
 };
 
 export function resolveToolRoute(pathname: string): ToolRouteFlags {
@@ -14,5 +15,6 @@ export function resolveToolRoute(pathname: string): ToolRouteFlags {
     funnel: path === funnelPath,
     roiRoas: path === roiRoasPath,
     utm: path === utmPath,
+    insideSales: path === insideSalesPath,
   };
 }

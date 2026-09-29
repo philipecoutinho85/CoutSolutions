@@ -19,6 +19,10 @@ const toolContext: Record<ToolId, { serviceInterest: string; message: string }> 
     serviceInterest: 'Analytics/Tracking',
     message: 'Solicitação de revisão de mensuração pelo Gerador de UTM. A URL e os parâmetros gerados não são enviados; alinhar GA4, GTM, UTMs, mídia e conversões no atendimento.',
   },
+  'inside-sales': {
+    serviceInterest: 'Vendas/Inside Sales',
+    message: 'Solicitação de revisão do processo comercial pelo Inside Sales Simulator. As respostas, conversas e scores do treino não são enviados; alinhar qualificação, CRM, cadência, passagem SDR → closer e critérios de avanço no atendimento.',
+  },
 };
 
 export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
@@ -88,7 +92,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
   }
 
   if (status === 'success') {
-    return <div className="growth-success" role="status"><h3>Solicitação recebida.</h3><p>A Cout entrará em contato para entender o contexto e preparar a análise. Os números, URLs e parâmetros usados na ferramenta continuam apenas nesta página.</p></div>;
+    return <div className="growth-success" role="status"><h3>Solicitação recebida.</h3><p>A Cout entrará em contato para entender o contexto e preparar a análise. Os números, URLs, parâmetros e respostas usados nas ferramentas continuam apenas nesta página.</p></div>;
   }
 
   return <form className="growth-lead-form" noValidate onSubmit={submit} data-analytics-ignore="true" data-lead-form="true">
@@ -100,7 +104,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
     </div>
     <div className="growth-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
     <label className="growth-check"><input name="consent" type="checkbox" required /><span>Autorizo o contato da Cout Solutions sobre esta solicitação e li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>. Isso não me inscreve em uma newsletter.</span></label>
-    <p className="growth-muted">Enviamos apenas seus contatos e a origem da solicitação. Os valores, URLs e parâmetros usados na ferramenta não são enviados.</p>
+    <p className="growth-muted">Enviamos apenas seus contatos e a origem da solicitação. Os valores, URLs, parâmetros e respostas usados nas ferramentas não são enviados.</p>
     {status === 'error' && <p role="alert" className="growth-error">{error}</p>}
     <button className="growth-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enviando solicitação…' : 'Solicitar análise'}</button>
   </form>;

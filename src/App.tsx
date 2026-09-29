@@ -56,6 +56,7 @@ function App() {
         <Route path="/ferramentas/calculadora-funil-de-vendas" element={<LazyRoute><ToolsRoute funnel /></LazyRoute>} />
         <Route path="/ferramentas/calculadora-roi-roas" element={<LazyRoute><ToolsRoute roiRoas /></LazyRoute>} />
         <Route path="/ferramentas/gerador-utm" element={<LazyRoute><ToolsRoute utm /></LazyRoute>} />
+        <Route path="/ferramentas/simulador-inside-sales" element={<LazyRoute><ToolsRoute insideSales /></LazyRoute>} />
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="*" element={<LazyRoute><NotFound /></LazyRoute>} />

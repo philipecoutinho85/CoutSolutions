@@ -33,6 +33,7 @@ const GROWTH_TOOLS = new Set([
   'Calculadora de Funil de Vendas',
   'Calculadora de ROI e ROAS',
   'Gerador de UTM',
+  'Inside Sales Simulator',
 ]);
 
 function sanitize(value: unknown, maxLength = 1000) {
