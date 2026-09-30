@@ -206,7 +206,6 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <p className="mn-hero-lead">A Cout Solutions desenvolve sites profissionais e landing pages para empresas que precisam transmitir confiança, aparecer melhor no Google e transformar visitas em contatos mensuráveis.</p>
               <div className="mn-hero-actions">
                 <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
-              <Link to="/provas-comerciais" className="mn-button mn-button-ghost">Ver provas técnicas <ArrowRight size={16} /></Link>
                 <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
               </div>
               <p className="mn-hero-note">Site institucional, landing page, copy, SEO, performance e mensuração integrados à mesma jornada comercial.</p>
@@ -416,6 +415,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <Workflow size={22} />
               <p>Estratégia, experiência, SEO, conversão e mensuração conectados à mesma estrutura digital.</p>
               <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
+              <Link to="/provas-comerciais" className="mn-button mn-button-ghost">Ver provas técnicas <ArrowRight size={16} /></Link>
             </div>
           </div>
         </section>
