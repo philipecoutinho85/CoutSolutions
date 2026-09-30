@@ -50,7 +50,6 @@ const pages = [
       ['/agencia-de-marketing-em-niteroi', 'Agência de marketing digital em Niterói'],
       ['/servicos/criacao-de-sites', 'Criação de sites profissionais'],
       ['/cases/landing-page-integrada-crm', 'Case de landing page integrada ao CRM'],
-      ['/provas-comerciais', 'Provas técnicas e critérios de validação'],
       ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page'],
       ['/insights/como-medir-site-gera-oportunidades', 'Como medir se o site gera oportunidades']
     ],
