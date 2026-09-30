@@ -41,10 +41,14 @@ for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>
   }
 
   if(route.includes('calculadora-roi-roas')){
-    assert.match(html,/Calculadora de ROI e ROAS/);
+    assert.match(html,/Calculadora de ROAS e ROI/);
+    assert.match(html,/Calculadora de ROAS e ROI Grátis \| Cout Solutions/);
+    assert.match(html,/Google Ads/);
+    assert.match(html,/Meta Ads/);
     assert.match(html,/O que é ROAS/);
-    assert.match(html,/id="roi-adSpend"/);
     assert.match(html,/ROAS de equilíbrio/);
+    assert.match(html,/break even ROAS/i);
+    assert.match(html,/id="roi-adSpend"/);
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));
   }
