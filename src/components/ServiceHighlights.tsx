@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bot, FileCheck2, Globe, Megaphone, Route, Search, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowRight, Bot, FileCheck2, Globe, Megaphone, Route, Search, Workflow } from 'lucide-react';
 
 const strategicServices = [
   {
@@ -83,9 +83,6 @@ export default function ServiceHighlights() {
               <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-400">Projetos anonimizados, sem métricas inventadas e com imagens conceituais somente após aprovação expressa.</p>
             </div>
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <Link to="/provas-comerciais" className="inline-flex items-center gap-2 font-black text-slate-700 hover:text-[#fd3661] dark:text-slate-200">
-                <ShieldCheck className="h-5 w-5" /> Como validamos
-              </Link>
               <Link to="/cases" className="inline-flex items-center gap-2 font-black text-[#fd3661]">Ver todos os cases <ArrowRight className="h-5 w-5" /></Link>
             </div>
           </div>
