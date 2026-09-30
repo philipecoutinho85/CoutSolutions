@@ -161,10 +161,10 @@ export default function GoogleTestimonials({ showEvidenceLink = true }: GoogleTe
 
           {showEvidenceLink && (
             <Link
-              to="/provas-comerciais"
+              to="/cases"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-white/40 hover:bg-white/10"
             >
-              Política de evidências <ArrowRight className="h-4 w-4" />
+              Ver todos os cases <ArrowRight className="h-4 w-4" />
             </Link>
           )}
         </div>
