@@ -32,6 +32,9 @@ for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>
   if(route.includes('calculadora-funil-de-vendas')){
     assert.match(html,/Calculadora de Funil de Vendas/);
     assert.match(html,/O que é funil de vendas/);
+    assert.match(html,/simulador de funil de vendas/i);
+    assert.match(html,/calcular meta de vendas/i);
+    assert.match(html,/quantos leads/i);
     assert.match(html,/id="funnel-revenueGoal"/);
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='FAQPage'));

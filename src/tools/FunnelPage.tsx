@@ -153,7 +153,7 @@ export default function FunnelPage() {
       <header className="growth-intro funnel-intro">
         <p className="growth-eyebrow">COUT GROWTH LAB <span>02 / VENDAS</span></p>
         <h1>Calculadora de Funil de Vendas<span>Descubra quantos leads precisa para bater sua meta.</span></h1>
-        <p>Defina a meta de receita, o ticket médio e as taxas reais do seu processo. A ferramenta calcula, de trás para frente, o volume necessário de vendas, propostas, oportunidades, leads e visitantes.</p>
+        <p>Defina a meta de receita, o ticket médio e as taxas reais do seu processo. Esta calculadora também funciona como um simulador de funil de vendas: calcula, de trás para frente, o volume necessário de vendas, propostas, oportunidades, leads e visitantes.</p>
       </header>
 
       <div className="growth-workspace funnel-workspace">
@@ -303,6 +303,7 @@ function FunnelGuide() {
         <nav aria-label="Conteúdo do guia de funil de vendas">
           <a href="#o-que-e-funil-de-vendas">O que é funil de vendas</a>
           <a href="#etapas-funil-de-vendas">Etapas do funil</a>
+          <a href="#simulador-funil-vendas">Simulador de funil</a>
           <a href="#calcular-leads-meta">Como calcular leads</a>
           <a href="#taxas-conversao-funil">Taxas de conversão</a>
           <a href="#perguntas-funil">Perguntas frequentes</a>
@@ -319,6 +320,12 @@ function FunnelGuide() {
           <h2>Quais são as etapas de um funil de vendas?</h2>
           <p>Nesta calculadora, o funil usa cinco volumes: visitantes, leads, oportunidades, propostas e vendas. Visitantes representam a audiência que chega ao ponto de conversão. Leads são contatos capturados. Oportunidades são leads que atingiram o critério comercial definido. Propostas representam negociações com oferta formal. Vendas são os negócios efetivamente fechados.</p>
           <p>Se sua empresa usa outra nomenclatura, adapte mentalmente cada etapa ao processo real. A ferramenta não exige que marketing e vendas adotem um modelo específico; ela precisa apenas de taxas consecutivas e coerentes.</p>
+        </article>
+
+        <article id="simulador-funil-vendas">
+          <h2>Simulador de funil de vendas: quantos leads você precisa para bater a meta?</h2>
+          <p>Esta calculadora também funciona como um simulador de funil de vendas. Ao informar a meta de receita, o ticket médio e as taxas de conversão entre etapas, você consegue projetar quantas vendas, propostas, oportunidades, leads e visitantes seriam necessários no cenário informado.</p>
+          <p>O cálculo é reverso: parte do resultado desejado e volta etapa por etapa até o topo do funil. Isso ajuda a calcular meta de vendas, estimar o volume de leads necessário e comparar quais taxas exercem maior impacto matemático sobre a demanda que marketing e comercial precisam gerar.</p>
         </article>
 
         <article id="calcular-leads-meta">
@@ -347,6 +354,14 @@ function FunnelGuide() {
 
         <article id="perguntas-funil">
           <h2>Perguntas frequentes sobre funil de vendas</h2>
+          <details>
+            <summary>O que é um simulador de funil de vendas?</summary>
+            <p>É uma ferramenta que usa metas e taxas de conversão para projetar os volumes necessários em cada etapa do funil. Nesta página, a simulação parte da receita desejada e calcula de forma reversa vendas, propostas, oportunidades, leads e visitantes.</p>
+          </details>
+          <details>
+            <summary>Como calcular a meta de vendas e quantos leads preciso?</summary>
+            <p>Divida a meta de receita pelo ticket médio para obter o número de vendas. Depois, use as taxas de conversão entre proposta, oportunidade, lead e visitante para voltar etapa por etapa e estimar o volume necessário no topo do funil.</p>
+          </details>
           {funnelFaqs.map(([question, answer]) => (
             <details key={question}>
               <summary>{question}</summary>
