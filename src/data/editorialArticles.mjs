@@ -342,7 +342,7 @@ export const editorialArticles = {
     ],
     relatedLinks: [
       { label: 'Agência de marketing em Niterói', path: '/agencia-de-marketing-em-niteroi' },
-      { label: 'Resultados e evidências', path: '/provas-comerciais' },
+      { label: 'Cases documentados', path: '/cases' },
       { label: 'Como medir oportunidades do site', path: '/insights/como-medir-site-gera-oportunidades' },
       { label: 'Serviços de SEO', path: '/servicos/seo' }
     ],
