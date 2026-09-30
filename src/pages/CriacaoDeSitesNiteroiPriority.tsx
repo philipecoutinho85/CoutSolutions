@@ -356,6 +356,10 @@ export default function CriacaoDeSitesNiteroiPriority() {
                 <p>A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. O desenvolvimento combina marketing, tecnologia, SEO, páginas comerciais, mensuração e automação para que o site tenha uma função clara dentro da jornada de aquisição e conversão.</p>
                 <h3>Niterói como origem, operação digital sem fronteiras</h3>
                 <p>A página atende à intenção de empresas que procuram criação de sites em Niterói, enquanto a operação pode atender projetos em outras regiões. O contexto local é trabalhado com precisão, sem repetir palavras-chave artificialmente ou criar páginas sem utilidade real para o usuário.</p>
+                <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                  <Link to="/cases/landing-page-integrada-crm" className="font-semibold text-[#fd3661] underline decoration-[#fd3661]/30 underline-offset-4 transition-colors hover:decoration-[#fd3661]">Ver case de landing page integrada ao CRM</Link>
+                  <Link to="/provas-comerciais" className="font-semibold text-[#fd3661] underline decoration-[#fd3661]/30 underline-offset-4 transition-colors hover:decoration-[#fd3661]">Examinar provas técnicas e critérios de validação</Link>
+                </p>
               </div>
               <div className="mn-reasons">
                 <div className="mn-reasons-head"><Network size={18} /><span>Critérios objetivos do projeto</span></div>
@@ -411,6 +415,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <Workflow size={22} />
               <p>Estratégia, experiência, SEO, conversão e mensuração conectados à mesma estrutura digital.</p>
               <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
+              <Link to="/provas-comerciais" className="mn-button mn-button-ghost">Ver provas técnicas <ArrowRight size={16} /></Link>
             </div>
           </div>
         </section>

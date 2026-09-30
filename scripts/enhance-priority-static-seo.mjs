@@ -48,7 +48,11 @@ const pages = [
       ['/seo-em-niteroi', 'SEO em Niterói'],
       ['/trafego-pago-em-niteroi', 'Tráfego pago em Niterói'],
       ['/agencia-de-marketing-em-niteroi', 'Agência de marketing digital em Niterói'],
-      ['/servicos/criacao-de-sites', 'Criação de sites profissionais']
+      ['/servicos/criacao-de-sites', 'Criação de sites profissionais'],
+      ['/cases/landing-page-integrada-crm', 'Case de landing page integrada ao CRM'],
+      ['/provas-comerciais', 'Provas técnicas e critérios de validação'],
+      ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page'],
+      ['/insights/como-medir-site-gera-oportunidades', 'Como medir se o site gera oportunidades']
     ],
     faqs: [
       ['Quanto custa a criação de sites em Niterói?', 'O valor depende do escopo, número de páginas, complexidade, necessidade de copy, SEO, integrações e funcionalidades. O ideal é avaliar se a empresa precisa apenas de um site institucional ou de uma estrutura comercial mais completa para geração de leads.'],
