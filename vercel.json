@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "redirects": [
+    { "source": "/provas-comerciais", "destination": "/cases", "permanent": true },
     { "source": "/ferramentas/index.html", "destination": "/ferramentas", "permanent": true },
     { "source": "/ferramentas/calculadora-cac/index.html", "destination": "/ferramentas/calculadora-cac", "permanent": true },
     { "source": "/ferramentas/calculadora-funil-de-vendas/index.html", "destination": "/ferramentas/calculadora-funil-de-vendas", "permanent": true },
@@ -159,7 +160,6 @@
     { "source": "/sobre-a-cout-solutions", "destination": "/sobre-a-cout-solutions/index.html" },
     { "source": "/autor/philipecoutinho", "destination": "/autor/philipecoutinho/index.html" },
     { "source": "/cases", "destination": "/cases/index.html" },
-    { "source": "/provas-comerciais", "destination": "/provas-comerciais/index.html" },
     { "source": "/cases/funil-digital-rastreamento-origem", "destination": "/cases/funil-digital-rastreamento-origem/index.html" },
     { "source": "/cases/landing-page-integrada-crm", "destination": "/cases/landing-page-integrada-crm/index.html" },
     { "source": "/insights/quanto-custa-criar-site-profissional-niteroi", "destination": "/insights/quanto-custa-criar-site-profissional-niteroi/index.html" },

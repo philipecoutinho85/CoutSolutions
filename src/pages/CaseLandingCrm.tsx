@@ -1,7 +1,7 @@
 import CaseStudyPage from '../components/CaseStudyPage';
 
 const relatedLinks = [
-  { label: 'Resultados, evidências e critérios de verificação', path: '/provas-comerciais' },
+  { label: 'Todos os cases', path: '/cases' },
   { label: 'Criação de sites e landing pages', path: '/servicos/criacao-de-sites' },
   { label: 'Automação com inteligência artificial', path: '/servicos/automacao-com-ia' },
   { label: 'Site institucional ou landing page', path: '/insights/site-institucional-ou-landing-page' },
