@@ -55,7 +55,11 @@ for(const route of routes) test(`crawlable HTML and metadata ${route}`,async()=>
 
   if(route.includes('gerador-utm')){
     assert.match(html,/Gerador de UTM/);
+    assert.match(html,/Gerador de UTM Grátis: Crie Links Rastreáveis \| Cout Solutions/);
     assert.match(html,/O que é UTM/);
+    assert.match(html,/gerador de link UTM/i);
+    assert.match(html,/como criar um link UTM/i);
+    assert.match(html,/utm_id/i);
     assert.match(html,/id="utm-destination"/);
     assert.match(html,/utm_source/);
     assert.ok(schemas[0]['@graph'].some(x=>x['@type']==='WebApplication'));
