@@ -1,7 +1,7 @@
 import CaseStudyPage from '../components/CaseStudyPage';
 
 const relatedLinks = [
-  { label: 'Resultados, evidências e critérios de verificação', path: '/provas-comerciais' },
+  { label: 'Todos os cases', path: '/cases' },
   { label: 'Automação com inteligência artificial', path: '/servicos/automacao-com-ia' },
   { label: 'Como qualificar leads e identificar oportunidades reais', path: '/insights/como-qualificar-leads' },
   { label: 'Como medir se um site gera oportunidades', path: '/insights/como-medir-site-gera-oportunidades' },
