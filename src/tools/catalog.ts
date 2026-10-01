@@ -104,7 +104,7 @@ export const toolsCatalog: readonly ToolMeta[] = [
     id: 'funnel',
     path: funnelPath,
     name: 'Calculadora de Funil de Vendas',
-    title: 'Calculadora de Funil de Vendas Grátis: Metas e Conversão | Cout',
+    title: 'Calculadora de Funil de Vendas Grátis: Metas e Conversão | Cout Solutions',
     description: 'Simule seu funil de vendas: informe meta de receita, ticket e taxas de conversão para calcular vendas, propostas, oportunidades, leads e visitantes necessários.',
     category: 'VENDAS',
     summary: 'Transforme a meta de receita em vendas, propostas, oportunidades, leads e visitantes necessários.',
