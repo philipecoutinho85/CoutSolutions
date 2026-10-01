@@ -140,9 +140,15 @@
   </url>
   <url>
     <loc>https://www.coutsolutions.com.br/insights</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-10-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.coutsolutions.com.br/insights/prospectar-clientes-na-advocacia</loc>
+    <lastmod>2026-10-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.coutsolutions.com.br/insights/quanto-custa-criar-site-profissional-niteroi</loc>
