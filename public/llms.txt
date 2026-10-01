@@ -2,7 +2,7 @@
 
 > Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
-Updated: 2026-09-15
+Updated: 2026-10-01
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -55,6 +55,7 @@ The company is not positioned as a social-media posting service and does not pro
 - Website creation in Niterói: https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi
 - SEO in Niterói: https://www.coutsolutions.com.br/seo-em-niteroi
 - Paid traffic in Niterói: https://www.coutsolutions.com.br/trafego-pago-em-niteroi
+- Marketing for lawyers: https://www.coutsolutions.com.br/marketing-para-advogados
 - SEO service: https://www.coutsolutions.com.br/servicos/seo
 - Professional website service: https://www.coutsolutions.com.br/servicos/criacao-de-sites
 - Paid traffic service: https://www.coutsolutions.com.br/servicos/trafego-pago
@@ -89,6 +90,7 @@ Case studies are prioritized on the homepage before conceptual demonstrations. T
 
 All editorial pages use visible authorship, modification dates, primary or institutional references, internal links, FAQ sections where relevant, BlogPosting structured data and pre-rendered HTML.
 
+- How to prospect clients in law practice without violating OAB rules: https://www.coutsolutions.com.br/insights/prospectar-clientes-na-advocacia
 - How much a professional website costs in Niterói in 2026: https://www.coutsolutions.com.br/insights/quanto-custa-criar-site-profissional-niteroi
 - Claude watermark, authorship and AI content trust: https://www.coutsolutions.com.br/insights/marca-dagua-claude-anthropic
 - How to qualify leads and identify real sales opportunities: https://www.coutsolutions.com.br/insights/como-qualificar-leads
