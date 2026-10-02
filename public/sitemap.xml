@@ -218,4 +218,10 @@
   </url>
   <url><loc>https://www.coutsolutions.com.br/ferramentas</loc></url>
   <url><loc>https://www.coutsolutions.com.br/ferramentas/calculadora-cac</loc></url>
-  <url>\n    <loc>https://www.coutsolutions.com.br/insights/quanto-custa-agencia-de-marketing-niteroi</loc>\n    <lastmod>2026-10-02</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>\n</urlset>
+  <url>
+    <loc>https://www.coutsolutions.com.br/insights/quanto-custa-agencia-de-marketing-niteroi</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+</urlset>
