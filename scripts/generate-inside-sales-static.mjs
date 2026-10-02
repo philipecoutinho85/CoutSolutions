@@ -167,7 +167,7 @@ const renderPromises = insideSalesArticles.map(async (article) => {
   const sitemapPath = join(DIST_DIR, 'sitemap.xml');
   let sitemap = await readFile(sitemapPath, 'utf8');
   if (!sitemap.includes(canonicalUrl)) {
-    sitemap = sitemap.replace('</urlset>', '  <url><loc>' + canonicalUrl + '</loc><lastmod>' + article.dateModified + '</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>\\n</urlset>');
+    sitemap = sitemap.replace('</urlset>', '  <url><loc>' + canonicalUrl + '</loc><lastmod>' + article.dateModified + '</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>\n</urlset>');
     await writeFile(sitemapPath, sitemap, 'utf8');
   }
 
