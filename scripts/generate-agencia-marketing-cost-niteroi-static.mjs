@@ -64,7 +64,7 @@ const staticContent = `<main id="seo-static-content" style="max-width:900px;marg
 <p style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fd3661">${escapeHtml(article.category)} · ${escapeHtml(article.dateLabel)}</p>
 <h1 style="font-size:clamp(36px,6vw,58px);line-height:1.08">${escapeHtml(article.title)}</h1>
 <p style="font-size:20px;line-height:1.7;color:#475569">${escapeHtml(article.introduction)}</p>
-<p style="font-size:14px;color:#64748b">Por <a href="${BASE_URL}/autor/philipe-coutinho">Philipe Coutinho</a> · ${readingMinutes} min de leitura</p>
+<p style="font-size:14px;color:#64748b">Por <a href="${BASE_URL}/autor/philipe-coutinho">Philipe Coutinho</a> · Publicado em ${article.datePublished} · ${readingMinutes} min de leitura</p>
 <figure><img src="${escapeHtml(absoluteUrl(article.image))}" alt="${escapeHtml(article.imageAlt)}" width="1600" height="900" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:24px"></figure>
 <section style="border:1px solid rgba(253,54,97,.25);background:rgba(253,54,97,.05);border-radius:24px;padding:28px"><h2 style="color:#fd3661">Resposta direta</h2><p style="font-size:18px;line-height:1.7;font-weight:700">${escapeHtml(article.directAnswer)}</p></section>
 <section style="border:1px solid #e2e8f0;border-radius:24px;padding:26px;margin-top:24px"><h2>Critério editorial</h2><p style="color:#475569">${escapeHtml(article.editorialPerspective)}</p></section>
@@ -73,6 +73,7 @@ ${sectionsHtml}
 <section style="margin-top:54px"><h2>Perguntas frequentes</h2>${faqHtml}</section>
 <section style="margin-top:54px"><h2>Fontes consultadas</h2><ul>${referencesHtml}</ul></section>
 <section style="margin-top:44px"><h2>Próximas leituras</h2><ul>${relatedHtml}</ul></section>
+<section style="margin-top:56px;background:#111827;color:#fff;border-radius:24px;padding:30px"><h2 style="color:#fff;margin-top:0">Quer comparar uma estrutura de marketing em Niterói?</h2><p style="line-height:1.75;color:#e5e7eb">A Cout Solutions conecta estratégia, aquisição, tecnologia e mensuração ao processo comercial. Conheça a abordagem para empresas que precisam transformar presença digital em oportunidades acompanháveis.</p><a href="${BASE_URL}/agencia-de-marketing-em-niteroi" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;padding:14px 20px;border-radius:12px">Conhecer a agência em Niterói</a></section>
 </main>`;
 
 const schema = {
