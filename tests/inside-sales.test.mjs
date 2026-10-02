@@ -73,12 +73,23 @@ test('Inside Sales next step can advance after enough context', () => {
     objection: 45,
     nextStep: 10,
   };
+  const prepared = {
+    ...emptyProspectState(scenario),
+    trust: 68,
+    openness: 62,
+    resistance: 28,
+    urgency: 58,
+    painClarity: 70,
+    valuePerception: 62,
+    nextStepReadiness: 52,
+  };
   const analysis = analyzeSalesMessage({
     text: 'Faz sentido. Como essa decisão passa por você e pelo CEO, podemos agendar 30 minutos na próxima semana para mapear as perdas antes de falar em troca?',
     turn: 4,
     scenario,
     difficulty: 'normal',
     scores,
+    prospectState: prepared,
   });
   assert.equal(analysis.advanced, true);
   assert.equal(analysis.prospectReply, scenario.success);
