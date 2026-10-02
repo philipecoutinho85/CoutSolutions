@@ -25,7 +25,13 @@ const toolContext: Record<ToolId, { serviceInterest: string; message: string }> 
   },
 };
 
-export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
+type LeadFormProps = {
+  tool?: ToolId;
+  accessMode?: boolean;
+  onSuccess?: () => void;
+};
+
+export default function LeadForm({ tool = 'cac', accessMode = false, onSuccess }: LeadFormProps) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
   const sending = useRef(false);
@@ -33,6 +39,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
   const firstField = useRef<HTMLInputElement>(null);
   const meta = getToolMeta(tool);
   const context = toolContext[tool];
+  const compactInsideSales = tool === 'inside-sales';
 
   useEffect(() => { firstField.current?.focus({ preventScroll: true }); }, []);
 
@@ -61,7 +68,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
         signal: controller.signal,
         body: JSON.stringify({
           name: data.get('name'),
-          company: data.get('company'),
+          company: compactInsideSales ? 'Não informado' : data.get('company'),
           email: data.get('email'),
           phone: data.get('phone'),
           website: data.get('website'),
@@ -82,6 +89,7 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
       setStatus('success');
       trackTool('generate_lead', tool);
       form.reset();
+      onSuccess?.();
     } catch {
       setStatus('error');
       setError('Não foi possível confirmar o envio. Seus campos foram mantidos. Tente novamente ou entre em contato pelo e-mail coutsolutions@gmail.com.');
@@ -92,20 +100,20 @@ export default function LeadForm({ tool = 'cac' }: { tool?: ToolId }) {
   }
 
   if (status === 'success') {
-    return <div className="growth-success" role="status"><h3>Solicitação recebida.</h3><p>A Cout entrará em contato para entender o contexto e preparar a análise. Os números, URLs, parâmetros e respostas usados nas ferramentas continuam apenas nesta página.</p></div>;
+    return <div className="growth-success" role="status"><h3>{accessMode ? 'Acesso liberado.' : 'Solicitação recebida.'}</h3><p>{accessMode ? 'Seu treinamento está sendo iniciado.' : 'A Cout entrará em contato para entender o contexto e preparar a análise. Os números, URLs, parâmetros e respostas usados nas ferramentas continuam apenas nesta página.'}</p></div>;
   }
 
   return <form className="growth-lead-form" noValidate onSubmit={submit} data-analytics-ignore="true" data-lead-form="true">
     <div className="growth-fields">
       <label>Nome<input ref={firstField} name="name" autoComplete="name" required maxLength={120} /></label>
-      <label>Empresa<input name="company" autoComplete="organization" required maxLength={180} /></label>
+      {!compactInsideSales && <label>Empresa<input name="company" autoComplete="organization" required maxLength={180} /></label>}
       <label>E-mail<input name="email" type="email" autoComplete="email" required maxLength={180} /></label>
       <label>WhatsApp<input name="phone" type="tel" autoComplete="tel" required maxLength={40} placeholder="DDD + número" /></label>
     </div>
     <div className="growth-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-    <label className="growth-check"><input name="consent" type="checkbox" required /><span>Autorizo o contato da Cout Solutions sobre esta solicitação e li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>. Isso não me inscreve em uma newsletter.</span></label>
+    <label className="growth-check"><input name="consent" type="checkbox" required /><span>{accessMode && compactInsideSales ? <>Autorizo a Cout Solutions a usar meus dados para liberar o treinamento e enviar por e-mail ou WhatsApp conteúdos, resultados e comunicações relacionadas a vendas, marketing e soluções da empresa. Li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>.</> : <>Autorizo o contato da Cout Solutions sobre esta solicitação e li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>. Isso não me inscreve em uma newsletter.</>}</span></label>
     <p className="growth-muted">Enviamos apenas seus contatos e a origem da solicitação. Os valores, URLs, parâmetros e respostas usados nas ferramentas não são enviados.</p>
     {status === 'error' && <p role="alert" className="growth-error">{error}</p>}
-    <button className="growth-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enviando solicitação…' : 'Solicitar análise'}</button>
+    <button className="growth-button" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enviando…' : accessMode ? 'Liberar treinamento' : 'Solicitar análise'}</button>
   </form>;
 }

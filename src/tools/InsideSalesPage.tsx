@@ -44,6 +44,8 @@ export default function InsideSalesPage() {
   const [history, setHistory] = useState<ChoiceHistory[]>([]);
   const [prospectMessage, setProspectMessage] = useState('');
   const [leadOpen, setLeadOpen] = useState(false);
+  const [accessOpen, setAccessOpen] = useState(false);
+  const [accessGranted, setAccessGranted] = useState(false);
   const viewed = useRef(false);
   const resultRef = useRef<HTMLElement>(null);
 
@@ -83,7 +85,17 @@ export default function InsideSalesPage() {
     setHistory([]);
     setProspectMessage(scenario.opening);
     setLeadOpen(false);
+    setAccessOpen(false);
     trackTool('tool_start', 'inside-sales');
+  };
+
+  const requestStart = () => {
+    if (accessGranted) {
+      start();
+      return;
+    }
+    setAccessOpen(true);
+    trackTool('tool_lead_open', 'inside-sales');
   };
 
   const reset = () => {
@@ -96,6 +108,7 @@ export default function InsideSalesPage() {
     setHistory([]);
     setProspectMessage('');
     setLeadOpen(false);
+    setAccessOpen(false);
   };
 
   const choose = (choice: GuidedChoice) => {
@@ -163,8 +176,17 @@ export default function InsideSalesPage() {
         <div><b>04</b><span>Complete o mapa da conversa</span></div>
       </div>
 
-      <div className="inside-start"><button type="button" className="growth-button" onClick={start}>Começar desafio · ~3 min <span aria-hidden="true">↗</span></button></div>
-      <p className="growth-local">Sem cadastro e sem digitação. O treinamento roda no navegador.</p>
+      {!accessOpen ? <>
+        <div className="inside-start"><button type="button" className="growth-button" onClick={requestStart}>Começar desafio · ~3 min <span aria-hidden="true">↗</span></button></div>
+        <p className="growth-local">Para liberar o treinamento, informe apenas nome, e-mail, WhatsApp e aceite o consentimento de privacidade e comunicações.</p>
+      </> : <div className="inside-access-gate" aria-labelledby="inside-access-title">
+        <div className="inside-access-copy">
+          <span>ACESSO AO TREINAMENTO</span>
+          <h3 id="inside-access-title">Libere seu Decision Sprint</h3>
+          <p>Preencha somente seus dados de contato. Não pedimos empresa e suas decisões no simulador não são enviadas.</p>
+        </div>
+        <LeadForm tool="inside-sales" accessMode onSuccess={() => { setAccessGranted(true); start(); }} />
+      </div>}
     </section> : !finished ? <div className="inside-guided-layout">
       <section className="growth-card inside-guided-stage" aria-labelledby="inside-round-title">
         <div className="inside-progress-head">
