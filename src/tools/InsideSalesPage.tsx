@@ -49,7 +49,7 @@ export default function InsideSalesPage() {
 
   const scenario = useMemo(() => guidedSalesScenarios.find(item => item.id === scenarioId)!, [scenarioId]);
   const round = scenario.rounds[roundIndex];
-  const result = useMemo(() => guidedResult(score, pulse), [score, pulse]);
+  const result = useMemo(() => guidedResult(score * 5, pulse), [score, pulse]);
   const orderedChoices = useMemo(() => {
     const scenarioOffset = guidedSalesScenarios.findIndex(item => item.id === scenarioId);
     const order = choiceOrders[(roundIndex + Math.max(0, scenarioOffset)) % choiceOrders.length];
