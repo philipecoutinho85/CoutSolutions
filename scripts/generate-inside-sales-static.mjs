@@ -31,7 +31,7 @@ function rich(paragraph) {
 }
 
 function sectionId(title, index) {
-  return title.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + (index + 1);
+  return title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + (index + 1);
 }
 
 function renderArticle(article) {
@@ -49,7 +49,7 @@ function renderArticle(article) {
       ...(section.bullets || [])
     ]),
     ...article.faqs.flatMap((faq) => [faq.question, faq.answer])
-  ].join(' ').split(/\\s+/).filter(Boolean).length;
+  ].join(' ').split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(5, Math.ceil(words / 210));
 
   const tocItems = article.sections.map((section, index) =>
@@ -148,19 +148,19 @@ const renderPromises = insideSalesArticles.map(async (article) => {
   const schemaTag = JSON.stringify(schema).replace(/</g, '\\u003c');
 
   html = html
-    .replace(/<title>.*?<\\/title>/s, '<title>' + esc(article.metaTitle) + '</title>')
-    .replace(/<meta name="description" content=".*?"\\s*\\/>/s, '<meta name="description" content="' + esc(article.metaDescription) + '" />')
-    .replace(/<link rel="canonical" href=".*?"\\s*\\/>/s, '<link rel="canonical" href="' + canonicalUrl + '" />')
-    .replace(/<meta property="og:title" content=".*?"\\s*\\/>/s, '<meta property="og:title" content="' + esc(article.metaTitle) + '" />')
-    .replace(/<meta property="og:description" content=".*?"\\s*\\/>/s, '<meta property="og:description" content="' + esc(article.metaDescription) + '" />')
-    .replace(/<meta property="og:url" content=".*?"\\s*\\/>/s, '<meta property="og:url" content="' + canonicalUrl + '" />')
-    .replace(/<meta property="og:image" content=".*?"\\s*\\/>/s, '<meta property="og:image" content="' + esc(absolute(article.image)) + '" />')
-    .replace(/<meta name="twitter:title" content=".*?"\\s*\\/>/s, '<meta name="twitter:title" content="' + esc(article.metaTitle) + '" />')
-    .replace(/<meta name="twitter:description" content=".*?"\\s*\\/>/s, '<meta name="twitter:description" content="' + esc(article.metaDescription) + '" />')
-    .replace(/<div id="root"><\\/div>/s, '<div id="root">' + staticContent + '</div>')
+    .replace(/<title>.*?<\/title>/s, '<title>' + esc(article.metaTitle) + '</title>')
+    .replace(/<meta name="description" content=".*?"\s*\/>/s, '<meta name="description" content="' + esc(article.metaDescription) + '" />')
+    .replace(/<link rel="canonical" href=".*?"\s*\/>/s, '<link rel="canonical" href="' + canonicalUrl + '" />')
+    .replace(/<meta property="og:title" content=".*?"\s*\/>/s, '<meta property="og:title" content="' + esc(article.metaTitle) + '" />')
+    .replace(/<meta property="og:description" content=".*?"\s*\/>/s, '<meta property="og:description" content="' + esc(article.metaDescription) + '" />')
+    .replace(/<meta property="og:url" content=".*?"\s*\/>/s, '<meta property="og:url" content="' + canonicalUrl + '" />')
+    .replace(/<meta property="og:image" content=".*?"\s*\/>/s, '<meta property="og:image" content="' + esc(absolute(article.image)) + '" />')
+    .replace(/<meta name="twitter:title" content=".*?"\s*\/>/s, '<meta name="twitter:title" content="' + esc(article.metaTitle) + '" />')
+    .replace(/<meta name="twitter:description" content=".*?"\s*\/>/s, '<meta name="twitter:description" content="' + esc(article.metaDescription) + '" />')
+    .replace(/<div id="root"><\/div>/s, '<div id="root">' + staticContent + '</div>')
     .replace('</head>', '<script id="seo-static-route-schema" data-route="' + route + '" type="application/ld+json">' + schemaTag + '</script></head>');
 
-  const target = join(DIST_DIR, route.replace(/^\\//, ''), 'index.html');
+  const target = join(DIST_DIR, route.replace(/^\//, ''), 'index.html');
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html, 'utf8');
 
