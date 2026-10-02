@@ -57,7 +57,7 @@ const sectionsHtml = article.sections.map((section, index) => `<section aria-lab
 const faqHtml = article.faqs.map((faq) => `<div style="border:1px solid #e2e8f0;border-radius:18px;padding:22px;margin:0 0 14px"><h3 style="color:#0f172a">${escapeHtml(faq.question)}</h3><p style="font-size:16px;line-height:1.7;color:#475569">${escapeHtml(faq.answer)}</p></div>`).join('');
 const referencesHtml = article.references.map((reference) => `<li><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener noreferrer external">${escapeHtml(reference.label)}</a></li>`).join('');
 const relatedHtml = article.relatedLinks.map((link) => `<li><a href="${BASE_URL}${escapeHtml(link.path)}">${escapeHtml(link.label)}</a></li>`).join('');
-const indexHtml = article.sections.map((section, index) => `<li><a href="#${ids[index]}">${String(index + 1).padStart(2, '0')}. ${escapeHtml(section.title)}</a></li>`).join('');
+const indexHtml = article.sections.map((section, index) => `<li><a href="#${ids[index]}" style="display:inline-flex;align-items:flex-start;gap:8px;font-size:14px;font-weight:600;line-height:1.6;color:#334155;text-decoration:none"><span style="color:#fd3661">${String(index + 1).padStart(2, '0')}.</span><span style="text-decoration:underline;text-decoration-color:#e2e8f0;text-underline-offset:4px">${escapeHtml(section.title)}</span></a></li>`).join('');
 
 const staticContent = `<main id="seo-static-content" style="max-width:900px;margin:0 auto;padding:110px 24px 80px;font-family:Inter,Arial,sans-serif;color:#0f172a">
 <nav><a href="${BASE_URL}/">Início</a> / <a href="${BASE_URL}/insights">Insights</a></nav>
@@ -68,7 +68,7 @@ const staticContent = `<main id="seo-static-content" style="max-width:900px;marg
 <figure><img src="${escapeHtml(absoluteUrl(article.image))}" alt="${escapeHtml(article.imageAlt)}" width="1600" height="900" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:24px"></figure>
 <section style="border:1px solid rgba(253,54,97,.25);background:rgba(253,54,97,.05);border-radius:24px;padding:28px"><h2 style="color:#fd3661">Resposta direta</h2><p style="font-size:18px;line-height:1.7;font-weight:700">${escapeHtml(article.directAnswer)}</p></section>
 <section style="border:1px solid #e2e8f0;border-radius:24px;padding:26px;margin-top:24px"><h2>Critério editorial</h2><p style="color:#475569">${escapeHtml(article.editorialPerspective)}</p></section>
-<nav style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:24px;padding:26px;margin-top:30px"><h2>Neste artigo</h2><ol>${indexHtml}</ol></nav>
+<nav aria-label="Índice do artigo" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:24px;padding:28px;margin-top:40px"><div style="display:flex;align-items:center;gap:12px;color:#0f172a"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fd3661" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><h2 style="font-size:22px;margin:0">Neste artigo</h2></div><ol style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none">${indexHtml}</ol></nav>
 ${sectionsHtml}
 <section style="margin-top:54px"><h2>Perguntas frequentes</h2>${faqHtml}</section>
 <section style="margin-top:54px"><h2>Fontes consultadas</h2><ul>${referencesHtml}</ul></section>
