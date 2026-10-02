@@ -381,17 +381,17 @@ const clamp = (value: number) => Math.max(0, Math.min(100, Math.round(value)));
 const categoryPatterns: Record<QuestionCategory, readonly string[]> = {
   context: ['como funciona', 'como voces fazem', 'processo atual', 'estrutura atual', 'hoje voces', 'atualmente', 'cenario atual', 'como esta estruturado'],
   problem: ['problema', 'dificuldade', 'desafio', 'gargalo', 'onde quebra', 'onde trava', 'atrapalha', 'falha', 'nao funciona', 'maior dor'],
-  impact: ['impacto', 'consequencia', 'quanto isso', 'perda', 'prejuizo', 'custo de', 'afeta', 'receita', 'resultado', 'deixa na mesa', 'custo da inacao'],
+  impact: ['impacto', 'consequencia', 'quanto isso', 'perda', 'prejuizo', 'custo de', 'afeta', 'receita', 'resultado', 'conversao', 'deixa na mesa', 'custo da inacao'],
   urgency: ['urgencia', 'por que agora', 'porque agora', 'se continuar', 'nao resolver', 'agora', 'pressiona', 'exige resolver'],
   priority: ['prioridade', 'outras iniciativas', 'se encaixa', 'disputa por', 'mais importante', 'fila'],
-  authority: ['quem decide', 'quem participa', 'quem aprova', 'decisor', 'diretor', 'cfo', 'ceo', 'socio', 'sócio', 'assina'],
+  authority: ['quem decide', 'quem participa', 'quem aprova', 'decisor', 'diretor', 'cfo', 'ceo', 'socio', 'assina'],
   decision_process: ['processo de decisao', 'processo decisorio', 'etapas para aprovar', 'compras', 'juridico', 'comite', 'homologacao', 'validacao interna', 'tramites'],
   budget: ['orcamento', 'budget', 'verba', 'faixa de investimento', 'linha orcamentaria', 'financiado', 'remanejamento'],
   timing: ['prazo', 'quando precisa', 'quando pretendem', 'data limite', 'trimestre', 'implementar', 'cronograma', 'deadline', 'ate quando'],
   risk: ['risco', 'receio', 'medo', 'preocupacao', 'dar errado', 'adocao', 'transicao', 'seguranca'],
-  objection_handling: ['caro', 'preco', 'valor alto', 'concorrente', 'fornecedor', 'nao e prioridade', 'não é prioridade', 'ja temos', 'já temos', 'desconto', 'hesitacao'],
+  objection_handling: ['caro', 'preco', 'valor alto', 'concorrente', 'fornecedor', 'nao e prioridade', 'ja temos', 'desconto', 'hesitacao'],
   value_proposition: ['retorno', 'ganho', 'beneficio', 'reduzir', 'aumentar', 'melhorar', 'previsibilidade', 'eficiencia', 'economia', 'valor para'],
-  next_step: ['proximo passo', 'reuniao', 'agendar', 'agenda', 'demo', 'demonstracao', 'piloto', 'poc', 'proposta', 'quinta-feira', 'sexta-feira', '30 minutos', '20 minutos'],
+  next_step: ['proximo passo', 'reuniao', 'agendar', 'agenda', 'demo', 'demonstracao', 'piloto', 'poc', 'enviar proposta', 'mandar proposta', 'revisar proposta', 'avancar', 'quinta-feira', 'sexta-feira', '30 minutos', '20 minutos'],
 };
 
 const categoryPriority: readonly QuestionCategory[] = [
@@ -451,11 +451,11 @@ export function classifySalesMessage(
   const questionCount = (raw.match(/\?/g) || []).length;
   const wordCount = raw.split(/\s+/).filter(Boolean).length;
   const openQuestion = questionCount > 0 && hasAny(value, ['como ', 'o que ', 'qual ', 'quais ', 'por que ', 'porque ', 'me conta', 'me conte', 'onde ', 'de que forma', 'quando ']);
-  const listening = hasAny(value, ['entendo', 'faz sentido', 'se entendi', 'pelo que voce', 'pelo que você', 'compreendo', 'entendi', 'imagino', 'justo', 'voce mencionou', 'você mencionou', 'quando voce diz', 'quando você diz']);
-  const contextual = hasAny(value, ['voce mencionou', 'você mencionou', 'pelo que entendi', 'se entendi', 'considerando', 'dado que', 'como voce disse', 'como você disse', 'quando voce diz', 'quando você diz']);
-  const leading = hasAny(value, ['voce concorda', 'você concorda', 'nao acha', 'não acha', 'certo?', 'correto?', 'obviamente', 'com certeza voce', 'com certeza você']);
-  const pitch = hasAny(value, ['nossa solucao', 'nossa solução', 'nosso servico', 'nosso serviço', 'nossa empresa', 'plataforma', 'oferecemos', 'a cout', 'podemos implementar', 'temos uma solucao', 'temos uma solução', 'nossa ferramenta']);
-  const pressure = hasAny(value, ['fechar hoje', 'decidir agora', 'ultima chance', 'última chance', 'imperdivel', 'imperdível', 'garanto', 'sem risco', 'desconto agora', 'so hoje', 'só hoje']);
+  const listening = hasAny(value, ['entendo', 'faz sentido', 'se entendi', 'pelo que voce', 'compreendo', 'entendi', 'imagino', 'justo', 'voce mencionou', 'quando voce diz']);
+  const contextual = hasAny(value, ['voce mencionou', 'pelo que entendi', 'se entendi', 'considerando', 'dado que', 'como voce disse', 'quando voce diz']);
+  const leading = hasAny(value, ['voce concorda', 'nao acha', 'certo?', 'correto?', 'obviamente', 'com certeza voce']);
+  const pitch = hasAny(value, ['nossa solucao', 'nosso servico', 'nossa empresa', 'plataforma', 'oferecemos', 'a cout', 'podemos implementar', 'temos uma solucao', 'nossa ferramenta']);
+  const pressure = hasAny(value, ['fechar hoje', 'decidir agora', 'ultima chance', 'imperdivel', 'garanto', 'sem risco', 'desconto agora', 'so hoje']);
   const tooLong = raw.length > (difficulty === 'executivo' ? 300 : 520);
 
   const intentScores = Object.fromEntries(
