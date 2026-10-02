@@ -142,7 +142,7 @@ function renderArticle(article) {
   return { article, route, canonicalUrl, staticContent, schema };
 }
 
-const renderPromises = insideSalesArticles.map(async (article) => {
+for (const article of insideSalesArticles) {
   const { route, canonicalUrl, staticContent, schema } = renderArticle(article);
   let html = await readFile(join(DIST_DIR, 'index.html'), 'utf8');
   const schemaTag = JSON.stringify(schema).replace(/</g, '\\u003c');
@@ -172,6 +172,4 @@ const renderPromises = insideSalesArticles.map(async (article) => {
   }
 
   console.log('Generated static article: ' + route);
-});
-
-await Promise.all(renderPromises);
+}
