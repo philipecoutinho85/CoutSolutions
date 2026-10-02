@@ -67,6 +67,20 @@ export default function InsideSalesPage() {
   }, []);
 
   useEffect(() => {
+    if (!accessOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAccessOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [accessOpen]);
+
+  useEffect(() => {
     if (!finished) return;
     window.setTimeout(() => {
       resultRef.current?.focus({ preventScroll: true });
@@ -176,17 +190,8 @@ export default function InsideSalesPage() {
         <div><b>04</b><span>Complete o mapa da conversa</span></div>
       </div>
 
-      {!accessOpen ? <>
-        <div className="inside-start"><button type="button" className="growth-button" onClick={requestStart}>Começar desafio · ~3 min <span aria-hidden="true">↗</span></button></div>
-        <p className="growth-local">Para liberar o treinamento, informe apenas nome, e-mail, WhatsApp e aceite o consentimento de privacidade e comunicações.</p>
-      </> : <div className="inside-access-gate" aria-labelledby="inside-access-title">
-        <div className="inside-access-copy">
-          <span>ACESSO AO TREINAMENTO</span>
-          <h3 id="inside-access-title">Libere seu Decision Sprint</h3>
-          <p>Preencha somente seus dados de contato. Não pedimos empresa e suas decisões no simulador não são enviadas.</p>
-        </div>
-        <LeadForm tool="inside-sales" accessMode onSuccess={() => { setAccessGranted(true); start(); }} />
-      </div>}
+      <div className="inside-start"><button type="button" className="growth-button" onClick={requestStart}>Começar desafio · ~3 min <span aria-hidden="true">↗</span></button></div>
+      <p className="growth-local">O acesso é liberado após nome, e-mail, WhatsApp e consentimento. Não pedimos empresa.</p>
     </section> : !finished ? <div className="inside-guided-layout">
       <section className="growth-card inside-guided-stage" aria-labelledby="inside-round-title">
         <div className="inside-progress-head">
@@ -254,6 +259,27 @@ export default function InsideSalesPage() {
 
       <div className="inside-retry"><button type="button" className="growth-button" onClick={start}>Refazer este desafio <span aria-hidden="true">↗</span></button><button type="button" className="inside-link-button" onClick={reset}>Escolher outro cenário</button></div>
     </section>}
+
+    {accessOpen && !accessGranted && <div className="inside-access-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setAccessOpen(false); }}>
+      <section className="inside-access-modal" role="dialog" aria-modal="true" aria-labelledby="inside-access-title" aria-describedby="inside-access-description">
+        <button type="button" className="inside-access-close" aria-label="Fechar" onClick={() => setAccessOpen(false)}>×</button>
+        <div className="inside-access-glow" aria-hidden="true" />
+        <div className="inside-access-copy">
+          <span className="inside-access-chip">ACESSO GRATUITO · ~3 MIN</span>
+          <h2 id="inside-access-title">Seu desafio está pronto.</h2>
+          <p id="inside-access-description">Preencha três dados para liberar o Decision Sprint. Você recebe acesso imediato e suas decisões no simulador continuam privadas.</p>
+          <div className="inside-access-benefits" aria-label="Benefícios do treinamento">
+            <span><b>01</b> 5 decisões guiadas</span>
+            <span><b>02</b> Reação do prospect</span>
+            <span><b>03</b> Diagnóstico instantâneo</span>
+          </div>
+        </div>
+        <div className="inside-access-form-shell">
+          <LeadForm tool="inside-sales" accessMode onSuccess={() => { setAccessGranted(true); start(); }} />
+        </div>
+        <p className="inside-access-privacy">Sem empresa, sem senha e sem respostas abertas. Você pode fechar com Esc.</p>
+      </section>
+    </div>}
 
     {finished && <section className="growth-lead growth-card inside-lead" aria-labelledby="inside-lead-title">
       <p className="growth-eyebrow">04 / PRÓXIMO PASSO</p>

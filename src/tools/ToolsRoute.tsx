@@ -10,6 +10,7 @@ import './mobile-overflow-fix.css';
 import './funnel.css';
 import './growth-lab-tools.css';
 import './inside-sales.css';
+import './inside-sales-access.css';
 
 export default function ToolsRoute({
   calculator = false,
