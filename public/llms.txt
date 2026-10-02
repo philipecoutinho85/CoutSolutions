@@ -2,7 +2,7 @@
 
 > Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
-Updated: 2026-10-01
+Updated: 2026-10-02
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -102,6 +102,9 @@ All editorial pages use visible authorship, modification dates, primary or insti
 - Artificial intelligence in business: https://www.coutsolutions.com.br/insights/inteligencia-artificial-nos-negocios
 - Referral marketing and qualified recommendations: https://www.coutsolutions.com.br/insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia
 - Integrated digital marketing: https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital
+- Inside Sales: o que é, como funciona e como estruturar uma operação: https://www.coutsolutions.com.br/insights/inside-sales-o-que-e-como-funciona
+- Como treinar SDR com role play de vendas: https://www.coutsolutions.com.br/insights/como-treinar-sdr-com-role-play
+- Perguntas de discovery em vendas: https://www.coutsolutions.com.br/insights/perguntas-de-discovery-em-vendas
 - Insights index: https://www.coutsolutions.com.br/insights
 
 ## Editorial policy
