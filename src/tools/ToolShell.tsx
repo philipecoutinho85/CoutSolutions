@@ -36,7 +36,7 @@ export function ToolShell({
     window.dispatchEvent(new Event('cout-tools-consent'));
   };
 
-  const className = page === 'hub' ? 'growth-app' : `growth-app growth-${page}`;
+  const className = page === 'hub' ? 'growth-app growth-hub' : `growth-app growth-${page}`;
 
   return <div className={className} data-analytics-ignore="true">
     <a className="growth-skip" href="#tool-main">Pular para o conteúdo</a>
