@@ -287,7 +287,7 @@ export default function SitesService() {
                 <h2>Como escolher uma empresa de criação de sites</h2>
                 <p>Compare mais do que estética e número de páginas. Avalie se o projeto conecta posicionamento, experiência mobile, SEO, velocidade, mensuração, propriedade dos ativos e capacidade de evolução depois da publicação.</p>
                 <div className="mn-inline-links">
-                  <Link to="/servicos/criacao-de-sites">Conheça o serviço de criação de sites <ArrowRight size={14} /></Link>
+                  <Link to="/criacao-de-sites-em-niteroi">Criação de sites em Niterói <ArrowRight size={14} /></Link>
                   <Link to="/servicos/seo">Veja a estratégia de SEO <ArrowRight size={14} /></Link>
                 </div>
               </div>

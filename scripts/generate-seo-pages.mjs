@@ -304,6 +304,9 @@ function buildJsonLd(page, canonicalUrl) {
 function renderStaticContent(page) {
   const points = page.keyPoints || [];
   const faqs = buildFaqs(page);
+  const regionalLinkHtml = page.route === '/servicos/criacao-de-sites'
+    ? '<p style="margin-top:26px;line-height:1.8">Para empresas da região, conheça nossa <a href="/criacao-de-sites-em-niteroi" style="color:#9f1239;font-weight:700">criação de sites em Niterói</a>.</p>'
+    : '';
   const cta = page.noindex ? '' : '<p style="margin-top:32px"><a href="/#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">Solicitar diagnóstico</a></p>';
   const pointsHtml = points.length
     ? `<section style="margin-top:40px"><h2 style="font-size:28px;line-height:1.2;margin:0 0 18px">O que esta página apresenta</h2><ul style="padding-left:22px;line-height:1.8">${points.map((point) => `<li>${escapeHtml(point)}</li>`).join('')}</ul></section>`
@@ -312,7 +315,7 @@ function renderStaticContent(page) {
     ? `<section style="margin-top:40px"><h2 style="font-size:28px;line-height:1.2;margin:0 0 18px">Perguntas frequentes</h2>${faqs.map((faq) => `<article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">${escapeHtml(faq.question)}</h3><p style="margin:0;color:#475569;line-height:1.75">${escapeHtml(faq.answer)}</p></article>`).join('')}</section>`
     : '';
 
-  return `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p>${cta}${pointsHtml}${faqHtml}</main>`;
+  return `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p>${cta}${pointsHtml}${regionalLinkHtml}${faqHtml}</main>`;
 }
 
 function buildRouteHtml(baseHtml, page) {
