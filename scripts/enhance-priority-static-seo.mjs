@@ -11,7 +11,7 @@ const pages = [
     description: 'Criação de sites em Niterói com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.',
     label: 'Criação de sites em Niterói',
     heading: 'Criação de Sites em Niterói para empresas que precisam de presença digital, SEO e geração de leads',
-    summary: 'A Cout Solutions é uma empresa de criação de sites em Niterói que desenvolve sites profissionais e landing pages para negócios que querem transmitir mais confiança, aparecer melhor no Google e transformar visitantes em oportunidades comerciais.',
+    summary: 'A Cout Solutions desenvolve sites profissionais e landing pages para empresas de Niterói que desejam apresentar seus serviços com clareza, oferecer uma experiência moderna no celular e facilitar o contato com potenciais clientes. Cada projeto considera SEO, desempenho, formulários e mensuração, conforme as necessidades do negócio.',
     serviceName: 'Criação de sites em Niterói',
     serviceType: ['Criação de sites em Niterói', 'Sites institucionais profissionais', 'Landing pages comerciais', 'SEO técnico para sites', 'Copy e posicionamento', 'UX e experiência mobile', 'Mensuração e conversão digital'],
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
@@ -37,6 +37,16 @@ const pages = [
         ]
       },
       {
+        title: 'Como funciona a criação de um site profissional',
+        paragraphs: ['As etapas de desenvolvimento são ajustadas ao escopo e às necessidades de cada empresa.'],
+        bullets: [
+          'Diagnóstico: identificação dos objetivos, público e necessidades do site.',
+          'Planejamento: definição da estrutura, páginas, conteúdo e jornada do usuário.',
+          'Desenvolvimento: experiência responsiva, funcionalidades e fundamentos técnicos de SEO.',
+          'Publicação: testes de navegação, caminhos de contato e mensuração conforme o projeto.'
+        ]
+      },
+      {
         title: 'A diferença entre um site comum e um site criado para gerar oportunidades',
         paragraphs: [
           'Muitas empresas procuram criação de sites em Niterói pensando apenas no layout. O problema é que um site visualmente bonito pode continuar invisível no Google, confuso para o cliente e incapaz de gerar contatos.',
@@ -49,15 +59,14 @@ const pages = [
       ['/trafego-pago-em-niteroi', 'Tráfego pago em Niterói'],
       ['/agencia-de-marketing-em-niteroi', 'Agência de marketing digital em Niterói'],
       ['/servicos/criacao-de-sites', 'Criação de sites profissionais'],
-      ['/cases/landing-page-integrada-crm', 'Case de landing page integrada ao CRM'],
       ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page'],
       ['/insights/como-medir-site-gera-oportunidades', 'Como medir se o site gera oportunidades']
     ],
     faqs: [
-      ['Quanto custa a criação de sites em Niterói?', 'O valor depende do escopo, número de páginas, complexidade, necessidade de copy, SEO, integrações e funcionalidades. O ideal é avaliar se a empresa precisa apenas de um site institucional ou de uma estrutura comercial mais completa para geração de leads.'],
+      ['O que está incluído na criação de um site profissional?', 'O escopo é definido conforme o objetivo de cada empresa. O projeto pode contemplar planejamento da estrutura, design responsivo, organização de conteúdo, fundamentos técnicos de SEO, formulários, mensuração e integrações. As funcionalidades são definidas após a análise das necessidades do negócio.'],
       ['Vale a pena investir em um site profissional?', 'Sim. Um site profissional fortalece credibilidade, melhora a apresentação da empresa, ajuda o cliente a entender os serviços e cria uma base para SEO, campanhas de tráfego pago e captação de oportunidades.'],
       ['A Cout Solutions cria landing pages em Niterói?', 'Sim. A Cout Solutions desenvolve landing pages para campanhas, serviços específicos, lançamentos, captação de leads e validação de ofertas, sempre com foco em clareza, conversão e mensuração.'],
-      ['O site pode ajudar minha empresa a aparecer no Google?', 'Sim, desde que seja criado com estrutura técnica, conteúdo relevante, headings corretos, URLs claras, sitemap, canonical, performance e estratégia de conteúdo. O site é a base para o SEO funcionar.'],
+      ['O site pode ajudar minha empresa a aparecer no Google?', 'Um site com boa estrutura técnica e conteúdo relevante pode melhorar as condições para ser encontrado nas buscas. No entanto, o posicionamento depende também da concorrência, da qualidade do conteúdo e da autoridade do domínio. Nenhuma posição é garantida.'],
       ['Minha empresa precisa de site se já usa Instagram?', 'Sim. Redes sociais ajudam na visibilidade, mas o site é o ativo próprio da empresa. Ele fortalece autoridade, aparece no Google, organiza informações e reduz dependência de plataformas externas.'],
       ['A Cout Solutions é uma empresa de criação de sites em Niterói?', 'Sim. A Cout Solutions nasceu em Niterói e desenvolve sites profissionais para empresas que precisam melhorar presença digital, clareza comercial, SEO, experiência mobile, mensuração e geração de oportunidades qualificadas.'],
       ['A Cout Solutions atende apenas Niterói?', 'Não. A Cout Solutions atende empresas de Niterói, Rio de Janeiro e outras regiões. Esta página é focada na intenção de busca de empresas que procuram criação de sites em Niterói.']

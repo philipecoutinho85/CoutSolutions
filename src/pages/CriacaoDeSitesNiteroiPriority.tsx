@@ -81,8 +81,8 @@ const reasons = [
 
 const faqs = [
   {
-    question: 'Quanto custa a criação de sites em Niterói?',
-    answer: 'O valor depende do escopo, número de páginas, complexidade, necessidade de copy, SEO, integrações e funcionalidades. O ideal é avaliar se a empresa precisa apenas de um site institucional ou de uma estrutura comercial mais completa para geração de leads.',
+    question: 'O que está incluído na criação de um site profissional?',
+    answer: 'O escopo é definido conforme o objetivo de cada empresa. O projeto pode contemplar planejamento da estrutura, design responsivo, organização de conteúdo, fundamentos técnicos de SEO, formulários, mensuração e integrações. As funcionalidades são definidas após a análise das necessidades do negócio.',
   },
   {
     question: 'Vale a pena investir em um site profissional?',
@@ -94,7 +94,7 @@ const faqs = [
   },
   {
     question: 'O site pode ajudar minha empresa a aparecer no Google?',
-    answer: 'Sim, desde que seja criado com estrutura técnica, conteúdo relevante, headings corretos, URLs claras, sitemap, canonical, performance e estratégia de conteúdo. O site é a base para o SEO funcionar.',
+    answer: 'Um site com boa estrutura técnica e conteúdo relevante pode melhorar as condições para ser encontrado nas buscas. No entanto, o posicionamento depende também da concorrência, da qualidade do conteúdo e da autoridade do domínio. Nenhuma posição é garantida.',
   },
   {
     question: 'Minha empresa precisa de site se já usa Instagram?',
@@ -203,7 +203,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
             <div className="mn-hero-copy">
               <div className="mn-eyebrow"><span /> Criação de Sites em Niterói</div>
               <h1 id="sites-niteroi-hero-title">Sites em Niterói com <em>estratégia, SEO e conversão</em></h1>
-              <p className="mn-hero-lead">A Cout Solutions desenvolve sites profissionais e landing pages para empresas que precisam transmitir confiança, aparecer melhor no Google e transformar visitas em contatos mensuráveis.</p>
+              <p className="mn-hero-lead">A Cout Solutions desenvolve sites profissionais e landing pages para empresas de Niterói que desejam apresentar seus serviços com clareza, oferecer uma experiência moderna no celular e facilitar o contato com potenciais clientes. Cada projeto considera estrutura para SEO, desempenho, formulários e mensuração, conforme as necessidades do negócio.</p>
               <div className="mn-hero-actions">
                 <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
                 <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
@@ -262,12 +262,13 @@ export default function CriacaoDeSitesNiteroiPriority() {
               </div>
               <p>Faz sentido quando a empresa depende apenas de redes sociais, possui um site antigo ou lento, não explica bem seus serviços, não aparece para buscas relevantes, recebe visitas sem gerar contatos ou não consegue medir quais páginas e campanhas contribuem para oportunidades comerciais.</p>
             </div>
+            <h3 className="mn-kicker">Etapas do desenvolvimento conforme o escopo do projeto</h3>
             <div className="mn-diagnostic-track">
               {[
-                ['01', 'Descoberta', 'Como a empresa é encontrada.'],
-                ['02', 'Credibilidade', 'O que o visitante percebe ao chegar.'],
-                ['03', 'Conversão', 'Como interesse vira contato.'],
-                ['04', 'Mensuração', 'Como identificar origem e resultado.'],
+                ['01', 'Diagnóstico', 'Identificamos os objetivos, o público e as necessidades do site.'],
+                ['02', 'Planejamento', 'Definimos a estrutura, as páginas e a jornada do usuário.'],
+                ['03', 'Desenvolvimento', 'Criamos a experiência responsiva, as funcionalidades e a base técnica de SEO.'],
+                ['04', 'Publicação', 'Testamos navegação, contatos e mensuração conforme o projeto.'],
               ].map(([index, title, text]) => (
                 <div className="mn-track-step" key={title}>
                   <span>{index}</span><i />
@@ -357,7 +358,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
                 <h3>Niterói como origem, operação digital sem fronteiras</h3>
                 <p>A página atende à intenção de empresas que procuram criação de sites em Niterói, enquanto a operação pode atender projetos em outras regiões. O contexto local é trabalhado com precisão, sem repetir palavras-chave artificialmente ou criar páginas sem utilidade real para o usuário.</p>
                 <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-                  <Link to="/cases/landing-page-integrada-crm" className="font-semibold text-[#fd3661] underline decoration-[#fd3661]/30 underline-offset-4 transition-colors hover:decoration-[#fd3661]">Ver case de landing page integrada ao CRM</Link>
+                  <Link to="/insights/site-institucional-ou-landing-page" className="font-semibold text-[#fd3661] underline decoration-[#fd3661]/30 underline-offset-4 transition-colors hover:decoration-[#fd3661]">Site institucional ou landing page: saiba qual escolher</Link>
                 </p>
               </div>
               <div className="mn-reasons">
@@ -377,7 +378,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <div>
                 <span className="mn-kicker">Esclarecimentos comerciais</span>
                 <h2>Perguntas frequentes sobre criação de sites em Niterói</h2>
-                <p className="mn-faq-intro">Respostas objetivas sobre investimento, SEO, landing pages, presença digital e área de atendimento.</p>
+                <p className="mn-faq-intro">Respostas objetivas sobre escopo do projeto, SEO, landing pages, presença digital e área de atendimento.</p>
               </div>
               <div className="mn-accordion">
                 {faqs.map((faq, index) => {
@@ -414,7 +415,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <Workflow size={22} />
               <p>Estratégia, experiência, SEO, conversão e mensuração conectados à mesma estrutura digital.</p>
               <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
-              <Link to="/cases" className="mn-button mn-button-ghost">Ver cases documentados <ArrowRight size={16} /></Link>
+              <a href="#capacidades" className="mn-button mn-button-ghost">Conheça nossas soluções <ArrowRight size={16} /></a>
             </div>
           </div>
         </section>
