@@ -1,4 +1,7 @@
 /* Artwork scoped to the creation-of-sites route. */
+.sites-niteroi-route .mn-hero > .mn-hero-glow {
+  animation: none;
+}
 .sites-niteroi-route .sites-hero-artwork {
   position: absolute;
   z-index: 1;
@@ -9,6 +12,17 @@
   pointer-events: none;
   user-select: none;
   isolation: isolate;
+}
+.sites-niteroi-route .sites-hero-cinema,
+.sites-niteroi-route .sites-hero-float,
+.sites-niteroi-route .sites-hero-depth {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 65% 55%;
+}
+.sites-niteroi-route .sites-hero-cinema {
+  z-index: 1;
 }
 .sites-niteroi-route .sites-hero-artwork img {
   display: block;
@@ -22,9 +36,54 @@
 .sites-niteroi-route .sites-hero-artwork::after {
   content: "";
   position: absolute;
-  inset: 12% 2% 10% 30%;
-  background: radial-gradient(ellipse at 76% 52%, rgba(253,54,97,.10), transparent 60%);
-  opacity: .4;
+  z-index: 0;
+  inset: 8% -3% 8% 24%;
+  background: radial-gradient(ellipse at 74% 46%, rgba(253,54,97,.18), transparent 62%);
+  opacity: .35;
+  transform: translate3d(var(--sites-light-x, 0px), var(--sites-light-y, 0px), 0);
+}
+/* A reflection passes over the artwork in its own layer. The image has no filters. */
+.sites-niteroi-route .sites-hero-light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 46% 37% at 70% 54%, #000 12%, transparent 85%);
+  mask-image: radial-gradient(ellipse 46% 37% at 70% 54%, #000 12%, transparent 85%);
+}
+.sites-niteroi-route .sites-hero-light i {
+  position: absolute;
+  inset: -15% -30%;
+  background: linear-gradient(112deg, transparent 40%, rgba(253,54,97,.025) 46%, rgba(255,223,229,.18) 50%, rgba(253,54,97,.05) 54%, transparent 61%);
+  transform: translate3d(-75%, 0, 0);
+  opacity: 0;
+}
+.sites-niteroi-route .sites-hero-motion-toggle {
+  position: absolute;
+  z-index: 6;
+  right: var(--mn-desktop-gutter, var(--mn-pad, 24px));
+  bottom: 76px;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 50%;
+  background: rgba(8,8,10,.76);
+  color: #d8d8dc;
+  cursor: pointer;
+  transition: border-color .25s, background-color .25s, color .25s;
+}
+.sites-niteroi-route .sites-hero-motion-toggle:hover {
+  border-color: rgba(253,54,97,.8);
+  background: #171014;
+  color: #fff;
+}
+.sites-niteroi-route .sites-hero-motion-toggle:focus-visible {
+  outline: 2px solid #fd3661;
+  outline-offset: 4px;
 }
 @media (min-width: 1001px) {
   html body main.internal-page-main .sites-niteroi-route .mn-hollywood section.mn-hero .mn-hero-copy {
@@ -65,13 +124,77 @@
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 90%, transparent);
     mask-image: linear-gradient(180deg, transparent, #000 9%, #000 90%, transparent);
   }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
-  .sites-niteroi-route .sites-hero-artwork::after {
-    animation: sitesHeroLight 8s ease-in-out infinite alternate;
+  .sites-niteroi-route .sites-hero-light {
+    -webkit-mask-image: radial-gradient(ellipse 58% 42% at 60% 52%, #000 8%, transparent 83%);
+    mask-image: radial-gradient(ellipse 58% 42% at 60% 52%, #000 8%, transparent 83%);
   }
 }
-@keyframes sitesHeroLight {
-  from { opacity: .2; }
-  to { opacity: .8; }
+@media (prefers-reduced-motion: no-preference) {
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"]:not([data-motion="reduced"]) ~ .sites-hero-motion-toggle {
+    display: grid;
+  }
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"]:not([data-motion="reduced"]) .sites-hero-light {
+    opacity: 1;
+  }
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"]:not([data-motion="reduced"]) .sites-hero-light i {
+    animation: sitesHeroReflection 11s cubic-bezier(.4,0,.2,1) infinite;
+  }
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"]:not([data-motion="reduced"])::after {
+    animation: sitesHeroAtmosphere 8s ease-in-out infinite alternate;
+  }
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"][data-motion="paused"] .sites-hero-light i,
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"][data-motion="paused"] .sites-hero-float,
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"][data-motion="paused"]::after {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
+  .sites-niteroi-route .sites-hero-artwork[data-ready="true"]:not([data-motion="reduced"]) .sites-hero-float {
+    animation-name: sitesHeroFloat;
+    animation-duration: 10s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .sites-niteroi-route .sites-hero-artwork[data-motion="running"] .sites-hero-depth {
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1000px) {
+  .sites-niteroi-route .sites-hero-light {
+    /* Mobile keeps a restrained reflection without continuous camera movement. */
+    max-height: 100%;
+  }
+  .sites-niteroi-route .sites-hero-light i {
+    background: linear-gradient(112deg, transparent 40%, rgba(255,223,229,.10) 50%, transparent 61%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sites-niteroi-route .sites-hero-cinema,
+  .sites-niteroi-route .sites-hero-float,
+  .sites-niteroi-route .sites-hero-depth {
+    transform: none !important;
+  }
+  .sites-niteroi-route .sites-hero-light,
+  .sites-niteroi-route .sites-hero-motion-toggle {
+    display: none;
+  }
+  .sites-niteroi-route .sites-hero-artwork::after {
+    animation: none;
+    transform: none;
+  }
+}
+@keyframes sitesHeroFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-3px, -9px, 0) scale(1.008); }
+}
+@keyframes sitesHeroAtmosphere {
+  from { opacity: .25; }
+  to { opacity: .62; }
+}
+@keyframes sitesHeroReflection {
+  0% { transform: translate3d(-65%, 0, 0); opacity: 0; }
+  7% { opacity: 0; }
+  11% { opacity: .85; }
+  28% { transform: translate3d(45%, 0, 0); opacity: .85; }
+  35%, 100% { transform: translate3d(65%, 0, 0); opacity: 0; }
 }
