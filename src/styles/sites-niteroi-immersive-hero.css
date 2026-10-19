@@ -63,7 +63,7 @@
   position: absolute;
   z-index: 6;
   right: var(--mn-desktop-gutter, var(--mn-pad, 24px));
-  bottom: 76px;
+  bottom: 136px;
   display: none;
   place-items: center;
   width: 44px;
@@ -127,6 +127,11 @@
   .sites-niteroi-route .sites-hero-light {
     -webkit-mask-image: radial-gradient(ellipse 58% 42% at 60% 52%, #000 8%, transparent 83%);
     mask-image: radial-gradient(ellipse 58% 42% at 60% 52%, #000 8%, transparent 83%);
+  }
+  .sites-niteroi-route .sites-hero-motion-toggle {
+    top: calc(min(66.6667vw, 426.667px) - 24px);
+    right: max(20px, calc((100% - 640px) / 2 + 20px));
+    bottom: auto;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
