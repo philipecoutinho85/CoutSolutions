@@ -216,3 +216,8 @@ html body main.internal-page-main .mn-hollywood section.mn-diagnostic .mn-track-
     transform:none!important;
   }
 }
+
+/* Align the sites-page headline and explanation at their top edges. */
+html body main.internal-page-main .sites-niteroi-route .mn-hollywood section.mn-diagnostic .mn-split-intro {
+  align-items: start !important;
+}
