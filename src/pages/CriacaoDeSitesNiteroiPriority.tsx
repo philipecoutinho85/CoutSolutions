@@ -246,7 +246,6 @@ export default function CriacaoDeSitesNiteroiPriority() {
               </div>
               <p>Faz sentido quando a empresa depende apenas de redes sociais, possui um site antigo ou lento, não explica bem seus serviços, não aparece para buscas relevantes, recebe visitas sem gerar contatos ou não consegue medir quais páginas e campanhas contribuem para oportunidades comerciais.</p>
             </div>
-            <h3 className="mn-kicker">Etapas do desenvolvimento conforme o escopo do projeto</h3>
             <div className="mn-diagnostic-track">
               {[
                 ['01', 'Diagnóstico', 'Identificamos os objetivos, o público e as necessidades do site.'],
