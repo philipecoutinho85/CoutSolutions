@@ -26,20 +26,16 @@ export default function SitesHeroArtwork() {
     <>
       <div className="sites-hero-artwork" ref={artworkRef} aria-hidden="true">
         <div className="sites-hero-cinema">
-          <div className="sites-hero-float">
-            <div className="sites-hero-depth">
-              <img
-                src="/images/sites-niteroi-commercial-hero.png"
-                width={1536}
-                height={1024}
-                alt=""
-                fetchPriority="high"
-                decoding="async"
-                draggable={false}
-              />
-              <div className="sites-hero-light"><i /></div>
-            </div>
-          </div>
+          <img
+            src="/images/sites-niteroi-commercial-hero.png"
+            width={1536}
+            height={1024}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            draggable={false}
+          />
+          <div className="sites-hero-light"><i /></div>
         </div>
       </div>
       <button

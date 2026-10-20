@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import '../styles/sites-niteroi-immersive-hero.css';
 import SitesHeroArtwork from '../components/SitesHeroArtwork';
+import SitesGovernance from '../components/SitesGovernance';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -12,7 +13,6 @@ import {
   LayoutTemplate,
   Network,
   Search,
-  ShieldCheck,
   Smartphone,
   Target,
   Workflow,
@@ -25,13 +25,6 @@ const metaDescription = 'Criação de sites em Niterói com SEO, experiência mo
 
 const areaServed = ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'];
 const serviceTypes = ['Criação de sites em Niterói', 'Sites institucionais profissionais', 'Landing pages comerciais', 'Web design em Niterói', 'SEO técnico para sites', 'UX e experiência mobile', 'Mensuração e conversão digital'];
-
-const criteria = [
-  ['01', 'Clareza de posicionamento', 'A página precisa explicar rapidamente o que a empresa faz, para quem faz, por que merece confiança e qual deve ser o próximo passo.'],
-  ['02', 'SEO desde a arquitetura', 'Title, description, headings, canonical, links internos, conteúdo e estrutura técnica devem ser considerados desde a construção.'],
-  ['03', 'Conversão e mensuração', 'CTAs, formulários, GA4, eventos e origem do tráfego precisam permitir medir o caminho entre visita, contato e oportunidade.'],
-  ['04', 'Propriedade e evolução', 'Domínio, contas, dados e ativos devem permanecer sob controle da empresa, com base preparada para campanhas, automações e novas páginas.'],
-];
 
 const services = [
   {
@@ -270,31 +263,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
           </div>
         </section>
 
-        <section className="mn-criteria" id="criterios">
-          <div className="mn-wrap">
-            <SectionLabel index="03" children="Governance" />
-            <div className="mn-criteria-layout">
-              <div className="mn-criteria-copy">
-                <span className="mn-kicker">Critério de escolha</span>
-                <h2>Como escolher uma empresa de criação de sites em Niterói</h2>
-                <p>Compare mais do que estética e número de páginas. Avalie se o projeto conecta posicionamento, experiência mobile, SEO, velocidade, mensuração, propriedade dos ativos e capacidade de evolução depois da publicação.</p>
-                <div className="mn-inline-links">
-                  <Link to="/servicos/criacao-de-sites">Conheça o serviço de criação de sites <ArrowRight size={14} /></Link>
-                  <Link to="/seo-em-niteroi">Veja a estratégia de SEO em Niterói <ArrowRight size={14} /></Link>
-                </div>
-              </div>
-              <div className="mn-criteria-matrix">
-                {criteria.map(([index, title, text]) => (
-                  <article key={index}>
-                    <div className="mn-criterion-head"><span>{index}</span><ShieldCheck size={17} /></div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <SitesGovernance />
 
         <section className="mn-capabilities" id="capacidades">
           <div className="mn-wrap">

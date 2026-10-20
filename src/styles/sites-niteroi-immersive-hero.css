@@ -13,9 +13,7 @@
   user-select: none;
   isolation: isolate;
 }
-.sites-niteroi-route .sites-hero-cinema,
-.sites-niteroi-route .sites-hero-float,
-.sites-niteroi-route .sites-hero-depth {
+.sites-niteroi-route .sites-hero-cinema {
   position: relative;
   width: 100%;
   height: 100%;
@@ -40,7 +38,6 @@
   inset: 8% -3% 8% 24%;
   background: radial-gradient(ellipse at 74% 46%, rgba(253,54,97,.18), transparent 62%);
   opacity: .35;
-  transform: translate3d(var(--sites-light-x, 0px), var(--sites-light-y, 0px), 0);
 }
 /* A reflection passes over the artwork in its own layer. The image has no filters. */
 .sites-niteroi-route .sites-hero-light {
@@ -148,20 +145,8 @@
     animation: sitesHeroAtmosphere 8s ease-in-out infinite alternate;
   }
   .sites-niteroi-route .sites-hero-artwork[data-ready="true"][data-motion="paused"] .sites-hero-light i,
-  .sites-niteroi-route .sites-hero-artwork[data-ready="true"][data-motion="paused"] .sites-hero-float,
   .sites-niteroi-route .sites-hero-artwork[data-ready="true"][data-motion="paused"]::after {
     animation-play-state: paused;
-  }
-}
-@media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
-  .sites-niteroi-route .sites-hero-artwork[data-ready="true"]:not([data-motion="reduced"]) .sites-hero-float {
-    animation-name: sitesHeroFloat;
-    animation-duration: 10s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
-  }
-  .sites-niteroi-route .sites-hero-artwork[data-motion="running"] .sites-hero-depth {
-    will-change: transform;
   }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 1000px) {
@@ -174,9 +159,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sites-niteroi-route .sites-hero-cinema,
-  .sites-niteroi-route .sites-hero-float,
-  .sites-niteroi-route .sites-hero-depth {
+  .sites-niteroi-route .sites-hero-cinema {
     transform: none !important;
   }
   .sites-niteroi-route .sites-hero-light,
@@ -187,10 +170,6 @@
     animation: none;
     transform: none;
   }
-}
-@keyframes sitesHeroFloat {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-3px, -9px, 0) scale(1.008); }
 }
 @keyframes sitesHeroAtmosphere {
   from { opacity: .25; }
