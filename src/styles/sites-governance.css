@@ -329,3 +329,14 @@ html body main.internal-page-main .sites-niteroi-route .mn-hollywood section#cri
     transition: none !important;
   }
 }
+
+/* Match the Diagnosis headline typography precisely. */
+#criterios.sites-governance .sg-manifesto,
+#criterios.sites-governance .sg-manifesto em,
+#criterios.sites-governance .sg-context h2 {
+  font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: clamp(30px, 2.15vw, 40px) !important;
+  font-weight: 510 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.032em !important;
+}
