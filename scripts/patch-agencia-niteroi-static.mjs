@@ -1,11 +1,21 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { agencySeo } from '../src/data/marketingNiteroiSeoContent.js';
+
+function escapeHtml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+const faqHtml = agencySeo.faqs.map(({ question, answer }) =>
+  `<article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">${escapeHtml(question)}</h3><p style="margin:0;color:#475569;line-height:1.75">${escapeHtml(answer)}</p></article>`
+).join('\n    ');
+
 
 const outputPath = join('dist', 'agencia-de-marketing-em-niteroi', 'index.html');
 let html = await readFile(outputPath, 'utf8');
 
-const metaTitle = 'Agência de Marketing Digital em Niterói | Cout Solutions';
-const metaDescription = 'Marketing digital em Niterói com estratégia, SEO, sites, tráfego pago, CRM, automação e mensuração. Cout Solutions, fundada em Niterói em 2015.';
+const metaTitle = agencySeo.title;
+const metaDescription = agencySeo.description;
 
 html = html
   .replace(/<title>[\s\S]*?<\/title>/i, `<title>${metaTitle}</title>`)
@@ -15,8 +25,8 @@ html = html
 
 const staticContent = `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a">
   <p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions · Marketing Digital em Niterói</p>
-  <h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">Marketing digital em Niterói com estratégia, tecnologia e growth</h1>
-  <p style="font-size:20px;line-height:1.7;color:#475569;margin:0">A Cout Solutions é uma empresa digital fundada em Niterói em 2015. Integramos posicionamento, SEO, sites, mídia, dados, CRM e automação para transformar presença digital em uma estrutura mais clara de aquisição, conversão e crescimento.</p>
+  <h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(agencySeo.headlinePrefix)} ${escapeHtml(agencySeo.headlineEmphasis)}</h1>
+  <p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(agencySeo.intro)}</p>
   <p style="margin-top:32px"><a href="/#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">Solicitar diagnóstico</a></p>
 
   <section style="margin-top:46px" aria-labelledby="o-que-faz-agencia">
@@ -62,16 +72,12 @@ const staticContent = `<main id="seo-static-content" style="max-width:960px;marg
   <section style="margin-top:46px" aria-labelledby="autoridade-cout">
     <h2 id="autoridade-cout" style="font-size:28px;line-height:1.2;margin:0 0 18px">Cout Solutions: fundada em Niterói em 2015</h2>
     <p style="margin:0;color:#475569;line-height:1.8">A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
+    <p style="margin:18px 0 0;color:#475569;line-height:1.8">Conheça recursos próprios de análise publicados pela Cout Solutions: a <a href="/ferramentas/calculadora-cac">Calculadora de CAC</a> e a <a href="/ferramentas/calculadora-funil-de-vendas">Calculadora de Funil de Vendas</a>. São ferramentas demonstráveis, não cases de clientes.</p>
   </section>
 
   <section style="margin-top:46px" aria-labelledby="faq-marketing-niteroi">
     <h2 id="faq-marketing-niteroi" style="font-size:28px;line-height:1.2;margin:0 0 18px">Perguntas frequentes sobre marketing digital em Niterói</h2>
-    <article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">O que uma agência de marketing digital em Niterói deve entregar?</h3><p style="margin:0;color:#475569;line-height:1.75">Deve entregar diagnóstico, prioridades, plano de execução, responsáveis, critérios de mensuração e ciclos de revisão. Site, SEO, tráfego pago, CRM ou automação só fazem sentido quando estão ligados a um problema concreto do negócio.</p></article>
-    <article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">Como escolher a melhor agência de marketing digital em Niterói para minha empresa?</h3><p style="margin:0;color:#475569;line-height:1.75">Não existe uma melhor agência para todos os negócios. Avalie experiência, clareza de diagnóstico, integração entre marketing e tecnologia, transparência sobre métricas, propriedade dos ativos e aderência ao objetivo e ao momento operacional.</p></article>
-    <article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">Quanto custa contratar marketing digital em Niterói?</h3><p style="margin:0;color:#475569;line-height:1.75">O investimento depende do escopo, dos canais envolvidos, da maturidade da operação, da necessidade de tecnologia e do volume de execução. O valor deve ser definido depois do diagnóstico, evitando pacotes genéricos sem relação com o objetivo comercial.</p></article>
-    <article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">Marketing digital e tráfego pago são a mesma coisa?</h3><p style="margin:0;color:#475569;line-height:1.75">Não. Tráfego pago é uma das frentes possíveis. Marketing digital pode envolver posicionamento, site, SEO, conteúdo, mídia, CRM, automação, dados e mensuração.</p></article>
-    <article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">A Cout Solutions trabalha apenas com empresas de Niterói?</h3><p style="margin:0;color:#475569;line-height:1.75">Não. A Cout Solutions foi fundada em Niterói, mas opera de forma 100% digital e pode atender empresas de outras regiões do Brasil e de mercados conectados.</p></article>
-    <article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">Como a Cout Solutions mede se a estratégia está funcionando?</h3><p style="margin:0;color:#475569;line-height:1.75">A mensuração pode combinar Google Search Console, GA4, plataformas de mídia, eventos no site, formulários, UTMs, CRM e registros do processo comercial para diferenciar visibilidade, interação, contato e oportunidade confirmada.</p></article>
+    ${faqHtml}
   </section>
 </main>`;
 

@@ -1,0 +1,44 @@
+// Fonte única das informações SEO da agência em Niterói: React, HTML e JSON-LD.
+export const agencySeo = {
+  title: "Agência de Marketing Digital em Niterói | Cout Solutions",
+  description: "Marketing digital em Niterói com estratégia, SEO, sites, tráfego pago, CRM, automação e mensuração. Cout Solutions, fundada em Niterói em 2015.",
+  headlinePrefix: "Agência de marketing digital em Niterói com",
+  headlineEmphasis: "estratégia, tecnologia e execução",
+  intro: "A Cout Solutions desenvolve estratégias de marketing digital para empresas de Niterói, integrando SEO, criação de sites, tráfego pago, CRM e automação. Partimos do diagnóstico do negócio para definir prioridades, estruturar a operação e acompanhar resultados com dados.",
+  areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
+  serviceTypes: ['Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'Estratégia de marketing digital', 'Growth marketing', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'CRM, automação e mensuração digital'],
+  faqs: [
+  {
+    question: 'O que uma agência de marketing digital em Niterói deve entregar?',
+    answer: 'Deve entregar diagnóstico, prioridades, plano de execução, responsáveis, critérios de mensuração e ciclos de revisão. Site, SEO, tráfego pago, CRM ou automação só fazem sentido quando estão ligados a um problema concreto do negócio.',
+  },
+  {
+    question: 'Como escolher a melhor agência de marketing digital em Niterói para minha empresa?',
+    answer: 'Não existe uma melhor agência para todos os negócios. Avalie experiência, clareza de diagnóstico, capacidade de integrar marketing e tecnologia, transparência sobre métricas, propriedade dos ativos e aderência ao seu objetivo, orçamento e momento operacional.',
+  },
+  {
+    question: 'Quanto custa contratar marketing digital em Niterói?',
+    answer: 'O investimento depende do escopo, dos canais envolvidos, da maturidade da operação, da necessidade de tecnologia e do volume de execução. A Cout Solutions prefere definir o investimento depois de entender o problema e as prioridades, evitando pacotes genéricos sem relação com o objetivo comercial.',
+  },
+  {
+    question: 'Marketing digital e tráfego pago são a mesma coisa?',
+    answer: 'Não. Tráfego pago é uma das frentes possíveis. Marketing digital pode envolver posicionamento, site, SEO, conteúdo, mídia, CRM, automação, dados e mensuração. A combinação depende do diagnóstico e da jornada comercial.',
+  },
+  {
+    question: 'A Cout Solutions trabalha apenas com empresas de Niterói?',
+    answer: 'Não. A Cout Solutions foi fundada em Niterói e mantém essa origem na sua identidade, mas opera de forma 100% digital e pode atender empresas de outras regiões do Brasil e de mercados conectados.',
+  },
+  {
+    question: 'SEO, tráfego pago e criação de sites precisam ser contratados juntos?',
+    answer: 'Não. A prioridade depende do gargalo identificado. Uma empresa pode precisar primeiro corrigir o site, outra pode precisar ampliar demanda e outra pode já receber contatos, mas não conseguir medir origem, qualidade ou evolução comercial.',
+  },
+  {
+    question: 'Quanto tempo leva para perceber resultado em marketing digital?',
+    answer: 'Não existe prazo universal ou resultado garantido. Mídia paga pode gerar dados rapidamente, enquanto SEO costuma exigir um período maior de construção e consolidação. O acompanhamento deve considerar ponto de partida, concorrência, volume de dados e capacidade comercial.',
+  },
+  {
+    question: 'Como a Cout Solutions mede se a estratégia está funcionando?',
+    answer: 'A mensuração pode combinar Google Search Console, GA4, plataformas de mídia, eventos no site, formulários, UTMs, CRM e registros do processo comercial. O objetivo é separar visibilidade e interação de contatos e oportunidades efetivamente confirmados.',
+  },
+],
+};

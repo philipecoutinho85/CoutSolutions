@@ -15,13 +15,14 @@ import {
   Workflow,
 } from 'lucide-react';
 import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { agencySeo } from '../data/marketingNiteroiSeoContent.js';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi';
-const metaTitle = 'Agência de Marketing Digital em Niterói | Cout Solutions';
-const metaDescription = 'Marketing digital em Niterói com estratégia, SEO, sites, tráfego pago, CRM, automação e mensuração. Cout Solutions, fundada em Niterói em 2015.';
+const metaTitle = agencySeo.title;
+const metaDescription = agencySeo.description;
 
-const areaServed = ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'];
-const serviceTypes = ['Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'Estratégia de marketing digital', 'Growth marketing', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'CRM, automação e mensuração digital'];
+const areaServed = agencySeo.areaServed;
+const serviceTypes = agencySeo.serviceTypes;
 
 const criteria = [
   ['01', 'Diagnóstico do negócio', 'Objetivo, oferta, público, capacidade de atendimento e histórico de aquisição precisam ser compreendidos antes da execução.'],
@@ -77,40 +78,7 @@ const reasons = [
   'Ativos e contas mantidos sob controle da empresa',
 ];
 
-const faqs = [
-  {
-    question: 'O que uma agência de marketing digital em Niterói deve entregar?',
-    answer: 'Deve entregar diagnóstico, prioridades, plano de execução, responsáveis, critérios de mensuração e ciclos de revisão. Site, SEO, tráfego pago, CRM ou automação só fazem sentido quando estão ligados a um problema concreto do negócio.',
-  },
-  {
-    question: 'Como escolher a melhor agência de marketing digital em Niterói para minha empresa?',
-    answer: 'Não existe uma melhor agência para todos os negócios. Avalie experiência, clareza de diagnóstico, capacidade de integrar marketing e tecnologia, transparência sobre métricas, propriedade dos ativos e aderência ao seu objetivo, orçamento e momento operacional.',
-  },
-  {
-    question: 'Quanto custa contratar marketing digital em Niterói?',
-    answer: 'O investimento depende do escopo, dos canais envolvidos, da maturidade da operação, da necessidade de tecnologia e do volume de execução. A Cout Solutions prefere definir o investimento depois de entender o problema e as prioridades, evitando pacotes genéricos sem relação com o objetivo comercial.',
-  },
-  {
-    question: 'Marketing digital e tráfego pago são a mesma coisa?',
-    answer: 'Não. Tráfego pago é uma das frentes possíveis. Marketing digital pode envolver posicionamento, site, SEO, conteúdo, mídia, CRM, automação, dados e mensuração. A combinação depende do diagnóstico e da jornada comercial.',
-  },
-  {
-    question: 'A Cout Solutions trabalha apenas com empresas de Niterói?',
-    answer: 'Não. A Cout Solutions foi fundada em Niterói e mantém essa origem na sua identidade, mas opera de forma 100% digital e pode atender empresas de outras regiões do Brasil e de mercados conectados.',
-  },
-  {
-    question: 'SEO, tráfego pago e criação de sites precisam ser contratados juntos?',
-    answer: 'Não. A prioridade depende do gargalo identificado. Uma empresa pode precisar primeiro corrigir o site, outra pode precisar ampliar demanda e outra pode já receber contatos, mas não conseguir medir origem, qualidade ou evolução comercial.',
-  },
-  {
-    question: 'Quanto tempo leva para perceber resultado em marketing digital?',
-    answer: 'Não existe prazo universal ou resultado garantido. Mídia paga pode gerar dados rapidamente, enquanto SEO costuma exigir um período maior de construção e consolidação. O acompanhamento deve considerar ponto de partida, concorrência, volume de dados e capacidade comercial.',
-  },
-  {
-    question: 'Como a Cout Solutions mede se a estratégia está funcionando?',
-    answer: 'A mensuração pode combinar Google Search Console, GA4, plataformas de mídia, eventos no site, formulários, UTMs, CRM e registros do processo comercial. O objetivo é separar visibilidade e interação de contatos e oportunidades efetivamente confirmados.',
-  },
-];
+const faqs = agencySeo.faqs;
 
 function SectionLabel({ index, children }: { index: string; children: string }) {
   return (
@@ -196,8 +164,8 @@ export default function MarketingNiteroi() {
         <div className="mn-wrap mn-hero-layout">
           <div className="mn-hero-copy">
             <div className="mn-eyebrow"><span /> Agência de Marketing Digital em Niterói</div>
-            <h1 id="mn-hero-title">Marketing digital em Niterói com <em>estratégia, tecnologia e growth</em></h1>
-            <p className="mn-hero-lead">A Cout Solutions é uma empresa digital fundada em Niterói em 2015. Integramos posicionamento, SEO, sites, mídia, dados, CRM e automação para transformar presença digital em uma estrutura mais clara de aquisição, conversão e crescimento.</p>
+            <h1 id="mn-hero-title">{agencySeo.headlinePrefix} <em>{agencySeo.headlineEmphasis}</em></h1>
+            <p className="mn-hero-lead">{agencySeo.intro}</p>
             <div className="mn-hero-actions">
               <Link to="/#contact" className="mn-button mn-button-primary">Fale com um especialista <ArrowRight size={16} /></Link>
               <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
@@ -317,6 +285,11 @@ export default function MarketingNiteroi() {
               </article>
             ))}
           </div>
+          <nav className="mn-inline-links" aria-label="Serviços locais de marketing digital">
+            <Link to="/criacao-de-sites-em-niteroi">Criação de sites em Niterói <ArrowRight size={14} /></Link>
+            <Link to="/seo-em-niteroi">SEO em Niterói <ArrowRight size={14} /></Link>
+            <Link to="/trafego-pago-em-niteroi">Tráfego pago em Niterói <ArrowRight size={14} /></Link>
+          </nav>
         </div>
       </section>
 
@@ -350,6 +323,7 @@ export default function MarketingNiteroi() {
               <p>A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
               <h3>Niterói como origem, operação digital sem fronteiras</h3>
               <p>A página responde à intenção de empresas que procuram marketing digital em Niterói, mas a operação da Cout Solutions não depende de presença física local para executar projetos. O contexto de Niterói é tratado com precisão, considerando intenção de busca, área de atendimento e jornada comercial, sem criar conteúdo artificial por bairro ou repetir palavras-chave de forma excessiva.</p>
+              <p className="mt-5">Conheça recursos próprios de análise publicados pela Cout Solutions: a <Link to="/ferramentas/calculadora-cac" className="font-semibold underline underline-offset-4">Calculadora de CAC</Link> e a <Link to="/ferramentas/calculadora-funil-de-vendas" className="font-semibold underline underline-offset-4">Calculadora de Funil de Vendas</Link>. São ferramentas demonstráveis, não cases de clientes.</p>
             </div>
             <div className="mn-reasons">
               <div className="mn-reasons-head"><Network size={18} /><span>Critérios objetivos de parceria técnica</span></div>

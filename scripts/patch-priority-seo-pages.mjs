@@ -1,35 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { agencySeo } from '../src/data/marketingNiteroiSeoContent.js';
 
 const DIST_DIR = 'dist';
 const BASE_URL = 'https://www.coutsolutions.com.br';
 
-const niteroiAgencyFaqs = [
-  {
-    question: 'O que uma agência de marketing digital em Niterói deve entregar?',
-    answer: 'Mais do que uma lista de canais, a agência deve entregar diagnóstico, prioridades, plano de execução, responsáveis, critérios de mensuração e revisões periódicas. Site, SEO, tráfego pago ou automação só fazem sentido quando estão ligados a um problema concreto do negócio.'
-  },
-  {
-    question: 'A Cout Solutions trabalha apenas com empresas de Niterói?',
-    answer: 'Não. A Cout Solutions tem origem em Niterói e atende empresas de outras regiões de forma digital. Esta página existe para empresas que procuram uma atuação conectada ao mercado de Niterói e à intenção de busca local.'
-  },
-  {
-    question: 'SEO, tráfego pago e criação de sites precisam ser contratados juntos?',
-    answer: 'Não. A prioridade depende do diagnóstico. Uma empresa pode precisar primeiro corrigir o site, outra pode ter uma boa página e precisar ampliar a demanda, e outra pode já receber contatos, mas não conseguir medir a origem ou a qualidade deles.'
-  },
-  {
-    question: 'Quanto tempo leva para perceber resultado em marketing digital?',
-    answer: 'Não existe prazo universal ou resultado garantido. Tráfego pago pode gerar dados rapidamente, enquanto SEO costuma exigir um período maior de construção e consolidação. O acompanhamento deve considerar o ponto de partida, a concorrência, o volume de dados e a capacidade comercial da empresa.'
-  },
-  {
-    question: 'A Cout Solutions trabalha apenas com gestão de redes sociais?',
-    answer: 'Não. A atuação é voltada à estrutura digital que sustenta aquisição e conversão, como estratégia, sites, SEO, mídia paga, mensuração e automação. Conteúdo pode fazer parte do projeto quando existe uma função clara na jornada, mas a empresa não é posicionada como um pacote de postagens.'
-  },
-  {
-    question: 'Como a Cout Solutions mede se a estratégia está funcionando?',
-    answer: 'A mensuração depende do projeto, mas pode combinar Google Search Console, GA4, plataformas de mídia, eventos no site, formulários, UTMs e registros do processo comercial. O objetivo é diferenciar visibilidade e interação de contatos realmente confirmados.'
-  }
-];
+const niteroiAgencyFaqs = agencySeo.faqs;
 
 const seoNiteroiFaqs = [
   {
@@ -126,9 +102,9 @@ const priorityPages = [
   {
     route: '/agencia-de-marketing-em-niteroi',
     previousTitle: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-    title: 'Agência de Marketing Digital em Niterói | Cout Solutions',
+    title: agencySeo.title,
     previousDescription: 'Agência de marketing digital em Niterói para empresas que precisam de SEO local, sites, tráfego pago, automação e IA para gerar contatos qualificados.',
-    description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, SEO local, sites, tráfego pago e mensuração para gerar oportunidades comerciais.',
+    description: agencySeo.description,
     bodyReplacements: [
       [
         'Agência de marketing digital em Niterói para transformar presença digital em oportunidades comerciais',
@@ -158,8 +134,8 @@ const priorityPages = [
           '@type': 'WebPage',
           '@id': `${BASE_URL}/agencia-de-marketing-em-niteroi#webpage`,
           url: `${BASE_URL}/agencia-de-marketing-em-niteroi`,
-          name: 'Agência de Marketing Digital em Niterói | Cout Solutions',
-          description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, SEO local, sites, tráfego pago e mensuração para gerar oportunidades comerciais.',
+          name: agencySeo.title,
+          description: agencySeo.description,
           inLanguage: 'pt-BR',
           isPartOf: { '@id': `${BASE_URL}/#website` },
           breadcrumb: { '@id': `${BASE_URL}/agencia-de-marketing-em-niteroi#breadcrumb` },
@@ -178,10 +154,10 @@ const priorityPages = [
           '@id': `${BASE_URL}/agencia-de-marketing-em-niteroi#professional-service`,
           name: 'Agência de Marketing Digital em Niterói',
           url: `${BASE_URL}/agencia-de-marketing-em-niteroi`,
-          description: 'Agência de marketing digital em Niterói desde 2015. Estratégia, SEO local, sites, tráfego pago e mensuração para gerar oportunidades comerciais.',
+          description: agencySeo.description,
           foundingDate: '2015',
-          areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro'],
-          serviceType: ['Agência de marketing em Niterói', 'Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'Automação e mensuração digital'],
+          areaServed: agencySeo.areaServed,
+          serviceType: agencySeo.serviceTypes,
           provider: {
             '@id': `${BASE_URL}/#organization`,
             '@type': 'Organization',
