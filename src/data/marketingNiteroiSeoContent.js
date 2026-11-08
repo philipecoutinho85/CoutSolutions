@@ -2,8 +2,7 @@
 export const agencySeo = {
   title: "Agência de Marketing em Niterói | Cout Solutions",
   description: "Agência de marketing em Niterói: SEO local, sites, tráfego pago, CRM e automação. Conheça a Cout Solutions e solicite um diagnóstico digital.",
-  headlinePrefix: "Agência de marketing em Niterói com",
-  headlineEmphasis: "estratégia, execução e dados",
+  headlinePrefix: "Agência de marketing em Niterói",
   intro: "A Cout Solutions oferece marketing digital para empresas de Niterói, com diagnóstico, criação de sites e landing pages, SEO local, tráfego pago, CRM e automação. Definimos prioridades conforme o seu negócio e acompanhamos contatos e oportunidades, não apenas cliques.",
   areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
   serviceTypes: ['Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'Estratégia de marketing digital', 'Growth marketing', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'CRM, automação e mensuração digital'],

@@ -167,7 +167,7 @@ export default function MarketingNiteroi() {
         <div className="mn-wrap mn-hero-layout">
           <div className="mn-hero-copy">
             <div className="mn-eyebrow"><span /> Agência de Marketing Digital em Niterói</div>
-            <h1 id="mn-hero-title">{agencySeo.headlinePrefix} <em>{agencySeo.headlineEmphasis}</em></h1>
+            <h1 id="mn-hero-title">{agencySeo.headlinePrefix}</h1>
             <p className="mn-hero-lead">{agencySeo.intro}</p>
             <div className="mn-hero-actions">
               <Link to="/#contact" className="mn-button mn-button-primary">Fale com um especialista <ArrowRight size={16} /></Link>

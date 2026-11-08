@@ -25,7 +25,7 @@ html = html
 
 const staticContent = `<main id="seo-static-content" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a">
   <p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions · Marketing Digital em Niterói</p>
-  <h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(agencySeo.headlinePrefix)} ${escapeHtml(agencySeo.headlineEmphasis)}</h1>
+  <h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(agencySeo.headlinePrefix)}</h1>
   <p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(agencySeo.intro)}</p>
   <p style="margin-top:32px"><a href="/#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">Solicitar diagnóstico</a></p>
 

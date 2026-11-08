@@ -13,7 +13,8 @@ const main = html.match(/<main id="seo-static-content"[\s\S]*?<\/main>/)?.[0];
 assert.ok(main, 'HTML inicial sem conteúdo da página comercial');
 assert.ok(html.includes('<title>' + agencySeo.title + '</title>'), 'SEO title desatualizado');
 assert.ok(html.includes('<link rel="canonical" href="' + url + '"'), 'Canonical incorreta');
-assert.ok(main.includes(agencySeo.headlinePrefix + ' ' + agencySeo.headlineEmphasis), 'H1 inicial divergente');
+const actualH1 = main.match(/<h1\\b[^>]*>([\\s\\S]*?)<\\/h1>/)?.[1];
+assert.equal(actualH1, agencySeo.headlinePrefix, 'H1 inicial divergente');
 assert.ok(main.includes(agencySeo.intro), 'Apresentação inicial divergente');
 for (const faq of agencySeo.faqs) {
   assert.ok(main.includes(faq.question) && main.includes(faq.answer), 'FAQ ausente no HTML: ' + faq.question);
