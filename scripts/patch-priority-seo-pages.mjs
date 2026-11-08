@@ -152,7 +152,7 @@ const priorityPages = [
         {
           '@type': 'ProfessionalService',
           '@id': `${BASE_URL}/agencia-de-marketing-em-niteroi#professional-service`,
-          name: 'Agência de Marketing Digital em Niterói',
+          name: 'Cout Solutions — Agência de Marketing em Niterói',
           url: `${BASE_URL}/agencia-de-marketing-em-niteroi`,
           description: agencySeo.description,
           foundingDate: '2015',

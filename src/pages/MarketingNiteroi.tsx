@@ -36,35 +36,35 @@ const services = [
     index: '01',
     icon: Target,
     title: 'Estratégia, posicionamento e growth',
-    description: 'Diagnóstico de objetivo, oferta, público, diferenciais, jornada e canais para definir prioridades coerentes com o momento da empresa.',
+    description: 'Diagnóstico do negócio, público, oferta e concorrência, com um plano de canais e prioridades de execução.',
     className: 'mn-bento-wide',
   },
   {
     index: '02',
     icon: Globe2,
     title: 'Sites e landing pages comerciais',
-    description: 'Páginas que organizam mensagem, prova, experiência mobile, formulários, tracking e próximos passos para reduzir atrito entre interesse e contato.',
+    description: 'Sites e landing pages responsivas com conteúdo comercial claro, formulários, integração e rastreamento, conforme o escopo.',
     className: 'mn-bento-tall',
   },
   {
     index: '03',
     icon: Search,
     title: 'SEO, AEO e presença orgânica',
-    description: 'Arquitetura técnica, páginas comerciais, conteúdo e links internos orientados por intenção, respostas claras e autoridade temática.',
+    description: 'Auditoria técnica, otimização de páginas, SEO local, Search Console e acompanhamento das buscas que geram procura real.',
     className: '',
   },
   {
     index: '04',
     icon: TrendingUp,
     title: 'Tráfego pago e performance',
-    description: 'Campanhas alinhadas à oferta e à página de destino, com rastreamento para diferenciar clique, tentativa de contato e oportunidade confirmada.',
+    description: 'Planejamento e gestão de campanhas Google Ads e Meta Ads, conectadas a páginas de destino e conversões mensuráveis.',
     className: '',
   },
   {
     index: '05',
     icon: Cpu,
     title: 'CRM, automação e inteligência aplicada',
-    description: 'Integrações e automações para registrar origem, organizar contatos, reduzir tarefas repetitivas e dar continuidade ao processo comercial.',
+    description: 'Configuração de eventos, UTMs e integrações com CRM, além de automações para organizar e acompanhar os contatos.',
     className: 'mn-bento-wide',
   },
 ];
@@ -103,13 +103,16 @@ export default function MarketingNiteroi() {
       ogImage: 'https://www.coutsolutions.com.br/logo.svg',
     });
 
+    // Remova o Schema inicial antes de criar o equivalente React: evita duplicidade de FAQPage/ProfessionalService e dados obsoletos após navegação SPA.
+    document.querySelector<HTMLScriptElement>('#seo-static-route-schema')?.remove();
+
     const cleanupJsonLd = createJsonLdScript('json-ld-marketing-niteroi-experience', {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'ProfessionalService',
           '@id': `${canonicalUrl}#professional-service`,
-          name: 'Agência de Marketing Digital em Niterói',
+          name: 'Cout Solutions — Agência de Marketing em Niterói',
           url: canonicalUrl,
           description: metaDescription,
           areaServed,
@@ -198,7 +201,7 @@ export default function MarketingNiteroi() {
           <SectionLabel index="01" children="Context" />
           <div className="mn-context-layout">
             <div>
-              <h2>O que uma agência de marketing digital em Niterói faz?</h2>
+              <h2>O que faz uma agência de marketing em Niterói?</h2>
               <div className="mn-context-flow" aria-hidden="true">
                 <span>Busca</span><i />
                 <span>Experiência</span><i />
@@ -207,7 +210,7 @@ export default function MarketingNiteroi() {
               </div>
             </div>
             <div className="mn-editorial-panel">
-              <p>Uma agência de marketing digital em Niterói ajuda empresas a organizar posicionamento, presença no Google, site, mídia, dados, CRM e automação para atrair demanda, reduzir fricção na jornada e medir oportunidades comerciais. O ponto central não é usar todos os canais, mas conectar apenas os que fazem sentido para o objetivo e o estágio de cada negócio.</p>
+              <p>Uma agência de marketing em Niterói ajuda empresas a atrair clientes e organizar a presença digital. Na Cout Solutions, o serviço pode incluir diagnóstico da oferta, criação de sites e landing pages, SEO local, campanhas Google Ads e Meta Ads, mensuração, CRM e automação. O escopo é escolhido conforme a necessidade comercial, sem obrigar a contratação de todos os canais.</p>
               <div className="mn-panel-meta"><span>Integração</span><span>Clareza</span><span>Mensuração</span></div>
             </div>
           </div>
@@ -226,10 +229,10 @@ export default function MarketingNiteroi() {
           </div>
           <div className="mn-diagnostic-track">
             {[
-              ['01', 'Descoberta', 'Como a empresa é encontrada.'],
-              ['02', 'Experiência', 'O que acontece depois do clique.'],
-              ['03', 'Conversão', 'Onde interesse vira contato.'],
-              ['04', 'Mensuração', 'O que realmente gera oportunidade.'],
+              ['01', 'Diagnóstico', 'Objetivos, público, oferta e gargalos.'],
+              ['02', 'Plano', 'Canais prioritários, entregas e responsabilidades.'],
+              ['03', 'Execução', 'Site, SEO, mídia ou automação conforme o projeto.'],
+              ['04', 'Medição', 'Busca, contatos e oportunidades acompanhados.'],
             ].map(([index, title, text]) => (
               <div className="mn-track-step" key={title}>
                 <span>{index}</span><i />
@@ -246,8 +249,8 @@ export default function MarketingNiteroi() {
           <div className="mn-criteria-layout">
             <div className="mn-criteria-copy">
               <span className="mn-kicker">Critério de escolha</span>
-              <h2>Como escolher uma agência de marketing digital em Niterói</h2>
-              <p>A melhor escolha depende do problema que precisa ser resolvido. Procure uma empresa que consiga diagnosticar o negócio, explicar prioridades, integrar marketing e tecnologia, definir critérios de mensuração e manter contas, dados e ativos sob controle do cliente.</p>
+              <h2>Como contratar uma agência de marketing em Niterói</h2>
+              <p>Antes de contratar, identifique o problema principal: falta de visitas qualificadas, poucos contatos, campanhas pouco eficientes ou dificuldade de acompanhar oportunidades. A Cout Solutions começa pelo diagnóstico, define uma sequência de entregas e esclarece como o trabalho será acompanhado. Contas e dados devem permanecer sob controle da empresa contratante.</p>
               <div className="mn-inline-links">
                 <Link to="/sobre-a-cout-solutions">Conheça a Cout Solutions <ArrowRight size={14} /></Link>
                 <Link to="/autor/philipe-coutinho">Fundador e direção estratégica <ArrowRight size={14} /></Link>
@@ -270,7 +273,7 @@ export default function MarketingNiteroi() {
         <div className="mn-wrap">
           <SectionLabel index="04" children="Capabilities" />
           <div className="mn-capabilities-head">
-            <h2>O que a Cout Solutions pode fazer pela sua empresa</h2>
+            <h2>Serviços de marketing digital para empresas de Niterói</h2>
             <p>Nem toda empresa precisa contratar todos os canais ao mesmo tempo. O trabalho começa identificando onde a jornada perde valor: descoberta, posicionamento, página, geração do contato, atendimento, CRM ou mensuração. A partir desse diagnóstico, definimos prioridades e conectamos as frentes necessárias para o momento do negócio.</p>
           </div>
           <div className="mn-bento-grid">

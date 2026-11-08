@@ -1,19 +1,19 @@
 // Fonte única das informações SEO da agência em Niterói: React, HTML e JSON-LD.
 export const agencySeo = {
-  title: "Agência de Marketing Digital em Niterói | Cout Solutions",
-  description: "Marketing digital em Niterói com estratégia, SEO, sites, tráfego pago, CRM, automação e mensuração. Cout Solutions, fundada em Niterói em 2015.",
-  headlinePrefix: "Agência de marketing digital em Niterói com",
-  headlineEmphasis: "estratégia, tecnologia e execução",
-  intro: "A Cout Solutions desenvolve estratégias de marketing digital para empresas de Niterói, integrando SEO, criação de sites, tráfego pago, CRM e automação. Partimos do diagnóstico do negócio para definir prioridades, estruturar a operação e acompanhar resultados com dados.",
+  title: "Agência de Marketing em Niterói | Cout Solutions",
+  description: "Agência de marketing em Niterói: SEO local, sites, tráfego pago, CRM e automação. Conheça a Cout Solutions e solicite um diagnóstico digital.",
+  headlinePrefix: "Agência de marketing em Niterói com",
+  headlineEmphasis: "estratégia, execução e dados",
+  intro: "A Cout Solutions oferece marketing digital para empresas de Niterói, com diagnóstico, criação de sites e landing pages, SEO local, tráfego pago, CRM e automação. Definimos prioridades conforme o seu negócio e acompanhamos contatos e oportunidades, não apenas cliques.",
   areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
   serviceTypes: ['Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'Estratégia de marketing digital', 'Growth marketing', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'CRM, automação e mensuração digital'],
   faqs: [
   {
-    question: 'O que uma agência de marketing digital em Niterói deve entregar?',
-    answer: 'Deve entregar diagnóstico, prioridades, plano de execução, responsáveis, critérios de mensuração e ciclos de revisão. Site, SEO, tráfego pago, CRM ou automação só fazem sentido quando estão ligados a um problema concreto do negócio.',
+    question: 'O que uma agência de marketing em Niterói deve entregar?',
+    answer: 'Na Cout Solutions, o escopo pode combinar diagnóstico, plano de canais, site ou landing page, SEO, tráfego pago, CRM, automação e acompanhamento de conversões. As entregas são definidas pela necessidade da empresa, sem pacote obrigatório.',
   },
   {
-    question: 'Como escolher a melhor agência de marketing digital em Niterói para minha empresa?',
+    question: 'Como escolher uma agência de marketing em Niterói para minha empresa?',
     answer: 'Não existe uma melhor agência para todos os negócios. Avalie experiência, clareza de diagnóstico, capacidade de integrar marketing e tecnologia, transparência sobre métricas, propriedade dos ativos e aderência ao seu objetivo, orçamento e momento operacional.',
   },
   {

@@ -30,18 +30,19 @@ const staticContent = `<main id="seo-static-content" style="max-width:960px;marg
   <p style="margin-top:32px"><a href="/#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">Solicitar diagnóstico</a></p>
 
   <section style="margin-top:46px" aria-labelledby="o-que-faz-agencia">
-    <h2 id="o-que-faz-agencia" style="font-size:28px;line-height:1.2;margin:0 0 18px">O que uma agência de marketing digital em Niterói faz?</h2>
-    <p style="margin:0;color:#475569;line-height:1.8">Uma agência de marketing digital em Niterói ajuda empresas a organizar posicionamento, presença no Google, site, mídia, dados, CRM e automação para atrair demanda, reduzir fricção na jornada e medir oportunidades comerciais. O ponto central não é usar todos os canais, mas conectar apenas os que fazem sentido para o objetivo e o estágio de cada negócio.</p>
+    <h2 id="o-que-faz-agencia" style="font-size:28px;line-height:1.2;margin:0 0 18px">O que faz uma agência de marketing em Niterói?</h2>
+    <p style="margin:0;color:#475569;line-height:1.8">Uma agência de marketing em Niterói ajuda empresas a atrair clientes e organizar a presença digital. Na Cout Solutions, o serviço pode incluir diagnóstico da oferta, criação de sites e landing pages, SEO local, campanhas Google Ads e Meta Ads, mensuração, CRM e automação. O escopo é escolhido conforme a necessidade comercial, sem obrigar a contratação de todos os canais.</p>
   </section>
 
   <section style="margin-top:46px" aria-labelledby="quando-contratar">
     <h2 id="quando-contratar" style="font-size:28px;line-height:1.2;margin:0 0 18px">Quando faz sentido contratar marketing digital em Niterói?</h2>
     <p style="margin:0;color:#475569;line-height:1.8">Faz sentido quando a empresa precisa aumentar visibilidade, melhorar a conversão do site, estruturar aquisição, conectar mídia e SEO à jornada comercial ou entender de onde vêm os contatos. Se o gargalo ainda não está claro, o primeiro passo deve ser diagnóstico e mensuração, não a contratação automática de um pacote de canais.</p>
+    <ol style="padding-left:22px;line-height:1.8;color:#475569"><li><strong>Diagnóstico:</strong> objetivos, público, oferta e gargalos.</li><li><strong>Plano:</strong> canais prioritários, entregas e responsáveis.</li><li><strong>Execução:</strong> site, SEO, mídia ou automação conforme o projeto.</li><li><strong>Medição:</strong> buscas, contatos e oportunidades acompanhados.</li></ol>
   </section>
 
   <section style="margin-top:46px" aria-labelledby="como-escolher">
-    <h2 id="como-escolher" style="font-size:28px;line-height:1.2;margin:0 0 18px">Como escolher uma agência de marketing digital em Niterói</h2>
-    <p style="margin:0 0 18px;color:#475569;line-height:1.8">A melhor escolha depende do problema que precisa ser resolvido. Procure uma empresa que consiga diagnosticar o negócio, explicar prioridades, integrar marketing e tecnologia, definir critérios de mensuração e manter contas, dados e ativos sob controle do cliente.</p>
+    <h2 id="como-escolher" style="font-size:28px;line-height:1.2;margin:0 0 18px">Como contratar uma agência de marketing em Niterói</h2>
+    <p style="margin:0 0 18px;color:#475569;line-height:1.8">Antes de contratar, identifique o problema principal: falta de visitas qualificadas, poucos contatos, campanhas pouco eficientes ou dificuldade de acompanhar oportunidades. A Cout Solutions começa pelo diagnóstico, define uma sequência de entregas e esclarece como o trabalho será acompanhado. Contas e dados devem permanecer sob controle da empresa contratante.</p>
     <ul style="padding-left:22px;line-height:1.8;color:#475569">
       <li><strong>Diagnóstico do negócio:</strong> objetivo, oferta, público, capacidade de atendimento e histórico de aquisição antes da execução.</li>
       <li><strong>Prioridade de canais:</strong> SEO, site, mídia, CRM e automação devem entrar na sequência adequada ao gargalo.</li>
@@ -52,14 +53,14 @@ const staticContent = `<main id="seo-static-content" style="max-width:960px;marg
   </section>
 
   <section style="margin-top:46px" aria-labelledby="servicos-marketing-niteroi">
-    <h2 id="servicos-marketing-niteroi" style="font-size:28px;line-height:1.2;margin:0 0 18px">O que a Cout Solutions pode estruturar para sua empresa</h2>
+    <h2 id="servicos-marketing-niteroi" style="font-size:28px;line-height:1.2;margin:0 0 18px">Serviços de marketing digital para empresas de Niterói</h2>
     <p style="margin:0 0 18px;color:#475569;line-height:1.8">Nem toda empresa precisa contratar todos os canais ao mesmo tempo. O trabalho começa identificando onde a jornada perde valor: descoberta, posicionamento, página, geração do contato, atendimento, CRM ou mensuração.</p>
     <ul style="padding-left:22px;line-height:1.8;color:#475569">
-      <li><strong>Estratégia, posicionamento e growth:</strong> diagnóstico de objetivo, oferta, público, diferenciais, jornada e canais.</li>
-      <li><strong>Sites e landing pages comerciais:</strong> páginas com mensagem, prova, experiência mobile, formulários, tracking e próximos passos.</li>
-      <li><strong>SEO, AEO e presença orgânica:</strong> arquitetura técnica, páginas comerciais, conteúdo, links internos, respostas claras e autoridade temática.</li>
-      <li><strong>Tráfego pago e performance:</strong> campanhas alinhadas à oferta e à página de destino, com mensuração.</li>
-      <li><strong>CRM, automação e inteligência aplicada:</strong> integrações para registrar origem, organizar contatos e reduzir tarefas repetitivas.</li>
+      <li><strong>Estratégia e planejamento:</strong> diagnóstico de negócio, público, oferta e concorrência com prioridades de execução.</li>
+      <li><strong>Sites e landing pages:</strong> páginas responsivas com conteúdo claro, formulários, integrações e rastreamento conforme o escopo.</li>
+      <li><strong>SEO local e orgânico:</strong> auditoria técnica, páginas comerciais, Search Console e acompanhamento de buscas relevantes.</li>
+      <li><strong>Google Ads e Meta Ads:</strong> campanhas alinhadas à oferta, página de destino e conversões verificáveis.</li>
+      <li><strong>CRM, mensuração e automação:</strong> eventos, UTMs, integrações e processos para organizar e acompanhar contatos.</li>
     </ul>
     <p style="margin:18px 0 0;color:#475569;line-height:1.8">Veja também <a href="/criacao-de-sites-em-niteroi">criação de sites em Niterói</a>, <a href="/seo-em-niteroi">SEO em Niterói</a> e <a href="/trafego-pago-em-niteroi">tráfego pago em Niterói</a>.</p>
   </section>
