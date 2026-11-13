@@ -61,10 +61,20 @@ test('successful SMTP delivery keeps the lead, recipient, reply-to and campaign 
 
 test('only reports success after SMTP resolves', async t => {
   let finish;
-  smtpFixture(t, () => new Promise(resolve => { finish = resolve; }));
+  let started;
+  const smtpCalled = new Promise(resolve => { started = resolve; });
+  smtpFixture(t, () => {
+    const response = new Promise(resolve => { finish = resolve; });
+    started();
+    return response;
+  });
   let settled = false;
   const pending = request(validLead()).then(result => { settled = true; return result; });
-  await new Promise(resolve => setImmediate(resolve));
+  let timeout;
+  await Promise.race([
+    smtpCalled,
+    new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('SMTP mock not invoked')), 3000); })
+  ]).finally(() => clearTimeout(timeout));
   assert.equal(settled, false);
   finish({ accepted: ['inbox@example.test'] });
   assert.equal((await pending).status, 200);
