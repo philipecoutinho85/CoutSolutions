@@ -74,16 +74,16 @@ test('SMTP failure returns an error instead of a successful lead', async t => {
   smtpFixture(t, async () => { throw new Error('Simulated SMTP outage'); });
   t.mock.method(console, 'error', () => {});
   const result = await request(validLead());
-  assert.equal(result.status, 500);
+  assert.equal(result.status, 503);
   assert.equal(result.body.ok, false);
-  assert.match(result.body.error, /Não foi possível enviar/);
+  assert.match(result.body.error, /envio não foi confirmado/i);
 });
 
 test('SMTP response without an accepted recipient is not reported as success', async t => {
   smtpFixture(t, async () => ({ accepted: [], rejected: ['inbox@example.test'] }));
   t.mock.method(console, 'error', () => {});
   const result = await request(validLead());
-  assert.equal(result.status, 500);
+  assert.equal(result.status, 503);
   assert.equal(result.body.ok, false);
 });
 
@@ -113,7 +113,7 @@ test('missing SMTP configuration fails visibly and sends nothing', async t => {
   const transport = smtpFixture(t);
   delete process.env.SMTP_PASS;
   const result = await request(validLead());
-  assert.equal(result.status, 500);
+  assert.equal(result.status, 503);
   assert.equal(result.body.ok, false);
   assert.equal(transport.mock.callCount(), 0);
 });
@@ -128,3 +128,58 @@ test('OPTIONS and unsupported methods send nothing; port 465 enables TLS', async
   assert.equal(transport.mock.calls[0].arguments[0].secure, true);
 });
 
+
+function transactionalBrevoFixture(t, accept = true) {
+  const keys = ['BREVO_API_KEY', 'BREVO_SENDER_EMAIL', 'BREVO_CONTACT_LIST_ID'];
+  const saved = Object.fromEntries(keys.map(key => [key, process.env[key]]));
+  process.env.BREVO_API_KEY = 'test-only-brevo-token';
+  process.env.BREVO_SENDER_EMAIL = 'verified@example.test';
+  delete process.env.BREVO_CONTACT_LIST_ID;
+  t.after(() => {
+    for (const [key, val] of Object.entries(saved)) {
+      if (val === undefined) delete process.env[key]; else process.env[key] = val;
+    }
+  });
+  return t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.equal(url, 'https://api.brevo.com/v3/smtp/email');
+    assert.equal(init.method, 'POST');
+    const body = JSON.parse(init.body);
+    assert.equal(body.to[0].email, 'inbox@example.test');
+    assert.equal(body.replyTo.email, 'lead@example.test');
+    assert.ok(body.htmlContent.includes('Projeto de teste'));
+    assert.equal(body.sender.email, 'verified@example.test');
+    return accept
+      ? { ok: true, status: 201, json: async () => ({ messageId: '<test@example.test>' }) }
+      : { ok: false, status: 401, json: async () => ({ code: 'unauthorized' }) };
+  });
+}
+
+test('failed SMTP falls back to Brevo transactional email without losing lead contents', async t => {
+  smtpFixture(t, async () => { throw new Error('Simulated SMTP outage'); });
+  transactionalBrevoFixture(t);
+  t.mock.method(console, 'error', () => {});
+  t.mock.method(console, 'info', () => {});
+  const result = await request(validLead());
+  assert.equal(result.status, 200);
+  assert.equal(result.body.ok, true);
+  assert.equal(result.body.brevoSynced, false);
+});
+
+test('missing SMTP can still deliver via configured Brevo transactional email', async t => {
+  smtpFixture(t);
+  transactionalBrevoFixture(t);
+  t.mock.method(console, 'warn', () => {});
+  delete process.env.SMTP_PASS;
+  const result = await request(validLead());
+  assert.equal(result.status, 200);
+  assert.equal(result.body.ok, true);
+});
+
+test('SMTP and Brevo rejection never return fake success', async t => {
+  smtpFixture(t, async () => { throw new Error('SMTP down'); });
+  transactionalBrevoFixture(t, false);
+  t.mock.method(console, 'error', () => {});
+  const result = await request(validLead());
+  assert.equal(result.status, 503);
+  assert.equal(result.body.ok, false);
+});

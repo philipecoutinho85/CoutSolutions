@@ -179,6 +179,20 @@ export default function LeadCapture() {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
+
+  const fallbackEmailHref = useMemo(() => {
+    const subject = `Diagnóstico Cout Solutions: ${form.serviceInterest}`;
+    const body = [
+      `Nome: ${form.name}`,
+      `WhatsApp ou telefone: ${form.phone}`,
+      `E-mail: ${form.email}`,
+      `Interesse: ${form.serviceInterest}`,
+      `Contexto: ${form.message.slice(0, 1800)}`,
+      `Página: ${location.pathname}`
+    ].join('\n');
+    return `mailto:coutsolutions@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }, [form, location.pathname]);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === 'submitting') return;
@@ -341,7 +355,15 @@ export default function LeadCapture() {
                     <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a política de privacidade.</span>
                   </label>
 
-                  {status === 'error' && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-950 dark:bg-red-950/40 dark:text-red-300">{errorMessage}</p>}
+                  {status === 'error' && (
+                    <div className="space-y-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-950 dark:bg-red-950/40 dark:text-red-300">
+                      <p role="alert" className="font-semibold">{errorMessage}</p>
+                      <p>O formulário não confirmou o recebimento. Seus dados continuam preenchidos nesta tela.</p>
+                      <a href={fallbackEmailHref} className="inline-flex font-bold underline underline-offset-4">
+                        Abrir meu e-mail para enviar a solicitação
+                      </a>
+                    </div>
+                  )}
 
                   <button disabled={status === 'submitting'} type="submit" className="group flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#fd3661] px-6 text-base font-black text-white transition-all hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-70">
                     {status === 'submitting' ? <><Loader2 className="h-5 w-5 animate-spin" /> Enviando...</> : <>Solicitar análise inicial <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></>}

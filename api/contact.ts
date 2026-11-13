@@ -98,6 +98,40 @@ async function syncContactToBrevo(name: string, email: string, growthAttributes?
   return true;
 }
 
+function getTransactionalBrevoConfig() {
+  const apiKey = process.env.BREVO_API_KEY;
+  const from = process.env.BREVO_SENDER_EMAIL || process.env.CONTACT_FROM_EMAIL || process.env.SMTP_USER;
+  const to = process.env.CONTACT_TO_EMAIL || 'coutsolutions@gmail.com';
+  if (!apiKey || !from || !to) return null;
+  return { apiKey, from, to };
+}
+
+async function sendTransactionalBrevoEmail(
+  config: NonNullable<ReturnType<typeof getTransactionalBrevoConfig>>,
+  email: string,
+  subject: string,
+  html: string
+) {
+  const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { accept: 'application/json', 'content-type': 'application/json', 'api-key': config.apiKey },
+    body: JSON.stringify({
+      sender: { name: 'Cout Solutions', email: config.from },
+      to: [{ email: config.to }],
+      replyTo: { email },
+      subject,
+      htmlContent: html
+    }),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!response.ok) {
+    console.error('CONTACT_BREVO_TRANSACTION_FAILED', { status: response.status });
+    return false;
+  }
+  const result = await response.json().catch(() => ({}));
+  return typeof result.messageId === 'string' && result.messageId.length > 0;
+}
+
 function getClientIp(req: VercelRequest) {
   const forwarded = req.headers['x-forwarded-for'];
   const value = Array.isArray(forwarded) ? forwarded[0] : forwarded;
@@ -120,9 +154,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   setCorsHeaders(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Método não permitido.' });
-
-  const smtp = getSmtpConfig();
-  if (!smtp) return res.status(500).json({ ok: false, error: 'Servidor de e-mail não configurado. Verifique as variáveis SMTP no Vercel.' });
 
   const payload = (req.body || {}) as ContactPayload;
   if (sanitize(payload.website, 120)) return res.status(200).json({ ok: true });
@@ -164,16 +195,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     receivedAt: new Date().toISOString()
   };
 
-  const transporter = nodemailer.createTransport({
-    host: smtp.host,
-    port: smtp.port,
-    secure: smtp.port === 465,
-    connectionTimeout: 8000,
-    greetingTimeout: 8000,
-    socketTimeout: 10000,
-    auth: { user: smtp.user, pass: smtp.pass }
-  });
-
   const safe = {
     name: escapeHtml(name), phone: escapeHtml(phone), email: escapeHtml(email), serviceInterest: escapeHtml(serviceInterest),
     message: escapeHtml(message).replace(/\n/g, '<br />'),
@@ -207,23 +228,58 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     ...(isGrowth ? [`Empresa: ${company}`, `Ferramenta: ${metadata.tool}`, `Origem: ${metadata.source}`, `UTM content: ${metadata.utmContent}`, `UTM term: ${metadata.utmTerm}`] : []),
     `Página do envio: ${metadata.pagePath || 'Não identificada'}`,`Landing page: ${metadata.landingPage || 'Não identificada'}`,`Origem / mídia: ${metadata.utmSource || 'direto'} / ${metadata.utmMedium || 'não informado'}`,`Campanha: ${metadata.utmCampaign || 'Não informada'}`,`Referência: ${metadata.referrer || 'Não informada'}`,'Consentimento: Sim','','Contexto do projeto:',message].join('\n');
 
-  try {
-    const delivery = await transporter.sendMail({ from: `Cout Solutions <${smtp.from}>`, to: smtp.to, replyTo: email, subject, text, html });
-    if (!Array.isArray(delivery.accepted) || delivery.accepted.length === 0) throw new Error('SMTP_DELIVERY_NOT_ACCEPTED');
-    let brevoSynced = false;
+  // A form submission is successful only after a provider accepts the complete lead notification.
+  // Brevo is a failover for SMTP outages; a contact-list sync alone is not a delivery confirmation.
+  const smtp = getSmtpConfig();
+  const brevoTransactionalConfig = getTransactionalBrevoConfig();
+  let notificationAccepted = false;
+
+  if (smtp) {
     try {
-      brevoSynced = await syncContactToBrevo(name, email, isGrowth ? {
-        COUT_SOURCE: 'Growth Calculator', COUT_TOOL: metadata.tool, COUT_INTENT: serviceInterest,
-        COUT_COMPANY: company, COUT_PHONE: phone, COUT_LANDING_PAGE: metadata.landingPage,
-        COUT_REFERRER: metadata.referrer, COUT_UTM_SOURCE: metadata.utmSource,
-        COUT_UTM_MEDIUM: metadata.utmMedium, COUT_UTM_CAMPAIGN: metadata.utmCampaign,
-        COUT_UTM_CONTENT: metadata.utmContent, COUT_UTM_TERM: metadata.utmTerm,
-        COUT_CONTACT_CONSENT_AT: metadata.receivedAt,
-      } : undefined);
-    } catch { console.warn('CONTACT_BREVO_UNAVAILABLE'); }
-    return res.status(200).json({ ok: true, brevoSynced });
-  } catch (error) {
-    console.error('CONTACT_EMAIL_ERROR', error);
-    return res.status(500).json({ ok: false, error: 'Não foi possível enviar a solicitação agora. Tente novamente em alguns minutos.' });
+      const transporter = nodemailer.createTransport({
+        host: smtp.host,
+        port: smtp.port,
+        secure: smtp.port === 465,
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
+        auth: { user: smtp.user, pass: smtp.pass }
+      });
+      const delivery = await transporter.sendMail({ from: `Cout Solutions <${smtp.from}>`, to: smtp.to, replyTo: email, subject, text, html });
+      notificationAccepted = Array.isArray(delivery.accepted) && delivery.accepted.length > 0;
+      if (!notificationAccepted) console.error('CONTACT_SMTP_NOT_ACCEPTED');
+    } catch (error) {
+      const code = error instanceof Error && 'code' in error ? String(error.code).slice(0, 70) : 'UNKNOWN';
+      console.error('CONTACT_SMTP_FAILED', { code });
+    }
+  } else {
+    console.warn('CONTACT_SMTP_UNCONFIGURED');
   }
+
+  if (!notificationAccepted && brevoTransactionalConfig) {
+    try {
+      notificationAccepted = await sendTransactionalBrevoEmail(brevoTransactionalConfig, email, subject, html);
+      if (notificationAccepted) console.info('CONTACT_BREVO_TRANSACTION_ACCEPTED');
+    } catch {
+      console.error('CONTACT_BREVO_TRANSACTION_UNAVAILABLE');
+    }
+  }
+
+  if (!notificationAccepted) {
+    console.error('CONTACT_DELIVERY_UNAVAILABLE');
+    return res.status(503).json({ ok: false, error: 'O envio não foi confirmado. Utilize a opção de contato por e-mail abaixo ou tente novamente.' });
+  }
+
+  let brevoSynced = false;
+  try {
+    brevoSynced = await syncContactToBrevo(name, email, isGrowth ? {
+      COUT_SOURCE: 'Growth Calculator', COUT_TOOL: metadata.tool, COUT_INTENT: serviceInterest,
+      COUT_COMPANY: company, COUT_PHONE: phone, COUT_LANDING_PAGE: metadata.landingPage,
+      COUT_REFERRER: metadata.referrer, COUT_UTM_SOURCE: metadata.utmSource,
+      COUT_UTM_MEDIUM: metadata.utmMedium, COUT_UTM_CAMPAIGN: metadata.utmCampaign,
+      COUT_UTM_CONTENT: metadata.utmContent, COUT_UTM_TERM: metadata.utmTerm,
+      COUT_CONTACT_CONSENT_AT: metadata.receivedAt,
+    } : undefined);
+  } catch { console.warn('CONTACT_BREVO_UNAVAILABLE'); }
+  return res.status(200).json({ ok: true, brevoSynced });
 }
