@@ -23,6 +23,6 @@ test('growth lead: SMTP, Brevo attributes, validation and provider outages',asyn
     const accepted=await request(lead(tool));assert.equal(accepted.status,200);assert.equal(emails.at(-1).text.includes(`Ferramenta: ${tool}`),true);
   }
   for(const change of [{company:''},{tool:''},{tool:'Ferramenta inventada'},{communicationConsent:false},{email:'invalid'},{phone:'123'}]) assert.equal((await request({...lead(),...change})).status,400);
-  failSmtp=true;assert.equal((await request(lead())).status,500);failSmtp=false;
+  failSmtp=true;assert.equal((await request(lead())).status,503);failSmtp=false;
   failBrevo=true;const degraded=await request(lead());assert.equal(degraded.status,200);assert.deepEqual(degraded.body,{ok:true,brevoSynced:false});
 });
