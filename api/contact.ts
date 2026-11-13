@@ -47,6 +47,35 @@ function escapeHtml(value: string) {
     .replace(/'/g, '&#039;');
 }
 
+const growthAttributesEndpoint = 'https://api.brevo.com/v3/contacts/attributes';
+let schemaReady: Promise<boolean> | undefined;
+const names = ['COUT_SOURCE', 'COUT_TOOL', 'COUT_INTENT', 'COUT_COMPANY', 'COUT_PHONE', 'COUT_LANDING_PAGE', 'COUT_REFERRER', 'COUT_UTM_SOURCE', 'COUT_UTM_MEDIUM', 'COUT_UTM_CAMPAIGN', 'COUT_UTM_CONTENT', 'COUT_UTM_TERM', 'COUT_CONTACT_CONSENT_AT'];
+
+// Add only namespaced text attributes; never change existing attribute definitions.
+async function ensureGrowthAttributes(apiKey: string) {
+  if (!schemaReady) schemaReady = (async () => {
+    try {
+      const headers = { 'api-key': apiKey, 'content-type': 'application/json', accept: 'application/json' };
+      const response = await fetch(growthAttributesEndpoint, { headers, signal: AbortSignal.timeout(4000) });
+      if (!response.ok) return false;
+      const body = await response.json();
+      const attributes = Array.isArray(body.attributes) ? body.attributes : [];
+      const results = await Promise.all(names.map(async name => {
+        const existing = attributes.find((item: { name: string }) => item.name === name);
+        if (existing) return existing.category === 'normal' && existing.type === 'text';
+        const created = await fetch(`${growthAttributesEndpoint}/normal/${name}`, { method: 'POST', headers, body: JSON.stringify({ type: 'text' }), signal: AbortSignal.timeout(4000) });
+        // A concurrent cold start may already have created this attribute. Recheck on next request.
+        return created.ok;
+      }));
+      return results.every(Boolean);
+    } catch { return false; }
+  })();
+  const ready = await schemaReady;
+  if (!ready) schemaReady = undefined;
+  return ready;
+}
+
+
 function getSmtpConfig() {
   const host = process.env.SMTP_HOST;
   const port = Number(process.env.SMTP_PORT || 587);
@@ -83,7 +112,6 @@ async function syncContactToBrevo(name: string, email: string, growthAttributes?
     return false;
   }
   const basePayload = { email, listIds: [brevo.listId], updateEnabled: true };
-  const { ensureGrowthAttributes } = await import('../server/growth-brevo');
   if (growthAttributes && !(await ensureGrowthAttributes(brevo.apiKey))) {
     console.warn('CONTACT_BREVO_ATTRIBUTES_UNAVAILABLE');
     return false;
@@ -247,6 +275,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
       const delivery = await transporter.sendMail({ from: `Cout Solutions <${smtp.from}>`, to: smtp.to, replyTo: email, subject, text, html });
       notificationAccepted = Array.isArray(delivery.accepted) && delivery.accepted.length > 0;
+      if (notificationAccepted) console.info('CONTACT_SMTP_ACCEPTED');
       if (!notificationAccepted) console.error('CONTACT_SMTP_NOT_ACCEPTED');
     } catch (error) {
       const code = error instanceof Error && 'code' in error ? String(error.code).slice(0, 70) : 'UNKNOWN';
