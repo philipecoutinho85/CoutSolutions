@@ -1,6 +1,4 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import nodemailer from 'nodemailer';
-import { ensureGrowthAttributes } from '../server/growth-brevo';
 
 type ContactPayload = {
   name?: string;
@@ -85,6 +83,7 @@ async function syncContactToBrevo(name: string, email: string, growthAttributes?
     return false;
   }
   const basePayload = { email, listIds: [brevo.listId], updateEnabled: true };
+  const { ensureGrowthAttributes } = await import('../server/growth-brevo');
   if (growthAttributes && !(await ensureGrowthAttributes(brevo.apiKey))) {
     console.warn('CONTACT_BREVO_ATTRIBUTES_UNAVAILABLE');
     return false;
@@ -236,6 +235,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (smtp) {
     try {
+      const nodemailer = (await import('nodemailer')).default;
       const transporter = nodemailer.createTransport({
         host: smtp.host,
         port: smtp.port,
