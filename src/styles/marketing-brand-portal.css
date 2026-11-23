@@ -22,6 +22,10 @@
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 98%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 24%, #000 98%, transparent);
 }
+.mn-agency-portal-route .mn-brand-portal-picture {
+  display: block;
+  width: 100%;
+}
 .mn-agency-portal-route .mn-brand-portal-image {
   display: block;
   width: 100%;

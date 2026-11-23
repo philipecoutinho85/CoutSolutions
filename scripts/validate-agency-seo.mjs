@@ -34,3 +34,10 @@ assert.deepEqual(faqPage.mainEntity.map(entry => [entry.name, entry.acceptedAnsw
 const service = graph.find(entry => entry['@type'] === 'ProfessionalService');
 assert.ok(service && service.name === 'Cout Solutions — Agência de Marketing em Niterói', 'ProfessionalService inconsistente');
 console.log('PASS — agência Niterói: title, canonical, H1, links, FAQ e Schema validados.');
+
+const mobileHero = await readFile('dist/images/marketing-brand-portal-768.webp');
+assert.ok(mobileHero.length > 1000 && mobileHero.length < 120_000, 'Imagem mobile de destaque ausente ou pesada');
+assert.equal(mobileHero.toString('ascii', 0, 4), 'RIFF', 'Imagem WebP inválida');
+assert.equal(mobileHero.toString('ascii', 8, 12), 'WEBP', 'Imagem WebP inválida');
+assert.ok(html.includes('href="/images/marketing-brand-portal-768.webp"'), 'Preload da imagem mobile ausente');
+console.log('PASS — imagem mobile WebP e preload no HTML da página de agência.');

@@ -88,5 +88,11 @@ if (!pattern.test(html)) {
 }
 
 html = html.replace(pattern, staticContent);
+
+// Preload the compressed mobile hero before React initializes this route.
+const mobileHeroPreload = '<link rel="preload" as="image" href="/images/marketing-brand-portal-768.webp" type="image/webp" media="(max-width: 1000px)" fetchpriority="high" />';
+if (!html.includes(mobileHeroPreload)) {
+  html = html.replace('</head>', `  ${mobileHeroPreload}\n</head>`);
+}
 await writeFile(outputPath, html, 'utf8');
 console.log(`Static content aligned for SEO/AEO/GEO: ${outputPath}`);

@@ -40,7 +40,7 @@ const MobileAppsService = lazy(() => import('./pages/MobileAppsService'));
 const CloudService = lazy(() => import('./pages/CloudService'));
 
 function LazyRoute({ children }: { children: ReactNode }) {
-  return <Suspense fallback={null}>{children}</Suspense>;
+  return <Suspense fallback={<div className="route-loading-placeholder" style={{ minHeight: '100svh' }} aria-hidden="true" />}>{children}</Suspense>;
 }
 
 function App() {

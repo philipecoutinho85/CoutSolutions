@@ -49,16 +49,24 @@ export default function MarketingBrandPortal() {
   return (
     <div className="mn-brand-portal" aria-hidden="true">
       <div className="mn-brand-portal-scene" ref={sceneRef}>
-        <img
-          className="mn-brand-portal-image"
-          src="/images/marketing-brand-portal.png"
-          width={1536}
-          height={1024}
-          alt=""
-          fetchPriority="high"
-          decoding="async"
-          draggable={false}
-        />
+        <picture className="mn-brand-portal-picture">
+          <source
+            media="(max-width: 1000px)"
+            srcSet="/images/marketing-brand-portal-768.webp"
+            type="image/webp"
+          />
+          <img
+            className="mn-brand-portal-image"
+            src="/images/marketing-brand-portal.png"
+            width={1536}
+            height={1024}
+            alt=""
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            draggable={false}
+          />
+        </picture>
         <div className="mn-brand-portal-aura" />
         <svg className="mn-brand-portal-light" viewBox="0 0 1536 1024" fill="none" focusable="false">
           <defs>
