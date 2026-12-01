@@ -74,6 +74,9 @@ const staticContent = `<main id="seo-static-content" style="max-width:960px;marg
     <h2 id="autoridade-cout" style="font-size:28px;line-height:1.2;margin:0 0 18px">Cout Solutions: fundada em Niterói em 2015</h2>
     <p style="margin:0;color:#475569;line-height:1.8">A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
     <p style="margin:18px 0 0;color:#475569;line-height:1.8">Conheça recursos próprios de análise publicados pela Cout Solutions: a <a href="/ferramentas/calculadora-cac">Calculadora de CAC</a> e a <a href="/ferramentas/calculadora-funil-de-vendas">Calculadora de Funil de Vendas</a>. São ferramentas demonstráveis, não cases de clientes.</p>
+    <h3 style="font-size:22px;margin:24px 0 12px">Projetos e arquiteturas documentados</h3>
+    <p style="color:#475569;line-height:1.8">Conheça exemplos técnicos já publicados, com o escopo executado e seus limites. Os estudos são anonimizados e não apresentam resultados financeiros ou volumes de conversão.</p>
+    ${agencySeo.caseExamples.map(example => `<div style="margin:18px 0"><p><a href="${escapeHtml(example.path)}" style="font-weight:700;text-decoration:underline">${escapeHtml(example.title)}</a></p><p style="color:#475569;line-height:1.8">${escapeHtml(example.description)}</p></div>`).join('')}
   </section>
 
   <section style="margin-top:46px" aria-labelledby="faq-marketing-niteroi">
@@ -94,5 +97,11 @@ const mobileHeroPreload = '<link rel="preload" as="image" href="/images/marketin
 if (!html.includes(mobileHeroPreload)) {
   html = html.replace('</head>', `  ${mobileHeroPreload}\n</head>`);
 }
+// Fetch this route's code ahead of React's lazy import.
+const manifest = JSON.parse(await readFile(join('dist', '.vite', 'manifest.json'), 'utf8'));
+const entry = manifest['src/pages/MarketingNiteroi.tsx'];
+if (!entry?.file || !entry.file.startsWith('assets/') || !entry.file.endsWith('.js')) throw new Error('Chunk de agência ausente no manifesto Vite.');
+const routePreload = `<link rel="modulepreload" href="/${escapeHtml(entry.file)}" crossorigin data-agency-route-preload />`;
+if (!html.includes('data-agency-route-preload')) html = html.replace('</head>', `  ${routePreload}\n</head>`);
 await writeFile(outputPath, html, 'utf8');
 console.log(`Static content aligned for SEO/AEO/GEO: ${outputPath}`);

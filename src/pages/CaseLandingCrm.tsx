@@ -1,6 +1,8 @@
 import CaseStudyPage from '../components/CaseStudyPage';
+import { caseEvidence } from '../data/agencyCaseEvidence.js';
 
 const relatedLinks = [
+  { label: 'Agência de marketing em Niterói: serviços e diagnóstico', path: '/agencia-de-marketing-em-niteroi' },
   { label: 'Todos os cases', path: '/cases' },
   { label: 'Criação de sites e landing pages', path: '/servicos/criacao-de-sites' },
   { label: 'Automação com inteligência artificial', path: '/servicos/automacao-com-ia' },
@@ -18,41 +20,12 @@ export default function CaseLandingCrm() {
       summary="Uma operação de recrutamento precisava transformar uma página de inscrição em uma entrada confiável para o CRM, preservando dados profissionais, padronização de campos e capacidade de diagnóstico."
       sector="Recrutamento e expansão comercial"
       confidentialityNote="A identidade da empresa, o identificador do formulário, o portal do CRM e os dados dos candidatos não são exibidos. O conteúdo público descreve apenas o escopo técnico executado."
-      challenge={[
-        'A página precisava coletar dados pessoais e profissionais relevantes sem depender de transcrição manual posterior. Campos com nomes divergentes ou formatos inconsistentes poderiam comprometer a leitura no CRM.',
-        'Além de enviar os dados, era necessário identificar rapidamente falhas de integração. Uma submissão aparentemente concluída na interface não poderia ser tratada como sucesso sem confirmação técnica do destino.'
-      ]}
-      strategy={[
-        'A solução adotou uma estrutura de campos compatível com a API de formulários do CRM, incluindo nome, sobrenome, e-mail, telefone, função, tempo de profissão, empresa e informação patrimonial relacionada ao processo seletivo.',
-        'O envio foi implementado com validação, resposta explícita da integração e registros de diagnóstico. Assim, o fluxo separa preenchimento da página, tentativa de envio e confirmação do CRM.'
-      ]}
-      flow={[
-        'Profissional preenche a landing page',
-        'Campos são validados e padronizados',
-        'API do formulário recebe a submissão',
-        'Resposta e diagnóstico confirmam o status'
-      ]}
-      deliverables={[
-        'Landing page responsiva orientada à inscrição profissional.',
-        'Mapeamento dos campos da interface para as propriedades oficiais do CRM.',
-        'Integração por API de formulários, sem necessidade de copiar dados manualmente.',
-        'Validação dos campos obrigatórios antes do envio.',
-        'Tratamento de resposta para diferenciar sucesso, rejeição e erro técnico.',
-        'Logs de diagnóstico ativados para apoiar manutenção e correção.'
-      ]}
-      evidence={[
-        'Relação documentada entre campos da página e propriedades do CRM.',
-        'Identificadores de integração registrados no projeto e deliberadamente omitidos da página pública.',
-        'Código do envio e do tratamento de resposta disponível no repositório privado.',
-        'Logs técnicos utilizados para verificar o comportamento da integração.',
-        'Estrutura da landing page e fluxo de submissão revisáveis sem acesso a dados pessoais.'
-      ]}
-      limitations={[
-        'O case não divulga quantidade de candidatos, contratações, taxa de conclusão ou custo por inscrição.',
-        'A integração técnica não garante, isoladamente, qualidade dos candidatos ou sucesso do processo seletivo.',
-        'Nenhum perfil, fotografia ou informação de candidato foi usado como material de divulgação.',
-        'A página pública não revela credenciais, IDs, chaves ou endpoints sensíveis.'
-      ]}
+      challenge={caseEvidence[1].challenge}
+      strategy={caseEvidence[1].strategy}
+      flow={caseEvidence[1].flow}
+      deliverables={caseEvidence[1].deliverables}
+      evidence={caseEvidence[1].evidence}
+      limitations={caseEvidence[1].limitations}
       relatedLinks={relatedLinks}
       keywords={['Landing page de recrutamento', 'Integração com CRM', 'API de formulários', 'Validação de dados', 'Rastreabilidade', 'Logs de integração']}
       datePublished="2026-07-28"

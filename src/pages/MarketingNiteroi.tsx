@@ -327,6 +327,14 @@ export default function MarketingNiteroi() {
               <h3>Niterói como origem, operação digital sem fronteiras</h3>
               <p>A página responde à intenção de empresas que procuram marketing digital em Niterói, mas a operação da Cout Solutions não depende de presença física local para executar projetos. O contexto de Niterói é tratado com precisão, considerando intenção de busca, área de atendimento e jornada comercial, sem criar conteúdo artificial por bairro ou repetir palavras-chave de forma excessiva.</p>
               <p className="mt-5">Conheça recursos próprios de análise publicados pela Cout Solutions: a <Link to="/ferramentas/calculadora-cac" className="font-semibold underline underline-offset-4">Calculadora de CAC</Link> e a <Link to="/ferramentas/calculadora-funil-de-vendas" className="font-semibold underline underline-offset-4">Calculadora de Funil de Vendas</Link>. São ferramentas demonstráveis, não cases de clientes.</p>
+              <h3 className="mt-8">Projetos e arquiteturas documentados</h3>
+              <p>Conheça exemplos técnicos já publicados, com o escopo executado e seus limites. Os estudos são anonimizados e não apresentam resultados financeiros ou volumes de conversão.</p>
+              {agencySeo.caseExamples.map((example) => (
+                <div className="mt-5" key={example.path}>
+                  <Link to={example.path} className="font-semibold underline underline-offset-4">{example.title}</Link>
+                  <p>{example.description}</p>
+                </div>
+              ))}
             </div>
             <div className="mn-reasons">
               <div className="mn-reasons-head"><Network size={18} /><span>Critérios objetivos de parceria técnica</span></div>

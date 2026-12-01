@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { editorialArticleList } from '../src/data/editorialArticles.mjs';
+import { caseEvidence } from '../src/data/agencyCaseEvidence.js';
 
 const DIST_DIR = 'dist';
 const BASE_URL = 'https://www.coutsolutions.com.br';
@@ -391,10 +392,26 @@ async function writeStaticPage({ route, title, description, image, schema, conte
   console.log(`Generated authority HTML: ${outputPath}`);
 }
 
+// Reuse the same case data as the React components, including limitations.
+function enrichCaseContent(page) {
+  const link = '<p style="margin-top:28px"><a href="/agencia-de-marketing-em-niteroi">Agência de marketing em Niterói: serviços e diagnóstico</a></p>';
+  if (page.route === '/cases') {
+    const examples = caseEvidence.map(item => `<section style="margin-top:32px"><h2><a href="/cases/${escapeHtml(item.slug)}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.summary)}</p><p>${escapeHtml(item.confidentialityNote)}</p></section>`).join('');
+    return page.content.replace('</main>', examples + link + '</main>');
+  }
+  const data = caseEvidence.find(item => page.route === '/cases/' + item.slug);
+  if (!data) throw new Error('Dados de case não encontrados: ' + page.route);
+  const sections = [
+    ['Desafio', data.challenge, false], ['Estratégia', data.strategy, false],
+    ['Arquitetura da solução', data.flow, true], ['Entregas', data.deliverables, true],
+    ['Evidências documentadas', data.evidence, true], ['Limites do case', data.limitations, true]
+  ].map(([title, items, list]) => `<section style="margin-top:32px"><h2>${escapeHtml(title)}</h2>${list ? '<ul>' + items.map(item => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul>' : items.map(item => '<p>' + escapeHtml(item) + '</p>').join('')}</section>`).join('');
+  return page.content.replace('</main>', '<p>' + escapeHtml(data.confidentialityNote) + '</p>' + sections + '<p><a href="/cases">Todos os cases</a></p>' + link + '</main>');
+}
 for (const page of casePages) {
   await writeStaticPage({
     ...page,
-    content: page.content,
+    content: enrichCaseContent(page),
     article: page.route.startsWith('/cases/')
   });
 }
