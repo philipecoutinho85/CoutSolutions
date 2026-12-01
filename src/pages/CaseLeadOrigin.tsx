@@ -1,6 +1,8 @@
 import CaseStudyPage from '../components/CaseStudyPage';
+import { caseEvidence } from '../data/agencyCaseEvidence.js';
 
 const relatedLinks = [
+  { label: 'Agência de marketing em Niterói: serviços e diagnóstico', path: '/agencia-de-marketing-em-niteroi' },
   { label: 'Todos os cases', path: '/cases' },
   { label: 'Automação com inteligência artificial', path: '/servicos/automacao-com-ia' },
   { label: 'Como qualificar leads e identificar oportunidades reais', path: '/insights/como-qualificar-leads' },
@@ -22,41 +24,12 @@ export default function CaseLeadOrigin() {
       heroImage="/cases/case-01-funil-digital.webp"
       heroImageAlt="Estação de trabalho genérica com site em tons verde e azul-petróleo, painel de desempenho e mapa de estratégia digital"
       heroImageCaption="Representação editorial aprovada do contexto do projeto. A imagem não retrata cliente, equipe, escritório ou interface real."
-      challenge={[
-        'A operação possuía três jornadas de captação com objetivos e origens diferentes. Sem uma estrutura comum, havia risco de misturar registros, perder parâmetros de campanha e gerar retrabalho na conferência dos leads.',
-        'Também era necessário impedir que etapas intermediárias do questionário fossem tratadas como conversão final. O CRM deveria receber apenas o evento concluído, acompanhado do contexto necessário para leitura comercial.'
-      ]}
-      strategy={[
-        'A solução foi organizada em torno de um payload único, com identificador do lead, origem, parâmetros UTM, página de entrada, consentimento, dados de qualificação e status de integração.',
-        'O webhook passou a receber somente a conclusão da jornada. Em seguida, regras condicionais separavam os registros por origem, gravavam cada fluxo na aba correspondente e preparavam o envio final ao CRM.'
-      ]}
-      flow={[
-        'Lead entra por uma das três páginas',
-        'Formulário consolida dados e origem',
-        'Webhook valida a submissão final',
-        'Automação roteia para planilha e CRM'
-      ]}
-      deliverables={[
-        'Três jornadas de captação com identificação explícita de origem.',
-        'Estrutura padronizada com 34 campos para dados, UTMs, status, consentimento e diagnóstico de integração.',
-        'Envio único ao webhook após a conclusão, evitando tratar respostas intermediárias como lead final.',
-        'Roteamento condicional para abas distintas da planilha conforme a origem.',
-        'Preparação do evento final para o CRM, preservando identificador, contexto e status.',
-        'Campos de resposta e erro para facilitar diagnóstico operacional.'
-      ]}
-      evidence={[
-        'Mapa dos 34 campos utilizados no payload final.',
-        'Regras documentadas de separação por origem.',
-        'Endereços de webhook e lógica de submissão final registrados no projeto, mantidos fora da página pública.',
-        'Estrutura de status para planilha, automação e CRM.',
-        'Código das páginas e do envio disponível no repositório privado do projeto.'
-      ]}
-      limitations={[
-        'O case não divulga volume de leads, taxa de conversão, receita ou retorno sobre investimento.',
-        'Não se afirma que a automação eliminou integralmente falhas humanas ou operacionais.',
-        'A imagem de capa é uma representação editorial aprovada e não constitui registro documental do cliente ou da operação.',
-        'Os benefícios descritos correspondem à organização técnica entregue, não a uma promessa de desempenho futuro.'
-      ]}
+      challenge={caseEvidence[0].challenge}
+      strategy={caseEvidence[0].strategy}
+      flow={caseEvidence[0].flow}
+      deliverables={caseEvidence[0].deliverables}
+      evidence={caseEvidence[0].evidence}
+      limitations={caseEvidence[0].limitations}
       relatedLinks={relatedLinks}
       keywords={['Rastreamento de origem', 'UTM', 'Landing pages', 'Webhook', 'Automação de leads', 'CRM', 'Google Sheets']}
       datePublished="2026-07-28"

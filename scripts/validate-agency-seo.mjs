@@ -41,3 +41,17 @@ assert.equal(mobileHero.toString('ascii', 0, 4), 'RIFF', 'Imagem WebP inválida'
 assert.equal(mobileHero.toString('ascii', 8, 12), 'WEBP', 'Imagem WebP inválida');
 assert.ok(html.includes('href="/images/marketing-brand-portal-768.webp"'), 'Preload da imagem mobile ausente');
 console.log('PASS — imagem mobile WebP e preload no HTML da página de agência.');
+
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+const agencyChunk = manifest['src/pages/MarketingNiteroi.tsx']?.file;
+assert.ok(agencyChunk && html.includes('href="/' + agencyChunk + '" crossorigin data-agency-route-preload'), 'Preload do chunk da agência ausente');
+assert.ok((await readFile('dist/' + agencyChunk)).length > 0, 'Chunk de agência ausente');
+for (const example of agencySeo.caseExamples) {
+  assert.ok(main.includes('href="' + example.path + '"'), 'Exemplo técnico sem link no HTML de agência');
+  const caseHtml = await readFile('dist' + example.path + '/index.html', 'utf8');
+  const caseMain = caseHtml.match(/<main id="seo-static-content"[\s\S]*?<\/main>/)?.[0];
+  assert.ok(caseMain?.includes('href="/agencia-de-marketing-em-niteroi"'), 'Link de retorno ausente');
+  assert.ok(caseMain?.includes('Limites do case'), 'Limites do case não disponíveis sem JavaScript');
+  assert.ok(caseMain.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length > 170, 'Conteúdo inicial do case incompleto');
+}
+console.log('PASS — preload da rota, exemplos técnicos e conteúdo estático dos cases.');
