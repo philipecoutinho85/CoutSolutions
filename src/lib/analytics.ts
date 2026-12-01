@@ -55,7 +55,8 @@ export function updateAnalyticsConsent(granted: boolean) {
 }
 
 export function loadAnalytics() {
-  if (typeof window === 'undefined' || isAnalyticsLoaded || !GA_MEASUREMENT_ID) return;
+  // Never fetch third-party analytics before the visitor grants analytics consent.
+  if (typeof window === 'undefined' || isAnalyticsLoaded || !GA_MEASUREMENT_ID || !hasAnalyticsConsent()) return;
 
   ensureDataLayer();
 

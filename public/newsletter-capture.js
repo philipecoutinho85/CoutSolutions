@@ -100,7 +100,9 @@
         status.textContent = 'Cadastro realizado. Você entrou na lista de conteúdos da Cout Solutions.';
         status.style.color = '#bbf7d0';
 
-        if (window.gtag) {
+        let analyticsConsent = false;
+        try { analyticsConsent = window.localStorage.getItem('cout_cookie_consent_v2') === 'all'; } catch { /* Consent unavailable: do not track. */ }
+        if (analyticsConsent && window.gtag) {
           window.gtag('event', 'newsletter_signup', {
             event_category: 'lead',
             event_label: window.location.pathname
