@@ -55,3 +55,9 @@ for (const example of agencySeo.caseExamples) {
   assert.ok(caseMain.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length > 170, 'Conteúdo inicial do case incompleto');
 }
 console.log('PASS — preload da rota, exemplos técnicos e conteúdo estático dos cases.');
+
+const solutions = homepage.match(/<section[^>]*id="solucoes"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert.ok(solutions && solutions.includes('solutions-editorial'), 'Seção Soluções editorial ausente');
+assert.equal((solutions.match(/<article class="editorial-service"/g) || []).length, 4, 'Quatro soluções devem estar disponíveis no HTML inicial');
+for (const route of ['/servicos/criacao-de-sites', '/servicos/automacao-com-ia', '/servicos/trafego-pago', '/agencia-de-marketing-em-niteroi']) assert.ok(solutions.includes('href="' + route + '"'), 'Link perdido em Soluções: ' + route);
+assert.ok(solutions.includes('data-contact="true"') && !solutions.includes('role="tab"'), 'CTA ou estrutura editorial inválida');
