@@ -343,23 +343,33 @@ export function initAstraHome(scope, onContact) {
   });
   onMedia(fine, () => { targetX = 0; targetY = 0; dirty = true; requestTick(); });
 
-  const serviceTabs = qa('.service-tab');
-  const servicePanels = qa('.service-panel');
+  // Manual slideshow: keep content and links in the initial HTML.
+  const deck = q('#solucoes .cs-deck');
+  const serviceTabs = qa('#solucoes .cs-deck-tab');
+  const servicePanels = qa('#solucoes .cs-deck-slide');
+  const serviceCurrent = q('#solucoes .cs-deck-current');
+  const servicePrev = q('#solucoes .cs-deck-prev');
+  const serviceNext = q('#solucoes .cs-deck-next');
+  let activeService = 0;
   function selectService(index, focus = false) {
+    if (!deck || !serviceTabs.length || serviceTabs.length !== servicePanels.length) return;
+    activeService = (index + serviceTabs.length) % serviceTabs.length;
+    deck.dataset.active = String(activeService);
     serviceTabs.forEach((tab, tabIndex) => {
-      tab.setAttribute('aria-selected', String(tabIndex === index));
-      tab.tabIndex = tabIndex === index ? 0 : -1;
-      servicePanels[tabIndex].hidden = tabIndex !== index;
+      tab.setAttribute('aria-selected', String(tabIndex === activeService));
+      tab.tabIndex = tabIndex === activeService ? 0 : -1;
+      servicePanels[tabIndex].hidden = tabIndex !== activeService;
     });
-    if (focus) serviceTabs[index]?.focus();
+    if (serviceCurrent) serviceCurrent.textContent = String(activeService + 1).padStart(2, '0') + ' / ' + String(serviceTabs.length).padStart(2, '0');
+    if (focus) serviceTabs[activeService]?.focus();
     measure();
   }
   serviceTabs.forEach((tab, index) => {
     on(tab, 'click', () => selectService(index));
     on(tab, 'keydown', (event) => {
       let next = index;
-      if (event.key === 'ArrowRight') next = (index + 1) % serviceTabs.length;
-      else if (event.key === 'ArrowLeft') next = (index + serviceTabs.length - 1) % serviceTabs.length;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = index + 1;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = index - 1;
       else if (event.key === 'Home') next = 0;
       else if (event.key === 'End') next = serviceTabs.length - 1;
       else return;
@@ -367,6 +377,9 @@ export function initAstraHome(scope, onContact) {
       selectService(next, true);
     });
   });
+  if (servicePrev) on(servicePrev, 'click', () => selectService(activeService - 1));
+  if (serviceNext) on(serviceNext, 'click', () => selectService(activeService + 1));
+  if (deck && serviceTabs.length === servicePanels.length) selectService(0);
 
   let opener = null;
   qa('[data-dialog]').forEach((button) => {

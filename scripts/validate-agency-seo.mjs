@@ -57,7 +57,13 @@ for (const example of agencySeo.caseExamples) {
 console.log('PASS — preload da rota, exemplos técnicos e conteúdo estático dos cases.');
 
 const solutions = homepage.match(/<section[^>]*id="solucoes"[^>]*>[\s\S]*?<\/section>/)?.[0];
-assert.ok(solutions && solutions.includes('solutions-editorial'), 'Seção Soluções editorial ausente');
-assert.equal((solutions.match(/<article class="editorial-service"/g) || []).length, 4, 'Quatro soluções devem estar disponíveis no HTML inicial');
+assert.ok(solutions && solutions.includes('solutions-deck'), 'Seção Soluções em slides ausente');
+assert.equal((solutions.match(/<article class="cs-deck-slide"/g) || []).length, 4, 'Quatro soluções devem existir no HTML inicial');
+assert.equal((solutions.match(/role="tab"/g) || []).length, 4, 'Quatro abas acessíveis necessárias');
+assert.equal((solutions.match(/aria-selected="true"/g) || []).length, 1, 'Uma aba inicial selecionada');
+for (const slug of ['estrategia', 'web', 'tecnologia', 'performance']) {
+  assert.ok(solutions.includes('aria-controls="panel-' + slug + '"') && solutions.includes('id="panel-' + slug + '"'), 'Tab/painel desconectados: ' + slug);
+}
 for (const route of ['/servicos/criacao-de-sites', '/servicos/automacao-com-ia', '/servicos/trafego-pago', '/agencia-de-marketing-em-niteroi']) assert.ok(solutions.includes('href="' + route + '"'), 'Link perdido em Soluções: ' + route);
-assert.ok(solutions.includes('data-contact="true"') && !solutions.includes('role="tab"'), 'CTA ou estrutura editorial inválida');
+assert.ok(solutions.includes('data-contact="true"') && solutions.includes('class="cs-deck-prev"') && solutions.includes('class="cs-deck-next"'), 'CTA ou controles ausentes');
+console.log('PASS — quatro slides, links, CTA e controles de Soluções.');
