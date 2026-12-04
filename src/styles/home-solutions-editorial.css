@@ -19,7 +19,7 @@ html.cout-astra-active #solucoes .cs-tab-name{font-size:clamp(14px,1.25vw,18px);
 html.cout-astra-active #solucoes .cs-deck-tab:focus-visible{outline-offset:-3px}
 html.cout-astra-active #solucoes .cs-deck-stage{display:grid;min-width:0}
 html.cout-astra-active #solucoes .cs-deck-slide{min-width:0;padding:clamp(35px,4.7vw,70px) 0 clamp(30px,3.6vw,52px);grid-area:1/1;overflow-wrap:break-word}
-html.cout-astra-active #solucoes .cs-deck-slide[hidden]{display:block;visibility:hidden;pointer-events:none}
+html.cout-astra-active #solucoes .cs-deck-slide[hidden]{display:block;visibility:hidden}
 html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]){animation:coutStudioEnter .32s ease-out both}
 html.cout-astra-active #solucoes .cs-slide-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 24px;margin-bottom:clamp(20px,2.5vw,34px)}
 html.cout-astra-active #solucoes .cs-slide-top h3{color:#ff7896;font-size:14px;line-height:1.5;font-weight:550;letter-spacing:.025em}
