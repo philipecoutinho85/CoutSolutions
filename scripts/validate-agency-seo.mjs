@@ -77,3 +77,6 @@ console.log('PASS — Insights: três artigos e arquivo editorial preservados.')
 assert.ok(journal.includes('cs-reading-room'), 'Nova direção visual de Insights ausente');
 assert.equal((journal.match(/class="cs-reading-link"/g) || []).length, 3, 'Três chamadas editoriais necessárias');
 assert.ok(!journal.includes('<svg') && !journal.includes('<img') && !journal.includes('<script'), 'Insights deve permanecer sem ilustrações e recursos adicionais');
+
+assert.ok(solutions.includes('solutions-studio'), 'Novo palco de Soluções ausente');
+assert.equal((solutions.match(/class="cs-slide-scope"/g) || []).length, 4, 'Entregas de cada solução preservadas');
