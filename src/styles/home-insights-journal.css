@@ -1,0 +1,209 @@
+/* Insights — editorial spread, typography and asymmetric composition.
+   Intentionally scoped to the homepage section. */
+html.cout-astra-active #insights.cs-journal {
+  background:#f0f0eb;
+  color:#141518;
+  color-scheme:light;
+  padding-block:clamp(65px,8vw,120px);
+}
+html.cout-astra-active #insights .section-top { margin-bottom:clamp(24px,3.8vw,54px); }
+html.cout-astra-active #insights .cs-journal-masthead {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:32px;
+  padding-bottom:clamp(25px,3.5vw,48px);
+  border-bottom:2px solid #141518;
+}
+html.cout-astra-active #insights .cs-journal-masthead h2 {
+  color:#141518;
+  font-size:clamp(37px,5.2vw,82px);
+  line-height:1.02;
+  letter-spacing:-.06em;
+  max-width:850px;
+  font-weight:450;
+}
+html.cout-astra-active #insights .cs-journal-archive {
+  color:#141518;
+  display:inline-flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.4;
+  min-height:44px;
+  border-bottom:1px solid #b92348;
+  flex-shrink:0;
+}
+html.cout-astra-active #insights .cs-journal-spread {
+  display:grid;
+  grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);
+  gap:clamp(26px,4.3vw,68px);
+  align-items:stretch;
+  padding-top:clamp(22px,3vw,42px);
+}
+html.cout-astra-active #insights .cs-journal-feature,
+html.cout-astra-active #insights .cs-journal-index,
+html.cout-astra-active #insights .cs-journal-entry-copy { min-width:0; }
+html.cout-astra-active #insights .cs-journal-cover {
+  position:relative;
+  isolation:isolate;
+  background:#101113;
+  color:#f5f5f2;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  height:100%;
+  min-height:400px;
+  gap:clamp(30px,4.5vw,70px);
+  padding:clamp(25px,3.6vw,55px);
+  border-left:3px solid #fd3661;
+  overflow:hidden;
+}
+html.cout-astra-active #insights .cs-journal-meta,
+html.cout-astra-active #insights .cs-journal-feature-foot {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+html.cout-astra-active #insights .cs-journal-meta {
+  color:#b9bac1;
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+html.cout-astra-active #insights .cs-journal-feature-label {
+  display:block;
+  color:#ff7896;
+  font-size:11px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+html.cout-astra-active #insights .cs-journal-feature-copy h3 {
+  font-size:clamp(30px,4vw,62px);
+  color:#f5f5f2;
+  line-height:1.08;
+  letter-spacing:-.055em;
+  max-width:620px;
+  font-weight:450;
+}
+html.cout-astra-active #insights .cs-journal-feature-copy p {
+  font-size:15px;
+  line-height:1.7;
+  color:#b9bac1;
+  max-width:400px;
+  margin-top:23px;
+}
+html.cout-astra-active #insights .cs-journal-feature-foot {
+  min-height:44px;
+  border-top:1px solid #45464b;
+  padding-top:18px;
+  font-size:13px;
+  font-weight:500;
+}
+html.cout-astra-active #insights .cs-journal-arrow {
+  display:inline-block;
+  flex-shrink:0;
+  color:#b92348;
+  font-size:22px;
+  line-height:1;
+  transition:transform .25s var(--ease);
+}
+html.cout-astra-active #insights .cs-journal-cover .cs-journal-arrow { color:#fd3661; font-size:30px; }
+html.cout-astra-active #insights a:hover .cs-journal-arrow { transform:translate(3px,-3px); }
+html.cout-astra-active #insights .cs-journal-index {
+  display:flex;
+  flex-direction:column;
+  justify-content:stretch;
+}
+html.cout-astra-active #insights .cs-journal-index-label {
+  color:#55565a;
+  font-size:11px;
+  line-height:1.5;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  padding-bottom:15px;
+  border-bottom:1px solid #b9bab5;
+}
+html.cout-astra-active #insights .cs-journal-entry {
+  flex:1;
+  border-bottom:1px solid #b9bab5;
+  display:flex;
+  align-items:stretch;
+}
+html.cout-astra-active #insights .cs-journal-entry-link {
+  display:grid;
+  width:100%;
+  grid-template-columns:minmax(0,100px) minmax(0,1fr);
+  gap:clamp(16px,2vw,30px);
+  padding:clamp(23px,3vw,38px) 0;
+  color:#141518;
+}
+html.cout-astra-active #insights .cs-journal-entry-meta {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  font-size:10px;
+  line-height:1.5;
+  color:#55565a;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+html.cout-astra-active #insights .cs-journal-entry-meta > span:first-child {
+  font-size:clamp(32px,4.2vw,62px);
+  font-weight:350;
+  line-height:.95;
+  letter-spacing:-.07em;
+  color:#b92348;
+  font-variant-numeric:tabular-nums;
+}
+html.cout-astra-active #insights .cs-journal-entry-copy h3 {
+  color:#141518;
+  font-size:clamp(23px,2.5vw,38px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  font-weight:500;
+}
+html.cout-astra-active #insights .cs-journal-entry-copy p {
+  margin-top:12px;
+  color:#505158;
+  font-size:14px;
+  line-height:1.65;
+}
+html.cout-astra-active #insights .cs-journal-entry-foot {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:13px;
+  font-size:12px;
+  font-weight:600;
+  min-height:35px;
+}
+html.cout-astra-active #insights .cs-journal-entry-link:hover h3 { color:#b92348; }
+html.cout-astra-active #insights a:focus-visible { outline:2px solid #b92348; outline-offset:5px; }
+html.cout-astra-active #insights .cs-journal-cover:focus-visible { outline-offset:3px; }
+@media(max-width:1000px) {
+  html.cout-astra-active #insights .cs-journal-spread { gap:30px; grid-template-columns:minmax(0,1fr) minmax(0,.92fr); }
+  html.cout-astra-active #insights .cs-journal-entry-link { grid-template-columns:minmax(0,67px) minmax(0,1fr); gap:16px; }
+  html.cout-astra-active #insights .cs-journal-cover { min-height:380px; }
+}
+@media(max-width:740px) {
+  html.cout-astra-active #insights .cs-journal-masthead { flex-direction:column; align-items:flex-start; gap:18px; }
+  html.cout-astra-active #insights .cs-journal-masthead h2 { font-size:clamp(35px,9.3vw,54px); }
+  html.cout-astra-active #insights .cs-journal-spread { grid-template-columns:minmax(0,1fr); gap:32px; }
+  html.cout-astra-active #insights .cs-journal-cover { min-height:340px; gap:35px; padding:26px; }
+  html.cout-astra-active #insights .cs-journal-feature-copy h3 { font-size:clamp(31px,8vw,49px); }
+  html.cout-astra-active #insights .cs-journal-feature-copy p { margin-top:15px; }
+  html.cout-astra-active #insights .cs-journal-entry-link { grid-template-columns:64px minmax(0,1fr); gap:17px; padding-block:25px; }
+  html.cout-astra-active #insights .cs-journal-entry-copy h3 { font-size:clamp(23px,6vw,32px); }
+}
+@media(max-width:360px) {
+  html.cout-astra-active #insights .cs-journal-cover { padding:21px; }
+  html.cout-astra-active #insights .cs-journal-entry-link { grid-template-columns:55px minmax(0,1fr); gap:12px; }
+}
+@media(prefers-reduced-motion:reduce) { html.cout-astra-active #insights .cs-journal-arrow { transition:none; } }

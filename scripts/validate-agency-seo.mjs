@@ -67,3 +67,9 @@ for (const slug of ['estrategia', 'web', 'tecnologia', 'performance']) {
 for (const route of ['/servicos/criacao-de-sites', '/servicos/automacao-com-ia', '/servicos/trafego-pago', '/agencia-de-marketing-em-niteroi']) assert.ok(solutions.includes('href="' + route + '"'), 'Link perdido em Soluções: ' + route);
 assert.ok(solutions.includes('data-contact="true"') && solutions.includes('class="cs-deck-prev"') && solutions.includes('class="cs-deck-next"'), 'CTA ou controles ausentes');
 console.log('PASS — quatro slides, links, CTA e controles de Soluções.');
+
+const journal = homepage.match(/<section[^>]*id="insights"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert.ok(journal && journal.includes('cs-journal'), 'Insights editorial ausente');
+assert.equal((journal.match(/<article\b/g) || []).length, 3, 'Três artigos de Insights devem existir no HTML');
+for (const route of ['/insights', "/insights/como-medir-site-gera-oportunidades", "/insights/site-institucional-ou-landing-page", "/insights/como-qualificar-leads"]) assert.ok(journal.includes('href="' + route + '"'), 'Link perdido em Insights: ' + route);
+console.log('PASS — Insights: três artigos e arquivo editorial preservados.');
