@@ -74,6 +74,6 @@ assert.equal((journal.match(/<article\b/g) || []).length, 3, 'Três artigos de I
 for (const route of ['/insights', "/insights/como-medir-site-gera-oportunidades", "/insights/site-institucional-ou-landing-page", "/insights/como-qualificar-leads"]) assert.ok(journal.includes('href="' + route + '"'), 'Link perdido em Insights: ' + route);
 console.log('PASS — Insights: três artigos e arquivo editorial preservados.');
 
-assert.ok(journal.includes('cs-fieldnotes'), 'Direção visual escura de Insights ausente');
-assert.equal((journal.match(/class="cs-field-art(?: cs-field-art-main)?"/g) || []).length, 3, 'Três ilustrações conceituais devem estar presentes');
-assert.ok(!journal.includes('<script') && !journal.includes('<img'), 'Insights não deve adicionar recursos externos');
+assert.ok(journal.includes('cs-reading-room'), 'Nova direção visual de Insights ausente');
+assert.equal((journal.match(/class="cs-reading-link"/g) || []).length, 3, 'Três chamadas editoriais necessárias');
+assert.ok(!journal.includes('<svg') && !journal.includes('<img') && !journal.includes('<script'), 'Insights deve permanecer sem ilustrações e recursos adicionais');
