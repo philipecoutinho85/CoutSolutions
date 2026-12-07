@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import '../styles/sites-niteroi-immersive-hero.css';
 import SitesHeroArtwork from '../components/SitesHeroArtwork';
-import SitesGovernance from '../components/SitesGovernance';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -174,7 +173,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
     <div className="marketing-niteroi-route sites-niteroi-route">
       <div className="mn-hollywood">
         <aside className="mn-chapter-rail" aria-label="Navegação por capítulos">
-          {['inicio', 'contexto', 'diagnostico', 'criterios', 'capacidades', 'sistema', 'origem', 'faq'].map((id, index) => (
+          {['inicio', 'contexto', 'diagnostico', 'capacidades', 'sistema', 'origem', 'faq'].map((id, index) => (
             <a key={id} href={`#${id}`} aria-label={`Capítulo ${index + 1}`}><span>{String(index + 1).padStart(2, '0')}</span></a>
           ))}
         </aside>
@@ -211,7 +210,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <div className="mn-signal-caption"><span>NITERÓI / WEB</span><strong>Experiência conectada à conversão.</strong></div>
             </div>
           </div>
-          <div className="mn-hero-footer"><span>Scroll to explore</span><i /><span>01 — 08</span></div>
+          <div className="mn-hero-footer"><span>Scroll to explore</span><i /><span>01 — 07</span></div>
         </section>
 
         <section className="mn-context" id="contexto">
@@ -261,8 +260,6 @@ export default function CriacaoDeSitesNiteroiPriority() {
             </div>
           </div>
         </section>
-
-        <SitesGovernance />
 
         <section className="mn-capabilities" id="capacidades">
           <div className="mn-wrap">
