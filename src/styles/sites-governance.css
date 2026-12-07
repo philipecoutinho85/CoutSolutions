@@ -1,15 +1,9 @@
-.site-study { background: #111114; color: #faf8f3; padding: clamp(4rem,8vw,8rem) 0; }
-.site-study-heading { display:grid; grid-template-columns: 1.5fr 1fr; align-items:end; gap:3rem; margin-bottom:clamp(2rem,4vw,4rem); }
-.site-study-heading h2 { margin:0; font-size:clamp(2.5rem,5.6vw,6rem); line-height:1.02; letter-spacing:-.055em; font-weight:600; color:inherit; }
-.site-study-heading h2 em { color:#fd3661; font-style:normal; font-weight:400; }
-.site-study-heading p { max-width:32ch; margin:0 0 .25rem auto; font-size:clamp(1rem,1.5vw,1.2rem); line-height:1.65; color:#bcbac1; }
-.site-study-plate { margin:0; }
-.site-study-plate img { display:block; width:100%; height:auto; }
-.site-study-plate figcaption { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; padding:1rem 0; border-bottom:1px solid #3a393f; font-size:.8rem; color:#aaa8b0; }
-.site-study-plate figcaption strong { color:#faf8f3; font-weight:500; }
-.site-study-bottom { display:flex; justify-content:space-between; align-items:center; gap:3rem; padding-top:2rem; }
-.site-study-bottom p { margin:0; max-width:63ch; color:#bcbac1; line-height:1.7; }
-.site-study-bottom a { display:inline-flex; align-items:center; justify-content:space-between; gap:2rem; flex-shrink:0; padding:.9rem 0; color:#faf8f3; border-bottom:1px solid #fd3661; text-decoration:none; font-weight:500; }
-.site-study-bottom a span { color:#fd3661; font-size:1.5rem; }
-.site-study a:focus-visible { outline:2px solid #fd3661; outline-offset:6px; }
-@media(max-width:760px) { .site-study-heading { grid-template-columns:1fr; gap:1.5rem; } .site-study-heading p { margin:0; max-width:40ch; } .site-study-bottom { align-items:flex-start; flex-direction:column; gap:1.2rem; } .site-study-bottom a { min-height:44px; } }
+#criterios .site-study-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+#criterios .site-study-action {
+  margin-top: 1.5rem;
+}
