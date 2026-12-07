@@ -207,10 +207,10 @@
 }
 
 .sites-niteroi-route .mn-hollywood .mn-capabilities .mn-bento-card h3 {
-  color: #202126;
+  color: #202126 !important;
 }
 .sites-niteroi-route .mn-hollywood .mn-capabilities .mn-bento-card p {
-  color: #4b4d55;
+  color: #4b4d55 !important;
 }
 .sites-niteroi-route .mn-hollywood .mn-capabilities .mn-bento-card .mn-card-index {
   color: #55565d;
