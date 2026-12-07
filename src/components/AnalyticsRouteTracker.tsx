@@ -3,12 +3,12 @@ import { useLocation } from 'react-router-dom';
 import { configureAnalytics, trackPageView } from '../lib/analytics';
 
 export default function AnalyticsRouteTracker() {
-  const location = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     configureAnalytics();
-    trackPageView(`${location.pathname}${location.search}${location.hash}`, document.title);
-  }, [location.pathname, location.search, location.hash]);
+    trackPageView(`${pathname}${search}`, document.title);
+  }, [pathname, search]);
 
   return null;
 }
