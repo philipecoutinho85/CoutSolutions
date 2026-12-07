@@ -191,7 +191,6 @@ export default function CriacaoDeSitesNiteroiPriority() {
                 <Link to="/#contact" className="mn-button mn-button-primary">Solicitar orçamento para o meu site <ArrowRight size={16} /></Link>
                 <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
               </div>
-              <p className="mn-hero-note">Site institucional, landing page, copy, SEO, performance e mensuração integrados à mesma jornada comercial.</p>
             </div>
 
             <div className="mn-signal-stage" aria-hidden="true">

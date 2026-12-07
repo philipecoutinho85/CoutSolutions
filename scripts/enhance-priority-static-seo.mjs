@@ -53,11 +53,6 @@ const pages = [
       {
         title: 'Quanto custa criar um site e o que define o prazo?',
         paragraphs: ['Para preparar a proposta, avaliamos quantas páginas serão criadas, quem fornece textos e fotos, se há conteúdo a migrar e quais integrações o formulário exige. Para receber uma estimativa de investimento e prazo, informe os serviços que quer divulgar, a data desejada e, se já tiver site, o endereço atual.']
-      },
-      {
-        title: 'Estudo de interface da Cout Lab',
-        paragraphs: ['Cout Lab · Estudo conceitual automotivo. A imagem de abertura apresenta o veículo antes da comparação de versões.'],
-        image: '/images/case-automotive-original.png'
       }
     ],
     links: [
