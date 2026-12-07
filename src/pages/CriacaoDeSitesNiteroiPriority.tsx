@@ -189,7 +189,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <h1 id="sites-niteroi-hero-title">Sites em Niterói com <em>estratégia, SEO e conversão</em></h1>
               <p className="mn-hero-lead">A Cout Solutions desenvolve sites profissionais e landing pages para empresas de Niterói que desejam apresentar seus serviços com clareza, oferecer uma experiência moderna no celular e facilitar o contato com potenciais clientes. Cada projeto considera estrutura para SEO, desempenho, formulários e mensuração, conforme as necessidades do negócio.</p>
               <div className="mn-hero-actions">
-                <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
+                <Link to="/#contact" className="mn-button mn-button-primary">Solicitar orçamento para o meu site <ArrowRight size={16} /></Link>
                 <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
               </div>
               <p className="mn-hero-note">Site institucional, landing page, copy, SEO, performance e mensuração integrados à mesma jornada comercial.</p>
@@ -242,9 +242,9 @@ export default function CriacaoDeSitesNiteroiPriority() {
             <div className="mn-split-intro">
               <div>
                 <span className="mn-kicker">Resposta direta</span>
-                <h2>Quando faz sentido criar ou refazer um site?</h2>
+                <h2>Quanto custa criar um site e o que define o prazo?</h2>
               </div>
-              <p>Faz sentido quando a empresa depende apenas de redes sociais, possui um site antigo ou lento, não explica bem seus serviços, não aparece para buscas relevantes, recebe visitas sem gerar contatos ou não consegue medir quais páginas e campanhas contribuem para oportunidades comerciais.</p>
+              <p>Para preparar a proposta, avaliamos quantas páginas serão criadas, quem fornece textos e fotos, se há conteúdo a migrar e quais integrações o formulário exige. Para receber uma estimativa de investimento e prazo, informe os serviços que quer divulgar, a data desejada e, se já tiver site, o endereço atual.</p>
             </div>
             <div className="mn-diagnostic-track">
               {[
@@ -263,13 +263,14 @@ export default function CriacaoDeSitesNiteroiPriority() {
         </section>
 
         <SitesGovernance />
+        <figure className="mn-wrap"><img src="/images/case-automotive-original.png" alt="Automóvel grafite em cenário escuro no estudo de interface da Cout Lab" width="1672" height="941" loading="lazy" style={{ width: '100%', height: 'auto' }} /><figcaption>Cout Lab · Estudo conceitual automotivo. A imagem de abertura apresenta o veículo antes da comparação de versões.</figcaption></figure>
 
         <section className="mn-capabilities" id="capacidades">
           <div className="mn-wrap">
             <SectionLabel index="04" children="Capabilities" />
             <div className="mn-capabilities-head">
-              <h2>O que a Cout Solutions pode estruturar no seu site</h2>
-              <p>O projeto é definido a partir da necessidade real da empresa. Em alguns casos, uma landing page resolve o problema. Em outros, é necessário organizar posicionamento, páginas de serviços, SEO, tracking, formulários e integrações para transformar o site em uma infraestrutura de crescimento.</p>
+              <h2>Landing page ou site institucional para minha empresa?</h2>
+              <p>Se você vende um serviço e quer receber pedidos de orçamento para ele, uma landing page reúne a oferta, as dúvidas e o formulário em uma página. Se seus clientes pesquisam serviços diferentes, um site institucional permite dedicar uma página a cada um e mostrar trabalhos relacionados.</p>
             </div>
             <div className="mn-bento-grid">
               {services.map(({ index, icon: Icon, title, description, className }) => (
@@ -373,7 +374,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
             <div className="mn-final-action">
               <Workflow size={22} />
               <p>Estratégia, experiência, SEO, conversão e mensuração conectados à mesma estrutura digital.</p>
-              <Link to="/#contact" className="mn-button mn-button-primary">Solicitar diagnóstico do site <ArrowRight size={16} /></Link>
+              <Link to="/#contact" className="mn-button mn-button-primary">Solicitar orçamento para o meu site <ArrowRight size={16} /></Link>
               <a href="#capacidades" className="mn-button mn-button-ghost">Conheça nossas soluções <ArrowRight size={16} /></a>
             </div>
           </div>

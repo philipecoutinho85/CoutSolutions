@@ -15,7 +15,7 @@ const pages = [
     serviceName: 'Criação de sites em Niterói',
     serviceType: ['Criação de sites em Niterói', 'Sites institucionais profissionais', 'Landing pages comerciais', 'SEO técnico para sites', 'Copy e posicionamento', 'UX e experiência mobile', 'Mensuração e conversão digital'],
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
-    cta: 'Solicitar diagnóstico do site',
+    cta: 'Solicitar orçamento para o meu site',
     sections: [
       {
         title: 'Um site bonito não basta. Ele precisa gerar confiança, busca e conversão.',
@@ -47,11 +47,17 @@ const pages = [
         ]
       },
       {
-        title: 'A diferença entre um site comum e um site criado para gerar oportunidades',
-        paragraphs: [
-          'Muitas empresas procuram criação de sites em Niterói pensando apenas no layout. O problema é que um site visualmente bonito pode continuar invisível no Google, confuso para o cliente e incapaz de gerar contatos.',
-          'Um site estratégico combina clareza, SEO, copy, experiência mobile, mensuração e integração com campanhas. A Cout Solutions trata a criação de sites como parte de uma arquitetura de crescimento digital, conectando presença, busca, tráfego, dados e conversão.'
-        ]
+        title: 'Landing page ou site institucional para minha empresa?',
+        paragraphs: ['Se você vende um serviço e quer receber pedidos de orçamento para ele, uma landing page reúne a oferta, as dúvidas e o formulário em uma página. Se seus clientes pesquisam serviços diferentes, um site institucional permite dedicar uma página a cada um e mostrar trabalhos relacionados.']
+      },
+      {
+        title: 'Quanto custa criar um site e o que define o prazo?',
+        paragraphs: ['Para preparar a proposta, avaliamos quantas páginas serão criadas, quem fornece textos e fotos, se há conteúdo a migrar e quais integrações o formulário exige. Para receber uma estimativa de investimento e prazo, informe os serviços que quer divulgar, a data desejada e, se já tiver site, o endereço atual.']
+      },
+      {
+        title: 'Estudo de interface da Cout Lab',
+        paragraphs: ['Cout Lab · Estudo conceitual automotivo. A imagem de abertura apresenta o veículo antes da comparação de versões.'],
+        image: '/images/case-automotive-original.png'
       }
     ],
     links: [
@@ -287,7 +293,7 @@ function renderSection(section, index) {
     ? `<ul style="margin:18px 0 0;padding-left:22px;color:#334155;line-height:1.8">${section.bullets.map((item) => `<li style="margin:0 0 8px">${escapeHtml(item)}</li>`).join('')}</ul>`
     : '';
 
-  return `<section aria-labelledby="seo-static-section-${index + 1}" style="margin-top:46px"><h2 id="seo-static-section-${index + 1}" style="font-size:30px;line-height:1.2;margin:0 0 18px;color:#0f172a">${escapeHtml(section.title)}</h2>${paragraphs}${bullets}</section>`;
+  return `<section aria-labelledby="seo-static-section-${index + 1}" style="margin-top:46px"><h2 id="seo-static-section-${index + 1}" style="font-size:30px;line-height:1.2;margin:0 0 18px;color:#0f172a">${escapeHtml(section.title)}</h2>${paragraphs}${bullets}${section.image ? `<img src="${escapeHtml(section.image)}" alt="Automóvel grafite em cenário escuro" width="1672" height="941" loading="lazy" style="max-width:100%;height:auto">` : ''}</section>`;
 }
 
 function renderStaticContent(page) {
