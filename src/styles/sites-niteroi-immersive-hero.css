@@ -182,3 +182,26 @@
   28% { transform: translate3d(45%, 0, 0); opacity: .85; }
   35%, 100% { transform: translate3d(65%, 0, 0); opacity: 0; }
 }
+
+/* Contrast follows each section's light or dark surface. */
+.sites-niteroi-route .mn-hollywood .mn-capabilities .mn-section-label,
+.sites-niteroi-route .mn-hollywood .mn-capabilities .mn-section-label strong {
+  color: #b8bac3;
+}
+.sites-niteroi-route .mn-hollywood .mn-system .mn-kicker {
+  color: #a32045;
+}
+.sites-niteroi-route .mn-hollywood .mn-system .mn-section-label,
+.sites-niteroi-route .mn-hollywood .mn-system .mn-section-label strong {
+  color: #55565d;
+}
+.sites-niteroi-route .mn-hollywood .mn-system .mn-system-node strong {
+  color: #303137;
+}
+.sites-niteroi-route .mn-hollywood .mn-system .mn-system-node {
+  border-bottom-color: #c8c9c4;
+}
+.sites-niteroi-route .mn-hollywood .mn-system .mn-system-node > span {
+  border-color: #f0f0eb;
+  background: #65666e;
+}
