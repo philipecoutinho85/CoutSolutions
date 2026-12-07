@@ -210,13 +210,13 @@ export default function CriacaoDeSitesNiteroiPriority() {
               <div className="mn-signal-caption"><span>NITERÓI / WEB</span><strong>Experiência conectada à conversão.</strong></div>
             </div>
           </div>
-          <div className="mn-hero-footer"><span>Scroll to explore</span><i /><span>01 — 07</span></div>
+          <div className="mn-hero-footer"><span>Explore a página</span><i /><span>01 — 07</span></div>
         </section>
 
         <section className="mn-context" id="contexto">
           <div className="mn-context-number" aria-hidden="true">01</div>
           <div className="mn-wrap">
-            <SectionLabel index="01" children="Context" />
+            <SectionLabel index="01" children="Contexto" />
             <div className="mn-context-layout">
               <div>
                 <h2>O que um site profissional precisa entregar para uma empresa?</h2>
@@ -237,7 +237,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
 
         <section className="mn-diagnostic" id="diagnostico">
           <div className="mn-wrap">
-            <SectionLabel index="02" children="Diagnosis" />
+            <SectionLabel index="02" children="Planejamento" />
             <div className="mn-split-intro">
               <div>
                 <span className="mn-kicker">Resposta direta</span>
@@ -263,7 +263,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
 
         <section className="mn-capabilities" id="capacidades">
           <div className="mn-wrap">
-            <SectionLabel index="04" children="Capabilities" />
+            <SectionLabel index="03" children="Soluções" />
             <div className="mn-capabilities-head">
               <h2>Landing page ou site institucional para minha empresa?</h2>
               <p>Se você vende um serviço e quer receber pedidos de orçamento para ele, uma landing page reúne a oferta, as dúvidas e o formulário em uma página. Se seus clientes pesquisam serviços diferentes, um site institucional permite dedicar uma página a cada um e mostrar trabalhos relacionados.</p>
@@ -285,7 +285,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
 
         <section className="mn-system" id="sistema">
           <div className="mn-wrap">
-            <SectionLabel index="05" children="System" />
+            <SectionLabel index="04" children="Integrações" />
             <div className="mn-system-layout">
               <div className="mn-system-copy">
                 <span className="mn-kicker">Infraestrutura digital</span>
@@ -305,7 +305,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
         <section className="mn-origin" id="origem">
           <div className="mn-origin-mark" aria-hidden="true">2015</div>
           <div className="mn-wrap">
-            <SectionLabel index="06" children="Origin" />
+            <SectionLabel index="05" children="Sobre a Cout" />
             <div className="mn-origin-layout">
               <div className="mn-origin-copy">
                 <span className="mn-kicker">Niterói / Brasil</span>
@@ -329,7 +329,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
 
         <section className="mn-faq" id="faq">
           <div className="mn-wrap">
-            <SectionLabel index="07" children="FAQ" />
+            <SectionLabel index="06" children="FAQ" />
             <div className="mn-faq-layout">
               <div>
                 <span className="mn-kicker">Esclarecimentos comerciais</span>
@@ -364,7 +364,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
           <div className="mn-final-light" aria-hidden="true" />
           <div className="mn-wrap mn-final-layout">
             <div>
-              <SectionLabel index="08" children="Next chapter" />
+              <SectionLabel index="07" children="Seu projeto" />
               <h2 id="sites-niteroi-final-title">Seu site precisa apenas existir ou precisa trabalhar pelo crescimento da empresa?</h2>
             </div>
             <div className="mn-final-action">

@@ -7,8 +7,8 @@ export default function AnalyticsRouteTracker() {
 
   useEffect(() => {
     configureAnalytics();
-    trackPageView(`${location.pathname}${location.search}${location.hash}`, document.title);
-  }, [location.pathname, location.search, location.hash]);
+    trackPageView(`${location.pathname}${location.search}`, document.title);
+  }, [location.pathname, location.search]);
 
   return null;
 }

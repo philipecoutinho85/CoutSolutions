@@ -112,6 +112,7 @@ export default function LeadCapture() {
   const [errorMessage, setErrorMessage] = useState('');
   const startedAtRef = useRef(Date.now());
   const openedRef = useRef(false);
+  const dialogRef = useRef<HTMLElement>(null);
   const attribution = useMemo(() => readAttribution(), [location.search]);
 
   useEffect(() => {
@@ -158,6 +159,36 @@ export default function LeadCapture() {
     };
   }, [form.serviceInterest, isOpen, location.hash, location.pathname]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const focusableElements = (): HTMLElement[] => Array.from(dialog.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]'
+    )).filter((element): element is HTMLElement => element instanceof HTMLElement && element.offsetParent !== null);
+    focusableElements()[0]?.focus();
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const elements = focusableElements();
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (!first) return;
+      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', trapFocus);
+    return () => {
+      document.removeEventListener('keydown', trapFocus);
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, [isOpen]);
+
   function openModal(source: string) {
     setStatus('idle');
     setErrorMessage('');
@@ -167,6 +198,20 @@ export default function LeadCapture() {
     navigate({ pathname: location.pathname, search: location.search, hash: 'contact' });
     setIsOpen(true);
   }
+
+  useEffect(() => {
+    const handleContactLink = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!(anchor instanceof HTMLAnchorElement) || anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      const destination = new URL(anchor.href);
+      if (destination.origin !== window.location.origin || destination.pathname !== '/' || destination.hash !== CONTACT_HASH || location.pathname === '/') return;
+      event.preventDefault();
+      openModal('site_cta');
+    };
+    document.addEventListener('click', handleContactLink, true);
+    return () => document.removeEventListener('click', handleContactLink, true);
+  }, [location.pathname, location.search]);
 
   function closeModal() {
     setIsOpen(false);
@@ -270,6 +315,7 @@ export default function LeadCapture() {
           }}
         >
           <section
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="lead-capture-title"
@@ -352,7 +398,7 @@ export default function LeadCapture() {
 
                   <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     <input required type="checkbox" checked={form.communicationConsent} onChange={(event) => updateField('communicationConsent', event.target.checked)} className="mt-1 h-4 w-4 rounded border-slate-300 accent-[#fd3661]" />
-                    <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a política de privacidade.</span>
+                    <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">política de privacidade (abre em nova aba)</a>.</span>
                   </label>
 
                   {status === 'error' && (
