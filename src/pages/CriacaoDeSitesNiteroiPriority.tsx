@@ -263,7 +263,6 @@ export default function CriacaoDeSitesNiteroiPriority() {
         </section>
 
         <SitesGovernance />
-        <figure className="mn-wrap"><img src="/images/case-automotive-original.png" alt="Automóvel grafite em cenário escuro no estudo de interface da Cout Lab" width="1672" height="941" loading="lazy" style={{ width: '100%', height: 'auto' }} /><figcaption>Cout Lab · Estudo conceitual automotivo. A imagem de abertura apresenta o veículo antes da comparação de versões.</figcaption></figure>
 
         <section className="mn-capabilities" id="capacidades">
           <div className="mn-wrap">
