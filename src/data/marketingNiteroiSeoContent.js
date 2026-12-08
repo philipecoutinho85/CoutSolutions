@@ -3,7 +3,8 @@ export const agencySeo = {
   title: "Agência de Marketing Digital em Niterói | Cout Solutions",
   description: "Agência de marketing digital em Niterói: SEO local, sites, tráfego pago, CRM e automação. Conheça a Cout Solutions e solicite um diagnóstico.",
   headlinePrefix: "Agência de marketing digital em Niterói",
-  intro: "A Cout Solutions é uma agência de marketing digital em Niterói e oferece marketing digital para empresas da cidade, com diagnóstico, criação de sites e landing pages, SEO local, tráfego pago, CRM e automação. Definimos prioridades conforme o seu negócio e acompanhamos contatos e oportunidades, não apenas cliques.",
+  intro: "Sua empresa precisa aparecer no Google ou receber mais pedidos de orçamento? Avaliamos como os clientes encontram seu negócio em Niterói e o que acontece depois do primeiro contato. A proposta indica por onde começar, seja pelo site, pelo SEO local ou pelas campanhas.",
+  attendance: "Atendemos on-line em todo o Brasil. Reuniões presenciais dependem da localidade e da disponibilidade.",
   areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
   serviceTypes: ['Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'Estratégia de marketing digital', 'Growth marketing', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'CRM, automação e mensuração digital'],
   caseExamples: [
@@ -37,7 +38,7 @@ export const agencySeo = {
   },
   {
     question: 'A Cout Solutions trabalha apenas com empresas de Niterói?',
-    answer: 'Não. A Cout Solutions foi fundada em Niterói e mantém essa origem na sua identidade, mas opera de forma 100% digital e pode atender empresas de outras regiões do Brasil e de mercados conectados.',
+    answer: 'Atendemos empresas de Niterói e de outras regiões do Brasil. O atendimento é on-line, com reuniões presenciais conforme a localidade e a disponibilidade.',
   },
   {
     question: 'SEO, tráfego pago e criação de sites precisam ser contratados juntos?',

@@ -27,7 +27,8 @@ const staticContent = `<main id="seo-static-content" style="max-width:960px;marg
   <p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">Cout Solutions · Marketing Digital em Niterói</p>
   <h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(agencySeo.headlinePrefix)}</h1>
   <p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(agencySeo.intro)}</p>
-  <p style="margin-top:32px"><a href="/#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">Solicitar diagnóstico</a></p>
+  <p style="margin-top:32px"><a href="#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">Solicitar diagnóstico</a></p>
+  <p>${escapeHtml(agencySeo.attendance)}</p>
 
   <section style="margin-top:46px" aria-labelledby="o-que-faz-agencia">
     <h2 id="o-que-faz-agencia" style="font-size:28px;line-height:1.2;margin:0 0 18px">O que faz uma agência de marketing em Niterói?</h2>
@@ -72,7 +73,7 @@ const staticContent = `<main id="seo-static-content" style="max-width:960px;marg
 
   <section style="margin-top:46px" aria-labelledby="autoridade-cout">
     <h2 id="autoridade-cout" style="font-size:28px;line-height:1.2;margin:0 0 18px">Cout Solutions: fundada em Niterói em 2015</h2>
-    <p style="margin:0;color:#475569;line-height:1.8">A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
+    <p style="margin:0;color:#475569;line-height:1.8">A Cout Solutions nasceu em Niterói em 2015. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
     <p style="margin:18px 0 0;color:#475569;line-height:1.8">Conheça recursos próprios de análise publicados pela Cout Solutions: a <a href="/ferramentas/calculadora-cac">Calculadora de CAC</a> e a <a href="/ferramentas/calculadora-funil-de-vendas">Calculadora de Funil de Vendas</a>. São ferramentas demonstráveis, não cases de clientes.</p>
     <h3 style="font-size:22px;margin:24px 0 12px">Projetos e arquiteturas documentados</h3>
     <p style="color:#475569;line-height:1.8">Conheça exemplos técnicos já publicados, com o escopo executado e seus limites. Os estudos são anonimizados e não apresentam resultados financeiros ou volumes de conversão.</p>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import MarketingBrandPortal from '../components/MarketingBrandPortal';
 import { initializeMarketingSectionMotion } from '../lib/marketingSectionMotion';
 import {
@@ -70,7 +70,7 @@ const services = [
 ];
 
 const reasons = [
-  'Fundada em Niterói em 2015 e operação 100% digital',
+  'Fundada em Niterói em 2015',
   'Diagnóstico antes de recomendar canais ou entregas',
   'Marketing, tecnologia, dados e automação conectados',
   'SEO, site e mídia ligados à jornada comercial',
@@ -91,6 +91,8 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 }
 
 export default function MarketingNiteroi() {
+  const { pathname, search } = useLocation();
+  const contactTarget = { pathname, search, hash: "#contact" };
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => initializeMarketingSectionMotion(), []);
@@ -170,10 +172,10 @@ export default function MarketingNiteroi() {
             <h1 id="mn-hero-title">{agencySeo.headlinePrefix}</h1>
             <p className="mn-hero-lead">{agencySeo.intro}</p>
             <div className="mn-hero-actions">
-              <Link to="/#contact" className="mn-button mn-button-primary">Fale com um especialista <ArrowRight size={16} /></Link>
+              <Link to={contactTarget} className="mn-button mn-button-primary">Solicitar diagnóstico <ArrowRight size={16} /></Link>
               <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
             </div>
-            <p className="mn-hero-note">Atendimento 100% digital. O trabalho começa pelo diagnóstico do negócio e pela definição do problema prioritário antes da escolha de canais, ferramentas ou entregas.</p>
+            <p className="mn-hero-note">{agencySeo.attendance}</p>
           </div>
 
           <div className="mn-signal-stage" aria-hidden="true">
@@ -323,7 +325,7 @@ export default function MarketingNiteroi() {
             <div className="mn-origin-copy">
               <span className="mn-kicker">Niterói / Brasil</span>
               <h2>Cout Solutions: fundada em Niterói em 2015</h2>
-              <p>A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
+              <p>A Cout Solutions nasceu em Niterói em 2015. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
               <h3>Niterói como origem, operação digital sem fronteiras</h3>
               <p>A página responde à intenção de empresas que procuram marketing digital em Niterói, mas a operação da Cout Solutions não depende de presença física local para executar projetos. O contexto de Niterói é tratado com precisão, considerando intenção de busca, área de atendimento e jornada comercial, sem criar conteúdo artificial por bairro ou repetir palavras-chave de forma excessiva.</p>
               <p className="mt-5">Conheça recursos próprios de análise publicados pela Cout Solutions: a <Link to="/ferramentas/calculadora-cac" className="font-semibold underline underline-offset-4">Calculadora de CAC</Link> e a <Link to="/ferramentas/calculadora-funil-de-vendas" className="font-semibold underline underline-offset-4">Calculadora de Funil de Vendas</Link>. São ferramentas demonstráveis, não cases de clientes.</p>
@@ -389,7 +391,7 @@ export default function MarketingNiteroi() {
           <div className="mn-final-action">
             <Workflow size={22} />
             <p>Estratégia, experiência, dados e tecnologia conectados ao mesmo objetivo de negócio.</p>
-            <Link to="/#contact" className="mn-button mn-button-primary">Conversar com a Cout Solutions <ArrowRight size={16} /></Link>
+            <Link to={contactTarget} className="mn-button mn-button-primary">Solicitar diagnóstico <ArrowRight size={16} /></Link>
           </div>
         </div>
       </section>
