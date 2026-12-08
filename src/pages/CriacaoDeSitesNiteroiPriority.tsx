@@ -1,119 +1,111 @@
-import { useEffect, useState } from 'react';
-import '../styles/sites-niteroi-immersive-hero.css';
-import SitesHeroArtwork from '../components/SitesHeroArtwork';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import {
-  ArrowRight,
-  BarChart3,
-  ChevronDown,
-  Cpu,
-  Gauge,
-  Globe2,
-  LayoutTemplate,
-  Network,
-  Search,
-  Smartphone,
-  Target,
-  Workflow,
-} from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+  applySeoMeta,
+  createJsonLdScript,
+  restoreDefaultSeoMeta,
+} from "../lib/seoMeta";
+import "../styles/sites-editorial.css";
 
-const canonicalUrl = 'https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi';
-const metaTitle = 'Criação de Sites em Niterói para Empresas | Cout Solutions';
-const metaDescription = 'Criação de sites em Niterói com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.';
+const canonicalUrl =
+  "https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi";
+const metaTitle = "Criação de Sites em Niterói para Empresas | Cout Solutions";
+const metaDescription =
+  "Criação de sites em Niterói com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.";
 
-const areaServed = ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'];
-const serviceTypes = ['Criação de sites em Niterói', 'Sites institucionais profissionais', 'Landing pages comerciais', 'Web design em Niterói', 'SEO técnico para sites', 'UX e experiência mobile', 'Mensuração e conversão digital'];
-
-const services = [
-  {
-    index: '01',
-    icon: Globe2,
-    title: 'Sites institucionais profissionais',
-    description: 'Sites que organizam a apresentação da empresa, reforçam credibilidade e reduzem atrito para quem pesquisa antes de entrar em contato.',
-    className: 'mn-bento-wide',
-  },
-  {
-    index: '02',
-    icon: LayoutTemplate,
-    title: 'Landing pages comerciais',
-    description: 'Páginas específicas para campanhas, serviços, captação de leads e validação de ofertas, com mensagem objetiva e CTA claro.',
-    className: 'mn-bento-tall',
-  },
-  {
-    index: '03',
-    icon: Search,
-    title: 'SEO e arquitetura de busca',
-    description: 'Estrutura técnica, conteúdo, metadados, links internos e páginas comerciais alinhados à intenção de quem procura soluções no Google.',
-    className: '',
-  },
-  {
-    index: '04',
-    icon: Smartphone,
-    title: 'UX, mobile e performance',
-    description: 'Experiência responsiva, navegação clara, leitura confortável e performance técnica para reduzir abandono em desktop e celular.',
-    className: '',
-  },
-  {
-    index: '05',
-    icon: BarChart3,
-    title: 'Tracking, formulários e integrações',
-    description: 'GA4, eventos, formulários, CRM e automações conectados para identificar origem, interação e contatos efetivamente gerados.',
-    className: 'mn-bento-wide',
-  },
+const areaServed = [
+  "Niterói",
+  "Icaraí",
+  "Centro de Niterói",
+  "Santa Rosa",
+  "São Francisco",
+  "Região Oceânica",
+  "Pendotiba",
+  "Rio de Janeiro",
+  "Brasil",
+];
+const serviceTypes = [
+  "Criação de sites em Niterói",
+  "Sites institucionais profissionais",
+  "Landing pages comerciais",
+  "Web design em Niterói",
+  "SEO técnico para sites",
+  "UX e experiência mobile",
+  "Mensuração e conversão digital",
 ];
 
-const reasons = [
-  'Fundada em Niterói em 2015 e operação 100% digital',
-  'Site tratado como ativo comercial, não apenas como layout',
-  'SEO, copy, UX e mensuração considerados desde a arquitetura',
-  'Formulários e eventos conectados à jornada de conversão',
-  'Experiência mobile e performance como critérios de entrega',
-  'Base preparada para campanhas, CRM, automações e evolução contínua',
+const formats = [
+  {
+    name: "Site institucional",
+    title: "Espaço para apresentar sua empresa.",
+    description:
+      "Para quem precisa explicar diferentes serviços, apresentar trabalhos e construir presença na busca. Cada página responde às dúvidas de um público e conduz ao contato.",
+    items: [
+      "Páginas para os serviços da empresa",
+      "Estrutura de navegação e conteúdo",
+      "Formulários e fundamentos de SEO",
+    ],
+  },
+  {
+    name: "Landing page",
+    title: "Uma oferta. Um caminho para o contato.",
+    description:
+      "Para divulgar um serviço específico, receber tráfego de campanhas ou testar uma oferta. A página reúne apresentação, informações para a decisão e formulário de orçamento.",
+    items: [
+      "Conteúdo dedicado a uma oferta",
+      "Formulário de captação de contatos",
+      "Mensuração das visitas e dos pedidos",
+    ],
+  },
 ];
 
 const faqs = [
   {
-    question: 'O que está incluído na criação de um site profissional?',
-    answer: 'O escopo é definido conforme o objetivo de cada empresa. O projeto pode contemplar planejamento da estrutura, design responsivo, organização de conteúdo, fundamentos técnicos de SEO, formulários, mensuração e integrações. As funcionalidades são definidas após a análise das necessidades do negócio.',
+    question: "O que está incluído na criação de um site profissional?",
+    answer:
+      "O escopo é definido conforme o objetivo de cada empresa. O projeto pode contemplar planejamento da estrutura, design responsivo, organização de conteúdo, fundamentos técnicos de SEO, formulários, mensuração e integrações. As funcionalidades são definidas após a análise das necessidades do negócio.",
   },
   {
-    question: 'Vale a pena investir em um site profissional?',
-    answer: 'Sim. Um site profissional fortalece credibilidade, melhora a apresentação da empresa, ajuda o cliente a entender os serviços e cria uma base para SEO, campanhas de tráfego pago e captação de oportunidades.',
+    question: "Vale a pena investir em um site profissional?",
+    answer:
+      "Sim. Um site profissional fortalece credibilidade, melhora a apresentação da empresa, ajuda o cliente a entender os serviços e cria uma base para SEO, campanhas de tráfego pago e captação de oportunidades.",
   },
   {
-    question: 'A Cout Solutions cria landing pages em Niterói?',
-    answer: 'Sim. A Cout Solutions desenvolve landing pages para campanhas, serviços específicos, lançamentos, captação de leads e validação de ofertas, sempre com foco em clareza, conversão e mensuração.',
+    question: "A Cout Solutions cria landing pages em Niterói?",
+    answer:
+      "Sim. A Cout Solutions desenvolve landing pages para campanhas, serviços específicos, lançamentos, captação de leads e validação de ofertas, sempre com foco em clareza, conversão e mensuração.",
   },
   {
-    question: 'O site pode ajudar minha empresa a aparecer no Google?',
-    answer: 'Um site com boa estrutura técnica e conteúdo relevante pode melhorar as condições para ser encontrado nas buscas. No entanto, o posicionamento depende também da concorrência, da qualidade do conteúdo e da autoridade do domínio. Nenhuma posição é garantida.',
+    question: "O site pode ajudar minha empresa a aparecer no Google?",
+    answer:
+      "Um site com boa estrutura técnica e conteúdo relevante pode melhorar as condições para ser encontrado nas buscas. No entanto, o posicionamento depende também da concorrência, da qualidade do conteúdo e da autoridade do domínio. Nenhuma posição é garantida.",
   },
   {
-    question: 'Minha empresa precisa de site se já usa Instagram?',
-    answer: 'Sim. Redes sociais ajudam na visibilidade, mas o site é o ativo próprio da empresa. Ele fortalece autoridade, aparece no Google, organiza informações e reduz dependência de plataformas externas.',
+    question: "Minha empresa precisa de site se já usa Instagram?",
+    answer:
+      "Sim. Redes sociais ajudam na visibilidade, mas o site é o ativo próprio da empresa. Ele fortalece autoridade, aparece no Google, organiza informações e reduz dependência de plataformas externas.",
   },
   {
-    question: 'A Cout Solutions é uma empresa de criação de sites em Niterói?',
-    answer: 'Sim. A Cout Solutions nasceu em Niterói e desenvolve sites profissionais para empresas que precisam melhorar presença digital, clareza comercial, SEO, experiência mobile, mensuração e geração de oportunidades qualificadas.',
+    question: "A Cout Solutions é uma empresa de criação de sites em Niterói?",
+    answer:
+      "Sim. A Cout Solutions nasceu em Niterói e desenvolve sites profissionais para empresas que precisam melhorar presença digital, clareza comercial, SEO, experiência mobile, mensuração e geração de oportunidades qualificadas.",
   },
   {
-    question: 'A Cout Solutions atende apenas Niterói?',
-    answer: 'Não. A Cout Solutions atende empresas de Niterói, Rio de Janeiro e outras regiões. Esta página é focada na intenção de busca de empresas que procuram criação de sites em Niterói.',
+    question: "A Cout Solutions atende apenas Niterói?",
+    answer:
+      "Não. A Cout Solutions atende empresas de Niterói, Rio de Janeiro e outras regiões. Esta página é focada na intenção de busca de empresas que procuram criação de sites em Niterói.",
   },
 ];
 
-function SectionLabel({ index, children }: { index: string; children: string }) {
-  return (
-    <div className="mn-section-label" aria-hidden="true">
-      <span>{index}</span>
-      <i />
-      <strong>{children}</strong>
-    </div>
-  );
-}
-
 export default function CriacaoDeSitesNiteroiPriority() {
+  const location = useLocation();
+  const contactTarget = {
+    pathname: location.pathname,
+    search: location.search,
+    hash: "#contact",
+  };
+  const [selectedFormat, setSelectedFormat] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -121,46 +113,59 @@ export default function CriacaoDeSitesNiteroiPriority() {
       title: metaTitle,
       description: metaDescription,
       canonicalUrl,
-      ogImage: 'https://www.coutsolutions.com.br/logo.svg',
+      ogImage: "https://www.coutsolutions.com.br/logo.svg",
     });
 
-    const cleanupJsonLd = createJsonLdScript('json-ld-criacao-sites-niteroi-experience', {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Service',
-          '@id': `${canonicalUrl}#service`,
-          name: 'Criação de Sites em Niterói',
-          url: canonicalUrl,
-          description: metaDescription,
-          serviceType: serviceTypes,
-          areaServed,
-          provider: {
-            '@id': 'https://www.coutsolutions.com.br/#organization',
-            '@type': 'Organization',
-            name: 'Cout Solutions',
-            url: 'https://www.coutsolutions.com.br/',
+    const cleanupJsonLd = createJsonLdScript(
+      "json-ld-criacao-sites-niteroi-experience",
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Service",
+            "@id": `${canonicalUrl}#service`,
+            name: "Criação de Sites em Niterói",
+            url: canonicalUrl,
+            description: metaDescription,
+            serviceType: serviceTypes,
+            areaServed,
+            provider: {
+              "@id": "https://www.coutsolutions.com.br/#organization",
+              "@type": "Organization",
+              name: "Cout Solutions",
+              url: "https://www.coutsolutions.com.br/",
+            },
           },
-        },
-        {
-          '@type': 'FAQPage',
-          '@id': `${canonicalUrl}#faq`,
-          mainEntity: faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-          })),
-        },
-        {
-          '@type': 'BreadcrumbList',
-          '@id': `${canonicalUrl}#breadcrumb`,
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' },
-            { '@type': 'ListItem', position: 2, name: 'Criação de Sites em Niterói', item: canonicalUrl },
-          ],
-        },
-      ],
-    });
+          {
+            "@type": "FAQPage",
+            "@id": `${canonicalUrl}#faq`,
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": `${canonicalUrl}#breadcrumb`,
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://www.coutsolutions.com.br/",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Criação de Sites em Niterói",
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
+      },
+    );
 
     return () => {
       cleanupJsonLd();
@@ -170,212 +175,281 @@ export default function CriacaoDeSitesNiteroiPriority() {
   }, []);
 
   return (
-    <div className="marketing-niteroi-route sites-niteroi-route">
-      <div className="mn-hollywood">
-        <aside className="mn-chapter-rail" aria-label="Navegação por capítulos">
-          {['inicio', 'contexto', 'diagnostico', 'capacidades', 'sistema', 'origem', 'faq'].map((id, index) => (
-            <a key={id} href={`#${id}`} aria-label={`Capítulo ${index + 1}`}><span>{String(index + 1).padStart(2, '0')}</span></a>
+    <div className="sites-editorial">
+      <section className="se-hero" id="inicio" aria-labelledby="se-title">
+        <div className="se-wrap se-hero-layout">
+          <div className="se-hero-copy">
+            <p className="se-eyebrow">Criação de sites em Niterói</p>
+            <h1 id="se-title">
+              Sites em Niterói com <span>estratégia, SEO e conversão</span>
+            </h1>
+            <p className="se-lead">
+              Sites profissionais e landing pages para apresentar seus serviços,
+              facilitar o contato e acompanhar os pedidos de orçamento.
+            </p>
+            <Link className="se-button se-button-primary" to={contactTarget}>
+              Solicitar orçamento <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <img
+            className="se-hero-image"
+            src="/images/sites-niteroi-commercial-hero.png"
+            width="1536"
+            height="1024"
+            alt="Conceito de site apresentado em computador e celular com a identidade da Cout Solutions"
+            fetchPriority="high"
+          />
+        </div>
+      </section>
+
+      <section
+        className="se-section se-dark"
+        id="capacidades"
+        aria-labelledby="se-formats-title"
+      >
+        <div className="se-wrap">
+          <p className="se-eyebrow">Soluções</p>
+          <div className="se-heading-grid">
+            <h2 id="se-formats-title">
+              O formato certo
+              <br />
+              para o seu projeto.
+            </h2>
+            <p>
+              Uma página para uma oferta ou um site para apresentar vários
+              serviços. A escolha começa pelo que sua empresa precisa comunicar.
+            </p>
+          </div>
+          <div className="se-tabs" role="tablist" aria-label="Formatos de site">
+            {formats.map((format, index) => (
+              <button
+                key={format.name}
+                role="tab"
+                id={`se-tab-${index}`}
+                aria-selected={selectedFormat === index}
+                aria-controls={`se-format-${index}`}
+                tabIndex={selectedFormat === index ? 0 : -1}
+                onClick={() => setSelectedFormat(index)}
+                onKeyDown={(event) => {
+                  const next = {
+                    ArrowRight: (index + 1) % formats.length,
+                    ArrowLeft: (index + formats.length - 1) % formats.length,
+                    Home: 0,
+                    End: formats.length - 1,
+                  }[event.key];
+                  if (next === undefined) return;
+                  event.preventDefault();
+                  setSelectedFormat(next);
+                  const tab = event.currentTarget as HTMLButtonElement;
+                  tab.parentElement
+                    ?.querySelectorAll<HTMLButtonElement>("button")
+                    [next]?.focus();
+                }}
+              >
+                {format.name}
+              </button>
+            ))}
+          </div>
+          {formats.map((format, index) => (
+            <div
+              key={format.name}
+              className="se-format"
+              role="tabpanel"
+              id={`se-format-${index}`}
+              aria-labelledby={`se-tab-${index}`}
+              hidden={selectedFormat !== index}
+              tabIndex={0}
+            >
+              <div>
+                <h3>{format.title}</h3>
+                <p>{format.description}</p>
+                <Link to={contactTarget} className="se-textlink">
+                  Conversar sobre o projeto{" "}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              </div>
+              <ul>
+                {format.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </aside>
+        </div>
+      </section>
 
-        <section className="mn-hero" id="inicio" aria-labelledby="sites-niteroi-hero-title">
-          <SitesHeroArtwork />
-          <div className="mn-hero-grid" aria-hidden="true" />
-          <div className="mn-hero-glow" aria-hidden="true" />
-          <div className="mn-wrap mn-hero-layout">
-            <div className="mn-hero-copy">
-              <div className="mn-eyebrow"><span /> Criação de Sites em Niterói</div>
-              <h1 id="sites-niteroi-hero-title">Sites em Niterói com <em>estratégia, SEO e conversão</em></h1>
-              <p className="mn-hero-lead">A Cout Solutions desenvolve sites profissionais e landing pages para empresas de Niterói que desejam apresentar seus serviços com clareza, oferecer uma experiência moderna no celular e facilitar o contato com potenciais clientes. Cada projeto considera estrutura para SEO, desempenho, formulários e mensuração, conforme as necessidades do negócio.</p>
-              <div className="mn-hero-actions">
-                <Link to="/#contact" className="mn-button mn-button-primary">Solicitar orçamento para o meu site <ArrowRight size={16} /></Link>
-                <a href="#contexto" className="mn-button mn-button-ghost">Entenda a abordagem <span>↓</span></a>
-              </div>
-            </div>
-
-            <div className="mn-signal-stage" aria-hidden="true">
-              <div className="mn-signal-hud mn-hud-top"><span>CS / DIGITAL EXPERIENCE</span><b>ONLINE</b></div>
-              <div className="mn-signal-core">
-                <div className="mn-ring mn-ring-a" />
-                <div className="mn-ring mn-ring-b" />
-                <div className="mn-ring mn-ring-c" />
-                <div className="mn-signal-axis mn-axis-x" />
-                <div className="mn-signal-axis mn-axis-y" />
-                <div className="mn-signal-pulse" />
-                <div className="mn-signal-node mn-node-a" />
-                <div className="mn-signal-node mn-node-b" />
-                <div className="mn-signal-node mn-node-c" />
-              </div>
-              <div className="mn-signal-caption"><span>NITERÓI / WEB</span><strong>Experiência conectada à conversão.</strong></div>
-            </div>
+      <section
+        className="se-section se-light"
+        id="diagnostico"
+        aria-labelledby="se-process-title"
+      >
+        <div className="se-wrap">
+          <p className="se-eyebrow">Planejamento e desenvolvimento</p>
+          <div className="se-heading-grid">
+            <h2 id="se-process-title">
+              Do primeiro contato
+              <br />à publicação.
+            </h2>
+            <p>
+              O investimento e o prazo dependem das páginas, do conteúdo
+              disponível e das integrações. A proposta define as entregas e as
+              etapas do seu projeto.
+            </p>
           </div>
-          <div className="mn-hero-footer"><span>Explore a página</span><i /><span>01 — 07</span></div>
-        </section>
+          <div className="se-process">
+            {[
+              [
+                "Diagnóstico",
+                "Entendemos seus serviços, seu público e o objetivo do site. Se houver um site atual, avaliamos o que precisa evoluir.",
+              ],
+              [
+                "Estrutura e conteúdo",
+                "Organizamos páginas, textos e caminhos de navegação. Definimos o que o visitante precisa encontrar antes de pedir um orçamento.",
+              ],
+              [
+                "Design e desenvolvimento",
+                "Criamos a interface e adaptamos a experiência ao celular, com atenção à leitura, ao desempenho e à estrutura de SEO.",
+              ],
+              [
+                "Revisão e publicação",
+                "Conferimos navegação, formulários e mensuração. Publicamos após a revisão das entregas previstas no escopo.",
+              ],
+            ].map(([title, text]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <section className="mn-context" id="contexto">
-          <div className="mn-context-number" aria-hidden="true">01</div>
-          <div className="mn-wrap">
-            <SectionLabel index="01" children="Contexto" />
-            <div className="mn-context-layout">
-              <div>
-                <h2>O que um site profissional precisa entregar para uma empresa?</h2>
-                <div className="mn-context-flow" aria-hidden="true">
-                  <span>Busca</span><i />
-                  <span>Confiança</span><i />
-                  <span>Conversão</span><i />
-                  <span>Dados</span>
+      <section
+        className="se-section se-dark"
+        id="sistema"
+        aria-labelledby="se-system-title"
+      >
+        <div className="se-wrap se-split">
+          <div>
+            <p className="se-eyebrow">Infraestrutura digital</p>
+            <h2 id="se-system-title">
+              Uma experiência
+              <br />
+              bem conectada.
+            </h2>
+            <p className="se-body">
+              Design, conteúdo e tecnologia participam do mesmo projeto. A
+              estrutura ajuda o cliente a encontrar seu serviço e permite
+              acompanhar as oportunidades que chegam pelo site.
+            </p>
+            <Link className="se-textlink" to="/seo-em-niteroi">
+              Conheça o trabalho de SEO em Niterói{" "}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="se-deliverables">
+            {[
+              [
+                "SEO desde a estrutura",
+                "Títulos, descrições, páginas de serviço e links internos alinhados às buscas do seu público.",
+              ],
+              [
+                "Experiência no celular",
+                "Conteúdo legível, navegação simples e formulários que funcionam em diferentes tamanhos de tela.",
+              ],
+              [
+                "Mensuração e integrações",
+                "Eventos e origem dos contatos, com conexões ao CRM e às automações conforme o escopo.",
+              ],
+            ].map(([title, text]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="se-section se-light"
+        id="faq"
+        aria-labelledby="se-faq-title"
+      >
+        <div className="se-wrap se-split">
+          <div>
+            <p className="se-eyebrow">Perguntas frequentes</p>
+            <h2 id="se-faq-title">
+              Antes de
+              <br />
+              começar.
+            </h2>
+            <p className="se-body">
+              Escopo, presença no Google e atendimento para empresas de Niterói
+              e outras regiões.
+            </p>
+          </div>
+          <div className="se-faq-list">
+            {faqs.map((faq, index) => (
+              <article key={faq.question}>
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={openFaq === index}
+                    aria-controls={`se-answer-${index}`}
+                    id={`se-question-${index}`}
+                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                  >
+                    {faq.question}
+                    <Plus size={18} aria-hidden="true" />
+                  </button>
+                </h3>
+                <div
+                  id={`se-answer-${index}`}
+                  role="region"
+                  aria-labelledby={`se-question-${index}`}
+                  hidden={openFaq !== index}
+                >
+                  <p>{faq.answer}</p>
                 </div>
-              </div>
-              <div className="mn-editorial-panel">
-                <p>Um site profissional precisa explicar a proposta da empresa, transmitir confiança, funcionar bem no celular, ser compreendido pelo Google e conduzir o visitante a um próximo passo claro. Quando copy, SEO, experiência, formulário e mensuração são tratados separadamente, o site pode existir sem cumprir uma função comercial real.</p>
-                <div className="mn-panel-meta"><span>Clareza</span><span>Experiência</span><span>Mensuração</span></div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="mn-diagnostic" id="diagnostico">
-          <div className="mn-wrap">
-            <SectionLabel index="02" children="Planejamento" />
-            <div className="mn-split-intro">
-              <div>
-                <span className="mn-kicker">Resposta direta</span>
-                <h2>Quanto custa criar um site e o que define o prazo?</h2>
-              </div>
-              <p>Para preparar a proposta, avaliamos quantas páginas serão criadas, quem fornece textos e fotos, se há conteúdo a migrar e quais integrações o formulário exige. Para receber uma estimativa de investimento e prazo, informe os serviços que quer divulgar, a data desejada e, se já tiver site, o endereço atual.</p>
-            </div>
-            <div className="mn-diagnostic-track">
-              {[
-                ['01', 'Diagnóstico', 'Identificamos os objetivos, o público e as necessidades do site.'],
-                ['02', 'Planejamento', 'Definimos a estrutura, as páginas e a jornada do usuário.'],
-                ['03', 'Desenvolvimento', 'Criamos a experiência responsiva, as funcionalidades e a base técnica de SEO.'],
-                ['04', 'Publicação', 'Testamos navegação, contatos e mensuração conforme o projeto.'],
-              ].map(([index, title, text]) => (
-                <div className="mn-track-step" key={title}>
-                  <span>{index}</span><i />
-                  <strong>{title}</strong><p>{text}</p>
-                </div>
-              ))}
-            </div>
+      <section
+        className="se-section se-dark se-contact"
+        id="projeto"
+        aria-labelledby="se-contact-title"
+      >
+        <div className="se-wrap se-heading-grid">
+          <div>
+            <p className="se-eyebrow">Vamos conversar</p>
+            <h2 id="se-contact-title">
+              Seu projeto
+              <br />
+              começa aqui.
+            </h2>
           </div>
-        </section>
-
-        <section className="mn-capabilities" id="capacidades">
-          <div className="mn-wrap">
-            <SectionLabel index="03" children="Soluções" />
-            <div className="mn-capabilities-head">
-              <h2>Landing page ou site institucional para minha empresa?</h2>
-              <p>Se você vende um serviço e quer receber pedidos de orçamento para ele, uma landing page reúne a oferta, as dúvidas e o formulário em uma página. Se seus clientes pesquisam serviços diferentes, um site institucional permite dedicar uma página a cada um e mostrar trabalhos relacionados.</p>
-            </div>
-            <div className="mn-bento-grid">
-              {services.map(({ index, icon: Icon, title, description, className }) => (
-                <article className={`mn-bento-card ${className}`} key={title}>
-                  <div className="mn-bento-top"><span>{index}</span><Icon size={19} /></div>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                  <div className="mn-card-glow" aria-hidden="true" />
-                </article>
-              ))}
-            </div>
+          <div>
+            <p>
+              Conte quais serviços quer divulgar e o que espera do novo site. Se
+              já tiver um endereço, envie também para a avaliação.
+            </p>
+            <Link className="se-button se-button-primary" to={contactTarget}>
+              Solicitar orçamento <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <Link
+              className="se-textlink"
+              to="/insights/site-institucional-ou-landing-page"
+            >
+              Site institucional ou landing page{" "}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
           </div>
-        </section>
-
-        <section className="mn-system" id="sistema">
-          <div className="mn-wrap">
-            <SectionLabel index="04" children="Integrações" />
-            <div className="mn-system-layout">
-              <div className="mn-system-copy">
-                <span className="mn-kicker">Infraestrutura digital</span>
-                <h2>Um site conectado ao crescimento, não apenas à apresentação</h2>
-                <p>A Cout Solutions conecta posicionamento, experiência, SEO, performance, tracking e integrações para que o site funcione como parte da operação comercial. A página precisa ser encontrada, compreendida, rápida, mensurável e capaz de encaminhar o visitante para uma ação coerente.</p>
-              </div>
-              <div className="mn-system-visual" aria-label="Fluxo integrado de um site orientado a crescimento">
-                {['Posicionamento', 'UX / UI', 'SEO', 'Performance', 'Tracking', 'CRM', 'Automação'].map((item, index) => (
-                  <div className="mn-system-node" key={item}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong></div>
-                ))}
-                <div className="mn-system-spine" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mn-origin" id="origem">
-          <div className="mn-origin-mark" aria-hidden="true">2015</div>
-          <div className="mn-wrap">
-            <SectionLabel index="05" children="Sobre a Cout" />
-            <div className="mn-origin-layout">
-              <div className="mn-origin-copy">
-                <span className="mn-kicker">Niterói / Brasil</span>
-                <h2>Criação de sites em Niterói com visão de negócio</h2>
-                <p>A Cout Solutions nasceu em Niterói em 2015 e atua de forma 100% digital. O desenvolvimento combina marketing, tecnologia, SEO, páginas comerciais, mensuração e automação para que o site tenha uma função clara dentro da jornada de aquisição e conversão.</p>
-                <h3>Niterói como origem, operação digital sem fronteiras</h3>
-                <p>A página atende à intenção de empresas que procuram criação de sites em Niterói, enquanto a operação pode atender projetos em outras regiões. O contexto local é trabalhado com precisão, sem repetir palavras-chave artificialmente ou criar páginas sem utilidade real para o usuário.</p>
-                <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-                  <Link to="/insights/site-institucional-ou-landing-page" className="font-semibold text-[#fd3661] underline decoration-[#fd3661]/30 underline-offset-4 transition-colors hover:decoration-[#fd3661]">Site institucional ou landing page: saiba qual escolher</Link>
-                </p>
-              </div>
-              <div className="mn-reasons">
-                <div className="mn-reasons-head"><Network size={18} /><span>Critérios objetivos do projeto</span></div>
-                {reasons.map((reason, index) => (
-                  <div key={reason} className="mn-reason"><span>{String(index + 1).padStart(2, '0')}</span><p>{reason}</p></div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mn-faq" id="faq">
-          <div className="mn-wrap">
-            <SectionLabel index="06" children="FAQ" />
-            <div className="mn-faq-layout">
-              <div>
-                <span className="mn-kicker">Esclarecimentos comerciais</span>
-                <h2>Perguntas frequentes sobre criação de sites em Niterói</h2>
-                <p className="mn-faq-intro">Respostas objetivas sobre escopo do projeto, SEO, landing pages, presença digital e área de atendimento.</p>
-              </div>
-              <div className="mn-accordion">
-                {faqs.map((faq, index) => {
-                  const isOpen = openFaq === index;
-                  return (
-                    <article className={isOpen ? 'is-open' : ''} key={faq.question}>
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={`sites-niteroi-faq-answer-${index}`}
-                        onClick={() => setOpenFaq(isOpen ? null : index)}
-                      >
-                        <span>{String(index + 1).padStart(2, '0')}</span>
-                        <strong>{faq.question}</strong>
-                        <ChevronDown size={18} />
-                      </button>
-                      <div id={`sites-niteroi-faq-answer-${index}`} className="mn-answer" hidden={!isOpen}><p>{faq.answer}</p></div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="mn-final" aria-labelledby="sites-niteroi-final-title">
-          <div className="mn-final-light" aria-hidden="true" />
-          <div className="mn-wrap mn-final-layout">
-            <div>
-              <SectionLabel index="07" children="Seu projeto" />
-              <h2 id="sites-niteroi-final-title">Seu site precisa apenas existir ou precisa trabalhar pelo crescimento da empresa?</h2>
-            </div>
-            <div className="mn-final-action">
-              <Workflow size={22} />
-              <p>Estratégia, experiência, SEO, conversão e mensuração conectados à mesma estrutura digital.</p>
-              <Link to="/#contact" className="mn-button mn-button-primary">Solicitar orçamento para o meu site <ArrowRight size={16} /></Link>
-              <a href="#capacidades" className="mn-button mn-button-ghost">Conheça nossas soluções <ArrowRight size={16} /></a>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </div>
   );
 }
-
