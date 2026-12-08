@@ -10,58 +10,45 @@ const pages = [
     title: 'Criação de Sites em Niterói para Empresas | Cout Solutions',
     description: 'Criação de sites em Niterói com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.',
     label: 'Criação de sites em Niterói',
-    heading: 'Criação de Sites em Niterói para empresas que precisam de presença digital, SEO e geração de leads',
-    summary: 'A Cout Solutions desenvolve sites profissionais e landing pages para empresas de Niterói que desejam apresentar seus serviços com clareza, oferecer uma experiência moderna no celular e facilitar o contato com potenciais clientes. Cada projeto considera SEO, desempenho, formulários e mensuração, conforme as necessidades do negócio.',
+    heading: 'Sites em Niterói com estratégia, SEO e conversão',
+    summary: 'Sites profissionais e landing pages para apresentar seus serviços, facilitar o contato e acompanhar os pedidos de orçamento.',
     serviceName: 'Criação de sites em Niterói',
     serviceType: ['Criação de sites em Niterói', 'Sites institucionais profissionais', 'Landing pages comerciais', 'SEO técnico para sites', 'Copy e posicionamento', 'UX e experiência mobile', 'Mensuração e conversão digital'],
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
-    cta: 'Solicitar orçamento para o meu site',
+    cta: 'Solicitar orçamento',
+    contactHref: '#contact',
     sections: [
       {
-        title: 'Um site bonito não basta. Ele precisa gerar confiança, busca e conversão.',
-        paragraphs: [
-          'Em Niterói, muitos clientes pesquisam antes de entrar em contato. Eles avaliam o site, comparam a clareza da oferta, observam se a empresa parece confiável e decidem rapidamente se vale iniciar uma conversa. Por isso, a criação de sites precisa unir design, estratégia, SEO, copy e experiência mobile.',
-          'A Cout Solutions constrói sites pensando em presença digital completa: páginas comerciais, conteúdo, rastreamento, CTAs, performance e estrutura para futuras campanhas de tráfego pago e crescimento orgânico.'
-        ]
-      },
-      {
-        title: 'Criação de sites profissionais com estratégia, SEO e clareza comercial',
-        paragraphs: ['Cada projeto é pensado para apresentar melhor a empresa, reduzir dúvidas do visitante e criar uma base digital preparada para aquisição.'],
+        title: 'O formato certo para o seu projeto.',
+        paragraphs: ['Uma página para uma oferta ou um site para apresentar vários serviços. A escolha começa pelo que sua empresa precisa comunicar.'],
         bullets: [
-          'Sites institucionais profissionais para organizar a apresentação da empresa e reforçar credibilidade.',
-          'Landing pages comerciais para campanhas, serviços específicos, captação de leads e validação de ofertas.',
-          'Estrutura preparada para SEO com title, description, headings, canonical, sitemap, performance, linkagem interna e conteúdo alinhado à intenção de busca.',
-          'Copy e posicionamento para explicar com clareza o que a empresa faz, para quem faz e por que merece confiança.',
-          'Performance e experiência mobile para reduzir atrito em celular e desktop.',
-          'Analytics, eventos e integrações para transformar o site em um ativo comercial mensurável.'
+          'Site institucional: para quem precisa explicar diferentes serviços, apresentar trabalhos e construir presença na busca.',
+          'Landing page: para divulgar um serviço específico, receber tráfego de campanhas ou testar uma oferta.'
         ]
       },
       {
-        title: 'Como funciona a criação de um site profissional',
-        paragraphs: ['As etapas de desenvolvimento são ajustadas ao escopo e às necessidades de cada empresa.'],
+        title: 'Do primeiro contato à publicação.',
+        paragraphs: ['O investimento e o prazo dependem das páginas, do conteúdo disponível e das integrações. A proposta define as entregas e as etapas do seu projeto.'],
         bullets: [
-          'Diagnóstico: identificação dos objetivos, público e necessidades do site.',
-          'Planejamento: definição da estrutura, páginas, conteúdo e jornada do usuário.',
-          'Desenvolvimento: experiência responsiva, funcionalidades e fundamentos técnicos de SEO.',
-          'Publicação: testes de navegação, caminhos de contato e mensuração conforme o projeto.'
+          'Diagnóstico: entendemos seus serviços, seu público e o objetivo do site.',
+          'Estrutura e conteúdo: organizamos páginas, textos e caminhos de navegação.',
+          'Design e desenvolvimento: criamos a interface e adaptamos a experiência ao celular, com atenção à leitura, ao desempenho e à estrutura de SEO.',
+          'Revisão e publicação: conferimos navegação, formulários e mensuração.'
         ]
       },
       {
-        title: 'Landing page ou site institucional para minha empresa?',
-        paragraphs: ['Se você vende um serviço e quer receber pedidos de orçamento para ele, uma landing page reúne a oferta, as dúvidas e o formulário em uma página. Se seus clientes pesquisam serviços diferentes, um site institucional permite dedicar uma página a cada um e mostrar trabalhos relacionados.']
-      },
-      {
-        title: 'Quanto custa criar um site e o que define o prazo?',
-        paragraphs: ['Para preparar a proposta, avaliamos quantas páginas serão criadas, quem fornece textos e fotos, se há conteúdo a migrar e quais integrações o formulário exige. Para receber uma estimativa de investimento e prazo, informe os serviços que quer divulgar, a data desejada e, se já tiver site, o endereço atual.']
+        title: 'Uma experiência bem conectada.',
+        paragraphs: ['Design, conteúdo e tecnologia participam do mesmo projeto. A estrutura ajuda o cliente a encontrar seu serviço e permite acompanhar as oportunidades que chegam pelo site.'],
+        bullets: [
+          'SEO desde a estrutura: títulos, descrições, páginas de serviço e links internos alinhados às buscas do seu público.',
+          'Experiência no celular: conteúdo legível, navegação simples e formulários que funcionam em diferentes tamanhos de tela.',
+          'Mensuração e integrações: eventos e origem dos contatos, com conexões ao CRM e às automações conforme o escopo.'
+        ]
       }
     ],
     links: [
-      ['/seo-em-niteroi', 'SEO em Niterói'],
-      ['/trafego-pago-em-niteroi', 'Tráfego pago em Niterói'],
-      ['/agencia-de-marketing-em-niteroi', 'Agência de marketing digital em Niterói'],
-      ['/servicos/criacao-de-sites', 'Criação de sites profissionais'],
-      ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page'],
-      ['/insights/como-medir-site-gera-oportunidades', 'Como medir se o site gera oportunidades']
+      ['/seo-em-niteroi', 'Conheça o trabalho de SEO em Niterói'],
+      ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page']
     ],
     faqs: [
       ['O que está incluído na criação de um site profissional?', 'O escopo é definido conforme o objetivo de cada empresa. O projeto pode contemplar planejamento da estrutura, design responsivo, organização de conteúdo, fundamentos técnicos de SEO, formulários, mensuração e integrações. As funcionalidades são definidas após a análise das necessidades do negócio.'],
@@ -296,7 +283,7 @@ function renderStaticContent(page) {
   const links = `<nav aria-label="Conteúdos e serviços relacionados" style="margin-top:46px;border-top:1px solid #e2e8f0;padding-top:30px"><h2 style="font-size:26px;line-height:1.2;margin:0 0 16px;color:#0f172a">Conteúdos e serviços relacionados</h2><ul style="padding-left:22px;line-height:1.9">${page.links.map(([href, label]) => `<li><a href="${escapeHtml(href)}" style="color:#9f1239;font-weight:700">${escapeHtml(label)}</a></li>`).join('')}</ul></nav>`;
   const faq = `<section style="margin-top:46px"><h2 style="font-size:28px;line-height:1.2;margin:0 0 18px">Perguntas frequentes</h2>${page.faqs.map(([question, answer]) => `<article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">${escapeHtml(question)}</h3><p style="margin:0;color:#475569;line-height:1.75">${escapeHtml(answer)}</p></article>`).join('')}</section>`;
 
-  return `<main id="seo-static-content" data-seo-static="priority-v2" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">${escapeHtml(page.label)}</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p><p style="margin-top:32px"><a href="/#contact" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">${escapeHtml(page.cta)}</a></p>${sections}${links}${faq}</main>`;
+  return `<main id="seo-static-content" data-seo-static="priority-v2" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">${escapeHtml(page.label)}</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p><p style="margin-top:32px"><a href="${escapeHtml(page.contactHref ?? '/#contact')}" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">${escapeHtml(page.cta)}</a></p>${sections}${links}${faq}</main>`;
 }
 
 function buildSchema(page) {
