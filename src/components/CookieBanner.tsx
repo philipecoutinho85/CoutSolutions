@@ -8,13 +8,16 @@ const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    const openPreferences = () => setIsVisible(true);
+    window.addEventListener('cout-cookie-preferences', openPreferences);
     const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
     if (!consent) {
       const timer = setTimeout(() => {
         setIsVisible(true);
       }, 1000);
-      return () => clearTimeout(timer);
+      return () => { clearTimeout(timer); window.removeEventListener('cout-cookie-preferences', openPreferences); };
     }
+    return () => window.removeEventListener('cout-cookie-preferences', openPreferences);
   }, []);
 
   const handleAcceptAll = () => {

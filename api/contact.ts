@@ -1,6 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
+import { campaignValue, cleanJourney, safeOrigin, sitePath } from '../src/lib/measurement.js';
+
 type ContactPayload = {
+  journey?: unknown;
+  journeyConsent?: boolean;
   name?: string;
   company?: string;
   tool?: string;
@@ -204,19 +208,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (phone.replace(/\D/g, '').length < 8) return res.status(400).json({ ok: false, error: 'Telefone inválido.' });
   if (!communicationConsent) return res.status(400).json({ ok: false, error: 'Consentimento obrigatório não informado.' });
 
+  const journey = payload.journeyConsent === true ? cleanJourney(payload.journey) : undefined;
+  const timeline = journey ? [
+    ['Primeira origem', journey.first], ['Última origem identificada', journey.last]
+  ].map(([label, value]) => label + ': ' + JSON.stringify(value)).concat(
+    journey.steps.map(step => [new Date(step.at).toISOString(), step.path, step.action, step.area, step.control, step.target].filter(Boolean).join(' · '))
+  ).join('\n') : '';
   const metadata = {
     source: sanitize(payload.source, 120) || 'site',
     company,
     tool: isGrowth ? growthTool : '',
-    pagePath: sanitize(payload.pagePath, 500),
+    pagePath: sitePath(payload.pagePath),
     pageTitle: sanitize(payload.pageTitle, 240),
-    landingPage: sanitize(payload.landingPage, 500),
-    referrer: sanitize(payload.referrer, 500),
-    utmSource: sanitize(payload.utmSource, 180),
-    utmMedium: sanitize(payload.utmMedium, 180),
-    utmCampaign: sanitize(payload.utmCampaign, 240),
-    utmContent: sanitize(payload.utmContent, 240),
-    utmTerm: sanitize(payload.utmTerm, 240),
+    landingPage: sitePath(payload.landingPage),
+    referrer: safeOrigin(payload.referrer),
+    utmSource: campaignValue(payload.utmSource),
+    utmMedium: campaignValue(payload.utmMedium),
+    utmCampaign: campaignValue(payload.utmCampaign),
+    utmContent: campaignValue(payload.utmContent),
+    utmTerm: campaignValue(payload.utmTerm),
     userAgent: sanitize(req.headers['user-agent'], 500),
     clientIp: getClientIp(req),
     receivedAt: new Date().toISOString()
@@ -239,13 +249,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Serviço</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.serviceInterest}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Página do envio</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.pagePath || 'Não identificada'}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Landing page</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.landingPage || 'Não identificada'}</td></tr>
-        <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Origem / mídia</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.utmSource || 'direto'} / ${safe.utmMedium || 'não informado'}</td></tr>
+        <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Origem / mídia</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.utmSource || 'não informada'} / ${safe.utmMedium || 'não informado'}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Campanha</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.utmCampaign || 'Não informada'}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Referência</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.referrer || 'Não informada'}</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Consentimento</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">Sim</td></tr>
         <tr><td style="padding: 8px; border: 1px solid #e5e7eb;"><strong>Recebido em</strong></td><td style="padding: 8px; border: 1px solid #e5e7eb;">${safe.receivedAt}</td></tr>
       </table>
       ${isGrowth ? `<p><strong>Empresa:</strong> ${safe.company}<br><strong>Ferramenta:</strong> ${safe.tool}<br><strong>Origem:</strong> Growth Calculator<br><strong>UTM content / term:</strong> ${safe.utmContent} / ${safe.utmTerm}</p>` : ''}
+      ${timeline ? `<h3>Jornada autorizada</h3><pre>${escapeHtml(timeline)}</pre>` : ''}
       <h3 style="margin: 24px 0 8px;">Contexto do projeto</h3>
       <div style="padding: 16px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; max-width: 760px;">${safe.message}</div>
       <p style="margin-top: 24px; color: #6b7280; font-size: 12px;">Fonte técnica: ${safe.source}. IP: ${safe.clientIp || 'não identificado'}.</p>
@@ -253,7 +264,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const text = ['Novo lead recebido pelo site','',`Nome: ${name}`,`Telefone: ${phone}`,`E-mail: ${email}`,`Serviço: ${serviceInterest}`,
     ...(isGrowth ? [`Empresa: ${company}`, `Ferramenta: ${metadata.tool}`, `Origem: ${metadata.source}`, `UTM content: ${metadata.utmContent}`, `UTM term: ${metadata.utmTerm}`] : []),
-    `Página do envio: ${metadata.pagePath || 'Não identificada'}`,`Landing page: ${metadata.landingPage || 'Não identificada'}`,`Origem / mídia: ${metadata.utmSource || 'direto'} / ${metadata.utmMedium || 'não informado'}`,`Campanha: ${metadata.utmCampaign || 'Não informada'}`,`Referência: ${metadata.referrer || 'Não informada'}`,'Consentimento: Sim','','Contexto do projeto:',message].join('\n');
+    `Página do envio: ${metadata.pagePath || 'Não identificada'}`,`Landing page: ${metadata.landingPage || 'Não identificada'}`,`Origem / mídia: ${metadata.utmSource || 'não informada'} / ${metadata.utmMedium || 'não informado'}`,`Campanha: ${metadata.utmCampaign || 'Não informada'}`,`Referência: ${metadata.referrer || 'Não informada'}`,'Consentimento: Sim',timeline,'','Contexto do projeto:',message].join('\n');
 
   // A form submission is successful only after a provider accepts the complete lead notification.
   // Brevo is a failover for SMTP outages; a contact-list sync alone is not a delivery confirmation.
@@ -310,5 +321,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       COUT_CONTACT_CONSENT_AT: metadata.receivedAt,
     } : undefined);
   } catch { console.warn('CONTACT_BREVO_UNAVAILABLE'); }
+  if (journey && brevoSynced && process.env.BREVO_API_KEY) {
+    // Append a conversion snapshot to the contact timeline; future visits must not replace it.
+    try {
+      const response = await fetch('https://api.brevo.com/v3/events', {
+        method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ event_name: 'cout_jornada_enviada', event_date: metadata.receivedAt,
+          identifiers: { email_id: email }, event_properties: {
+            first_touch: journey.first, last_touch: journey.last, steps: journey.steps, conversion_page: metadata.pagePath
+          } }), signal: AbortSignal.timeout(4000)
+      });
+      if (!response.ok) console.warn('CONTACT_JOURNEY_UNSYNCED', response.status);
+    } catch { console.warn('CONTACT_JOURNEY_UNSYNCED'); }
+  }
   return res.status(200).json({ ok: true, brevoSynced });
 }

@@ -10,7 +10,7 @@ import {
   type RoiRoasValues,
 } from './roi-roas';
 import { roiRoasFaqs } from './catalog';
-import { attribution, trackTool } from './tracking';
+import { trackTool } from './tracking';
 import LeadForm from './LeadForm';
 
 const money = (value: number) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 2 }).format(value);
@@ -37,7 +37,6 @@ export default function RoiRoasPage() {
   const resultRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    attribution();
     const view = () => { if (!viewed.current) viewed.current = trackTool('tool_view', 'roi-roas'); };
     view();
     window.addEventListener('cout-tools-consent', view);

@@ -1,5 +1,8 @@
+import { consentKey, productionConsent, gaCampaign, clearJourney, recordStep } from './journey';
+import { sitePath, origin, safeOrigin } from './measurement';
+
 const GA_MEASUREMENT_ID = import.meta.env?.VITE_GA_MEASUREMENT_ID || 'G-24Z7DQ8Z9Z';
-const COOKIE_CONSENT_KEY = 'cout_cookie_consent_v2';
+const COOKIE_CONSENT_KEY = consentKey;
 
 declare global {
   interface Window {
@@ -19,7 +22,7 @@ export function getCookieConsent() {
 }
 
 export function hasAnalyticsConsent() {
-  return getCookieConsent() === 'all';
+  return productionConsent();
 }
 
 function ensureDataLayer() {
@@ -45,18 +48,19 @@ export function setDefaultConsent() {
 
 export function updateAnalyticsConsent(granted: boolean) {
   if (typeof window === 'undefined') return;
+  if (!granted) { clearJourney(); previousPage = ''; pageReferrer = ''; }
   ensureDataLayer();
   window.gtag?.('consent', 'update', {
-    ad_storage: granted ? 'granted' : 'denied',
-    ad_user_data: granted ? 'granted' : 'denied',
-    ad_personalization: granted ? 'granted' : 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
     analytics_storage: granted ? 'granted' : 'denied'
   });
 }
 
 export function loadAnalytics() {
   // Never fetch third-party analytics before the visitor grants analytics consent.
-  if (typeof window === 'undefined' || isAnalyticsLoaded || !GA_MEASUREMENT_ID || !hasAnalyticsConsent()) return;
+  if (typeof window === 'undefined' || isAnalyticsLoaded || !GA_MEASUREMENT_ID || !sitePath(window.location.pathname) || !hasAnalyticsConsent()) return;
 
   ensureDataLayer();
 
@@ -74,10 +78,10 @@ export function loadAnalytics() {
     window.gtag?.('config', GA_MEASUREMENT_ID, {
       send_page_view: false,
       anonymize_ip: true,
-      ...(window.location.pathname.startsWith('/ferramentas') ? {
-        page_location: window.location.origin + window.location.pathname,
-        page_referrer: (() => { try { return new URL(document.referrer).origin; } catch { return ''; } })()
-      } : {})
+      page_location: origin + sitePath(window.location.pathname),
+      page_referrer: cleanReferrer(),
+      page_title: sitePath(window.location.pathname) === '/search' ? 'Busca' : document.title,
+      ...gaCampaign()
     });
     hasInitializedGtag = true;
   }
@@ -117,6 +121,7 @@ export function configureAnalytics() {
   if (typeof window === 'undefined' || hasConfiguredAnalytics || !hasAnalyticsConsent()) return;
 
   loadAnalytics();
+  if (!isAnalyticsLoaded) return;
   updateAnalyticsConsent(true);
   hasConfiguredAnalytics = true;
 }
@@ -133,24 +138,37 @@ export function initializeAnalytics() {
   scheduleAnalyticsLoad();
 }
 
-export function trackPageView(path: string, title?: string) {
-  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
-
+let previousPage = '';
+let pageReferrer = '';
+function cleanReferrer() {
+  const ref = safeOrigin(document.referrer);
+  return ref === origin ? (sitePath(document.referrer) ? origin + sitePath(document.referrer) : origin) : ref;
+}
+export function trackPageView(_path: string, title?: string) {
+  if (!hasAnalyticsConsent()) return;
+  const path = sitePath(window.location.pathname);
+  if (!path) { previousPage = ''; return; }
+  const page = origin + path;
+  if (previousPage === page) return;
+  pageReferrer = previousPage || cleanReferrer();
+  previousPage = page;
   configureAnalytics();
-  window.gtag?.('event', 'page_view', {
-    page_title: title || document.title,
-    page_location: window.location.pathname.startsWith('/ferramentas') ? window.location.origin + window.location.pathname : window.location.href,
-    page_path: window.location.pathname.startsWith('/ferramentas') ? window.location.pathname : path
-  });
+  const context = { page_location: page, page_path: path, page_referrer: pageReferrer,
+    page_title: path === '/search' ? 'Busca' : title || document.title };
+  window.gtag?.('config', GA_MEASUREMENT_ID, { ...context, update: true, send_page_view: false });
+  window.gtag?.('event', 'page_view', context);
+  recordStep('page_view');
 }
 
 type AnalyticsEventParams = Record<string, string | number | boolean | undefined>;
-
 export function trackEvent(eventName: string, params: AnalyticsEventParams = {}) {
-  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return;
-
+  if (!hasAnalyticsConsent()) return;
+  const path = sitePath(window.location.pathname);
+  if (!path) return;
   configureAnalytics();
-  window.gtag?.('event', eventName, params);
+  window.gtag?.('event', eventName, { ...params, page_path: path, page_location: origin + path,
+    page_referrer: previousPage === origin + path ? pageReferrer : cleanReferrer() });
+  recordStep(eventName, String(params.click_target || ''), String(params.click_area || ''), String(params.click_control || ''));
 }
 
 export function resetAnalyticsConsent() {

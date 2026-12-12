@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { calculate, emptyInputs, fields, money, number, parseValue, percent, project, validateInputs, type Field, type Inputs, type Values } from './cac';
 import { Breadcrumb, ToolShell } from './ToolShell';
 import { faqs } from './catalog';
-import { attribution, trackTool } from './tracking';
+import { trackTool } from './tracking';
 import LeadForm from './LeadForm';
 
 export default function CacPage() {
@@ -21,7 +21,6 @@ export default function CacPage() {
   const resultRef = useRef<HTMLElement>(null);
   const reportedRevision = useRef(0);
   useEffect(() => {
-    attribution();
     const view = () => { if (!viewed.current) viewed.current = trackTool('tool_view'); };
     view(); window.addEventListener('cout-tools-consent', view);
     return () => window.removeEventListener('cout-tools-consent', view);

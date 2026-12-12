@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { COOKIE_CONSENT_KEY, configureAnalytics, getCookieConsent, updateAnalyticsConsent } from '../lib/analytics';
+import { COOKIE_CONSENT_KEY, trackEvent, configureAnalytics, getCookieConsent, updateAnalyticsConsent } from '../lib/analytics';
 import { baseUrl, getToolMeta, toolSchema, type ToolId, type ToolPage } from './catalog';
+import { clickTarget } from '../lib/journey';
 import { applySeoMeta, createJsonLdScript } from '../lib/seoMeta';
 
 export function ToolShell({
@@ -38,7 +39,11 @@ export function ToolShell({
 
   const className = page === 'hub' ? 'growth-app growth-hub' : `growth-app growth-${page}`;
 
-  return <div className={className} data-analytics-ignore="true">
+  return <div className={className} data-analytics-ignore="true" onClickCapture={event => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    if (!link || link.closest('form')) return;
+    trackEvent('tool_link_click', { click_target: clickTarget(link.href), click_area: link.closest('nav,main,footer,header')?.tagName.toLowerCase() });
+  }}>
     <a className="growth-skip" href="#tool-main">Pular para o conteúdo</a>
     <header className="growth-header">
       <a className="growth-brand" href="/" aria-label="Cout Solutions — início"><img src="/logo.svg" width="32" height="32" alt="" /><span>Cout Solutions</span></a>

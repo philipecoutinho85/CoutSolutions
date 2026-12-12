@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Breadcrumb, ToolShell } from './ToolShell';
 import LeadForm from './LeadForm';
 import { insideSalesFaqs } from './catalog';
-import { attribution, trackTool } from './tracking';
+import { trackTool } from './tracking';
 import {
   applyGuidedDelta,
   guidedResult,
@@ -59,7 +59,6 @@ export default function InsideSalesPage() {
   }, [round, roundIndex, scenarioId]);
 
   useEffect(() => {
-    attribution();
     const view = () => { if (!viewed.current) viewed.current = trackTool('tool_view', 'inside-sales'); };
     view();
     window.addEventListener('cout-tools-consent', view);

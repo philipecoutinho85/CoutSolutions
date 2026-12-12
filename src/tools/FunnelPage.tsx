@@ -10,7 +10,7 @@ import {
   type FunnelValues,
 } from './funnel';
 import { funnelFaqs } from './catalog';
-import { attribution, trackTool } from './tracking';
+import { trackTool } from './tracking';
 import LeadForm from './LeadForm';
 import FunnelHelp, { fieldHelp } from './FunnelHelp';
 
@@ -54,7 +54,6 @@ export default function FunnelPage() {
   const viewed = useRef(false);
 
   useEffect(() => {
-    attribution();
     const view = () => {
       if (!viewed.current) viewed.current = trackTool('tool_view', 'funnel');
     };

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { clickTarget } from '../lib/journey';
 import { trackEvent } from '../lib/analytics';
 
 function getElementText(element: Element) {
@@ -75,11 +76,16 @@ export default function AnalyticsInteractionTracker() {
       preserveLeadSourcePage(event, url);
       const eventName = getClickCategory(clickable, url, text);
 
+      const area = clickable.closest('nav,header,footer,main,aside,form,dialog');
+      const selector = clickable.tagName.toLowerCase();
+      const index = Array.from((area || document.body).querySelectorAll(selector)).indexOf(clickable) + 1;
       trackEvent(eventName, {
-        link_text: text || 'sem texto',
-        link_url: url || undefined,
+        click_control: (selector === 'a' ? 'link_' : 'button_') + index,
+        click_target: clickTarget(url) || undefined,
+        click_area: area?.tagName.toLowerCase(),
+        element_type: clickable.tagName.toLowerCase(),
         page_path: window.location.pathname,
-        source: clickable.getAttribute('data-analytics-source') || undefined
+        ui_origin: clickable.getAttribute('data-analytics-source') || undefined
       });
     };
 
@@ -88,12 +94,8 @@ export default function AnalyticsInteractionTracker() {
       if (!(target instanceof HTMLFormElement) || target.dataset.analyticsIgnore === 'true') return;
 
       const eventName = getFormType(target);
-      const searchInput = target.querySelector('input[placeholder*="Buscar"], input[aria-label*="Buscar"]');
-      const searchTerm = searchInput instanceof HTMLInputElement ? searchInput.value : undefined;
-
       trackEvent(eventName, {
-        form_location: window.location.pathname,
-        search_term: searchTerm || undefined
+        form_location: window.location.pathname
       });
     };
 

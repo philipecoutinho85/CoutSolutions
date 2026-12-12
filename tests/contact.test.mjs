@@ -51,7 +51,7 @@ test('successful SMTP delivery keeps the lead, recipient, reply-to and campaign 
   assert.equal(sent[0].to, 'inbox@example.test');
   assert.equal(sent[0].replyTo, 'lead@example.test');
   assert.equal(sent[0].from, 'Cout Solutions <sender@example.test>');
-  for (const value of ['Contato de teste', '21999990000', 'migration-portal', 'qa / integration', 'https://referrer.example.test/']) {
+  for (const value of ['Contato de teste', '21999990000', 'migration-portal', 'qa / integration', 'https://referrer.example.test']) {
     assert.ok(sent[0].text.includes(value), value);
   }
   assert.ok(sent[0].html.includes('Projeto de teste &amp; integração'));

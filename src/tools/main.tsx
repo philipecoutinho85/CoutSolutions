@@ -1,17 +1,11 @@
 import React from 'react';
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import ToolsRoute from './ToolsRoute';
-import { initializeAnalytics, trackEvent } from '../lib/analytics';
-import { baseUrl } from './catalog';
+import { initializeAnalytics, trackPageView } from '../lib/analytics';
 import { resolveToolRoute } from './resolveToolRoute';
 
 initializeAnalytics();
-const page = () => trackEvent('page_view', {
-  page_title: document.title,
-  page_path: location.pathname,
-  page_location: baseUrl + location.pathname,
-  page_referrer: '',
-});
+const page = () => trackPageView(location.pathname, document.title);
 page();
 window.addEventListener('cout-tools-consent', page);
 

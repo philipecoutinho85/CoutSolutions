@@ -1,3 +1,5 @@
+import JourneyConsent from '../components/JourneyConsent';
+import { leadAttribution } from '../lib/journey';
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Cloud, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, ShieldCheck, AlertCircle } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -204,6 +206,7 @@ export default function Services() {
 
     if (!validateForm()) return;
 
+    const attribution = leadAttribution(new FormData(e.currentTarget).has('shareJourney'));
     setIsSubmitting(true);
 
     trackEvent('form_submit_attempt', {
@@ -219,7 +222,7 @@ export default function Services() {
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({ ...formData, ...attribution, pagePath: window.location.pathname })
       });
 
       const result = await response.json().catch(() => ({
@@ -231,7 +234,7 @@ export default function Services() {
         throw new Error(result?.error || 'Falha ao enviar mensagem.');
       }
 
-      trackEvent('generate_lead', {
+      if (typeof result.brevoSynced === 'boolean') trackEvent('generate_lead', {
         form_name: 'contact_form',
         form_location: 'home_contact_section',
         lead_source: 'website',
@@ -410,6 +413,7 @@ export default function Services() {
               {errors.message && <span className="text-xs text-red-500">{errors.message}</span>}
             </label>
 
+            <JourneyConsent />
             <label className={`flex items-start gap-3 rounded-xl border bg-white p-4 dark:bg-slate-800 ${errors.communicationConsent ? 'border-red-500' : 'border-slate-200 dark:border-slate-700'}`}>
               <input type="checkbox" name="communicationConsent" checked={formData.communicationConsent} onChange={handleChange} className="mt-1 h-4 w-4 flex-shrink-0 rounded border-slate-300 text-[#fd3661] focus:ring-[#fd3661]" />
               <span className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
