@@ -1,3 +1,6 @@
+import { campaignValue, normalizeUtmValue, origin, sitePath } from '../lib/measurement';
+export { normalizeUtmValue };
+
 export type UtmInputs = {
   destination: string;
   source: string;
@@ -34,29 +37,27 @@ export const utmPresets: readonly UtmPreset[] = [
   { id: 'whatsapp', label: 'WhatsApp', source: 'whatsapp', medium: 'messaging' },
 ] as const;
 
-export function normalizeUtmValue(value: string) {
-  return value
-    .trim()
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9._~-]+/g, '_')
-    .replace(/_+/g, '_')
-    .replace(/^_+|_+$/g, '');
-}
-
 export function validateUtmInputs(input: UtmInputs) {
   const errors: Partial<Record<UtmField, string>> = {};
   let url: URL | null = null;
   try {
     url = new URL(input.destination.trim());
-    if (!['http:', 'https:'].includes(url.protocol)) throw new Error('protocol');
+    if (url.username || url.password || !['http:', 'https:'].includes(url.protocol)) throw new Error('protocol');
+    if (['www.coutsolutions.com.br', 'coutsolutions.com.br'].includes(url.hostname)) {
+      url.protocol = 'https:';
+      const path = sitePath(url.href);
+      if (path) { url.host = new URL(origin).host; url.pathname = path; }
+      else errors.destination = 'Escolha uma página publicada da Cout Solutions.';
+    }
   } catch {
     errors.destination = 'Informe uma URL completa começando com http:// ou https://.';
   }
   if (!input.source.trim()) errors.source = 'Informe a origem da campanha.';
   if (!input.medium.trim()) errors.medium = 'Informe a mídia da campanha.';
   if (!input.campaign.trim()) errors.campaign = 'Informe o nome da campanha.';
+  for (const key of ['source', 'medium', 'campaign', 'content', 'term'] as const) {
+    if (input[key].trim() && !campaignValue(input[key])) errors[key] = 'Use um rótulo de campanha curto e sem dados pessoais.';
+  }
   return { valid: Object.keys(errors).length === 0, errors, url };
 }
 

@@ -1,3 +1,5 @@
+import JourneyConsent from '../components/JourneyConsent';
+import { leadAttribution } from '../lib/journey';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -13,18 +15,7 @@ type LeadFormState = {
   website: string;
 };
 
-type Attribution = {
-  landingPage: string;
-  referrer: string;
-  utmSource: string;
-  utmMedium: string;
-  utmCampaign: string;
-  utmContent: string;
-  utmTerm: string;
-};
-
 const CONTACT_HASH = '#contact';
-const ATTRIBUTION_KEY = 'cout_lead_attribution_v1';
 
 const serviceOptions = [
   'Diagnóstico de presença digital',
@@ -45,50 +36,6 @@ function getSuggestedService(pathname: string) {
   if (pathname.includes('aplicativos-mobile')) return 'Aplicativo mobile';
   if (pathname.includes('solucoes-em-nuvem')) return 'Soluções em nuvem';
   return 'Diagnóstico de presença digital';
-}
-
-function readAttribution(): Attribution {
-  if (typeof window === 'undefined') {
-    return {
-      landingPage: '/',
-      referrer: '',
-      utmSource: '',
-      utmMedium: '',
-      utmCampaign: '',
-      utmContent: '',
-      utmTerm: ''
-    };
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const current: Attribution = {
-    landingPage: `${window.location.pathname}${window.location.search}`,
-    referrer: document.referrer,
-    utmSource: params.get('utm_source') || '',
-    utmMedium: params.get('utm_medium') || '',
-    utmCampaign: params.get('utm_campaign') || '',
-    utmContent: params.get('utm_content') || '',
-    utmTerm: params.get('utm_term') || ''
-  };
-
-  try {
-    const stored = window.sessionStorage.getItem(ATTRIBUTION_KEY);
-    const previous = stored ? (JSON.parse(stored) as Attribution) : null;
-    const merged: Attribution = {
-      landingPage: previous?.landingPage || current.landingPage,
-      referrer: previous?.referrer || current.referrer,
-      utmSource: current.utmSource || previous?.utmSource || '',
-      utmMedium: current.utmMedium || previous?.utmMedium || '',
-      utmCampaign: current.utmCampaign || previous?.utmCampaign || '',
-      utmContent: current.utmContent || previous?.utmContent || '',
-      utmTerm: current.utmTerm || previous?.utmTerm || ''
-    };
-
-    window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(merged));
-    return merged;
-  } catch {
-    return current;
-  }
 }
 
 function initialForm(pathname: string): LeadFormState {
@@ -113,12 +60,6 @@ export default function LeadCapture() {
   const startedAtRef = useRef(Date.now());
   const openedRef = useRef(false);
   const dialogRef = useRef<HTMLElement>(null);
-  const attribution = useMemo(() => readAttribution(), [location.search]);
-
-  useEffect(() => {
-    readAttribution();
-  }, [location.pathname, location.search]);
-
   useEffect(() => {
     if (location.hash === CONTACT_HASH) {
       setIsOpen(true);
@@ -143,7 +84,7 @@ export default function LeadCapture() {
       trackEvent('lead_capture_open', {
         page_path: location.pathname,
         service_interest: form.serviceInterest,
-        source: location.hash === CONTACT_HASH ? 'site_cta' : 'floating_cta'
+        ui_origin: location.hash === CONTACT_HASH ? 'site_cta' : 'floating_cta'
       });
       openedRef.current = true;
     }
@@ -194,7 +135,7 @@ export default function LeadCapture() {
     setErrorMessage('');
     startedAtRef.current = Date.now();
     setForm((current) => ({ ...current, serviceInterest: getSuggestedService(location.pathname) }));
-    trackEvent('lead_cta_click', { page_path: location.pathname, source });
+    trackEvent('lead_cta_click', { page_path: location.pathname, ui_origin: source, click_target: 'contact' });
     navigate({ pathname: location.pathname, search: location.search, hash: 'contact' });
     setIsOpen(true);
   }
@@ -242,6 +183,7 @@ export default function LeadCapture() {
     event.preventDefault();
     if (status === 'submitting') return;
 
+    const attribution = leadAttribution(new FormData(event.currentTarget).has('shareJourney'));
     setStatus('submitting');
     setErrorMessage('');
 
@@ -257,29 +199,22 @@ export default function LeadCapture() {
         body: JSON.stringify({
           ...form,
           source: 'global-lead-capture',
-          pagePath: `${location.pathname}${location.search}`,
-          pageTitle: document.title,
-          landingPage: attribution.landingPage,
-          referrer: attribution.referrer,
-          utmSource: attribution.utmSource,
-          utmMedium: attribution.utmMedium,
-          utmCampaign: attribution.utmCampaign,
-          utmContent: attribution.utmContent,
-          utmTerm: attribution.utmTerm,
+          pagePath: location.pathname,
+          ...attribution,
           startedAt: startedAtRef.current
         })
       });
 
-      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; brevoSynced?: boolean; error?: string } | null;
       if (!response.ok || !result?.ok) {
         throw new Error(result?.error || 'Não foi possível enviar seus dados agora.');
       }
 
       setStatus('success');
-      trackEvent('generate_lead', {
+      if (typeof result.brevoSynced === 'boolean') trackEvent('generate_lead', {
         page_path: location.pathname,
         service_interest: form.serviceInterest,
-        lead_source: attribution.utmSource || 'direct'
+        form_id: 'global_lead_capture'
       });
     } catch (error) {
       setStatus('error');
@@ -401,6 +336,7 @@ export default function LeadCapture() {
                     <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">política de privacidade (abre em nova aba)</a>.</span>
                   </label>
 
+                  <JourneyConsent />
                   {status === 'error' && (
                     <div className="space-y-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-950 dark:bg-red-950/40 dark:text-red-300">
                       <p role="alert" className="font-semibold">{errorMessage}</p>

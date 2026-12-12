@@ -45,9 +45,10 @@ const Privacy = () => {
               <li>Nome completo e e-mail — fornecidos via formulário de contato</li>
               <li>Número de telefone ou WhatsApp — quando informado voluntariamente</li>
               <li>Mensagem e descrição do projeto — enviados no formulário</li>
-              <li>Dados de navegação — coletados automaticamente via Google Analytics (páginas visitadas, tempo de sessão, origem do acesso)</li>
+              <li>Com sua autorização para análise, medimos páginas, interações e campanhas. Neste navegador guardamos a primeira origem observada, a última origem identificada e até 60 ações durante uma janela de até 90 dias.</li>
             </ul>
 
+            <p>Ao enviar um formulário, você pode autorizar separadamente o vínculo desse histórico ao seu contato. Nesse caso, ele acompanha a solicitação por e-mail e pode ser registrado no Brevo para contextualizar o atendimento comercial. Essa opção é facultativa.</p>
             <h2>3. Como usamos seus dados</h2>
             <p>Seus dados são utilizados exclusivamente para:</p>
             <ul>

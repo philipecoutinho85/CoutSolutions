@@ -26,3 +26,32 @@ test('growth lead: SMTP, Brevo attributes, validation and provider outages',asyn
   failSmtp=true;assert.equal((await request(lead())).status,503);failSmtp=false;
   failBrevo=true;const degraded=await request(lead());assert.equal(degraded.status,200);assert.deepEqual(degraded.body,{ok:true,brevoSynced:false});
 });
+
+test('optional journey is linked only with permission and stays out of GA', async t => {
+  const saved = { ...process.env };
+  Object.assign(process.env, { SMTP_HOST: 'smtp.example.test', SMTP_USER: 'qa', SMTP_PASS: 'test', BREVO_API_KEY: 'test', BREVO_CONTACT_LIST_ID: '1' });
+  t.after(() => { for (const key of ['SMTP_HOST','SMTP_USER','SMTP_PASS','BREVO_API_KEY','BREVO_CONTACT_LIST_ID']) {
+    if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key];
+  }});
+  const mails = [], events = [];
+  t.mock.method(nodemailer, 'createTransport', () => ({sendMail: async mail => { mails.push(mail); return {accepted:['inbox@example.test']}; }}));
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    if (String(url).endsWith('/events')) events.push(JSON.parse(options.body));
+    return { ok:true, json:async () => ({}) };
+  });
+  const at = Date.now()-3000;
+  const first = {at, path:'/',utmSource:'Google',utmMedium:'CPC',utmCampaign:'Agência Niterói'};
+  const last = {at:at+1000, path:'/servicos/seo',utmSource:'LinkedIn'};
+  const body = {...lead(),source:'global-lead-capture', journey:{first,last, steps:[{at,path:'/?email=private@example.test',action:'page_view'}]}};
+  await request(body);
+  assert.equal(events.length,0);
+  assert.ok(!mails[0].html.includes('Jornada autorizada'));
+  await request({...body, journeyConsent:true});
+  assert.equal(events.length,1);
+  assert.equal(events[0].identifiers.email_id,body.email);
+  assert.equal(events[0].event_properties.first_touch.utmCampaign,'agencia_niteroi');
+  assert.equal(events[0].event_properties.last_touch.utmMedium,'');
+  assert.equal(events[0].event_properties.steps[0].path,'/');
+  assert.match(mails[1].html,/Jornada autorizada/);
+  assert.ok(!JSON.stringify(events).includes('private@example.test'));
+});

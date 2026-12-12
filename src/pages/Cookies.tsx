@@ -31,6 +31,7 @@ const Cookies = () => {
               Este documento explica o que são cookies, quais utilizamos em nosso site e como você pode gerenciá-los. Em conformidade com a LGPD (Lei nº 13.709/2018) e boas práticas de transparência digital.
             </p>
 
+            <button type="button" className="underline" onClick={() => window.dispatchEvent(new Event('cout-cookie-preferences'))}>Gerenciar cookies</button>
             <h2>1. O que são cookies?</h2>
             <p>
               Cookies são pequenos arquivos de texto armazenados no seu navegador quando você visita um site. Eles permitem que o site "lembre" informações sobre sua visita, como suas preferências e comportamento de navegação.

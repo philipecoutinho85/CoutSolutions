@@ -1,5 +1,7 @@
+import JourneyConsent from '../components/JourneyConsent';
+import { leadAttribution } from '../lib/journey';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { attribution, trackTool } from './tracking';
+import { trackTool } from './tracking';
 import { getToolMeta, type ToolId } from './catalog';
 
 const toolContext: Record<ToolId, { serviceInterest: string; message: string }> = {
@@ -122,14 +124,14 @@ export default function LeadForm({ tool = 'cac', accessMode = false, onSuccess }
           message: context.message,
           pagePath: meta.path,
           pageTitle: meta.name,
-          ...attribution(),
+          ...leadAttribution(data.has('shareJourney')),
         }),
       });
 
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('delivery');
       setStatus('success');
-      trackTool('generate_lead', tool);
+      if (typeof result.brevoSynced === 'boolean') trackTool(accessMode ? 'sign_up' : 'generate_lead', tool);
       form.reset();
       onSuccess?.();
     } catch {
@@ -198,6 +200,7 @@ export default function LeadForm({ tool = 'cac', accessMode = false, onSuccess }
       <label>WhatsApp<input name="phone" type="tel" autoComplete="tel" required maxLength={40} placeholder="DDD + número" /></label>
     </div>}
     <div className="growth-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+    <JourneyConsent />
     <label className={`growth-check${polishedAccess && consentChecked ? ' is-checked' : ''}`}><input name="consent" type="checkbox" required checked={polishedAccess ? consentChecked : undefined} onChange={polishedAccess ? event => { setConsentChecked(event.target.checked); setError(''); setStatus('idle'); } : undefined} /><span>{accessMode && compactInsideSales ? <>Autorizo a Cout Solutions a usar meus dados para liberar o treinamento e enviar por e-mail ou WhatsApp conteúdos, resultados e comunicações relacionadas a vendas, marketing e soluções da empresa. Li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>.</> : <>Autorizo o contato da Cout Solutions sobre esta solicitação e li a <a href="/privacy" target="_blank" rel="noreferrer">Política de Privacidade</a>. Isso não me inscreve em uma newsletter.</>}</span></label>
     <p className="growth-muted">Enviamos apenas seus contatos e a origem da solicitação. Os valores, URLs, parâmetros e respostas usados nas ferramentas não são enviados.</p>
     {status === 'error' && <p role="alert" className="growth-error">{error}</p>}

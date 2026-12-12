@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Breadcrumb, ToolShell } from './ToolShell';
 import { buildUtmUrl, emptyUtmInputs, normalizeUtmValue, utmChecklist, utmPresets, validateUtmInputs, type UtmField, type UtmInputs } from './utm';
 import { utmFaqs } from './catalog';
-import { attribution, trackTool } from './tracking';
+import { trackTool } from './tracking';
 import LeadForm from './LeadForm';
 
 const fields: Array<{ key: UtmField; label: string; placeholder: string; required?: boolean; help: string }> = [
@@ -27,7 +27,6 @@ export default function UtmPage() {
   const resultRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    attribution();
     const view = () => { if (!viewed.current) viewed.current = trackTool('tool_view', 'utm'); };
     view();
     window.addEventListener('cout-tools-consent', view);

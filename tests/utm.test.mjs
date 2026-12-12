@@ -40,3 +40,12 @@ test('UTM checklist reflects naming consistency', () => {
   const good = utmChecklist({ destination: 'https://example.com', source: 'google', medium: 'cpc', campaign: 'search_brand', term: '', content: '' });
   assert.deepEqual(good, { requiredFilled: true, normalized: true, descriptiveCampaign: true });
 });
+
+test('Cout campaign destinations resolve to a known canonical page', () => {
+  const fields={source:'Google', medium:'cpc', campaign:'Sites Niterói',term:'',content:''};
+  const url=buildUtmUrl({...fields,destination:'http://coutsolutions.com.br/criacao-de-sites-em-niteroi/'});
+  assert.equal(new URL(url).origin,'https://www.coutsolutions.com.br');
+  assert.equal(new URL(url).pathname,'/criacao-de-sites-em-niteroi');
+  for (const destination of ['https://www.coutsolutions.com.br/rota-inexistente','https://user:pass@example.test/'])
+    assert.equal(buildUtmUrl({...fields,destination}),null);
+});

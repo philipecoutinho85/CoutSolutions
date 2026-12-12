@@ -41,7 +41,7 @@ test('GA4 loads only with consent, once; page views and leads still emit after c
   loadAnalytics();
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + GA_MEASUREMENT_ID);
-  assert.equal(events.filter(e => e[0] === 'config').length, 1);
+  assert.equal(events.filter(e => e[0] === 'config' && !e[2].update).length, 1);
   assert.deepEqual(events.filter(e => e[0] === 'event').map(e => e[1]), ['page_view', 'generate_lead']);
   resetAnalyticsConsent();
   trackEvent('generate_lead');
