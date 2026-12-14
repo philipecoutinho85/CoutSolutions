@@ -45,7 +45,7 @@ const Privacy = () => {
               <li>Nome completo e e-mail — fornecidos via formulário de contato</li>
               <li>Número de telefone ou WhatsApp — quando informado voluntariamente</li>
               <li>Mensagem e descrição do projeto — enviados no formulário</li>
-              <li>Com sua autorização para análise, medimos páginas, interações e campanhas. Neste navegador guardamos a primeira origem observada, a última origem identificada e até 60 ações durante uma janela de até 90 dias.</li>
+              <li>Com sua autorização para análise, medimos páginas, interações, campanhas, tempo de engajamento, rolagem e cliques por elemento e seção. Neste navegador guardamos a primeira origem observada, a última origem identificada e até 60 ações durante uma janela de até 90 dias. Com autorização adicional no formulário, visitas futuras deste navegador podem ser associadas ao atendimento por até 90 dias, com cookie seguro e histórico no CRM. Você pode revogar nas preferências de cookies.</li>
             </ul>
 
             <p>Ao enviar um formulário, você pode autorizar separadamente o vínculo desse histórico ao seu contato. Nesse caso, ele acompanha a solicitação por e-mail e pode ser registrado no Brevo para contextualizar o atendimento comercial. Essa opção é facultativa.</p>

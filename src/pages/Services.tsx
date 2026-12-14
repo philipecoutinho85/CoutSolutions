@@ -1,5 +1,5 @@
 import JourneyConsent from '../components/JourneyConsent';
-import { leadAttribution } from '../lib/journey';
+import { leadAttribution, updateJourneyLink } from '../lib/journey';
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, Cloud, Globe, Megaphone, Bot, Send, Smartphone, CheckCircle2, Search, Target, CheckSquare, Rocket, ShieldCheck, AlertCircle } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -206,7 +206,7 @@ export default function Services() {
 
     if (!validateForm()) return;
 
-    const attribution = leadAttribution(new FormData(e.currentTarget).has('shareJourney'));
+    const attribution = leadAttribution(new FormData(e.currentTarget).has('shareJourney'), new FormData(e.currentTarget).has('shareFutureJourney'));
     setIsSubmitting(true);
 
     trackEvent('form_submit_attempt', {
@@ -250,6 +250,7 @@ export default function Services() {
         submit_method: 'internal_api'
       });
 
+      updateJourneyLink(result.journeyLinkedUntil);
       setSubmitStatus('success');
       setSubmitMessage('Mensagem enviada com sucesso. Retornaremos em até 24 horas.');
       resetForm();

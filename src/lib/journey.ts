@@ -9,7 +9,23 @@ export function productionConsent() {
 }
 let entered = false;
 let volatile: Journey | undefined;
+const linkedKey = 'cout_journey_linked_until';
+export function updateJourneyLink(value: unknown) {
+  try {
+    if (typeof value === 'number' && value > Date.now()) window.localStorage.setItem(linkedKey,String(value));
+    else window.localStorage.removeItem(linkedKey);
+  } catch {}
+}
+export function journeyLinkExpiry() {
+  try { const expiry = Number(window.localStorage.getItem(linkedKey)); return productionConsent() && expiry > Date.now() ? expiry : 0; }
+  catch { return 0; }
+}
 export function clearJourney() {
+  const linked = (()=>{try{return Boolean(window.localStorage.getItem(linkedKey))}catch{return false}})();
+  updateJourneyLink(undefined);
+  if (linked && typeof fetch === 'function' && window.location.origin === origin) {
+    void fetch('/api/journey',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({revoke:true}),keepalive:true}).catch(()=>{});
+  }
   entered = false;
   volatile = undefined;
   try { window.localStorage.removeItem(key); window.sessionStorage?.removeItem('cout_lead_attribution_v1'); } catch { /* Storage can be disabled. */ }
@@ -43,12 +59,29 @@ export function recordStep(action: string, target = '', area = '', control = '')
   state.steps = state.steps.slice(-60);
   try { window.localStorage.setItem(key, JSON.stringify(state)); } catch { /* Keep the current document usable. */ }
 }
-export function leadAttribution(share: boolean) {
+export function recordBehavior(path: string, ms: number, depth: number, section?: string, sectionMs = 0) {
+  const state = currentJourney();
+  if (!state) return;
+  const pages = state.pages || (state.pages = {});
+  const previous = pages[path] || { activeMs: 0, maxScroll: 0, sections: {} };
+  const sections = previous.sections || {};
+  if (section && /^section_[1-9]\d?$/.test(section)) sections[section] = (sections[section] || 0) + sectionMs;
+  pages[path] = { activeMs: previous.activeMs + Math.max(0, ms), maxScroll: Math.max(previous.maxScroll, depth), sections };
+  try { window.localStorage.setItem(key, JSON.stringify(state)); } catch {}
+}
+export function recordConversionView(path: string, ms: number, depth: number) {
+  const state = currentJourney();
+  if (!state) return;
+  state.conversionView = { path, activeMs: ms, maxScroll: depth };
+  try { window.localStorage.setItem(key, JSON.stringify(state)); } catch {}
+}
+export function leadAttribution(share: boolean, future = false) {
+  if (share && productionConsent()) window.dispatchEvent(new Event('cout-behavior-flush'));
   const state = share && currentJourney();
   if (!state) return {};
   const { utmSource, utmMedium, utmCampaign, utmContent, utmTerm } = state.last;
   return { landingPage: state.first.path, referrer: state.last.referrer, utmSource, utmMedium, utmCampaign, utmContent, utmTerm,
-    journeyConsent: true, journey: state };
+    journeyConsent: true, futureJourneyConsent: future, journey: state };
 }
 export function gaCampaign() {
   if (safeOrigin(document.referrer) === origin) return {};
