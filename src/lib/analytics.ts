@@ -1,4 +1,4 @@
-import { consentKey, productionConsent, gaCampaign, clearJourney, recordStep } from './journey';
+import { consentKey, productionConsent, gaCampaign, clearJourney, recordStep, recordBehavior, recordConversionView } from './journey';
 import { sitePath, origin, safeOrigin } from './measurement';
 
 const GA_MEASUREMENT_ID = import.meta.env?.VITE_GA_MEASUREMENT_ID || 'G-24Z7DQ8Z9Z';
@@ -179,3 +179,15 @@ export function resetAnalyticsConsent() {
 
 export { COOKIE_CONSENT_KEY, GA_MEASUREMENT_ID };
 
+
+// Behavioral events are scoped to the view being closed, even during SPA navigation.
+export function trackBehaviorEvent(pathname: string, name: string, params: AnalyticsEventParams) {
+  if (!hasAnalyticsConsent()) return;
+  const path = sitePath(pathname);
+  if (!path) return;
+  configureAnalytics();
+  window.gtag?.('event', name, { ...params, page_path: path, page_location: origin + path });
+  if (name === 'page_behavior') recordBehavior(path, Number(params.active_time_ms || 0), Number(params.max_scroll_percent || 0));
+  if (name === 'conversion_view_context') recordConversionView(path, Number(params.page_active_ms || 0), Number(params.max_scroll_percent || 0));
+  if (name === 'section_engagement') recordBehavior(path, 0, 0, String(params.section_id), Number(params.active_time_ms || 0));
+}

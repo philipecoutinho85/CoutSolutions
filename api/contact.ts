@@ -1,3 +1,4 @@
+import { clearJourneyCookie, issueJourneyCookie } from '../server/journeyIdentity.js';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 import { campaignValue, cleanJourney, safeOrigin, sitePath } from '../src/lib/measurement.js';
@@ -5,6 +6,7 @@ import { campaignValue, cleanJourney, safeOrigin, sitePath } from '../src/lib/me
 type ContactPayload = {
   journey?: unknown;
   journeyConsent?: boolean;
+  futureJourneyConsent?: boolean;
   name?: string;
   company?: string;
   tool?: string;
@@ -212,7 +214,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const timeline = journey ? [
     ['Primeira origem', journey.first], ['Última origem identificada', journey.last]
   ].map(([label, value]) => label + ': ' + JSON.stringify(value)).concat(
-    journey.steps.map(step => [new Date(step.at).toISOString(), step.path, step.action, step.area, step.control, step.target].filter(Boolean).join(' · '))
+    journey.steps.map(step => [new Date(step.at).toISOString(), step.path, step.action, step.area, step.control, step.target].filter(Boolean).join(' · ')),
+    Object.entries(journey.pages || {}).map(([path, metric]) => path + ' · tempo ativo observado: ' + Math.round(metric.activeMs/1000) + 's · rolagem máxima: ' + metric.maxScroll + '%'),
+    journey.conversionView ? ['Página de conversão até tentativa: ' + journey.conversionView.path + ' · ' + Math.round(journey.conversionView.activeMs/1000) + 's ativos · ' + journey.conversionView.maxScroll + '% de rolagem'] : [],
+    ['Tempo decorrido desde primeira origem: ' + Math.max(0, Math.round((Date.now()-journey.first.at)/1000)) + 's']
   ).join('\n') : '';
   const metadata = {
     source: sanitize(payload.source, 120) || 'site',
@@ -328,11 +333,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         method: 'POST', headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json' },
         body: JSON.stringify({ event_name: 'cout_jornada_enviada', event_date: metadata.receivedAt,
           identifiers: { email_id: email }, event_properties: {
-            first_touch: journey.first, last_touch: journey.last, steps: journey.steps, conversion_page: metadata.pagePath
+            first_touch: journey.first, last_touch: journey.last, steps: journey.steps, page_behavior: journey.pages, conversion_view: journey.conversionView || null, elapsed_to_lead_seconds: Math.max(0, Math.round((Date.now()-journey.first.at)/1000)), conversion_page: metadata.pagePath
           } }), signal: AbortSignal.timeout(4000)
       });
       if (!response.ok) console.warn('CONTACT_JOURNEY_UNSYNCED', response.status);
     } catch { console.warn('CONTACT_JOURNEY_UNSYNCED'); }
   }
-  return res.status(200).json({ ok: true, brevoSynced });
+  const identity = journey && payload.futureJourneyConsent === true && brevoSynced && req.headers.origin === 'https://www.coutsolutions.com.br' ? issueJourneyCookie(email) : undefined;
+  if (req.headers.origin === 'https://www.coutsolutions.com.br') res.setHeader('Set-Cookie',identity?.header || clearJourneyCookie());
+  return res.status(200).json({ ok: true, brevoSynced, ...(identity ? {journeyLinkedUntil:identity.expires} : {}) });
 }

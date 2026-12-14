@@ -5,7 +5,7 @@ import {trackTool} from '../src/tools/tracking.ts';
 test('all tool events require consent and exclude PII, query strings and business values',t=>{
   const events=[];let consent='essential';
   const store = new Map();
-  globalThis.window={localStorage:{getItem:k=>k==='cout_cookie_consent_v2'?consent:store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},location:{origin:'https://www.coutsolutions.com.br',pathname:'/ferramentas/calculadora-cac',search:'?email=private@example.test&utm_source=google&utm_medium=cpc&utm_campaign=lancamento'},dataLayer:[],gtag:(...args)=>events.push(args)};
+  globalThis.window={dispatchEvent:()=>true,localStorage:{getItem:k=>k==='cout_cookie_consent_v2'?consent:store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},location:{origin:'https://www.coutsolutions.com.br',pathname:'/ferramentas/calculadora-cac',search:'?email=private@example.test&utm_source=google&utm_medium=cpc&utm_campaign=lancamento'},dataLayer:[],gtag:(...args)=>events.push(args)};
   globalThis.document={referrer:'https://www.google.com/search?q=private@example.test',querySelector:()=>({}),title:'Calculadora CAC'};
   let stored=null;globalThis.sessionStorage={getItem:()=>stored,setItem:(key,value)=>stored=value};
   t.after(()=>{delete globalThis.window;delete globalThis.document;delete globalThis.sessionStorage;});

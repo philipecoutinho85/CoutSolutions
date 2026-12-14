@@ -53,7 +53,7 @@ export function cleanTouch(value: any) {
 }
 export type Touch = NonNullable<ReturnType<typeof cleanTouch>>;
 export type Step = { at: number; path: string; action: string; target: string; area: string; control?: string };
-export type Journey = { first: Touch; last: Touch; steps: Step[] };
+export type Journey = { first: Touch; last: Touch; steps: Step[]; conversionView?: {path:string;activeMs:number;maxScroll:number}; pages?: Record<string, {activeMs:number;maxScroll:number;sections?:Record<string,number>}> };
 const actionName = /^[a-z][a-z0-9_]{0,39}$/;
 export function cleanJourney(raw: any): Journey | undefined {
   const first = cleanTouch(raw?.first), last = cleanTouch(raw?.last);
@@ -65,5 +65,17 @@ export function cleanJourney(raw: any): Journey | undefined {
     const area = ['nav', 'header', 'main', 'footer', 'form', 'aside', 'dialog'].includes(item.area) ? item.area : '';
     steps.push({ at: item.at, path: sitePath(item.path), action: item.action, target, area, control: /^(link|button)_[1-9]\d{0,3}$/.test(item.control) ? item.control : '' });
   }
-  return { first, last, steps };
+  const pages: NonNullable<Journey['pages']> = {};
+  if (raw.pages && typeof raw.pages === 'object') {
+    for (const [path, value] of Object.entries(raw.pages).slice(0,100)) {
+      const entry = value as {activeMs?: number;maxScroll?: number; sections?: Record<string, number>};
+      if (sitePath(path) === path && Number.isFinite(entry?.activeMs) && Number.isFinite(entry?.maxScroll)) pages[path] = {
+        activeMs: Math.min(90*86400000, Math.max(0, entry.activeMs!)), maxScroll: Math.min(100, Math.max(0, entry.maxScroll!)), sections: Object.fromEntries(Object.entries(entry.sections || {}).filter(([id,value]) => /^section_[1-9]\d?$/.test(id) && typeof value === 'number' && Number.isFinite(value)).slice(0,80).map(([id,value]) => [id,Math.min(90*86400000,Math.max(0,value))]))
+      };
+    }
+  }
+  const view = raw.conversionView;
+  const conversionView = view && sitePath(view.path) === view.path && Number.isFinite(view.activeMs) && Number.isFinite(view.maxScroll) ?
+    {path:view.path,activeMs:Math.min(86400000,Math.max(0,view.activeMs)),maxScroll:Math.min(100,Math.max(0,view.maxScroll))} : undefined;
+  return { first, last, steps, pages, ...(conversionView ? {conversionView} : {}) };
 }

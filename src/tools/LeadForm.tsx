@@ -1,5 +1,5 @@
 import JourneyConsent from '../components/JourneyConsent';
-import { leadAttribution } from '../lib/journey';
+import { leadAttribution, updateJourneyLink } from '../lib/journey';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { trackTool } from './tracking';
 import { getToolMeta, type ToolId } from './catalog';
@@ -124,12 +124,13 @@ export default function LeadForm({ tool = 'cac', accessMode = false, onSuccess }
           message: context.message,
           pagePath: meta.path,
           pageTitle: meta.name,
-          ...leadAttribution(data.has('shareJourney')),
+          ...leadAttribution(data.has('shareJourney'), data.has('shareFutureJourney')),
         }),
       });
 
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('delivery');
+      updateJourneyLink(result.journeyLinkedUntil);
       setStatus('success');
       if (typeof result.brevoSynced === 'boolean') trackTool(accessMode ? 'sign_up' : 'generate_lead', tool);
       form.reset();

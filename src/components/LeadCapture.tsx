@@ -1,5 +1,5 @@
 import JourneyConsent from '../components/JourneyConsent';
-import { leadAttribution } from '../lib/journey';
+import { leadAttribution, updateJourneyLink } from '../lib/journey';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle, ShieldCheck, X } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -183,7 +183,7 @@ export default function LeadCapture() {
     event.preventDefault();
     if (status === 'submitting') return;
 
-    const attribution = leadAttribution(new FormData(event.currentTarget).has('shareJourney'));
+    const attribution = leadAttribution(new FormData(event.currentTarget).has('shareJourney'), new FormData(event.currentTarget).has('shareFutureJourney'));
     setStatus('submitting');
     setErrorMessage('');
 
@@ -205,11 +205,12 @@ export default function LeadCapture() {
         })
       });
 
-      const result = (await response.json().catch(() => null)) as { ok?: boolean; brevoSynced?: boolean; error?: string } | null;
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; brevoSynced?: boolean; journeyLinkedUntil?: number; error?: string } | null;
       if (!response.ok || !result?.ok) {
         throw new Error(result?.error || 'Não foi possível enviar seus dados agora.');
       }
 
+      updateJourneyLink(result.journeyLinkedUntil);
       setStatus('success');
       if (typeof result.brevoSynced === 'boolean') trackEvent('generate_lead', {
         page_path: location.pathname,
