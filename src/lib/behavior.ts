@@ -3,7 +3,11 @@ import { journeyLinkExpiry, clickTarget } from './journey';
 import { sitePath } from './measurement';
 
 const thresholds = [25, 50, 75, 90, 100];
-const layoutVersion = '2026-12-14-v1';
+const layoutVersion = '2026-12-21-v2';
+function analyticsId(element: Element, fallback: string) {
+  const value = element.getAttribute('data-analytics-id');
+  return value && /^[a-z][a-z0-9_-]{0,63}$/.test(value) ? value : fallback;
+}
 const idleLimit = 30000;
 export function observeBehavior(pathname: string) {
   const path = sitePath(pathname);
@@ -47,7 +51,7 @@ export function observeBehavior(pathname: string) {
       if ((section as HTMLElement).closest('[data-analytics-ignore="true"]')) return;
       let item = tracked.get(section);
       if (!item) {
-        item = { id: 'section_' + (index + 1), visibleSince: null, activeMs: 0, reportedMs: 0, viewed: false };
+        item = { id: analyticsId(section, 'section_' + (index + 1)), visibleSince: null, activeMs: 0, reportedMs: 0, viewed: false };
         tracked.set(section, item);
       }
       const rect = section.getBoundingClientRect();
@@ -98,8 +102,9 @@ export function observeBehavior(pathname: string) {
     const width = Math.max(document.documentElement.scrollWidth, 1);
     const height = Math.max(document.documentElement.scrollHeight, 1);
     const control = Array.from((section || document.body).querySelectorAll('a,button')).indexOf(target) + 1;
-    if (clicks.length < 60) clicks.push({target:clickTarget(target instanceof HTMLAnchorElement ? target.href : ''),element:'control_'+control,section:sectionId,at:Date.now()});
-    emit('behavior_click', { section_id: sectionId || 'outside_section', element_id: 'control_' + control, click_destination: clickTarget(target instanceof HTMLAnchorElement ? target.href : '') || 'button',
+    const elementId = analyticsId(target, 'control_' + control);
+    if (clicks.length < 60) clicks.push({target:clickTarget(target instanceof HTMLAnchorElement ? target.href : ''),element:elementId,section:sectionId,at:Date.now()});
+    emit('behavior_click', { section_id: sectionId || 'outside_section', element_id: elementId, click_destination: clickTarget(target instanceof HTMLAnchorElement ? target.href : '') || 'button',
       x_bucket: Math.max(0, Math.min(9, Math.floor((event.clientX + window.scrollX)/width*10))),
       y_bucket: Math.max(0, Math.min(19, Math.floor((event.clientY + window.scrollY)/height*20))) });
   };
