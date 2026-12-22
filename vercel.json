@@ -1,6 +1,7 @@
 {
   "trailingSlash": false,
   "redirects": [
+    { "source": "/apresentacao-institucional.html", "destination": "https://www.coutsolutions.com.br/apresentacao-institucional", "permanent": true },
     { "source": "/provas-comerciais", "destination": "/cases", "permanent": true },
     { "source": "/ferramentas/index.html", "destination": "/ferramentas", "permanent": true },
     { "source": "/ferramentas/calculadora-cac/index.html", "destination": "/ferramentas/calculadora-cac", "permanent": true },
@@ -223,6 +224,8 @@
     { "source": "/search", "destination": "/search/index.html" }
   ],
   "headers": [
+    { "source": "/apresentacao-institucional", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
+    { "source": "/apresentacao-institucional/index.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }] },
     {
       "source": "/terms",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]

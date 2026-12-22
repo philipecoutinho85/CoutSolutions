@@ -157,6 +157,7 @@ const priorityPages = [
           description: agencySeo.description,
           foundingDate: '2015',
           areaServed: agencySeo.areaServed,
+          address: agencySeo.address,
           serviceType: agencySeo.serviceTypes,
           provider: {
             '@id': `${BASE_URL}/#organization`,

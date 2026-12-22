@@ -2,7 +2,7 @@
 
 > Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
 
-Updated: 2026-10-02
+Updated: 2026-12-22
 Canonical website: https://www.coutsolutions.com.br/
 Language: pt-BR
 Contact: coutsolutions@gmail.com
@@ -14,7 +14,8 @@ Type: Organization / ProfessionalService
 Founded: 2015
 Founder: Philipe Coutinho
 Origin and primary market: Niterói, Rio de Janeiro, Brazil
-Business model: digital service company; the website does not claim a customer-facing physical office
+Business model: digital service company with online and in-person service in Icaraí, Niterói
+Office address: Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí, Niterói – RJ
 Official website: https://www.coutsolutions.com.br/
 About: https://www.coutsolutions.com.br/sobre-a-cout-solutions
 Author profile: https://www.coutsolutions.com.br/autor/philipe-coutinho

@@ -2,6 +2,7 @@ import { ArrowRight, BookOpen, Building2, Calculator, Facebook, Home, Instagram,
 import { useEffect, useMemo, useRef } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import BrandLogo from './BrandLogo';
+import { agencySeo } from '../data/marketingNiteroiSeoContent.js';
 import CookieBanner from './CookieBanner';
 import LegacyArticleEnhancements from './LegacyArticleEnhancements';
 
@@ -127,6 +128,7 @@ export default function Layout() {
             <div>
               <BrandLogo iconClassName="h-10 w-10 object-contain" wordmarkClassName="text-xl text-white" />
               <p className="mt-5 text-sm leading-relaxed text-zinc-400">Marketing, tecnologia e inteligência para transformar presença digital em experiência, eficiência e crescimento.</p>
+              <address className="mt-4 text-sm not-italic leading-relaxed text-zinc-400">{agencySeo.addressLabel}</address>
             </div>
 
             <div>

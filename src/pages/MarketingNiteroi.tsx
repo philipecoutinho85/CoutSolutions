@@ -118,6 +118,7 @@ export default function MarketingNiteroi() {
           url: canonicalUrl,
           description: metaDescription,
           areaServed,
+          address: agencySeo.address,
           foundingDate: '2015',
           serviceType: serviceTypes,
           provider: {
