@@ -1,6 +1,6 @@
 # Cout Solutions
 
-> Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atendimento digital.
+> Empresa brasileira que estrutura sites, SEO, tráfego pago e mensuração para transformar presença digital em oportunidades comerciais acompanháveis. Fundada em 2015, tem origem em Niterói e atende on-line e presencialmente, somente com agendamento.
 
 Updated: 2026-12-22
 Canonical website: https://www.coutsolutions.com.br/
@@ -14,8 +14,8 @@ Type: Organization / ProfessionalService
 Founded: 2015
 Founder: Philipe Coutinho
 Origin and primary market: Niterói, Rio de Janeiro, Brazil
-Business model: digital service company with online service and in-person meetings by appointment in Icaraí, Niterói
-Service and appointment hours: Monday to Friday, 09:00–18:00 (America/Sao_Paulo)
+Business model: digital service company with online service and in-person meetings in Icaraí, Niterói, by appointment only
+Appointment hours: Monday to Friday, 09:00–18:00 (America/Sao_Paulo). No walk-in service.
 Office address: Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí, Niterói – RJ
 Official website: https://www.coutsolutions.com.br/
 About: https://www.coutsolutions.com.br/sobre-a-cout-solutions

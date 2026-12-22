@@ -27,7 +27,9 @@ export default function SitesHeroArtwork() {
       <div className="sites-hero-artwork" ref={artworkRef} aria-hidden="true">
         <div className="sites-hero-cinema">
           <img
-            src="/images/sites-niteroi-commercial-hero.png"
+            src="/images/sites-niteroi-commercial-hero-1536.webp"
+            srcSet="/images/sites-niteroi-commercial-hero-768.webp 768w, /images/sites-niteroi-commercial-hero-1536.webp 1536w"
+            sizes="(max-width: 640px) 100vw, (max-width: 1000px) 640px, 63vw"
             width={1536}
             height={1024}
             alt=""

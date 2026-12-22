@@ -368,6 +368,11 @@ for (const page of pages) {
     page.route
   );
 
+  if (page.route === '/criacao-de-sites-em-niteroi') {
+    const heroPreload = '<link rel="preload" as="image" type="image/webp" href="/images/sites-niteroi-commercial-hero-1536.webp" imagesrcset="/images/sites-niteroi-commercial-hero-768.webp 768w, /images/sites-niteroi-commercial-hero-1536.webp 1536w" imagesizes="(max-width: 768px) 100vw, 60vw" fetchpriority="high" />';
+    if (!html.includes(heroPreload)) html = html.replace('</head>', `  ${heroPreload}\n</head>`);
+  }
+
   await writeFile(outputPath, html, 'utf8');
   console.log(`Enhanced priority static SEO: ${outputPath}`);
 }

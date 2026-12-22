@@ -114,7 +114,7 @@ export default function MarketingNiteroi() {
         {
           '@type': 'ProfessionalService',
           '@id': `${canonicalUrl}#professional-service`,
-          name: 'Cout Solutions — Agência de Marketing em Niterói',
+          name: 'Cout Solutions',
           url: canonicalUrl,
           description: metaDescription,
           areaServed,

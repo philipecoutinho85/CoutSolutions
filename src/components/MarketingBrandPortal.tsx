@@ -57,7 +57,7 @@ export default function MarketingBrandPortal() {
           />
           <img
             className="mn-brand-portal-image"
-            src="/images/marketing-brand-portal.png"
+            src="/images/marketing-brand-portal-1536.webp"
             width={1536}
             height={1024}
             alt=""

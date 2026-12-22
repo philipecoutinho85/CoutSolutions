@@ -117,6 +117,8 @@ export default function CriacaoDeSitesNiteroiPriority() {
       ogImage: "https://www.coutsolutions.com.br/logo.svg",
     });
 
+    document.querySelector<HTMLScriptElement>('#seo-static-route-schema')?.remove();
+
     const cleanupJsonLd = createJsonLdScript(
       "json-ld-criacao-sites-niteroi-experience",
       {

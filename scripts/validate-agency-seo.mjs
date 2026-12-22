@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { agencySeo } from '../src/data/marketingNiteroiSeoContent.js';
 
 const url = 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi';
@@ -32,7 +32,7 @@ const faqPage = graph.find(entry => entry['@type'] === 'FAQPage');
 assert.ok(faqPage, 'FAQPage ausente');
 assert.deepEqual(faqPage.mainEntity.map(entry => [entry.name, entry.acceptedAnswer.text]), agencySeo.faqs.map(faq => [faq.question, faq.answer]), 'FAQPage divergente');
 const service = graph.find(entry => entry['@type'] === 'ProfessionalService');
-assert.ok(service && service.name === 'Cout Solutions — Agência de Marketing em Niterói', 'ProfessionalService inconsistente');
+assert.ok(service && service.name === 'Cout Solutions', 'ProfessionalService inconsistente');
 console.log('PASS — agência Niterói: title, canonical, H1, links, FAQ e Schema validados.');
 
 const mobileHero = await readFile('dist/images/marketing-brand-portal-768.webp');
@@ -116,3 +116,65 @@ for (const image of ['sites-niteroi-commercial-hero-1536.webp', 'sites-niteroi-c
 assert.ok(vercel.redirects.some(rule => rule.source === '/apresentacao-institucional.html' && rule.permanent));
 assert.ok(vercel.headers.some(rule => rule.source === '/apresentacao-institucional' && rule.headers.some(header => header.key === 'X-Robots-Tag' && header.value.includes('noindex'))));
 console.log('PASS — endereço local, imagens WebP responsivas e apresentação institucional.');
+
+ 
+// Guard the agreed SEO corrections against regressions in the final build.
+async function* walk(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = dir + '/' + entry.name;
+    if (entry.isDirectory()) yield* walk(path);
+    else if (entry.isFile()) yield path;
+  }
+}
+const heavyReferences = /case-automotive-original\.png|marketing-brand-portal\.png|sites-niteroi-commercial-hero\.png/;
+assert.doesNotMatch(homepage, heavyReferences, 'PNG pesado referenciado na Home');
+for await (const path of walk('dist/assets')) {
+  if (/\.(?:css|m?js)$/.test(path)) {
+    assert.doesNotMatch(await readFile(path, 'utf8'), heavyReferences, 'PNG pesado referenciado em ' + path);
+  }
+}
+for await (const path of walk('dist')) {
+  if (path.endsWith('.html')) {
+    assert.doesNotMatch(await readFile(path, 'utf8'), /sem implicar atendimento presencial|unidade física aberta ao público/i, 'Atendimento inconsistente em ' + path);
+  }
+}
+const desktopHero = await readFile('dist/images/marketing-brand-portal-1536.webp');
+assert.ok(desktopHero.length > 1000 && desktopHero.length < 200_000, 'Imagem desktop ausente ou pesada');
+assert.equal(desktopHero.toString('ascii', 0, 4), 'RIFF');
+assert.equal(desktopHero.toString('ascii', 8, 12), 'WEBP');
+assert.equal(desktopHero.readUInt32LE(4) + 8, desktopHero.length, 'WebP truncado');
+assert.equal(desktopHero.toString('ascii', 12, 16), 'VP8 ', 'WebP desktop inválido');
+assert.deepEqual([...desktopHero.subarray(23, 26)], [157, 1, 42], 'Cabeçalho VP8 inválido');
+assert.equal(desktopHero.readUInt16LE(26) & 0x3fff, 1536);
+assert.equal(desktopHero.readUInt16LE(28) & 0x3fff, 1024);
+assert.ok(html.includes('href="/images/marketing-brand-portal-1536.webp" type="image/webp" media="(min-width: 1000.02px)"'), 'Preload desktop ausente');
+const getUpdated = (content) => {
+  const dates = [...content.matchAll(/^Updated: (\d{4}-\d{2}-\d{2})$/gm)];
+  assert.equal(dates.length, 1, 'Data Updated ausente ou duplicada');
+  return dates[0][1];
+};
+assert.equal(getUpdated(await readFile('dist/llms.txt', 'utf8')), getUpdated(await readFile('public/llms.txt', 'utf8')), 'Data llms.txt divergente');
+const homeEntities = [...homepage.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+  .flatMap(match => JSON.parse(match[1])['@graph'] ?? []);
+for (const id of ['#organization', '#professional-service']) {
+  const entity = homeEntities.find(entry => entry['@id'] === 'https://www.coutsolutions.com.br/' + id);
+  assert.deepEqual(entity?.address, agencySeo.address, 'Endereço divergente: ' + id);
+}
+const aboutHtml = await readFile('dist/sobre-a-cout-solutions/index.html', 'utf8');
+assert.ok(aboutHtml.includes('somente com agendamento'), 'Atendimento por agendamento ausente na página Sobre');
+const sitesHeroPreload = '<link rel="preload" as="image" type="image/webp" href="/images/sites-niteroi-commercial-hero-1536.webp" imagesrcset="/images/sites-niteroi-commercial-hero-768.webp 768w, /images/sites-niteroi-commercial-hero-1536.webp 1536w" imagesizes="(max-width: 768px) 100vw, 60vw" fetchpriority="high" />';
+assert.equal(sitesHtml.split(sitesHeroPreload).length - 1, 1, 'Preload de sites ausente ou duplicado');
+const sitesReact = await readFile('src/pages/CriacaoDeSitesNiteroiPriority.tsx', 'utf8');
+assert.ok(sitesReact.includes('sizes="(max-width: 768px) 100vw, 60vw"'), 'Sizes do preload e da imagem divergentes');
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const sourceSitemap = await readFile('public/sitemap.xml', 'utf8');
+const sitemapDate = (xml, route) => {
+  const entry = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)]
+    .find(match => match[1] === 'https://www.coutsolutions.com.br' + route);
+  assert.ok(entry, 'Rota ausente no sitemap: ' + route);
+  return entry[2];
+};
+for (const route of ['/', '/agencia-de-marketing-em-niteroi', '/criacao-de-sites-em-niteroi', '/servicos/criacao-de-sites', '/sobre-a-cout-solutions']) {
+  assert.equal(sitemapDate(sitemap, route), sitemapDate(sourceSitemap, route), 'lastmod revertido: ' + route);
+}
+console.log('PASS — regressões SEO: PNGs, WebP desktop, agendamento, llms, endereços, preload e sitemap.');

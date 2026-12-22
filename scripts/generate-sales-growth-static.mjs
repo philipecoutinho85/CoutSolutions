@@ -191,7 +191,6 @@ const llmsPath = join('dist', 'llms.txt');
 let llms = await readFile(llmsPath, 'utf8');
 if (!llms.includes(canonicalUrl)) {
   llms = llms.replace('## Citable editorial content', `## Citable editorial content\n\n- How to sell more by connecting demand, qualified leads and commercial measurement: ${canonicalUrl}`);
-  llms = llms.replace(/Updated: \d{4}-\d{2}-\d{2}/, `Updated: ${article.dateModified}`);
   await writeFile(llmsPath, llms, 'utf8');
 }
 

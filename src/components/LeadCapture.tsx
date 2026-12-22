@@ -298,7 +298,7 @@ export default function LeadCapture() {
                   </div>
                 </div>
 
-                <form data-lead-form="true" data-analytics-ignore="true" onSubmit={handleSubmit} className="space-y-5 px-6 py-10 sm:px-10 sm:py-12">
+                <form data-lead-form="true" data-analytics-ignore="true" onSubmit={handleSubmit} className="space-y-5 px-6 py-10 sm:px-10 sm:py-12 [&_label.growth-check>span]:!text-slate-700 dark:[&_label.growth-check>span]:!text-slate-300 [&_a[href=&quot;/privacy&quot;]]:!text-slate-700 dark:[&_a[href=&quot;/privacy&quot;]]:!text-slate-300">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="flex flex-col gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
                       Nome

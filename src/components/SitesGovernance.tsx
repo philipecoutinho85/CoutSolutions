@@ -17,7 +17,9 @@ export default function SitesGovernance() {
               </Link>
             </div>
           </div>
-          <img className="site-study-image" src="/images/case-automotive-original.png"
+          <img className="site-study-image" src="/images/case-automotive-original-1536.webp"
+            srcSet="/images/case-automotive-original-768.webp 768w, /images/case-automotive-original-1536.webp 1536w"
+            sizes="(max-width: 768px) 100vw, 50vw"
             width="1672" height="941" loading="lazy"
             alt="Veículo grafite com a carroceria iluminada em um cenário escuro" />
         </div>
