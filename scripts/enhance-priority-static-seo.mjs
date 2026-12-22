@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { agencySeo } from '../src/data/marketingNiteroiSeoContent.js';
 
 const DIST_DIR = 'dist';
 const BASE_URL = 'https://www.coutsolutions.com.br';
@@ -17,6 +18,7 @@ const pages = [
     areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
     cta: 'Solicitar orçamento',
     contactHref: '#contact',
+    attendance: agencySeo.attendance,
     sections: [
       {
         title: 'O formato certo para o seu projeto.',
@@ -285,7 +287,7 @@ function renderStaticContent(page) {
   const links = `<nav aria-label="Conteúdos e serviços relacionados" style="margin-top:46px;border-top:1px solid #e2e8f0;padding-top:30px"><h2 style="font-size:26px;line-height:1.2;margin:0 0 16px;color:#0f172a">Conteúdos e serviços relacionados</h2><ul style="padding-left:22px;line-height:1.9">${page.links.map(([href, label]) => `<li><a href="${escapeHtml(href)}" style="color:#9f1239;font-weight:700">${escapeHtml(label)}</a></li>`).join('')}</ul></nav>`;
   const faq = `<section style="margin-top:46px"><h2 style="font-size:28px;line-height:1.2;margin:0 0 18px">Perguntas frequentes</h2>${page.faqs.map(([question, answer]) => `<article style="margin:0 0 22px"><h3 style="font-size:19px;margin:0 0 8px">${escapeHtml(question)}</h3><p style="margin:0;color:#475569;line-height:1.75">${escapeHtml(answer)}</p></article>`).join('')}</section>`;
 
-  return `<main id="seo-static-content" data-seo-static="priority-v2" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">${escapeHtml(page.label)}</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p><p style="margin-top:32px"><a href="${escapeHtml(page.contactHref ?? '/#contact')}" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">${escapeHtml(page.cta)}</a></p>${sections}${links}${faq}</main>`;
+  return `<main id="seo-static-content" data-seo-static="priority-v2" style="max-width:960px;margin:0 auto;padding:110px 24px 72px;font-family:Inter,Arial,sans-serif;color:#0f172a"><p style="font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fd3661;margin:0 0 16px">${escapeHtml(page.label)}</p><h1 style="font-size:clamp(34px,6vw,58px);line-height:1.08;margin:0 0 24px">${escapeHtml(page.heading)}</h1><p style="font-size:20px;line-height:1.7;color:#475569;margin:0">${escapeHtml(page.summary)}</p>${page.attendance ? `<p>${escapeHtml(page.attendance)}</p>` : ''}<p style="margin-top:32px"><a href="${escapeHtml(page.contactHref ?? '/#contact')}" style="display:inline-block;background:#fd3661;color:#fff;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:10px">${escapeHtml(page.cta)}</a></p>${sections}${links}${faq}</main>`;
 }
 
 function buildSchema(page) {
@@ -324,7 +326,8 @@ function buildSchema(page) {
           '@id': `${BASE_URL}/#organization`,
           '@type': 'Organization',
           name: 'Cout Solutions',
-          url: `${BASE_URL}/`
+          url: `${BASE_URL}/`,
+          ...(page.attendance ? { address: agencySeo.address } : {})
         }
       },
       {

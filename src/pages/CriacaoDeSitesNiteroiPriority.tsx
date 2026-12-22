@@ -7,6 +7,7 @@ import {
   restoreDefaultSeoMeta,
 } from "../lib/seoMeta";
 import "../styles/sites-editorial.css";
+import { agencySeo } from "../data/marketingNiteroiSeoContent.js";
 
 const canonicalUrl =
   "https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi";
@@ -134,6 +135,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               "@type": "Organization",
               name: "Cout Solutions",
               url: "https://www.coutsolutions.com.br/",
+              address: agencySeo.address,
             },
           },
           {
@@ -193,7 +195,9 @@ export default function CriacaoDeSitesNiteroiPriority() {
           </div>
           <img
             className="se-hero-image"
-            src="/images/sites-niteroi-commercial-hero.png"
+            src="/images/sites-niteroi-commercial-hero-1536.webp"
+            srcSet="/images/sites-niteroi-commercial-hero-768.webp 768w, /images/sites-niteroi-commercial-hero-1536.webp 1536w"
+            sizes="(max-width: 768px) 100vw, 60vw"
             width="1536"
             height="1024"
             alt="Conceito de site apresentado em computador e celular com a identidade da Cout Solutions"
@@ -437,6 +441,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
               Conte quais serviços quer divulgar e o que espera do novo site. Se
               já tiver um endereço, envie também para a avaliação.
             </p>
+            <p>{agencySeo.attendance}</p>
             <Link className="se-button se-button-primary" to={contactTarget}>
               Solicitar orçamento <ArrowRight size={18} aria-hidden="true" />
             </Link>

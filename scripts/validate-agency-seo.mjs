@@ -100,3 +100,19 @@ for (const route of legacyRoutes) {
   assert.ok(vercel.redirects.indexOf(rule) < vercel.redirects.findIndex(entry => entry.source === '/:path*'), 'Redirecionamento deve preceder a normalização de host');
 }
 console.log('PASS — H1, canonical, links de criação de sites e redirecionamentos legados.');
+
+assert.deepEqual(service.address, agencySeo.address, 'Endereço estruturado da agência divergente');
+for (const source of [main, sitesMain, homepage]) {
+  assert.ok(source.includes(agencySeo.addressLabel), 'Endereço confirmado deve aparecer no HTML inicial');
+}
+assert.ok(homepage.includes('/images/case-automotive-original-768.webp') && homepage.includes('/images/case-automotive-original-1536.webp'));
+for (const image of ['sites-niteroi-commercial-hero-1536.webp', 'sites-niteroi-commercial-hero-768.webp', 'case-automotive-original-1536.webp', 'case-automotive-original-768.webp']) {
+  const bytes = await readFile('dist/images/' + image);
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+  assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, 'WebP truncado: ' + image);
+  assert.ok(bytes.length < 200000, 'Imagem excede orçamento: ' + image);
+}
+assert.ok(vercel.redirects.some(rule => rule.source === '/apresentacao-institucional.html' && rule.permanent));
+assert.ok(vercel.headers.some(rule => rule.source === '/apresentacao-institucional' && rule.headers.some(header => header.key === 'X-Robots-Tag' && header.value.includes('noindex'))));
+console.log('PASS — endereço local, imagens WebP responsivas e apresentação institucional.');

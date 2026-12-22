@@ -1,11 +1,13 @@
-export default `<footer class="footer"><div class="wrap"><div class="footer-row"><div><p class="prototype">Cout Solutions · Experiência digital</p><p class="footer-line">© 2026 Cout Solutions</p></div><div class="footer-links"><a href="/criacao-de-sites-em-niteroi">Criação de sites em Niterói</a><a href="/agencia-de-marketing-em-niteroi">Agência de marketing digital em Niterói</a><a href="https://www.instagram.com/cout_solutions/" rel="noopener noreferrer" target="_blank">Instagram ↗</a><a href="https://www.linkedin.com/company/cout-solutions/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="#inicio">Voltar ao início ↑</a></div></div></div></footer>
+import { agencySeo } from '../../data/marketingNiteroiSeoContent.js';
+
+export default `<footer class="footer"><div class="wrap"><div class="footer-row"><div><p class="prototype">Cout Solutions · Experiência digital</p><p class="footer-line">© 2026 Cout Solutions</p><p class="footer-line">${agencySeo.addressLabel}</p></div><div class="footer-links"><a href="/criacao-de-sites-em-niteroi">Criação de sites em Niterói</a><a href="/agencia-de-marketing-em-niteroi">Agência de marketing digital em Niterói</a><a href="https://www.instagram.com/cout_solutions/" rel="noopener noreferrer" target="_blank">Instagram ↗</a><a href="https://www.linkedin.com/company/cout-solutions/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="#inicio">Voltar ao início ↑</a></div></div></div></footer>
 
 <dialog aria-labelledby="case-dialog-title" class="case-dialog-immersive" id="case-dialog">
   <button aria-label="Fechar conceito" class="dialog-close">×</button>
   <div class="case-modal-shell">
     <section class="case-modal-hero" aria-labelledby="case-dialog-title">
       <div class="case-modal-media">
-        <img alt="Estudo visual de um automóvel conceitual grafite em um ambiente escuro" height="941" loading="lazy" src="/images/case-automotive-original.png" width="1672"/>
+        <img alt="Estudo visual de um automóvel conceitual grafite em um ambiente escuro" height="864" loading="lazy" src="/images/case-automotive-original-1536.webp" srcset="/images/case-automotive-original-768.webp 768w, /images/case-automotive-original-1536.webp 1536w" sizes="100vw" width="1536"/>
         <div class="case-modal-light" aria-hidden="true"></div>
         <div class="case-modal-grid" aria-hidden="true"></div>
         <p class="case-modal-frame-label">COUT LAB · AUTOMOTIVE / 01</p>
