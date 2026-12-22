@@ -129,6 +129,7 @@ export default function Layout() {
               <BrandLogo iconClassName="h-10 w-10 object-contain" wordmarkClassName="text-xl text-white" />
               <p className="mt-5 text-sm leading-relaxed text-zinc-400">Marketing, tecnologia e inteligência para transformar presença digital em experiência, eficiência e crescimento.</p>
               <address className="mt-4 text-sm not-italic leading-relaxed text-zinc-400">{agencySeo.addressLabel}</address>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{agencySeo.scheduleLabel}</p>
             </div>
 
             <div>
