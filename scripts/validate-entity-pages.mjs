@@ -21,3 +21,11 @@ for (const item of cases) {
   assert.equal([...html.matchAll(/id="seo-static-route-schema"/g)].length, 1, `Expected one static page schema: ${item.slug}`);
   console.log(`PASS entity SEO: ${item.slug} (${words.length} words)`);
 }
+
+// Preserve the two visible contextual links in the shared home markup.
+const home = await readFile('dist/index.html', 'utf8');
+const aboutSection = home.match(/<section\b[^>]*\bid="sobre"[^>]*>[\s\S]*?<\/section>/)?.[0] ?? '';
+assert.ok(aboutSection.includes('href="/agencia-de-marketing-em-niteroi"'), 'Home About section: missing agency link');
+assert.ok(aboutSection.includes('href="/criacao-de-sites-em-niteroi"'), 'Home About section: missing sites link');
+assert.ok(!home.includes('100% digital'), 'Home: exclusive digital service claim is inconsistent with appointment-based attendance');
+console.log('PASS home contextual commercial links and appointment copy');
