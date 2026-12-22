@@ -144,6 +144,26 @@
       "permanent": true
     },
     {
+      "source": "/category/marketing",
+      "destination": "https://www.coutsolutions.com.br/insights",
+      "permanent": true
+    },
+    {
+      "source": "/potencialize-seu-negocio-e-atraia-mais-clientes-com-marketing-digital",
+      "destination": "https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital",
+      "permanent": true
+    },
+    {
+      "source": "/blog/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia",
+      "destination": "https://www.coutsolutions.com.br/insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia",
+      "permanent": true
+    },
+    {
+      "source": "/o-poder-do-marketing-digital",
+      "destination": "https://www.coutsolutions.com.br/insights/o-poder-do-marketing-digital",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "coutsolutions.com.br" }],
       "destination": "https://www.coutsolutions.com.br/:path*",

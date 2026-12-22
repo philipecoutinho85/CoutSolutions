@@ -9,8 +9,8 @@ const pages = [
     route: '/criacao-de-sites-em-niteroi',
     title: 'Criação de Sites em Niterói para Empresas | Cout Solutions',
     description: 'Criação de sites em Niterói com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.',
-    label: 'Criação de sites em Niterói',
-    heading: 'Sites em Niterói com estratégia, SEO e conversão',
+    label: 'Sites profissionais',
+    heading: 'Criação de sites em Niterói com estratégia, SEO e conversão',
     summary: 'Sites profissionais e landing pages para apresentar seus serviços, facilitar o contato e acompanhar os pedidos de orçamento.',
     serviceName: 'Criação de sites em Niterói',
     serviceType: ['Criação de sites em Niterói', 'Sites institucionais profissionais', 'Landing pages comerciais', 'SEO técnico para sites', 'Copy e posicionamento', 'UX e experiência mobile', 'Mensuração e conversão digital'],
@@ -48,7 +48,9 @@ const pages = [
     ],
     links: [
       ['/seo-em-niteroi', 'Conheça o trabalho de SEO em Niterói'],
-      ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page']
+      ['/insights/site-institucional-ou-landing-page', 'Site institucional ou landing page'],
+      ['/agencia-de-marketing-em-niteroi', 'Agência de marketing digital em Niterói'],
+      ['/insights/quanto-custa-criar-site-profissional-niteroi', 'Quanto custa criar um site profissional em Niterói?']
     ],
     faqs: [
       ['O que está incluído na criação de um site profissional?', 'O escopo é definido conforme o objetivo de cada empresa. O projeto pode contemplar planejamento da estrutura, design responsivo, organização de conteúdo, fundamentos técnicos de SEO, formulários, mensuração e integrações. As funcionalidades são definidas após a análise das necessidades do negócio.'],

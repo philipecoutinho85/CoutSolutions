@@ -144,6 +144,8 @@ export default function Layout() {
               <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-white">Serviços</h3>
               <ul className="mt-5 space-y-3 text-sm text-zinc-400">
                 {serviceLinks.map((service) => <li key={service.path}><Link to={service.path} className="hover:text-[#fd3661]">{service.name}</Link></li>)}
+                <li><Link to="/agencia-de-marketing-em-niteroi" className="hover:text-[#fd3661]">Agência de marketing digital em Niterói</Link></li>
+                <li><Link to="/criacao-de-sites-em-niteroi" className="hover:text-[#fd3661]">Criação de sites em Niterói</Link></li>
               </ul>
             </div>
 
