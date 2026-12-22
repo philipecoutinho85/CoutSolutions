@@ -219,7 +219,6 @@ if (!llms.includes(canonicalUrl)) {
     '## Citable editorial content',
     `## Citable editorial content\n\n- Claude watermark, authorship and AI content trust: ${canonicalUrl}`
   );
-  llms = llms.replace(/Updated: \d{4}-\d{2}-\d{2}/, `Updated: ${article.dateModified}`);
   await writeFile(llmsPath, llms, 'utf8');
 }
 

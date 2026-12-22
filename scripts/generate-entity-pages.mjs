@@ -16,7 +16,7 @@ const pages = [
         title: 'Origem e atuação',
         paragraphs: [
           'A Cout Solutions é uma empresa de marketing e tecnologia com origem em Niterói, no Rio de Janeiro. Criada em 2015, atua no planejamento e na execução de projetos digitais para empresas que precisam melhorar sua presença na internet, estruturar a captação de contatos e conectar canais de aquisição à operação comercial.',
-          'A operação é digital. A origem em Niterói ajuda a contextualizar a atuação local, sem implicar atendimento presencial ou uma unidade física aberta ao público.'
+          'O atendimento é on-line para todo o Brasil e presencial em Icaraí, Niterói, somente com agendamento. O endereço é Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí, Niterói – RJ.'
         ]
       },
       {

@@ -188,7 +188,9 @@ export default function SitesService() {
         <section className="mn-hero" id="inicio" aria-labelledby="sites-niteroi-hero-title">
           <div className="sites-hero-artwork" aria-hidden="true">
             <img
-              src="/images/sites-niteroi-commercial-hero.png"
+              src="/images/sites-niteroi-commercial-hero-1536.webp"
+              srcSet="/images/sites-niteroi-commercial-hero-768.webp 768w, /images/sites-niteroi-commercial-hero-1536.webp 1536w"
+              sizes="(max-width: 640px) 100vw, (max-width: 1000px) 640px, 63vw"
               width={1536}
               height={1024}
               alt=""

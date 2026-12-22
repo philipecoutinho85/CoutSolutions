@@ -100,6 +100,10 @@ if (!html.includes(mobileHeroPreload)) {
 }
 // Fetch this route's code ahead of React's lazy import.
 const manifest = JSON.parse(await readFile(join('dist', '.vite', 'manifest.json'), 'utf8'));
+const desktopHeroPreload = '<link rel="preload" as="image" href="/images/marketing-brand-portal-1536.webp" type="image/webp" media="(min-width: 1000.02px)" fetchpriority="high" />';
+if (!html.includes(desktopHeroPreload)) {
+  html = html.replace('</head>', `  ${desktopHeroPreload}\n</head>`);
+}
 const entry = manifest['src/pages/MarketingNiteroi.tsx'];
 if (!entry?.file || !entry.file.startsWith('assets/') || !entry.file.endsWith('.js')) throw new Error('Chunk de agência ausente no manifesto Vite.');
 const routePreload = `<link rel="modulepreload" href="/${escapeHtml(entry.file)}" crossorigin data-agency-route-preload />`;

@@ -96,6 +96,9 @@ export default function AboutCoutSolutions() {
             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
               Por isso, o trabalho começa antes da ferramenta. Entendemos o contexto, identificamos o gargalo e desenhamos a estrutura necessária para que marketing, tecnologia, dados e operação avancem na mesma direção. O objetivo não é executar mais. É investir melhor.
             </p>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              O atendimento é on-line para todo o Brasil e presencial em Icaraí, Niterói, somente com agendamento. O endereço é Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí, Niterói – RJ.
+            </p>
           </div>
           <div className="rounded-3xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-950">
             <h3 className="text-2xl font-black text-slate-900 dark:text-white">Princípios de atuação</h3>

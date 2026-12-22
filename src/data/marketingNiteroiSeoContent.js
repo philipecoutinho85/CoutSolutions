@@ -12,8 +12,8 @@ export const agencySeo = {
     addressRegion: 'RJ',
     addressCountry: 'BR',
   },
-  scheduleLabel: "Atendimento de segunda a sexta, das 9h às 18h. Reuniões presenciais mediante agendamento.",
-  attendance: "Atendemos on-line em todo o Brasil e presencialmente mediante agendamento em Icaraí: Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí, Niterói – RJ. Atendimento de segunda a sexta, das 9h às 18h.",
+  scheduleLabel: "Atendimento somente com agendamento, de segunda a sexta, das 9h às 18h.",
+  attendance: "Atendemos on-line em todo o Brasil e presencialmente em Icaraí, somente com agendamento: Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí, Niterói – RJ. Agenda de segunda a sexta, das 9h às 18h.",
   areaServed: ['Niterói', 'Icaraí', 'Centro de Niterói', 'Santa Rosa', 'São Francisco', 'Região Oceânica', 'Pendotiba', 'Rio de Janeiro', 'Brasil'],
   serviceTypes: ['Agência de marketing digital em Niterói', 'Marketing digital em Niterói', 'Estratégia de marketing digital', 'Growth marketing', 'SEO local em Niterói', 'Criação de sites em Niterói', 'Gestão de tráfego pago', 'CRM, automação e mensuração digital'],
   caseExamples: [
@@ -47,7 +47,7 @@ export const agencySeo = {
   },
   {
     question: 'A Cout Solutions trabalha apenas com empresas de Niterói?',
-    answer: 'Atendemos empresas de Niterói e de outras regiões do Brasil. O atendimento é on-line e as reuniões presenciais em Icaraí, Niterói, são realizadas mediante agendamento, de segunda a sexta, das 9h às 18h.',
+    answer: 'Atendemos empresas de Niterói e de outras regiões do Brasil. O atendimento é on-line ou presencial em Icaraí, Niterói, sempre com agendamento, de segunda a sexta, das 9h às 18h.',
   },
   {
     question: 'SEO, tráfego pago e criação de sites precisam ser contratados juntos?',

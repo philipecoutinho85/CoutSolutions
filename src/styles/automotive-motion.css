@@ -35,7 +35,7 @@ html.cout-astra-active .case .automotive-film > .automotive-photo {
 html.cout-astra-active .case .automotive-pass {
   position: absolute;
   inset: 0;
-  background: url('/images/case-automotive-original.png') center / 100% 100% no-repeat;
+  background: url('/images/case-automotive-original-1536.webp') center / 100% 100% no-repeat;
   pointer-events: none;
   mix-blend-mode: screen;
 }
@@ -139,6 +139,11 @@ html.cout-astra-active .no-motion .automotive-room-glow { transform: none; }
   html.cout-astra-active .case .automotive-room-glow { inset: 45% -8% 0 0; }
   html.cout-astra-active .case .automotive-camera { transform: none; }
   html.cout-astra-active .case .automotive-body-light { filter: brightness(1.4); }
+}
+@media (max-width: 768px) {
+  html.cout-astra-active .case .automotive-pass {
+    background-image: url('/images/case-automotive-original-768.webp');
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html.cout-astra-active .case .automotive-film,
