@@ -80,3 +80,23 @@ assert.ok(!journal.includes('<svg') && !journal.includes('<img') && !journal.inc
 
 assert.ok(solutions.includes('solutions-studio'), 'Novo palco de Soluções ausente');
 assert.equal((solutions.match(/class="cs-slide-scope"/g) || []).length, 4, 'Entregas de cada solução preservadas');
+
+const sitesHtml = await readFile('dist/criacao-de-sites-em-niteroi/index.html', 'utf8');
+const sitesMain = sitesHtml.match(/<main id="seo-static-content"[\s\S]*?<\/main>/)?.[0];
+assert.ok(sitesMain, 'Conteúdo estático de criação de sites ausente');
+assert.match(sitesMain, /<h1[^>]*>Criação de sites em Niterói com estratégia, SEO e conversão<\/h1>/);
+assert.equal(count(sitesMain, /<h1\b/g), 1);
+assert.ok(sitesHtml.includes('<link rel="canonical" href="https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi"'));
+for (const route of ['/agencia-de-marketing-em-niteroi', '/insights/quanto-custa-criar-site-profissional-niteroi']) {
+  assert.ok(sitesMain.includes('href="' + route + '"'), 'Link contextual ausente: ' + route);
+}
+assert.ok(homepage.includes('href="/criacao-de-sites-em-niteroi"'), 'Link para criação de sites ausente na Home');
+const vercel = JSON.parse(await readFile('vercel.json', 'utf8'));
+const legacyRoutes = ["/category/marketing","/potencialize-seu-negocio-e-atraia-mais-clientes-com-marketing-digital","/blog/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia","/o-poder-do-marketing-digital"];
+for (const route of legacyRoutes) {
+  const rule = vercel.redirects.find(entry => entry.source === route && !entry.has);
+  const slashRule = vercel.redirects.find(entry => entry.source === route + '/' && !entry.has);
+  assert.ok(rule?.permanent && slashRule?.permanent && rule.destination === slashRule.destination, 'Redirecionamento legado divergente: ' + route);
+  assert.ok(vercel.redirects.indexOf(rule) < vercel.redirects.findIndex(entry => entry.source === '/:path*'), 'Redirecionamento deve preceder a normalização de host');
+}
+console.log('PASS — H1, canonical, links de criação de sites e redirecionamentos legados.');
