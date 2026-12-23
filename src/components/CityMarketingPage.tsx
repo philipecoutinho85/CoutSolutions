@@ -1,8 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowRight, Target, Globe, Search, TrendingUp, Cpu, CheckCircle2, ChevronDown, ChevronUp, MapPin, Award, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect, isSeoSnapshot, routeWebPage } from '../lib/seoMeta';
 
 type Faq = { question: string; answer: string };
 type Service = { title: string; description: string; icon: typeof Target };
@@ -63,20 +63,12 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
   const hasHeroVisual = Boolean(heroVisual);
   const usesNiteroiLayout = routePath === '/agencia-de-marketing-em-niteroi';
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
-    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
-    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === routePath;
-
-    if (staticRouteSchema && !staticSchemaMatchesRoute) {
-      staticRouteSchema.remove();
-    }
-
-    const cleanupJsonLd = staticSchemaMatchesRoute
-      ? () => staticRouteSchema?.remove()
-      : createJsonLdScript(`json-ld-marketing-${routePath.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`, {
+    const cleanupJsonLd = createJsonLdScript(`json-ld-marketing-${routePath.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`, {
           '@context': 'https://schema.org',
           '@graph': [
+        routeWebPage(metaTitle, metaDescription, canonicalUrl),
             {
               '@type': 'ProfessionalService',
               '@id': `${canonicalUrl}#professional-service`,
@@ -174,7 +166,7 @@ export default function CityMarketingPage({ cityName, routePath, metaTitle, meta
 
       <section className="bg-slate-900 px-6 py-20 lg:px-20 lg:py-24 text-white relative overflow-hidden"><div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(253,54,97,0.15),transparent_50%)]" /><div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10"><div className="flex flex-col gap-6"><h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">{localTitle}</h2><p className="text-lg leading-relaxed text-slate-300">{localText}</p></div><div className="flex flex-col gap-8 bg-slate-800/50 p-8 rounded-2xl border border-slate-700 backdrop-blur-sm"><h3 className="text-2xl font-bold">Por que escolher a Cout Solutions</h3><ul className="flex flex-col gap-4">{reasons.map((item) => <li key={item} className="flex items-center gap-3 text-lg text-slate-200"><CheckCircle2 className="h-6 w-6 text-[#fd3661] flex-shrink-0" /><span>{item}</span></li>)}</ul></div></div></section>
 
-      <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50"><div className="mx-auto max-w-3xl"><div className="mb-12 text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">Perguntas frequentes sobre agência de marketing em {cityName}</h2></div><div className="flex flex-col gap-4">{faqs.map((faq, index) => <div key={faq.question} className="rounded-xl border border-slate-200 bg-white overflow-hidden transition-all dark:border-slate-800 dark:bg-slate-900"><button onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between p-6 text-left focus:outline-none"><span className="text-lg font-bold text-slate-900 dark:text-white pr-4">{faq.question}</span>{openFaq === index ? <ChevronUp className="h-5 w-5 text-[#fd3661] flex-shrink-0" /> : <ChevronDown className="h-5 w-5 text-slate-400 flex-shrink-0" />}</button><AnimatePresence>{openFaq === index && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}><div className="px-6 pb-6 text-base leading-relaxed text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-4">{faq.answer}</div></motion.div>}</AnimatePresence></div>)}</div></div></section>
+      <section className="bg-slate-50 px-6 py-20 lg:px-20 lg:py-24 dark:bg-slate-950/50"><div className="mx-auto max-w-3xl"><div className="mb-12 text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl dark:text-white">Perguntas frequentes sobre agência de marketing em {cityName}</h2></div><div className="flex flex-col gap-4">{faqs.map((faq, index) => <div key={faq.question} className="rounded-xl border border-slate-200 bg-white overflow-hidden transition-all dark:border-slate-800 dark:bg-slate-900"><button onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between p-6 text-left focus:outline-none"><span className="text-lg font-bold text-slate-900 dark:text-white pr-4">{faq.question}</span>{openFaq === index ? <ChevronUp className="h-5 w-5 text-[#fd3661] flex-shrink-0" /> : <ChevronDown className="h-5 w-5 text-slate-400 flex-shrink-0" />}</button><AnimatePresence>{(isSeoSnapshot() || openFaq === index) && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}><div className="px-6 pb-6 text-base leading-relaxed text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-4">{faq.answer}</div></motion.div>}</AnimatePresence></div>)}</div></div></section>
     </div>
   );
 }

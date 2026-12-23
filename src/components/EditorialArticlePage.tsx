@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -11,7 +10,7 @@ import {
   RefreshCw,
   Timer
 } from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 
 type InlineLink = {
   label: string;
@@ -164,20 +163,14 @@ export default function EditorialArticlePage({ article }: { article: EditorialAr
     .filter(Boolean).length;
   const readingMinutes = Math.max(4, Math.ceil(wordCount / 210));
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: article.metaTitle,
       description: article.metaDescription,
       canonicalUrl,
-      ogImage: article.image
+      ogImage: article.image,
+      ogType: 'article'
     });
-
-    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
-    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === routePath;
-
-    if (staticRouteSchema && !staticSchemaMatchesRoute) {
-      staticRouteSchema.remove();
-    }
 
     const graph: Record<string, unknown>[] = [
       {
@@ -188,7 +181,7 @@ export default function EditorialArticlePage({ article }: { article: EditorialAr
         url: canonicalUrl,
         image: {
           '@type': 'ImageObject',
-          url: article.image
+          url: new URL(article.image, canonicalUrl).href
         },
         inLanguage: 'pt-BR',
         datePublished: article.datePublished,
@@ -239,6 +232,13 @@ export default function EditorialArticlePage({ article }: { article: EditorialAr
       }
     ];
 
+    if (article.slug === 'quanto-custa-criar-site-profissional-niteroi') {
+      const imageUrl = new URL(article.image, canonicalUrl).href;
+      graph.push({ '@type': 'ImageObject', '@id': `${canonicalUrl}#article-image`, url: imageUrl, contentUrl: imageUrl, caption: article.imageAlt });
+      const page = graph.find(node => node['@type'] === 'WebPage');
+      if (page) page.primaryImageOfPage = { '@id': `${canonicalUrl}#article-image` };
+    }
+
     if (article.faqs.length) {
       graph.push({
         '@type': 'FAQPage',
@@ -259,9 +259,7 @@ export default function EditorialArticlePage({ article }: { article: EditorialAr
       '@graph': graph
     };
 
-    const cleanupJsonLd = staticSchemaMatchesRoute
-      ? () => staticRouteSchema?.remove()
-      : createJsonLdScript(`json-ld-article-${article.slug}`, schema);
+    const cleanupJsonLd = createJsonLdScript(`json-ld-article-${article.slug}`, schema);
 
     return () => {
       cleanupJsonLd();

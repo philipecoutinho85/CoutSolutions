@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, HelpCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect, routeWebPage } from '../lib/seoMeta';
 
 type Feature = { icon: LucideIcon; title: string; description: string };
 type RelatedLink = { label: string; path: string };
@@ -26,12 +25,13 @@ type Props = {
 };
 
 export default function ServicePageTemplate({ eyebrow, icon: Icon, title, description, canonicalUrl, metaTitle, metaDescription, ctaLabel, features, included, audience, problems, faq, relatedLinks }: Props) {
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
     const schemaId = `schema-${canonicalUrl.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`;
     const cleanupJsonLd = createJsonLdScript(schemaId, {
       '@context': 'https://schema.org',
       '@graph': [
+        routeWebPage(metaTitle, metaDescription, canonicalUrl),
         {
           '@type': 'Service',
           '@id': `${canonicalUrl}#service`,

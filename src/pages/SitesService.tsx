@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import '../styles/sites-niteroi-immersive-hero.css';
 import { Link } from 'react-router-dom';
 import {
@@ -16,11 +16,11 @@ import {
   Target,
   Workflow,
 } from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect, isSeoSnapshot, routeWebPage } from '../lib/seoMeta';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/servicos/criacao-de-sites';
-const metaTitle = 'Criação de Sites Profissionais para Empresas | Cout Solutions';
-const metaDescription = 'Criação de sites profissionais com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.';
+const metaTitle = 'Criação de Sites Profissionais e Landing Pages | Cout Solutions';
+const metaDescription = 'Sites profissionais e landing pages para empresas, com arquitetura comercial, SEO técnico, experiência mobile, formulários e mensuração de conversões.';
 
 const areaServed = ['Brasil'];
 const serviceTypes = ['Criação de sites profissionais', 'Sites institucionais profissionais', 'Landing pages comerciais', 'Web design para empresas', 'SEO técnico para sites', 'UX e experiência mobile', 'Mensuração e conversão digital'];
@@ -123,7 +123,7 @@ function SectionLabel({ index, children }: { index: string; children: string }) 
 export default function SitesService() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: metaTitle,
       description: metaDescription,
@@ -134,6 +134,7 @@ export default function SitesService() {
     const cleanupJsonLd = createJsonLdScript('json-ld-criacao-sites-service-experience', {
       '@context': 'https://schema.org',
       '@graph': [
+        routeWebPage(metaTitle, metaDescription, canonicalUrl),
         {
           '@type': 'Service',
           '@id': `${canonicalUrl}#service`,
@@ -380,7 +381,7 @@ export default function SitesService() {
               </div>
               <div className="mn-accordion">
                 {faqs.map((faq, index) => {
-                  const isOpen = openFaq === index;
+                  const isOpen = isSeoSnapshot() || openFaq === index;
                   return (
                     <article className={isOpen ? 'is-open' : ''} key={faq.question}>
                       <button

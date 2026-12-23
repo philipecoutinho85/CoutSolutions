@@ -19,7 +19,7 @@ import {
   UsersRound,
   Workflow,
 } from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect, isSeoSnapshot, routeWebPage } from '../lib/seoMeta';
 import '../styles/traffic-service-premium.css';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/servicos/trafego-pago';
@@ -207,11 +207,12 @@ export default function TrafficService() {
     };
   }, [motionPaused]);
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({ title: metaTitle, description: metaDescription, canonicalUrl });
     const cleanupJsonLd = createJsonLdScript('json-ld-traffic-service-premium', {
       '@context': 'https://schema.org',
       '@graph': [
+        routeWebPage(metaTitle, metaDescription, canonicalUrl),
         {
           '@type': 'Service',
           '@id': `${canonicalUrl}#service`,
@@ -247,6 +248,10 @@ export default function TrafficService() {
       ],
     });
 
+    return () => { cleanupJsonLd(); cleanupSeo(); restoreDefaultSeoMeta(); };
+  }, []);
+
+  useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('.traffic-premium-route [data-reveal]'));
     let observer: IntersectionObserver | null = null;
@@ -267,9 +272,6 @@ export default function TrafficService() {
 
     return () => {
       observer?.disconnect();
-      cleanupJsonLd();
-      cleanupSeo();
-      restoreDefaultSeoMeta();
     };
   }, []);
 
@@ -485,7 +487,7 @@ export default function TrafficService() {
             </div>
             <div className="tp-faq-list">
               {faqs.map((faq, index) => {
-                const isOpen = openFaq === index;
+                const isOpen = isSeoSnapshot() || openFaq === index;
                 return (
                   <article className={isOpen ? 'is-open' : ''} key={faq.question}>
                     <button type="button" onClick={() => setOpenFaq(isOpen ? null : index)} aria-expanded={isOpen}>
