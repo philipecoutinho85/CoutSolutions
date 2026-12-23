@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowRight, Stethoscope, Search, Target, ShieldCheck, CheckCircle2, ChevronDown, ChevronUp, CalendarCheck, BarChart3, Users, Globe, BrainCircuit, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect, isSeoSnapshot, routeWebPage } from '../lib/seoMeta';
 
 const services = [
   { icon: Search, title: 'SEO para clínicas e consultórios', description: 'Estrutura de páginas, conteúdo e presença local para sua clínica ser encontrada por pacientes que já pesquisam tratamentos, especialidades e serviços de saúde no Google.' },
@@ -27,7 +27,7 @@ const faqs = [
 export default function MarketingClinicas() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const canonicalUrl = 'https://www.coutsolutions.com.br/nichos/marketing-para-clinicas';
     const title = 'Marketing para Clínicas | SEO, Sites, Tráfego e IA | Cout Solutions';
     const description = 'Marketing para clínicas com estratégia digital, criação de sites, SEO local, tráfego pago, automações e IA para atrair pacientes com mais clareza e responsabilidade.';
@@ -36,7 +36,9 @@ export default function MarketingClinicas() {
     const cleanupJsonLd = createJsonLdScript('json-ld-marketing-clinicas', {
       '@context': 'https://schema.org',
       '@graph': [
+        routeWebPage(title, description, canonicalUrl),
         { '@type': 'ProfessionalService', name: 'Cout Solutions', url: canonicalUrl, description, serviceType: ['Marketing para clínicas', 'SEO para clínicas', 'Criação de sites para clínicas', 'Tráfego pago para clínicas', 'Automação comercial para clínicas'], areaServed: ['Brasil', 'Rio de Janeiro', 'Niterói'] },
+        { '@type': 'Service', '@id': `${canonicalUrl}#service`, name: 'Marketing para clínicas', serviceType: 'Marketing digital para clínicas', url: canonicalUrl, description, provider: { '@id': 'https://www.coutsolutions.com.br/#organization' }, areaServed: ['Brasil', 'Rio de Janeiro', 'Niterói'] },
         { '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.coutsolutions.com.br/' }, { '@type': 'ListItem', position: 2, name: 'Marketing para Clínicas', item: canonicalUrl }] }
       ]
@@ -73,7 +75,7 @@ export default function MarketingClinicas() {
 
       <section className="bg-slate-50 px-6 py-20 dark:bg-slate-950/50 lg:px-20 lg:py-24"><div className="mx-auto max-w-5xl rounded-3xl bg-slate-900 p-10 text-center text-white shadow-2xl lg:p-16"><BarChart3 className="mx-auto mb-6 h-12 w-12 text-[#fd3661]" /><h2 className="text-3xl font-black leading-tight tracking-tight sm:text-4xl">Quer transformar o marketing da sua clínica em uma estrutura de crescimento?</h2><p className="mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-slate-300">Solicite uma conversa estratégica para avaliar presença digital, site, SEO, campanhas, atendimento e oportunidades de melhoria na jornada do paciente.</p><Link to="/#contact" className="mx-auto mt-8 inline-flex h-14 min-w-[250px] items-center justify-center gap-2 rounded-lg bg-[#fd3661] px-8 text-lg font-bold text-white transition-all hover:bg-red-600">Falar com a Cout Solutions<ArrowRight className="h-5 w-5" /></Link></div></section>
 
-      <section className="bg-white px-6 py-20 dark:bg-slate-900 lg:px-20 lg:py-24"><div className="mx-auto max-w-3xl"><div className="mb-12 text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">Perguntas frequentes sobre marketing para clínicas</h2></div><div className="flex flex-col gap-4">{faqs.map((faq, index) => <div key={faq.question} className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-all dark:border-slate-800 dark:bg-slate-900"><button onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between p-6 text-left focus:outline-none"><span className="pr-4 text-lg font-bold text-slate-900 dark:text-white">{faq.question}</span>{openFaq === index ? <ChevronUp className="h-5 w-5 shrink-0 text-[#fd3661]" /> : <ChevronDown className="h-5 w-5 shrink-0 text-slate-400" />}</button><AnimatePresence>{openFaq === index && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}><div className="border-t border-slate-100 px-6 pb-6 pt-4 text-base leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">{faq.answer}</div></motion.div>}</AnimatePresence></div>)}</div></div></section>
+      <section className="bg-white px-6 py-20 dark:bg-slate-900 lg:px-20 lg:py-24"><div className="mx-auto max-w-3xl"><div className="mb-12 text-center"><h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">Perguntas frequentes sobre marketing para clínicas</h2></div><div className="flex flex-col gap-4">{faqs.map((faq, index) => <div key={faq.question} className="overflow-hidden rounded-xl border border-slate-200 bg-white transition-all dark:border-slate-800 dark:bg-slate-900"><button onClick={() => setOpenFaq(openFaq === index ? null : index)} className="flex w-full items-center justify-between p-6 text-left focus:outline-none"><span className="pr-4 text-lg font-bold text-slate-900 dark:text-white">{faq.question}</span>{openFaq === index ? <ChevronUp className="h-5 w-5 shrink-0 text-[#fd3661]" /> : <ChevronDown className="h-5 w-5 shrink-0 text-slate-400" />}</button><AnimatePresence>{(isSeoSnapshot() || openFaq === index) && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}><div className="border-t border-slate-100 px-6 pb-6 pt-4 text-base leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">{faq.answer}</div></motion.div>}</AnimatePresence></div>)}</div></div></section>
     </div>
   );
 }

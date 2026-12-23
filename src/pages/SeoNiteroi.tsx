@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { applySeoMeta, createJsonLdScript, useSeoEffect, routeWebPage } from '../lib/seoMeta';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BarChart3, CheckCircle2, MapPin, Search, ShieldCheck, Target, TrendingUp } from 'lucide-react';
 
@@ -40,58 +40,16 @@ const faq = [
 ];
 
 export default function SeoNiteroi() {
-  useEffect(() => {
+  useSeoEffect(() => {
     const title = 'SEO em Niterói | Apareça no Google e Gere Leads Qualificados';
     const description = 'SEO em Niterói para empresas que querem aparecer no Google, corrigir problemas técnicos, fortalecer presença digital e gerar oportunidades qualificadas.';
     const canonicalUrl = 'https://www.coutsolutions.com.br/seo-em-niteroi';
 
-    document.title = title;
-
-    const setMetaTag = (name: string, content: string, isProperty = false) => {
-      const attr = isProperty ? 'property' : 'name';
-      let tag = document.querySelector(`meta[${attr}="${name}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute(attr, name);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('content', content);
-      return tag;
-    };
-
-    const setLinkTag = (rel: string, href: string) => {
-      let tag = document.querySelector(`link[rel="${rel}"]`);
-      if (!tag) {
-        tag = document.createElement('link');
-        tag.setAttribute('rel', rel);
-        document.head.appendChild(tag);
-      }
-      tag.setAttribute('href', href);
-      return tag;
-    };
-
-    const tags = [
-      setMetaTag('description', description),
-      setMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'),
-      setMetaTag('og:type', 'website', true),
-      setMetaTag('og:title', title, true),
-      setMetaTag('og:description', description, true),
-      setMetaTag('og:url', canonicalUrl, true),
-      setMetaTag('og:site_name', 'Cout Solutions', true),
-      setMetaTag('og:locale', 'pt_BR', true),
-      setMetaTag('twitter:card', 'summary_large_image'),
-      setMetaTag('twitter:title', title),
-      setMetaTag('twitter:description', description)
-    ];
-
-    const canonical = setLinkTag('canonical', canonicalUrl);
-
-    const schema = document.createElement('script');
-    schema.type = 'application/ld+json';
-    schema.id = 'schema-seo-niteroi';
-    schema.textContent = JSON.stringify({
+    const cleanupSeo = applySeoMeta({ title, description, canonicalUrl });
+    const cleanupSchema = createJsonLdScript('schema-seo-niteroi', {
       '@context': 'https://schema.org',
       '@graph': [
+        routeWebPage(title, description, canonicalUrl),
         {
           '@type': 'Service',
           name: 'SEO em Niterói',
@@ -122,13 +80,7 @@ export default function SeoNiteroi() {
         }
       ]
     });
-    document.head.appendChild(schema);
-
-    return () => {
-      tags.forEach((tag) => tag.remove());
-      canonical?.remove();
-      schema.remove();
-    };
+    return () => { cleanupSchema(); cleanupSeo(); };
   }, []);
 
   return (

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const cases = [
-  { slug: 'sobre-a-cout-solutions', heading: 'Sobre a Cout Solutions' },
+  { slug: 'sobre-a-cout-solutions', heading: 'Marketing, tecnologia e inteligência conectados para transformar presença digital em vantagem comercial' },
   { slug: 'autor/philipe-coutinho', heading: 'Philipe Coutinho' }
 ];
 
@@ -15,7 +15,7 @@ for (const item of cases) {
   assert.ok(content, `Missing static content: ${item.slug}`);
   assert.ok(html.includes(`<link rel="canonical" href="${url}"`), `Canonical mismatch: ${item.slug}`);
   assert.ok(content.includes(`>${item.heading}</h1>`), `H1 mismatch: ${item.slug}`);
-  assert.ok(content.includes('href="https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi"'), `Commercial link missing: ${item.slug}`);
+  assert.ok(content.includes('href="/agencia-de-marketing-em-niteroi"'), `Commercial link missing: ${item.slug}`);
   const words = content.replace(/<[^>]*>/g, ' ').split(' ').filter(Boolean);
   assert.ok(words.length >= 190, `Static entity page too thin (${words.length} words): ${item.slug}`);
   assert.equal([...html.matchAll(/id="seo-static-route-schema"/g)].length, 1, `Expected one static page schema: ${item.slug}`);

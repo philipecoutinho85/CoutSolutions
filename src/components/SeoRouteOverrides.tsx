@@ -12,11 +12,6 @@ const seoOverrides: Record<string, SeoOverride> = {
     title: 'Criação de Sites em Niterói para Empresas | Cout Solutions',
     description: 'Criação de sites em Niterói com SEO, experiência mobile, copy e mensuração para empresas que querem transformar visitas em contatos qualificados.',
     canonical: 'https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi'
-  },
-  '/servicos/criacao-de-sites': {
-    title: 'Criação de Sites Profissionais e Landing Pages | Cout Solutions',
-    description: 'Sites profissionais e landing pages para empresas, com arquitetura comercial, SEO técnico, experiência mobile, formulários e mensuração de conversões.',
-    canonical: 'https://www.coutsolutions.com.br/servicos/criacao-de-sites'
   }
 };
 

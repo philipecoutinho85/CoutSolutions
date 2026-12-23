@@ -17,7 +17,7 @@ import {
 import { motion } from 'motion/react';
 import LegalOfficeExperience from '../components/LegalOfficeExperience';
 import { initializeLegalPageMotion } from '../lib/legalPageMotion';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect, isSeoSnapshot, routeWebPage } from '../lib/seoMeta';
 
 const pillars = [
   {
@@ -140,7 +140,7 @@ export default function MarketingAdvogados() {
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const canonicalUrl = 'https://www.coutsolutions.com.br/marketing-para-advogados';
     const title = 'Marketing para Advogados | Estratégia e Growth | Cout Solutions';
     const description =
@@ -150,6 +150,7 @@ export default function MarketingAdvogados() {
     const cleanupJsonLd = createJsonLdScript('json-ld-marketing-advogados', {
       '@context': 'https://schema.org',
       '@graph': [
+        routeWebPage(title, description, canonicalUrl),
         {
           '@type': 'Service',
           '@id': `${canonicalUrl}#service`,
@@ -452,7 +453,7 @@ export default function MarketingAdvogados() {
           </div>
           <div className="mt-12 divide-y divide-black/8 border-y border-black/8">
             {faqs.map((faq, index) => {
-              const isOpen = openFaq === index;
+              const isOpen = isSeoSnapshot() || openFaq === index;
               return (
                 <div key={faq.question}>
                   <button

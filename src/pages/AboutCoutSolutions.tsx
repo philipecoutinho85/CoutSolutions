@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
 import { ArrowRight, Bot, Building2, CheckCircle2, Globe, Search, Target } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/sobre-a-cout-solutions';
 
@@ -29,7 +28,7 @@ const pillars = [
 ];
 
 export default function AboutCoutSolutions() {
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: 'Sobre a Cout Solutions | Estratégia, Marketing e Tecnologia',
       description: 'Conheça a Cout Solutions, empresa digital fundada em 2015 que integra estratégia, marketing, tecnologia, dados, automação e inteligência artificial para construir estruturas comerciais mais inteligentes.',

@@ -1,12 +1,11 @@
-import { useEffect } from 'react';
 import { ArrowRight, BarChart3, Bot, BriefcaseBusiness, GraduationCap, Search, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/autor/philipe-coutinho';
 
 export default function PhilipeCoutinhoAuthor() {
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: 'Philipe Coutinho | Fundador da Cout Solutions',
       description: 'Perfil profissional de Philipe Coutinho, fundador da Cout Solutions, formado em Marketing e atuante em estratégia digital, aquisição, SEO, mensuração, automação e IA.',
@@ -14,13 +13,7 @@ export default function PhilipeCoutinhoAuthor() {
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     });
 
-    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
-    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === '/autor/philipe-coutinho';
-    if (staticRouteSchema && !staticSchemaMatchesRoute) staticRouteSchema.remove();
-
-    const cleanupJsonLd = staticSchemaMatchesRoute
-      ? () => staticRouteSchema?.remove()
-      : createJsonLdScript('json-ld-philipe-coutinho', {
+    const cleanupJsonLd = createJsonLdScript('json-ld-philipe-coutinho', {
           '@context': 'https://schema.org',
           '@graph': [
             {
@@ -153,6 +146,7 @@ export default function PhilipeCoutinhoAuthor() {
 
       <section className="bg-white px-6 py-20 text-center lg:px-20 dark:bg-slate-900">
         <h2 className="text-3xl font-black text-slate-900 dark:text-white">Conheça a empresa e suas soluções</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">Conheça a atuação da nossa <Link to="/agencia-de-marketing-em-niteroi" className="font-semibold underline underline-offset-4">agência de marketing em Niterói</Link>.</p>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Link to="/sobre-a-cout-solutions" className="inline-flex h-14 items-center gap-2 rounded-xl border border-slate-300 px-8 text-lg font-black text-slate-900 dark:border-slate-700 dark:text-white">
             Sobre a Cout Solutions <ArrowRight className="h-5 w-5" />

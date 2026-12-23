@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/materialize-experience-assets.mjs && node scripts/materialize-approved-assets.mjs && node scripts/materialize-sales-growth-cover.mjs && vite --port=3000 --host=0.0.0.0",
-    "build": "node scripts/materialize-experience-assets.mjs && node scripts/materialize-approved-assets.mjs && node scripts/materialize-sales-growth-cover.mjs && vite build && node scripts/generate-seo-pages.mjs && node scripts/enhance-priority-static-seo.mjs && node scripts/patch-priority-seo-pages.mjs && node scripts/patch-agencia-niteroi-static.mjs && node scripts/generate-entity-pages.mjs && node scripts/generate-authority-pages.mjs && node scripts/generate-site-price-niteroi-static.mjs && node scripts/generate-lead-qualification-static.mjs && node scripts/generate-sales-growth-static.mjs && node scripts/generate-claude-watermark-static.mjs && node scripts/generate-google-ads-budget-static.mjs && node scripts/generate-google-vs-meta-niteroi-static.mjs && node scripts/generate-paid-traffic-management-cost-static.mjs && node scripts/generate-agencia-vs-equipe-niteroi-static.mjs && node scripts/generate-prospectar-clientes-advocacia-static.mjs && node scripts/generate-inside-sales-static.mjs && node scripts/patch-sales-growth-cover.mjs && node scripts/patch-sales-growth-social-meta.mjs && node scripts/patch-approved-article-cover.mjs && node scripts/generate-homepage-static.mjs && node --import tsx scripts/generate-tools.tsx && node scripts/validate-agency-seo.mjs && node scripts/validate-entity-pages.mjs",
+    "build": "node scripts/materialize-experience-assets.mjs && node scripts/materialize-approved-assets.mjs && node scripts/materialize-sales-growth-cover.mjs && vite build && node scripts/generate-seo-pages.mjs && node scripts/enhance-priority-static-seo.mjs && node scripts/patch-priority-seo-pages.mjs && node scripts/patch-agencia-niteroi-static.mjs && node scripts/generate-entity-pages.mjs && node scripts/generate-authority-pages.mjs && node scripts/generate-site-price-niteroi-static.mjs && node scripts/generate-lead-qualification-static.mjs && node scripts/generate-sales-growth-static.mjs && node scripts/generate-claude-watermark-static.mjs && node scripts/generate-google-ads-budget-static.mjs && node scripts/generate-google-vs-meta-niteroi-static.mjs && node scripts/generate-paid-traffic-management-cost-static.mjs && node scripts/generate-agencia-vs-equipe-niteroi-static.mjs && node scripts/generate-prospectar-clientes-advocacia-static.mjs && node scripts/generate-inside-sales-static.mjs && node scripts/patch-sales-growth-cover.mjs && node scripts/patch-sales-growth-social-meta.mjs && node scripts/patch-approved-article-cover.mjs && node scripts/generate-homepage-static.mjs && node --import tsx scripts/generate-tools.tsx && node scripts/generate-route-parity.mjs && node scripts/validate-agency-seo.mjs && node scripts/validate-entity-pages.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "test:contact": "node --import tsx --test tests/contact.test.mjs",
-    "test:tools": "node --import tsx --test tests/cac.test.mjs tests/funnel.test.mjs tests/roi-roas.test.mjs tests/utm.test.mjs tests/inside-sales.test.mjs tests/tool-route.test.mjs tests/growth-contact.test.mjs tests/tools-seo.test.mjs tests/tools-analytics.test.mjs tests/analytics-consent.test.mjs tests/journey-identity.test.mjs"
+    "test:tools": "node --import tsx --test tests/cac.test.mjs tests/funnel.test.mjs tests/roi-roas.test.mjs tests/utm.test.mjs tests/inside-sales.test.mjs tests/tool-route.test.mjs tests/growth-contact.test.mjs tests/tools-seo.test.mjs tests/tools-analytics.test.mjs tests/analytics-consent.test.mjs tests/journey-identity.test.mjs tests/seo-route-parity.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",
@@ -37,6 +37,7 @@
     "autoprefixer": "^10.4.21",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
-    "typescript": "~5.8.2"
+    "typescript": "~5.8.2",
+    "esbuild": "0.27.3"
   }
 }

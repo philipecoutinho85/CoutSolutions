@@ -1,3 +1,5 @@
+import { useEffect, type DependencyList, type EffectCallback } from 'react';
+
 export const DEFAULT_SEO_TITLE = 'Cout Solutions | Marketing Digital, Sites e IA para Crescimento';
 export const DEFAULT_SEO_DESCRIPTION = 'Cout Solutions estrutura marketing digital, sites profissionais, SEO, tráfego pago, automação e inteligência artificial para empresas que querem crescer com clareza.';
 export const DEFAULT_CANONICAL_URL = 'https://www.coutsolutions.com.br/';
@@ -81,21 +83,55 @@ export type SeoMetaInput = {
   canonicalUrl: string;
   robots?: string;
   ogImage?: string;
+  ogType?: string;
 };
+
+// Only used by the synchronous build-time renderer. Runtime SEO remains an effect.
+type SeoSnapshot = { meta?: SeoMetaInput; schema?: unknown };
+let activeSnapshot: SeoSnapshot | undefined;
+
+export function captureSeoSnapshot(render: () => string) {
+  if (activeSnapshot) throw new Error('Nested SEO snapshot');
+  const snapshot: SeoSnapshot = {};
+  activeSnapshot = snapshot;
+  try {
+    const html = render();
+    if (!snapshot.meta || !snapshot.schema) throw new Error('Route did not provide SEO metadata and schema');
+    return { html, meta: snapshot.meta, schema: snapshot.schema };
+  } finally {
+    activeSnapshot = undefined;
+  }
+}
+
+export function isSeoSnapshot() {
+  return activeSnapshot !== undefined;
+}
+
+/** Register a pure SEO-only effect; the build collects the same inputs without a DOM. */
+export function useSeoEffect(effect: EffectCallback, dependencies: DependencyList) {
+  useEffect(effect, dependencies);
+  if (activeSnapshot) effect();
+}
 
 export function applySeoMeta({
   title,
   description,
   canonicalUrl,
   robots = DEFAULT_ROBOTS,
-  ogImage = DEFAULT_OG_IMAGE
+  ogImage = DEFAULT_OG_IMAGE,
+  ogType = 'website'
 }: SeoMetaInput): () => void {
+  ogImage = new URL(ogImage, canonicalUrl).href;
+  if (activeSnapshot) {
+    activeSnapshot.meta = { title, description, canonicalUrl, robots, ogImage, ogType };
+    return () => {};
+  }
   document.title = title;
 
   const managedElements = [
     setManagedMetaTag('description', description),
     setManagedMetaTag('robots', robots),
-    setManagedMetaTag('og:type', 'website', true),
+    setManagedMetaTag('og:type', ogType, true),
     setManagedMetaTag('og:title', title, true),
     setManagedMetaTag('og:description', description, true),
     setManagedMetaTag('og:url', canonicalUrl, true),
@@ -118,7 +154,25 @@ export function applySeoMeta({
   };
 }
 
+export function routeWebPage(title: string, description: string, canonicalUrl: string) {
+  return {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' }
+  };
+}
+
 export function createJsonLdScript(id: string, data: unknown): () => void {
+  if (activeSnapshot) {
+    activeSnapshot.schema = data;
+    return () => {};
+  }
+  // The route-level static graph must not coexist with its React replacement.
+  if (id !== 'seo-static-route-schema') document.getElementById('seo-static-route-schema')?.remove();
   let scriptTag = document.querySelector<HTMLScriptElement>(`#${id}`);
   const existedBefore = Boolean(scriptTag);
   const previousContent = scriptTag?.textContent ?? null;
