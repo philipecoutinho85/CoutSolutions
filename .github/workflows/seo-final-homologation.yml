@@ -1,0 +1,38 @@
+name: SEO final homologation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser-parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - name: Build audited baseline
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/cout-baseline" 554eef59158aa2abbee590825dbed55953d8cd76
+          cd "$RUNNER_TEMP/cout-baseline"
+          npm ci
+          npm run build
+      - name: Install Chromium for independent browser checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/seo-browser" --no-save playwright@1.58.2
+          "$RUNNER_TEMP/seo-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Validate 51 URLs at both viewports, text parity, FAQ, contrast
+        run: |
+          BASELINE_DIST="$RUNNER_TEMP/cout-baseline/dist" PLAYWRIGHT_MODULE="$RUNNER_TEMP/seo-browser/node_modules/playwright" node tests/seo-browser-homologation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-homologation
+          path: qa-evidence
+          retention-days: 7

@@ -61,7 +61,7 @@ const pages = [
       ['O site pode ajudar minha empresa a aparecer no Google?', 'Um site com boa estrutura técnica e conteúdo relevante pode melhorar as condições para ser encontrado nas buscas. No entanto, o posicionamento depende também da concorrência, da qualidade do conteúdo e da autoridade do domínio. Nenhuma posição é garantida.'],
       ['Minha empresa precisa de site se já usa Instagram?', 'Sim. Redes sociais ajudam na visibilidade, mas o site é o ativo próprio da empresa. Ele fortalece autoridade, aparece no Google, organiza informações e reduz dependência de plataformas externas.'],
       ['A Cout Solutions é uma empresa de criação de sites em Niterói?', 'Sim. A Cout Solutions nasceu em Niterói e desenvolve sites profissionais para empresas que precisam melhorar presença digital, clareza comercial, SEO, experiência mobile, mensuração e geração de oportunidades qualificadas.'],
-      ['A Cout Solutions atende apenas Niterói?', 'Não. A Cout Solutions atende empresas de Niterói, Rio de Janeiro e outras regiões. Esta página é focada na intenção de busca de empresas que procuram criação de sites em Niterói.']
+      ['A Cout Solutions atende apenas Niterói?', 'Não. A Cout Solutions atende empresas de Niterói, do Rio de Janeiro e de outras regiões. O atendimento é on-line em todo o Brasil e presencial em Icaraí, somente com agendamento.']
     ]
   },
   {

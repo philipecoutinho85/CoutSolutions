@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, FileCheck2, LockKeyhole, ShieldCheck, Workflow } from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 
 type RelatedLink = { label: string; path: string };
 
@@ -54,12 +53,8 @@ export default function CaseStudyPage({
   const canonicalUrl = `https://www.coutsolutions.com.br${routePath}`;
   const absoluteHeroImage = heroImage ? `https://www.coutsolutions.com.br${heroImage}` : undefined;
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({ title: `${title} | Cout Solutions`, description: metaDescription, canonicalUrl, ogImage: absoluteHeroImage ?? '' });
-    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
-    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === routePath;
-    if (staticRouteSchema && !staticSchemaMatchesRoute) staticRouteSchema.remove();
-
     const schema = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -102,7 +97,7 @@ export default function CaseStudyPage({
       ]
     };
 
-    const cleanupJsonLd = staticSchemaMatchesRoute ? () => staticRouteSchema?.remove() : createJsonLdScript(`json-ld-case-${slug}`, schema);
+    const cleanupJsonLd = createJsonLdScript(`json-ld-case-${slug}`, schema);
     return () => { cleanupJsonLd(); cleanupSeo(); restoreDefaultSeoMeta(); };
   }, [absoluteHeroImage, canonicalUrl, dateModified, datePublished, keywords, metaDescription, routePath, slug, title]);
 
@@ -137,7 +132,7 @@ export default function CaseStudyPage({
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.035] p-8"><div className="flex items-center gap-3"><ShieldCheck className="h-6 w-6 text-[#fd3661]" /><h2 className="text-2xl">Evidências disponíveis</h2></div><ul className="mt-6 space-y-4">{evidence.map((item) => <li key={item} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-400" /><span className="leading-relaxed text-zinc-400">{item}</span></li>)}</ul></div>
         </section>
 
-        <section className="mt-20 rounded-[2rem] border border-white/10 bg-white/[0.02] p-8 sm:p-10"><span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fd3661]">Limites</span><h2 className="mt-4 text-3xl">O que não está sendo afirmado</h2><ul className="mt-6 space-y-3">{limitations.map((item) => <li key={item} className="leading-relaxed text-zinc-400">• {item}</li>)}</ul></section>
+        <section aria-label="Limites do case" className="mt-20 rounded-[2rem] border border-white/10 bg-white/[0.02] p-8 sm:p-10"><span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#fd3661]">Limites</span><h2 className="mt-4 text-3xl">O que não está sendo afirmado</h2><ul className="mt-6 space-y-3">{limitations.map((item) => <li key={item} className="leading-relaxed text-zinc-400">• {item}</li>)}</ul></section>
 
         <section className="mt-20 border-t border-white/10 pt-12"><h2 className="text-3xl">Conteúdos relacionados</h2><div className="mt-6 grid gap-4 md:grid-cols-2">{relatedLinks.map((link) => <Link key={link.path} to={link.path} className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-5 font-semibold text-white transition-all hover:border-[#fd3661]/50"><span>{link.label}</span><ArrowRight className="h-4 w-4 text-[#fd3661] transition-transform group-hover:translate-x-1" /></Link>)}</div></section>
 
