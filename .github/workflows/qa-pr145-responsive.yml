@@ -1,0 +1,107 @@
+name: QA responsive PR 145
+on:
+  push:
+    branches: [qa/pr145-responsive]
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 699212cc7e21e1080756792ad95bf69705c18adb
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install browser for responsive QA
+        run: |
+          npm install --prefix "$RUNNER_TEMP/seo-browser" playwright@1.58.2
+          "$RUNNER_TEMP/seo-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run responsive and SEO tests
+        shell: bash
+        run: |
+          mkdir -p qa-evidence
+          python -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/qa-http.log 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/seo-browser/node_modules" node <<'JS'
+          const { chromium } = require('playwright');
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const local = 'http://127.0.0.1:4173';
+          const preview = 'https://cout-solutions-itnpslw9p-coutsolutions-6169s-projects.vercel.app';
+          const canonicalOrigin = 'https://www.coutsolutions.com.br';
+          const priority = ['/agencia-de-marketing-em-niteroi','/criacao-de-sites-em-niteroi'];
+          const samples = [...priority,'/servicos/criacao-de-sites','/sobre-a-cout-solutions','/insights/quanto-custa-gestao-trafego-pago-niteroi','/insights/agencia-de-marketing-ou-equipe-interna-niteroi','/'];
+          const routes = [...fs.readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>https:\/\/www\.coutsolutions\.com\.br([^<]*)<\/loc>/g)].map(m=>m[1]||'/').filter(p=>{try{return fs.readFileSync('dist'+p.replace(/\/$/,'')+'/index.html','utf8').includes('seo-static-visibility')}catch{return false}});
+          assert.equal(routes.length,38,'expected all 38 parity routes');
+          const norm = s => (s||'').replace(/\s+/g,' ').trim();
+          const snapshot = () => ({
+            title: document.title,
+            description: document.querySelector('meta[name=description]')?.content,
+            canonical: document.querySelector('link[rel=canonical]')?.href,
+            h1: [...document.querySelectorAll('h1')].map(e=>e.textContent),
+            staticRoot: !!document.querySelector('#seo-static-content'),
+            schemas: [...document.querySelectorAll('script[type="application/ld+json"]')].filter(e=>e.id).map(e=>({id:e.id,graph:JSON.parse(e.textContent)})),
+            width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
+          });
+          (async()=>{
+            let origin=local;
+            try {const response=await fetch(preview+'/criacao-de-sites-em-niteroi',{redirect:'follow'});const html=await response.text();if(response.ok&&html.includes('seo-static-content')&&html.includes('Criação de Sites em Niterói')) origin=preview;console.log('Preview HTTP',response.status,'actual test origin',origin)} catch(e){console.log('Preview unavailable; actual test origin',origin)}
+            const b=await chromium.launch({headless:true});
+            const failures=[];const results=[];
+            for(const width of [375,1366]){
+              const opts={viewport:{width,height:width===375?812:900},deviceScaleFactor:1,isMobile:width===375,hasTouch:width===375};
+              const raw=await b.newContext({...opts,javaScriptEnabled:false});
+              const live=await b.newContext(opts);
+              // Prevent analytics or any external requests during QA, including submissions.
+              for(const c of [raw,live])await c.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&r.request().method()==='GET'?r.continue():r.abort()});
+              const p0=await raw.newPage(), p=await live.newPage();
+              for(const path of [...new Set([...routes,...samples])]){
+                try{
+                  const url=origin+path;
+                  const r=await p0.goto(url,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
+                  const s=await p0.evaluate(snapshot);
+                  const r2=await p.goto(url,{waitUntil:'domcontentloaded'});assert.equal(r2.status(),200);
+                  await p.waitForFunction(()=>!document.querySelector('#seo-static-content') && document.querySelector('h1') && document.querySelector('script[type="application/ld+json"][id]:not(#seo-static-route-schema)'),{},{timeout:15000});
+                  const d=await p.evaluate(snapshot);
+                  assert.equal(d.width,width);assert.equal(d.h1.length,1);
+                  assert.equal(d.canonical,canonicalOrigin+path);
+                  if(routes.includes(path)){
+                    assert.equal(s.h1.length,1);assert.equal(norm(s.h1[0]),norm(d.h1[0]));assert.equal(s.title,d.title);assert.equal(s.description,d.description);assert.equal(s.canonical,d.canonical);
+                    const sg=s.schemas.find(x=>x.id==='seo-static-route-schema');assert.ok(sg);
+                    assert.equal(d.schemas.length,1);assert.deepEqual(d.schemas[0].graph,sg.graph);
+                  }
+                  if(samples.includes(path)){
+                    assert.ok(d.scrollWidth<=width+2,'horizontal overflow '+d.scrollWidth);
+                    const cookie=p.getByRole('button',{name:'Apenas Essenciais'});if(await cookie.isVisible())await cookie.click();
+                    await p.screenshot({path:'qa-evidence/'+width+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'))+'.png',animations:'disabled'});
+                  }
+                  if(priority.includes(path)){
+                    const cta=path.includes('criacao')?p.getByRole('link',{name:'Solicitar orçamento'}).first():p.getByRole('link',{name:'Solicitar diagnóstico',exact:true}).first();
+                    await cta.click();const dlg=p.getByRole('dialog');await dlg.waitFor({state:'visible'});
+                    await dlg.getByRole('textbox',{name:'Nome',exact:true}).waitFor({state:'visible'});
+                    assert.equal(await dlg.getByRole('checkbox').count(),3);
+                    const dims=await dlg.evaluate(e=>({left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}));
+                    assert.ok(dims.left>=-2&&dims.right<=width+2,'modal outside viewport');
+                    await p.screenshot({path:'qa-evidence/'+width+'-modal-'+path.slice(1)+'.png',animations:'disabled'});
+                    await dlg.getByRole('button',{name:'Fechar formulário'}).click();await dlg.waitFor({state:'hidden'});
+                  }
+                  results.push({width,path,status:'PASS',h1:d.h1[0],schemaCount:d.schemas.length,scrollWidth:d.scrollWidth});console.log('PASS',width,path,'H1/schema/canonical/viewport');
+                }catch(e){failures.push({width,path,error:e.message});console.log('FAIL',width,path,e.message);await p.screenshot({path:'qa-evidence/fail-'+width+'-'+path.slice(1).replaceAll('/','-')+'.png'}).catch(()=>{});}
+              }
+              await raw.close();await live.close();
+            }
+            await b.close();fs.writeFileSync('qa-evidence/results.json',JSON.stringify({origin,results,failures},null,2));
+            console.log('QA summary',JSON.stringify({origin,passed:results.length,failed:failures.length,failures}));if(failures.length)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-pr145-responsive
+          path: qa-evidence/
+          retention-days: 7
