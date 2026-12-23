@@ -1,0 +1,91 @@
+name: QA produção PR 145 (somente leitura)
+on:
+  push:
+    branches: [qa/pr145-responsive]
+    paths: [.github/workflows/qa-prod-pr145.yml]
+permissions:
+  contents: read
+jobs:
+  production:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Checar domínio oficial em 375 e 1366 px
+        run: |
+          mkdir -p evidence
+          cat > prod.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('fs');
+          const assert=require('node:assert/strict');
+          const origin='https://www.coutsolutions.com.br';
+          const routes=[
+            ['/', null],
+            ['/agencia-de-marketing-em-niteroi','Solicitar diagnóstico'],
+            ['/criacao-de-sites-em-niteroi','Solicitar orçamento'],
+            ['/servicos/criacao-de-sites',null],
+            ['/sobre-a-cout-solutions',null]
+          ];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const results=[];
+            for(const width of [375,1366]) for(const [path,cta] of routes) {
+              const ctx=await browser.newContext({viewport:{width,height:812}, deviceScaleFactor:1});
+              await ctx.addInitScript(()=>localStorage.setItem('cout_cookie_consent_v2','essential'));
+              await ctx.route('**/*',route=>{
+                const req=route.request(), url=new URL(req.url());
+                return url.origin!==origin || !['GET','HEAD'].includes(req.method()) || url.pathname.startsWith('/api/') ? route.abort() : route.continue();
+              });
+              const page=await ctx.newPage();
+              const label=width+'-'+(path==='/'?'home':path.slice(1).replaceAll('/','-'));
+              try{
+                const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:45000});
+                assert.equal(res.status(),200);
+                await page.locator('h1').first().waitFor({state:'visible'});
+                await page.waitForTimeout(1500);
+                assert.equal(await page.locator('h1').count(),1);
+                assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),origin+path);
+                const scrollWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+                assert.ok(scrollWidth<=width+1,`horizontal overflow ${scrollWidth}`);
+                await page.screenshot({path:'evidence/'+label+'.png',animations:'disabled'});
+                let consentColors=[];
+                if(cta){
+                  await page.getByRole('link',{name:cta,exact:true}).first().click({timeout:15000});
+                  const dialog=page.getByRole('dialog');
+                  await dialog.waitFor({state:'visible'});
+                  assert.equal(await dialog.getByRole('checkbox').count(),3);
+                  const texts=dialog.locator('label').filter({hasText:/Opcional\.|política de privacidade/i});
+                  assert.equal(await texts.count(),3);
+                  for(let i=0;i<3;i++){
+                    const t=texts.nth(i);
+                    await t.scrollIntoViewIfNeeded();
+                    const color=await t.evaluate(el=>getComputedStyle(el.querySelector('span')||el).color);
+                    consentColors.push(color);
+                    assert.ok(!['rgb(255, 255, 255)','oklch(1 0 0)'].includes(color));
+                  }
+                  await dialog.locator('button[type=submit]').scrollIntoViewIfNeeded();
+                  await page.screenshot({path:'evidence/'+label+'-modal.png',animations:'disabled'});
+                  await page.getByRole('button',{name:'Fechar formulário'}).click();
+                  await dialog.waitFor({state:'hidden'});
+                }
+                results.push({width,path,status:'PASS',scrollWidth,consentColors});
+              }catch(e){results.push({width,path,status:'FAIL',error:String(e)}); await page.screenshot({path:'evidence/'+label+'-fail.png'}).catch(()=>{});}
+              await ctx.close();
+            }
+            await browser.close();
+            fs.writeFileSync('evidence/results.json',JSON.stringify({origin,results},null,2));
+            console.log(JSON.stringify({origin,results}));
+            if(results.some(r=>r.status==='FAIL'))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node prod.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-producao-pr145
+          path: evidence
+          retention-days: 7
