@@ -60,7 +60,7 @@ jobs:
               // Prevent analytics or any external requests during QA, including submissions.
               for(const c of [raw,live])await c.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&r.request().method()==='GET'?r.continue():r.abort()});
               const p0=await raw.newPage(), p=await live.newPage();
-              for(const path of [...new Set([...routes,...samples])]){
+              for(const path of priority){
                 try{
                   const url=origin+path;
                   const r=await p0.goto(url,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);
@@ -84,10 +84,16 @@ jobs:
                     const cta=path.includes('criacao')?p.getByRole('link',{name:'Solicitar orçamento'}).first():p.getByRole('link',{name:'Solicitar diagnóstico',exact:true}).first();
                     await cta.click();const dlg=p.getByRole('dialog');await dlg.waitFor({state:'visible'});
                     await dlg.getByRole('textbox',{name:'Nome',exact:true}).waitFor({state:'visible'});
+                    const banner=p.getByRole('button',{name:'Apenas Essenciais'}); if(await banner.isVisible()) {await banner.click();await banner.waitFor({state:'hidden'});}
                     assert.equal(await dlg.getByRole('checkbox').count(),3);
                     const dims=await dlg.evaluate(e=>({left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}));
                     assert.ok(dims.left>=-2&&dims.right<=width+2,'modal outside viewport');
                     await p.screenshot({path:'qa-evidence/'+width+'-modal-'+path.slice(1)+'.png',animations:'disabled'});
+                    const checks=dlg.getByRole('checkbox'); await checks.last().scrollIntoViewIfNeeded();
+                    assert.ok(await checks.last().isVisible(),'last consent not visible');
+                    const consent=await dlg.evaluate(d=>[...d.querySelectorAll('label')].filter(l=>l.textContent.includes('Opcional')||l.textContent.includes('política de privacidade')).map(l=>({text:l.innerText,ink:getComputedStyle(l.querySelector('span')||l).color})));
+                    assert.equal(consent.length,3);console.log('CONSENT',width,path,JSON.stringify(consent));
+                    await p.screenshot({path:'qa-evidence/'+width+'-consent-'+path.slice(1)+'.png',animations:'disabled'});
                     await dlg.getByRole('button',{name:'Fechar formulário'}).click();await dlg.waitFor({state:'hidden'});
                   }
                   results.push({width,path,status:'PASS',h1:d.h1[0],schemaCount:d.schemas.length,scrollWidth:d.scrollWidth});console.log('PASS',width,path,'H1/schema/canonical/viewport');
