@@ -22,9 +22,15 @@ import LocalSeo from '../src/pages/SeoNiteroi';
 import LocalTraffic from '../src/pages/TrafegoPagoNiteroi';
 import Insights from '../src/pages/Insights';
 import Editorial from '../src/pages/EditorialArticleRoute';
+import Cases from '../src/pages/Cases';
+import CaseLeadOrigin from '../src/pages/CaseLeadOrigin';
+import CaseLandingCrm from '../src/pages/CaseLandingCrm';
 
 const routes: Record<string, [ComponentType, string]> = {
   '/insights': [Insights, 'Insights'],
+  '/cases': [Cases, 'Cases'],
+  '/cases/funil-digital-rastreamento-origem': [CaseLeadOrigin, 'CaseLeadOrigin'],
+  '/cases/landing-page-integrada-crm': [CaseLandingCrm, 'CaseLandingCrm'],
   '/sobre-a-cout-solutions': [About, 'AboutCoutSolutions'],
   '/autor/philipe-coutinho': [Author, 'PhilipeCoutinhoAuthor'],
   '/servicos/criacao-de-sites': [Sites, 'SitesService'],
@@ -66,23 +72,36 @@ function setMeta(html: string, attr: string, name: string, value: string) {
   const regex = new RegExp(`<meta\\b(?=[^>]*\\b${attr}="${name}")[^>]*>`, 'g');
   return regex.test(html) ? html.replace(regex, () => tag) : html.replace('</head>', () => `    ${tag}\n  </head>`);
 }
+const faqOnly = process.argv.includes("--faq-only");
+const faqFailures: string[] = [];
 for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   const path = `dist${route}/index.html`;
   let original = await readFile(path, 'utf8');
-  const { html, meta, schema } = captureSeoSnapshot(() => renderToStaticMarkup(
+  const renderPage = () => renderToStaticMarkup(
     <StaticRouter location={route}><Routes><Route path={route.startsWith('/insights/') ? '/insights/:id' : route} element={<Page />} /></Routes></StaticRouter>
-  ));
+  );
+  const { html, meta, schema } = captureSeoSnapshot(renderPage);
+  const graph = schema as { '@graph'?: { '@type': string, mainEntity?: { name: string, acceptedAnswer: { text: string } }[] }[], '@type': string, mainEntity?: {name: string, acceptedAnswer: {text: string}}[] };
+  const faqs = (graph['@graph'] ?? [graph]).filter(node => node['@type'] === 'FAQPage').flatMap(node => node.mainEntity ?? []);
+  if (faqs.length) {
+    const normalText = plain(renderPage());
+    const missing = faqs.filter(faq => !normalText.includes(faq.name) || !normalText.includes(faq.acceptedAnswer.text));
+    console.log(`${missing.length ? 'FAIL' : 'PASS'} normal FAQ: ${route} — ${faqs.length - missing.length}/${faqs.length}`);
+    if (missing.length) faqFailures.push(`${route}: ${missing.map(faq => faq.name).join('; ')}`);
+  }
+  if (faqOnly) continue;
   const canonical = original.match(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
   if (canonical !== meta.canonicalUrl) throw new Error(`Canonical change refused: ${route}: ${canonical} vs ${meta.canonicalUrl}`);
   const root = /<main id="seo-static-content"[^>]*>[\s\S]*?<\/main>/;
-  if (!root.test(original) || (html.match(/<h1\b/g) ?? []).length !== 1 || /<main\b/.test(html)) {
+  const wrapper = /<main\b/.test(html) && route === '/cases' ? 'div' : 'main';
+  if (!root.test(original) || (html.match(/<h1\b/g) ?? []).length !== 1 || (wrapper === 'main' && /<main\b/.test(html))) {
     throw new Error(`Unexpected static/React structure at ${route}`);
   }
   // The existing route CSS is included before JS to keep the fallback readable.
   const styles = [...new Set(cssFor(`src/pages/${moduleName}.tsx`))].filter(file => !original.includes(`href="/${file}"`));
   original = original.replace('</head>', () => styles.map(file => `    <link rel="stylesheet" href="/${file}" />\n`).join('') + '</head>');
   // The page's initial content is now derived from the actual React component.
-  original = original.replace(root, () => `<main id="seo-static-content" class="flex flex-1 flex-col internal-page-main">${html}</main>`);
+  original = original.replace(root, () => `<${wrapper} id="seo-static-content" class="flex flex-1 flex-col internal-page-main">${html}</${wrapper}>`);
   // Motion-only reveals must stay readable without JavaScript.
   original = original.replace('</head>', '<style id="seo-static-visibility">#seo-static-content [data-reveal]{opacity:1!important;transform:none!important}#seo-static-content [style*="opacity:0"]{opacity:1!important;transform:none!important;height:auto!important}</style></head>');
   original = original.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(meta.title)}</title>`);
@@ -116,3 +135,5 @@ for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   await writeFile(path, original);
   console.log(`PASS parity: ${route} — shared React content, metadata and schema`);
 }
+
+if (faqFailures.length) throw new Error("FAQ absent outside snapshot:\n" + faqFailures.join("\n"));

@@ -71,7 +71,7 @@ const services = [
 ];
 
 const reasons = [
-  'Operação 100% digital desde 2015',
+  'Atuação desde 2015, on-line em todo o Brasil e presencial em Icaraí com agendamento',
   'Site tratado como ativo comercial, não apenas como layout',
   'SEO, copy, UX e mensuração considerados desde a arquitetura',
   'Formulários e eventos conectados à jornada de conversão',
@@ -106,7 +106,7 @@ const faqs = [
   },
   {
     question: 'A Cout Solutions atende empresas de qualquer região?',
-    answer: 'Sim. A operação é 100% digital e pode atender empresas de diferentes regiões conforme o escopo e a necessidade do projeto.',
+    answer: 'Sim. O atendimento é on-line em todo o Brasil. Em Niterói, também há atendimento presencial em Icaraí, somente com agendamento.',
   },
 ];
 
@@ -356,9 +356,9 @@ export default function SitesService() {
               <div className="mn-origin-copy">
                 <span className="mn-kicker">Operação digital / Brasil</span>
                 <h2>Criação de sites com visão de negócio</h2>
-                <p>A Cout Solutions atua desde 2015 de forma 100% digital. O desenvolvimento combina marketing, tecnologia, SEO, páginas comerciais, mensuração e automação para que o site tenha uma função clara dentro da jornada de aquisição e conversão.</p>
+                <p>A Cout Solutions atua desde 2015, com atendimento on-line em todo o Brasil e presencial em Icaraí, somente com agendamento. O desenvolvimento combina marketing, tecnologia, SEO, páginas comerciais, mensuração e automação para que o site tenha uma função clara dentro da jornada de aquisição e conversão.</p>
                 <h3>Operação digital sem fronteiras</h3>
-                <p>O serviço atende empresas que precisam estruturar presença digital com clareza, performance e mensuração. Cada projeto é construído de acordo com a necessidade real do negócio, sem repetir palavras-chave artificialmente ou criar páginas sem utilidade real para o usuário.</p>
+                <p>O serviço atende empresas que precisam estruturar presença digital com clareza, performance e mensuração. Cada projeto é construído de acordo com a necessidade real do negócio.</p>
               </div>
               <div className="mn-reasons">
                 <div className="mn-reasons-head"><Network size={18} /><span>Critérios objetivos do projeto</span></div>

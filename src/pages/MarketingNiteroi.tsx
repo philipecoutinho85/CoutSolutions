@@ -291,7 +291,7 @@ export default function MarketingNiteroi() {
               </article>
             ))}
           </div>
-          <nav className="mn-inline-links" aria-label="Serviços locais de marketing digital">
+          <nav className="mn-inline-links mn-inline-links--light" aria-label="Serviços locais de marketing digital">
             <Link to="/criacao-de-sites-em-niteroi">Criação de sites em Niterói <ArrowRight size={14} /></Link>
             <Link to="/seo-em-niteroi">SEO em Niterói <ArrowRight size={14} /></Link>
             <Link to="/trafego-pago-em-niteroi">Tráfego pago em Niterói <ArrowRight size={14} /></Link>
@@ -328,7 +328,7 @@ export default function MarketingNiteroi() {
               <h2>Cout Solutions: fundada em Niterói em 2015</h2>
               <p>A Cout Solutions nasceu em Niterói em 2015. A experiência acumulada combina marketing, tecnologia, aquisição, páginas comerciais, SEO, mensuração, automação e inteligência aplicada a negócios. A atuação é orientada por diagnóstico, documentação e evolução contínua, sem promessas de posição, volume de leads ou vendas garantidas.</p>
               <h3>Niterói como origem, operação digital sem fronteiras</h3>
-              <p>A página responde à intenção de empresas que procuram marketing digital em Niterói, mas a operação da Cout Solutions não depende de presença física local para executar projetos. O contexto de Niterói é tratado com precisão, considerando intenção de busca, área de atendimento e jornada comercial, sem criar conteúdo artificial por bairro ou repetir palavras-chave de forma excessiva.</p>
+              <p>O atendimento é on-line em todo o Brasil e presencial em Icaraí, somente com agendamento. Cada projeto considera o perfil do cliente, a região atendida e o caminho até o contato comercial.</p>
               <p className="mt-5">Conheça recursos próprios de análise publicados pela Cout Solutions: a <Link to="/ferramentas/calculadora-cac" className="font-semibold underline underline-offset-4">Calculadora de CAC</Link> e a <Link to="/ferramentas/calculadora-funil-de-vendas" className="font-semibold underline underline-offset-4">Calculadora de Funil de Vendas</Link>. São ferramentas demonstráveis, não cases de clientes.</p>
               <h3 className="mt-8">Projetos e arquiteturas documentados</h3>
               <p>Conheça exemplos técnicos já publicados, com o escopo executado e seus limites. Os estudos são anonimizados e não apresentam resultados financeiros ou volumes de conversão.</p>

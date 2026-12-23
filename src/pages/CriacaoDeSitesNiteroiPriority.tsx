@@ -95,7 +95,7 @@ const faqs = [
   {
     question: "A Cout Solutions atende apenas Niterói?",
     answer:
-      "Não. A Cout Solutions atende empresas de Niterói, Rio de Janeiro e outras regiões. Esta página é focada na intenção de busca de empresas que procuram criação de sites em Niterói.",
+      "Não. A Cout Solutions atende empresas de Niterói, do Rio de Janeiro e de outras regiões. O atendimento é on-line em todo o Brasil e presencial em Icaraí, somente com agendamento.",
   },
 ];
 

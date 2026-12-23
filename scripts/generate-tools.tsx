@@ -23,7 +23,7 @@ const pages: Array<{
     page: 'hub',
     route: '/ferramentas',
     title: 'Ferramentas de Growth | Cout Solutions',
-    description: 'Ferramentas gratuitas da Cout Solutions para aquisição, funil de vendas, ROI, ROAS, UTM, Inside Sales, mensuração e crescimento com seus próprios dados.',
+    description: 'Ferramentas gratuitas da Cout Solutions para analisar aquisição, funil de vendas, performance, mensuração e crescimento com seus próprios dados.',
     element: <ToolsHub />,
   },
   {

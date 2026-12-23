@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, LockKeyhole, Route, Workflow } from 'lucide-react';
 import ConceptCases from '../components/ConceptCases';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 
 const cases = [
   {
@@ -24,10 +23,9 @@ const cases = [
 ];
 
 export default function Cases() {
-  const routePath = '/cases';
   const canonicalUrl = 'https://www.coutsolutions.com.br/cases';
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: 'Cases de Sites, Automação e Integração | Cout Solutions',
       description: 'Conheça cases anonimizados da Cout Solutions com desafios, arquitetura, entregas verificáveis e limites claros, sem métricas ou resultados inventados.',
@@ -35,13 +33,7 @@ export default function Cases() {
       ogImage: ''
     });
 
-    const staticRouteSchema = document.querySelector<HTMLScriptElement>('#seo-static-route-schema');
-    const staticSchemaMatchesRoute = staticRouteSchema?.dataset.route === routePath;
-    if (staticRouteSchema && !staticSchemaMatchesRoute) staticRouteSchema.remove();
-
-    const cleanupJsonLd = staticSchemaMatchesRoute
-      ? () => staticRouteSchema?.remove()
-      : createJsonLdScript('json-ld-cases-index', {
+    const cleanupJsonLd = createJsonLdScript('json-ld-cases-index', {
           '@context': 'https://schema.org',
           '@graph': [
             {

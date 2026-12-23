@@ -461,11 +461,12 @@ export default function MarketingAdvogados() {
                     onClick={() => setOpenFaq(isOpen ? null : index)}
                     className="flex w-full items-center justify-between gap-6 py-6 text-left"
                     aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
                   >
                     <span className="text-lg font-black sm:text-xl">{faq.question}</span>
                     {isOpen ? <ChevronUp className="h-5 w-5 shrink-0 text-[#fd3661]" /> : <ChevronDown className="h-5 w-5 shrink-0 text-black/45" />}
                   </button>
-                  {isOpen && <p className="max-w-3xl pb-6 leading-relaxed text-black/62">{faq.answer}</p>}
+                  <p id={`faq-answer-${index}`} hidden={!isOpen} className="max-w-3xl pb-6 leading-relaxed text-black/62">{faq.answer}</p>
                 </div>
               );
             })}
