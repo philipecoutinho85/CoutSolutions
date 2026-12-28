@@ -1,4 +1,4 @@
-// Projetos da Cout Solutions. Conteúdo público verificado em 28/12/2026.
+// Projetos da Cout Solutions. Evidências públicas ou documentação original autorizada.
 export const commercialCases = [
   {
     logo: '/cases/pascual-saude-logo.png',
@@ -41,6 +41,20 @@ export const commercialCases = [
     credit: 'O desenvolvimento do portal Raiz Token é assinado pela Cout Solutions, com crédito no rodapé do site.',
     takeaway: 'Um portal de crowdfunding precisa explicar sua proposta e orientar públicos com objetivos diferentes: quem quer apresentar um projeto e quem quer apoiá-lo. O conteúdo institucional ajuda a situar essas jornadas.',
     otherSlug: 'pascual-saude', otherName: 'Pascual Saúde'
+  },
+  {
+    logo: '/cases/casa-niteroi-logo.webp',
+    slug: 'casa-niteroi', name: 'Casa Niterói', sector: 'Mobiliário e ambientes planejados',
+    url: undefined, status: 'E-commerce',
+    title: 'Casa Niterói: e-commerce de mobiliário',
+    description: 'Projeto de e-commerce Casa Niterói desenvolvido pela Cout Solutions em WordPress, com catálogo, páginas de produtos e interface de compra.',
+    intro: 'Desenvolvimento de e-commerce para apresentação de mobiliário e ambientes planejados, com catálogo e páginas de produtos.',
+    context: 'O projeto Casa Niterói reuniu a apresentação institucional de uma marca de móveis e ambientes planejados de Niterói com uma experiência de comércio eletrônico.',
+    observed: ['Páginas de produto com galeria de fotografias, descrição, preço e disponibilidade sob encomenda.', 'Interface de compra com seletor de quantidade, carrinho, área Minha Conta e lista de desejos.', 'Categorias de produtos, códigos SKU, pesquisa e botão de contato por WhatsApp.'],
+    scope: 'Desenvolvimento em WordPress, com navegação institucional, apresentação de mobiliário e interface de comércio eletrônico. Os registros originais documentam essas interfaces; não são afirmados métodos de pagamento, frete ou resultados comerciais.',
+    credit: 'Desenvolvimento realizado pela Cout Solutions, documentado por materiais originais do projeto, incluindo captura de página de produto e identidade visual autorizada.',
+    takeaway: 'A organização das informações de produto, da galeria visual e dos controles de compra permite apresentar o mobiliário de forma clara, respeitando as particularidades da venda sob encomenda.',
+    otherSlug: 'raiz-token', otherName: 'Raiz Token'
   }
 ];
 export type CommercialCase = typeof commercialCases[number];

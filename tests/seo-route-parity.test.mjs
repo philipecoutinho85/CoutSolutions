@@ -36,3 +36,17 @@ test('React replaces only the route graph, preserving global entity JSON-LD and 
     else globalThis.document = before;
   }
 });
+
+test('Casa Niterói has a crawlable case with no unverified external URL', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const [home, index, detail, sitemap, logo] = await Promise.all(['dist/index.html','dist/cases/index.html','dist/cases/casa-niteroi/index.html','dist/sitemap.xml','dist/cases/casa-niteroi-logo.webp'].map(path=>readFile(path)));
+  for (const html of [home,index]) assert.ok(html.toString().includes('href="/cases/casa-niteroi"'));
+  assert.ok(home.toString().includes('Ver todos os projetos'));
+  assert.ok(detail.toString().includes('https://www.coutsolutions.com.br/cases/casa-niteroi'));
+  assert.ok(detail.toString().includes('href="/criacao-de-sites-em-niteroi"'));
+  assert.ok(!detail.toString().includes('Visitar site do projeto'));
+  assert.ok(sitemap.toString().includes('<loc>https://www.coutsolutions.com.br/cases/casa-niteroi</loc>'));
+  assert.equal(logo.toString('ascii',0,4),'RIFF');
+  assert.equal(logo.toString('ascii',8,12),'WEBP');
+  assert.ok(logo.length<30000);
+});

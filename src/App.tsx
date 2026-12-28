@@ -20,6 +20,7 @@ const AboutCoutSolutions = lazy(() => import('./pages/AboutCoutSolutions'));
 const PhilipeCoutinhoAuthor = lazy(() => import('./pages/PhilipeCoutinhoAuthor'));
 const Cases = lazy(() => import('./pages/Cases'));
 const CaseLeadOrigin = lazy(() => import('./pages/CaseLeadOrigin'));
+const CaseCasaNiteroi = lazy(() => import('./pages/CaseCasaNiteroi'));
 const CaseRaizToken = lazy(() => import('./pages/CaseRaizToken'));
 const CasePascualSaude = lazy(() => import('./pages/CasePascualSaude'));
 const CasePodologyBrasil = lazy(() => import('./pages/CasePodologyBrasil'));
@@ -66,6 +67,7 @@ function App() {
           <Route path="autor/philipe-coutinho" element={<LazyRoute><PhilipeCoutinhoAuthor /></LazyRoute>} />
           <Route path="cases" element={<LazyRoute><Cases /></LazyRoute>} />
           <Route path="cases/funil-digital-rastreamento-origem" element={<LazyRoute><CaseLeadOrigin /></LazyRoute>} />
+          <Route path="cases/casa-niteroi" element={<LazyRoute><CaseCasaNiteroi /></LazyRoute>} />
           <Route path="cases/raiz-token" element={<LazyRoute><CaseRaizToken /></LazyRoute>} />
           <Route path="cases/pascual-saude" element={<LazyRoute><CasePascualSaude /></LazyRoute>} />
           <Route path="cases/podology-brasil" element={<LazyRoute><CasePodologyBrasil /></LazyRoute>} />
