@@ -57,3 +57,20 @@ Consultas para acompanhamento posterior: “criação de sites em Niterói”, �
 ## Validação e gate
 
 Os logs e resultados verificáveis estão em `/workspace/evidence/`. O relatório final desta tarefa registra os resultados da versão final e as limitações. O teste de homologação mantém os pisos existentes; eles não foram reduzidos para produzir um resultado verde. A publicação de produção fica condicionada à aprovação dos critérios técnicos, incluindo o tratamento explícito de falhas anteriores fora deste escopo.
+
+
+## Resultado final verificável
+
+- Build da Cout e TypeScript: passaram. Testes existentes: 11 de contato e 57 de ferramentas/consentimento/rastreamento/SEO, zero falhas.
+- Homologação: 54 URLs × 2 larguras = 108 verificações, com 102 comparações de baseline. HTTP, ausência de overflow e erros de execução passaram; os campos protegidos de metadata não regrediram. Nenhuma regressão de similaridade foi encontrada.
+- Gate global: **reprovado** por 14 ocorrências já existentes (sete páginas nas duas larguras). Os valores antes/depois são iguais. Agência Niterói: 71,77% frente ao piso 78%; criação de sites Niterói: 80,60% frente ao piso 91%. Cinco artigos variam de 96,55% a 96,96%, abaixo do piso 97%. A lista exata está em `validation-summary.json`.
+- Novos cases: acima de 99,7% na métrica de texto global. Na versão final, comparação isolada do artigo com/sem JavaScript passou com igualdade exata de texto, title, description, H1, canonical, imagem social e schema nas seis combinações de case/largura.
+- Axe WCAG 2 A/AA e 2.1 AA no conteúdo novo: zero violações automatizadas nas seis combinações; imagens carregadas, foco visível por teclado e ausência de overflow. Isso não substitui auditoria manual completa ou certificação de acessibilidade.
+- Lighthouse local: SEO 100 e acessibilidade 96 nos três cases. Performance desktop 97; mobile: Pascual 71, Podology 65 e Raiz 63. Mobile LCP simulado em torno de 6,5–6,6 s. Não há dados CrUX/CWV de usuários reais para as novas URLs. Acessibilidade 96 aponta contraste no rodapé global existente (CTA e textos/links secundários), fora do artigo novo. Performance e acessibilidade globais não foram declaradas aprovadas.
+- Raiz: build e validadores existentes passaram com 17 URLs. Crédito verificado na homepage estática e DOM em 375/1366, uma ocorrência por documento, sem overflow e preservando H1/title/canonical. Nenhum fluxo de conta ou pagamento foi testado ou modificado.
+
+PR da Cout: https://github.com/philipecoutinho85/CoutSolutions/pull/147 (commit de implementação `6397047`). PR do crédito na Raiz: https://github.com/philipecoutinho85/raiz-platform-dashboard/pull/41 (commit `124501c`). Ambas permanecem sem merge.
+
+A integração Git/Vercel gerou automaticamente um preview READY de `6397047`, deployment `dpl_CN2nBsShX3hDh9PKQNoupEuAXrie`. As três novas rotas e o sitemap responderam 200 por consulta autenticada do conector Vercel; o sitemap contém 54 URLs. Preview: https://cout-solutions-n9s7y3akv-coutsolutions-6169s-projects.vercel.app . Ele pode exigir autenticação Vercel e não equivale a publicação de produção.
+
+Produção da Cout **não promovida**, em respeito ao gate técnico solicitado. Crédito da Raiz **não declarado publicado**. Backlinks dos dois sites de saúde existem publicamente, mas presença no relatório GSC e ranking inicial continuam indisponíveis. Nenhuma indexação foi solicitada. A publicação depende do tratamento das falhas de homologação e performance; corrigir as páginas antigas e o rodapé compartilhado amplia o escopo original e deve ser tratado explicitamente.

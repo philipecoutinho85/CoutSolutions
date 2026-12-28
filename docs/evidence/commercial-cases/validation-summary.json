@@ -1,0 +1,523 @@
+{
+  "baselineCommit": "91c2fca",
+  "implementationCommit": "6397047",
+  "sitemapUrls": 54,
+  "widths": [
+    375,
+    1366
+  ],
+  "candidateChecks": 108,
+  "baselineComparisons": 102,
+  "gateFailures": [
+    "375 /agencia-de-marketing-em-niteroi audit floor 71.77121771217712",
+    "375 /criacao-de-sites-em-niteroi audit floor 80.60200668896321",
+    "after 375 /insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia similarity 96.60574412532637",
+    "after 375 /insights/o-poder-do-marketing-digital similarity 96.55172413793103",
+    "after 375 /insights/futuro-do-seo-em-niteroi similarity 96.95550351288057",
+    "after 375 /insights/ia-para-pequenos-negocios similarity 96.875",
+    "after 375 /insights/inteligencia-artificial-nos-negocios similarity 96.65379665379665",
+    "1366 /agencia-de-marketing-em-niteroi audit floor 71.77121771217712",
+    "1366 /criacao-de-sites-em-niteroi audit floor 80.60200668896321",
+    "after 1366 /insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia similarity 96.60574412532637",
+    "after 1366 /insights/o-poder-do-marketing-digital similarity 96.55172413793103",
+    "after 1366 /insights/futuro-do-seo-em-niteroi similarity 96.95550351288057",
+    "after 1366 /insights/ia-para-pequenos-negocios similarity 96.875",
+    "after 1366 /insights/inteligencia-artificial-nos-negocios similarity 96.65379665379665"
+  ],
+  "similarityRegressions": [],
+  "newCases": [
+    {
+      "path": "/cases/pascual-saude",
+      "width": 375,
+      "similarity": 99.72067039106145,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/podology-brasil",
+      "width": 375,
+      "similarity": 99.7229916897507,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/raiz-token",
+      "width": 375,
+      "similarity": 99.73474801061008,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/pascual-saude",
+      "width": 1366,
+      "similarity": 99.72067039106145,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/podology-brasil",
+      "width": 1366,
+      "similarity": 99.7229916897507,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/raiz-token",
+      "width": 1366,
+      "similarity": 99.73474801061008,
+      "status": 200,
+      "errors": []
+    }
+  ],
+  "performance": [
+    {
+      "name": "pascual-saude-mobile",
+      "scores": {
+        "performance": 0.71,
+        "accessibility": 0.96,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 2861.5687,
+        "largest-contentful-paint": 6611.5687,
+        "total-blocking-time": 135,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.54
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.08
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.95
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.96
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.84
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.56
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "pascual-saude-desktop",
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 0.96,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 581.1855,
+        "largest-contentful-paint": 1301.1855,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.004080170097360193
+      },
+      "failed": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.99
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.87
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "podology-brasil-mobile",
+      "scores": {
+        "performance": 0.65,
+        "accessibility": 0.96,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 2862.9165000000003,
+        "largest-contentful-paint": 6612.916499999999,
+        "total-blocking-time": 303,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.54
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.08
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.95
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.78
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.71
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.57
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "podology-brasil-desktop",
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 0.96,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 573.9944,
+        "largest-contentful-paint": 1253.9944,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.99
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.88
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "raiz-token-mobile",
+      "scores": {
+        "performance": 0.63,
+        "accessibility": 0.96,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 2868.1681,
+        "largest-contentful-paint": 6468.168100000001,
+        "total-blocking-time": 385.5,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.54
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.09
+        },
+        {
+          "id": "speed-index",
+          "title": "Speed Index",
+          "score": 0.95
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.69
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.18
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.58
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "raiz-token-desktop",
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 0.96,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 569.2254,
+        "largest-contentful-paint": 1209.2254,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.99
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.89
+        },
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "productionApproved": false,
+  "indexationRequested": false,
+  "initialRankingObtained": false
+}
