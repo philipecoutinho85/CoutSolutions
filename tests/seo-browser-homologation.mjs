@@ -28,9 +28,9 @@ async function serve(directory) {
   return {server,url:'http://127.0.0.1:'+server.address().port};
 }
 const paths=Array.from((await readFile(join(candidateDist,'sitemap.xml'),'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname);
-if(paths.length!==55 || new Set(paths).size!==55) throw Error('Expected 55 unique sitemap paths; got '+paths.length);
+if(paths.length!==56 || new Set(paths).size!==56) throw Error('Expected 56 unique sitemap paths; got '+paths.length);
 const isParity=p=>p!=='/'&&!priorityPaths.includes(p)&&!p.startsWith('/ferramentas')&&p!=='/insights/quanto-custa-agencia-de-marketing-niteroi';
-if(paths.filter(isParity).length!==45) throw Error('Expected 45 parity routes');
+if(paths.filter(isParity).length!==46) throw Error('Expected 46 parity routes');
 const tokenize=s=>s.normalize('NFKC').toLocaleLowerCase('pt-BR').match(/[\p{L}\p{N}]+/gu)||[];
 function similarity(source,rendered){
   const a=tokenize(source), b=tokenize(rendered);
@@ -137,8 +137,15 @@ async function capture(base, width, path, stage){
       check(await filter.getAttribute('aria-pressed')==='true',label+' accessible ecommerce filter');
       check(await page.locator('#real-cases a[href="/cases/casa-niteroi"]').count()===1,label+' Casa Niteroi card');
       check(await page.locator('#real-cases a[href="/cases/pascual-saude"]').count()===0,label+' filtered institutional card');
+      await page.getByRole('button',{name:'Sites',exact:true}).click();
+      check(await page.locator('#real-cases a[href="/cases/too-clean"]').count()===1,label+' Too Clean site filter');
+      check(await page.locator('#real-cases a[href="/cases/casa-niteroi"]').count()===0,label+' ecommerce excluded by Sites filter');
       await page.getByRole('button',{name:'Todos',exact:true}).click();
       check(await page.locator('#real-cases a[href="/cases/pascual-saude"]').count()===1,label+' reset filter');
+    }
+    if(path==='/cases/too-clean'){
+      check(await page.getByRole('link',{name:'Visitar site do projeto'}).count()===0,label+' no unverified external link');
+      check(await page.locator('img[src="/cases/too-clean-logo.webp"]').evaluate(img=>img.complete&&img.naturalWidth>0),label+' authentic logo loads');
     }
     if(path==='/cases/casa-niteroi'){
       check(await page.getByRole('link',{name:'Visitar site do projeto'}).count()===0,label+' no unverified external link');
@@ -157,7 +164,7 @@ try{
    for(const path of paths){
      try{
        let before;
-       if(base&&!['/cases/pascual-saude','/cases/podology-brasil','/cases/raiz-token','/cases/casa-niteroi'].includes(path))before=await capture(base.url,width,path,'before');
+       if(base&&!['/cases/pascual-saude','/cases/podology-brasil','/cases/raiz-token','/cases/casa-niteroi','/cases/too-clean'].includes(path))before=await capture(base.url,width,path,'before');
        const after=await capture(cand.url,width,path,'after');
        if(before&&protectedPaths.includes(path))for(const mode of ['initial','final'])for(const field of ['title','h1','canonical','description'])check(JSON.stringify(before[mode][field])===JSON.stringify(after[mode][field]),width+' '+path+' protected '+mode+' '+field);
        if(priorityPaths.includes(path)){const floor=path===priorityPaths[0]?78:91;check(after.similarity>=floor,width+' '+path+' audit floor '+after.similarity);if(before)check(after.similarity>=before.similarity-0.000001,width+' '+path+' similarity regression '+before.similarity+' -> '+after.similarity);}
@@ -167,4 +174,4 @@ try{
 }finally{await browser.close();cand.server.close();base?.server.close();}
 await writeFile(join(out,'results.json'),JSON.stringify({results,failures},null,2));
 console.log(JSON.stringify({tests:results.filter(r=>r.stage==='after').length,failures,similarities:results.filter(r=>r.stage==='after'&&isParity(r.path)).map(r=>[r.width,r.path,r.similarity])}));
-if(failures.length||results.filter(r=>r.stage==='after').length!==110)process.exitCode=1;
+if(failures.length||results.filter(r=>r.stage==='after').length!==112)process.exitCode=1;

@@ -55,6 +55,20 @@ export const commercialCases = [
     credit: 'Desenvolvimento realizado pela Cout Solutions, documentado por materiais originais do projeto, incluindo captura de página de produto e identidade visual autorizada.',
     takeaway: 'A organização das informações de produto, da galeria visual e dos controles de compra permite apresentar o mobiliário de forma clara, respeitando as particularidades da venda sob encomenda.',
     otherSlug: 'raiz-token', otherName: 'Raiz Token'
+  },
+  {
+    logo: '/cases/too-clean-logo.webp',
+    slug: 'too-clean', name: 'Too Clean', sector: 'Higienização de estofados',
+    url: undefined, status: 'Criação de site',
+    title: 'Too Clean: criação de site',
+    description: 'Projeto de criação de site da Too Clean, marca de higienização de estofados, desenvolvido pela Cout Solutions.',
+    intro: 'Criação de site para a Too Clean, marca do segmento de higienização de estofados.',
+    context: 'A identidade da Too Clean é voltada à higienização de estofados. A Cout Solutions realizou o desenvolvimento de seu site.',
+    observed: [],
+    scope: 'Criação de site para o segmento de serviços de higienização de estofados.',
+    credit: 'Desenvolvimento realizado pela Cout Solutions. A identidade visual da marca integra este portfólio com autorização.',
+    takeaway: '',
+    otherSlug: 'casa-niteroi', otherName: 'Casa Niterói'
   }
 ];
 export type CommercialCase = typeof commercialCases[number];

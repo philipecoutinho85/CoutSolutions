@@ -23,6 +23,7 @@ import LocalSeo from '../src/pages/SeoNiteroi';
 import LocalTraffic from '../src/pages/TrafegoPagoNiteroi';
 import Insights from '../src/pages/Insights';
 import Editorial from '../src/pages/EditorialArticleRoute';
+import CaseTooClean from '../src/pages/CaseTooClean';
 import CaseCasaNiteroi from '../src/pages/CaseCasaNiteroi';
 import CaseRaizToken from '../src/pages/CaseRaizToken';
 import CasePascualSaude from '../src/pages/CasePascualSaude';
@@ -38,6 +39,7 @@ const routes: Record<string, [ComponentType, string]> = {
   '/criacao-de-sites-em-niteroi': [CriacaoDeSitesNiteroi, 'CriacaoDeSitesNiteroiPriority'],
   '/insights': [Insights, 'Insights'],
   '/cases': [Cases, 'Cases'],
+  '/cases/too-clean': [CaseTooClean, 'CaseTooClean'],
   '/cases/casa-niteroi': [CaseCasaNiteroi, 'CaseCasaNiteroi'],
   '/cases/raiz-token': [CaseRaizToken, 'CaseRaizToken'],
   '/cases/pascual-saude': [CasePascualSaude, 'CasePascualSaude'],
@@ -91,7 +93,7 @@ for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   const path = `dist${route}/index.html`;
   // New commercial cases reuse the established shell; content, metadata and graph
   // are rendered below from the same component used by the browser.
-  const commercial = ['/cases/pascual-saude', '/cases/podology-brasil', '/cases/raiz-token', '/cases/casa-niteroi'].includes(route);
+  const commercial = ['/cases/pascual-saude', '/cases/podology-brasil', '/cases/raiz-token', '/cases/casa-niteroi', '/cases/too-clean'].includes(route);
   let original = commercial
     ? (await readFile('dist/cases/landing-page-integrada-crm/index.html', 'utf8')).replaceAll('/cases/landing-page-integrada-crm', route)
     : await readFile(path, 'utf8');

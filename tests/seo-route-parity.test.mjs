@@ -50,3 +50,16 @@ test('Casa Niterói has a crawlable case with no unverified external URL', async
   assert.equal(logo.toString('ascii',8,12),'WEBP');
   assert.ok(logo.length<30000);
 });
+
+test('Too Clean is accurately documented with original branding and no unverified website link', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const [index, detail, sitemap, logo] = await Promise.all(['dist/cases/index.html','dist/cases/too-clean/index.html','dist/sitemap.xml','dist/cases/too-clean-logo.webp'].map(path=>readFile(path)));
+  assert.ok(index.toString().includes('href="/cases/too-clean"'));
+  assert.ok(detail.toString().includes('https://www.coutsolutions.com.br/cases/too-clean'));
+  assert.ok(detail.toString().includes('Higienização de estofados'));
+  assert.ok(!detail.toString().includes('Visitar site do projeto'));
+  assert.ok(sitemap.toString().includes('<loc>https://www.coutsolutions.com.br/cases/too-clean</loc>'));
+  assert.equal(logo.toString('ascii',0,4),'RIFF');
+  assert.equal(logo.toString('ascii',8,12),'WEBP');
+  assert.ok(logo.length<30000);
+});
