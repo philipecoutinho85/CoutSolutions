@@ -1,3 +1,4 @@
+import { newsletterMarkup } from '../public/newsletter-capture-markup.js';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
@@ -96,7 +97,24 @@ for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   const renderPage = () => renderToStaticMarkup(
     <StaticRouter location={route}><Routes><Route path={route.startsWith('/insights/') ? '/insights/:id' : route} element={<Page />} /></Routes></StaticRouter>
   );
-  const { html, meta, schema } = captureSeoSnapshot(renderPage);
+  const { html: renderedHtml, meta, schema } = captureSeoSnapshot(renderPage);
+  let html = renderedHtml;
+  // The existing newsletter script replaces this CTA after loading. Use its
+  // exact shared markup initially, while leaving its submit handler untouched.
+  if (route.startsWith('/insights/')) {
+    const heading = 'Precisa transformar análise em decisão?';
+    const at = html.indexOf(heading);
+    if (at !== -1) {
+      const start = html.lastIndexOf('<section', at);
+      const end = html.indexOf('</section>', at) + '</section>'.length;
+      if (start < 0 || end < at) throw new Error(`Newsletter target missing: ${route}`);
+      const title = plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? 'Insight Cout Solutions');
+      const style = 'margin-top:32px;border:1px solid rgba(253,54,97,.28);background:linear-gradient(135deg,#020617 0%,#0f172a 58%,#111827 100%);border-radius:24px;padding:28px;color:#fff;box-shadow:0 24px 70px rgba(15,23,42,.16)';
+      // Without JS the form must not fall back to GET and expose personal data.
+      const markup = newsletterMarkup(title, route).replace('<button type="submit"', '<button type="submit" disabled');
+      html = html.slice(0, start) + `<section id="cout-newsletter-capture" aria-labelledby="cout-newsletter-capture-title" style="${style}">${markup}</section>` + html.slice(end);
+    }
+  }
   const graph = schema as { '@graph'?: { '@type': string, mainEntity?: { name: string, acceptedAnswer: { text: string } }[] }[], '@type': string, mainEntity?: {name: string, acceptedAnswer: {text: string}}[] };
   const faqs = (graph['@graph'] ?? [graph]).filter(node => node['@type'] === 'FAQPage').flatMap(node => node.mainEntity ?? []);
   if (faqs.length) {
