@@ -88,7 +88,7 @@ export default function Cases() {
             const Icon = item.icon;
             return (
               <Link key={item.path} to={item.path} className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] transition-all hover:-translate-y-1 hover:border-[#fd3661]/45 hover:bg-white/[0.045]">
-                {item.image && <div className="aspect-[3/2] overflow-hidden bg-white/[0.03]"><img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${item.image?.endsWith("-logo.png") ? "object-contain bg-white p-10" : "object-cover"}`} /></div>}
+                {item.image && <div className="aspect-[3/2] overflow-hidden bg-white/[0.03]"><img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${/\-logo\.(png|webp)$/.test(item.image || "") ? "object-contain bg-white p-10" : "object-cover"}`} /></div>}
                 <div className="flex h-full flex-col p-8">
                   <div className="flex items-center justify-between"><div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#fd3661]/35 bg-[#fd3661]/10 text-[#fd3661]"><Icon className="h-6 w-6" /></div><span className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">0{index + 1}</span></div>
                   <h3 className="mt-7 text-3xl leading-tight transition-colors group-hover:text-[#fd3661]">{item.title}</h3>

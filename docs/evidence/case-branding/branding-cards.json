@@ -1,0 +1,38 @@
+[
+  {
+    "route": "/",
+    "width": 375,
+    "logo": {
+      "complete": true,
+      "width": 589
+    },
+    "overflow": false
+  },
+  {
+    "route": "/cases",
+    "width": 375,
+    "logo": {
+      "complete": true,
+      "width": 589
+    },
+    "overflow": false
+  },
+  {
+    "route": "/",
+    "width": 1366,
+    "logo": {
+      "complete": true,
+      "width": 589
+    },
+    "overflow": false
+  },
+  {
+    "route": "/cases",
+    "width": 1366,
+    "logo": {
+      "complete": true,
+      "width": 589
+    },
+    "overflow": false
+  }
+]
