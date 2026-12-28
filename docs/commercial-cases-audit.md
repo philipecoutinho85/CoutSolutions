@@ -42,7 +42,7 @@ Cada case contém title, description, canonical próprio, WebPage, Article, Brea
 
 Os arquivos de GA4, GTM, consentimento, CRM, formulários e automações não foram editados. H1, title, URLs e canonicals das páginas estratégicas não foram alterados. As correções existentes das PRs #145 e #146 foram preservadas. Não houve alteração no Google Business Profile.
 
-## Search Console e ranking inicial
+## Search Console e ranking inicial — etapa anterior ao login — etapa anterior ao login
 
 Não foi possível obter dados reais nesta execução:
 
@@ -59,7 +59,7 @@ Consultas para acompanhamento posterior: “criação de sites em Niterói”, �
 Os logs e resultados verificáveis estão em `/workspace/evidence/`. O relatório final desta tarefa registra os resultados da versão final e as limitações. O teste de homologação mantém os pisos existentes; eles não foram reduzidos para produzir um resultado verde. A publicação de produção fica condicionada à aprovação dos critérios técnicos, incluindo o tratamento explícito de falhas anteriores fora deste escopo.
 
 
-## Resultado final verificável
+## Resultado da primeira rodada
 
 - Build da Cout e TypeScript: passaram. Testes existentes: 11 de contato e 57 de ferramentas/consentimento/rastreamento/SEO, zero falhas.
 - Homologação: 54 URLs × 2 larguras = 108 verificações, com 102 comparações de baseline. HTTP, ausência de overflow e erros de execução passaram; os campos protegidos de metadata não regrediram. Nenhuma regressão de similaridade foi encontrada.
@@ -74,3 +74,37 @@ PR da Cout: https://github.com/philipecoutinho85/CoutSolutions/pull/147 (commit 
 A integração Git/Vercel gerou automaticamente um preview READY de `6397047`, deployment `dpl_CN2nBsShX3hDh9PKQNoupEuAXrie`. As três novas rotas e o sitemap responderam 200 por consulta autenticada do conector Vercel; o sitemap contém 54 URLs. Preview: https://cout-solutions-n9s7y3akv-coutsolutions-6169s-projects.vercel.app . Ele pode exigir autenticação Vercel e não equivale a publicação de produção.
 
 Produção da Cout **não promovida**, em respeito ao gate técnico solicitado. Crédito da Raiz **não declarado publicado**. Backlinks dos dois sites de saúde existem publicamente, mas presença no relatório GSC e ranking inicial continuam indisponíveis. Nenhuma indexação foi solicitada. A publicação depende do tratamento das falhas de homologação e performance; corrigir as páginas antigas e o rodapé compartilhado amplia o escopo original e deve ser tratado explicitamente.
+
+
+## Retomada autorizada pelo proprietário — aprovação técnica
+
+Após login no Search Console, a presença dos backlinks de Pascual e Podology foi confirmada no relatório de Links, com a homepage canônica como destino. A linha de base de consultas foi registrada em arquivo privado para a entrega ao proprietário. As limitações anteriores dos conectores não impedem mais essa consulta pela interface autenticada.
+
+O crédito de desenvolvimento da Raiz Token foi mesclado pela PR #41, merge `e47d59a82ab8156c20b3c01ef66459b4298fc3f1`, após checks do GitHub/Netlify aprovados. O HTML de produção foi consultado e contém “Desenvolvido pela” e o link https://www.coutsolutions.com.br/.
+
+As páginas comerciais protegidas agora usam seus próprios componentes React no HTML inicial, incluindo metadata e schema. H1, title e canonical foram preservados. O validador de H1 continua exigindo o texto exato e agora aceita os spans já existentes na apresentação React. Nenhum piso de similaridade foi reduzido. A homepage passou a carregar seu runtime sob demanda; os estilos próprios de agência, advocacia e artigos são carregados nas respectivas rotas. O gerador continua incluindo o CSS necessário no HTML sem JavaScript. Foram acrescentados preloads dos módulos da rota selecionada, sem alterar formulários, consentimento ou tracking.
+
+Contraste corrigido no CTA/itens secundários do rodapé e nas cores dos links e botão do banner de cookies. Os handlers, opções e regras de consentimento foram preservados.
+
+**Homologação final:** 108 cenários de 54 URLs em 375/1366 px, 102 comparações de baseline, zero falhas e nenhuma regressão de similaridade. Build, TypeScript e os 68 testes existentes e dois novos testes da newsletter passaram. Valores completos em validation-summary.json.
+
+**Performance de laboratório:** entrega local com gzip, refletindo a transferência comprimida usada em hospedagem estática, em vez do servidor local sem compressão da primeira rodada. Lighthouse: performance mobile Pascual 91, Podology 94 e Raiz 93; desktop 100/100/100; acessibilidade 100 e SEO 100 nos seis cenários. O LCP móvel simulado permanece próximo de 2,8 s e deve continuar sendo monitorado; não se declara aprovação de Core Web Vitals de usuários reais sem dados CrUX. Os relatórios anteriores não foram transformados em resultados de produção.
+
+A divergência dos cinco artigos antigos vinha da substituição do CTA pela newsletter após o carregamento. O markup da newsletter agora é compartilhado pelo gerador e pelo script existente, sem mudar o endpoint, os campos, o consentimento ou a lógica de envio. Foram verificados dez cenários de newsletter com/sem JavaScript, sem realizar submissões. Sem JavaScript, o botão inicial fica desabilitado para impedir envio acidental por GET. O gate técnico foi aprovado com base nos resultados acima. Publicação, reenvio de sitemap e solicitações de indexação são as etapas operacionais seguintes e seus resultados serão registrados na entrega final privada, sem expor métricas do Search Console no repositório público.
+
+
+## Retomada autorizada pelo proprietário — aprovação técnica
+
+Após login no Search Console, a presença dos backlinks de Pascual e Podology foi confirmada no relatório de Links, com a homepage canônica como destino. A linha de base de consultas foi registrada em arquivo privado para a entrega ao proprietário. As limitações anteriores dos conectores não impedem mais essa consulta pela interface autenticada.
+
+O crédito de desenvolvimento da Raiz Token foi mesclado pela PR #41, merge `e47d59a82ab8156c20b3c01ef66459b4298fc3f1`, após checks do GitHub/Netlify aprovados. O HTML de produção foi consultado e contém “Desenvolvido pela” e o link https://www.coutsolutions.com.br/.
+
+As páginas comerciais protegidas agora usam seus próprios componentes React no HTML inicial, incluindo metadata e schema. H1, title e canonical foram preservados. O validador de H1 continua exigindo o texto exato e agora aceita os spans já existentes na apresentação React. Nenhum piso de similaridade foi reduzido. A homepage passou a carregar seu runtime sob demanda; os estilos próprios de agência, advocacia e artigos são carregados nas respectivas rotas. O gerador continua incluindo o CSS necessário no HTML sem JavaScript. Foram acrescentados preloads dos módulos da rota selecionada, sem alterar formulários, consentimento ou tracking.
+
+Contraste corrigido no CTA/itens secundários do rodapé e nas cores dos links e botão do banner de cookies. Os handlers, opções e regras de consentimento foram preservados.
+
+**Homologação final:** 108 cenários de 54 URLs em 375/1366 px, 102 comparações de baseline, zero falhas e nenhuma regressão de similaridade. Build, TypeScript e os 68 testes existentes e dois novos testes da newsletter passaram. Valores completos em validation-summary.json.
+
+**Performance de laboratório:** entrega local com gzip, refletindo a transferência comprimida usada em hospedagem estática, em vez do servidor local sem compressão da primeira rodada. Lighthouse: performance mobile Pascual 91, Podology 94 e Raiz 93; desktop 100/100/100; acessibilidade 100 e SEO 100 nos seis cenários. O LCP móvel simulado permanece próximo de 2,8 s e deve continuar sendo monitorado; não se declara aprovação de Core Web Vitals de usuários reais sem dados CrUX. Os relatórios anteriores não foram transformados em resultados de produção.
+
+A divergência dos cinco artigos antigos vinha da substituição do CTA pela newsletter após o carregamento. O markup da newsletter agora é compartilhado pelo gerador e pelo script existente, sem mudar o endpoint, os campos, o consentimento ou a lógica de envio. Foram verificados dez cenários de newsletter com/sem JavaScript, sem realizar submissões. Sem JavaScript, o botão inicial fica desabilitado para impedir envio acidental por GET. O gate técnico foi aprovado com base nos resultados acima. Publicação, reenvio de sitemap e solicitações de indexação são as etapas operacionais seguintes e seus resultados serão registrados na entrega final privada, sem expor métricas do Search Console no repositório público.

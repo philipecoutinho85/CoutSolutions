@@ -8,22 +8,7 @@
   ],
   "candidateChecks": 108,
   "baselineComparisons": 102,
-  "gateFailures": [
-    "375 /agencia-de-marketing-em-niteroi audit floor 71.77121771217712",
-    "375 /criacao-de-sites-em-niteroi audit floor 80.60200668896321",
-    "after 375 /insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia similarity 96.60574412532637",
-    "after 375 /insights/o-poder-do-marketing-digital similarity 96.55172413793103",
-    "after 375 /insights/futuro-do-seo-em-niteroi similarity 96.95550351288057",
-    "after 375 /insights/ia-para-pequenos-negocios similarity 96.875",
-    "after 375 /insights/inteligencia-artificial-nos-negocios similarity 96.65379665379665",
-    "1366 /agencia-de-marketing-em-niteroi audit floor 71.77121771217712",
-    "1366 /criacao-de-sites-em-niteroi audit floor 80.60200668896321",
-    "after 1366 /insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia similarity 96.60574412532637",
-    "after 1366 /insights/o-poder-do-marketing-digital similarity 96.55172413793103",
-    "after 1366 /insights/futuro-do-seo-em-niteroi similarity 96.95550351288057",
-    "after 1366 /insights/ia-para-pequenos-negocios similarity 96.875",
-    "after 1366 /insights/inteligencia-artificial-nos-negocios similarity 96.65379665379665"
-  ],
+  "gateFailures": [],
   "similarityRegressions": [],
   "newCases": [
     {
@@ -43,7 +28,7 @@
     {
       "path": "/cases/raiz-token",
       "width": 375,
-      "similarity": 99.73474801061008,
+      "similarity": 99.73958333333333,
       "status": 200,
       "errors": []
     },
@@ -64,7 +49,7 @@
     {
       "path": "/cases/raiz-token",
       "width": 1366,
-      "similarity": 99.73474801061008,
+      "similarity": 99.73958333333333,
       "status": 200,
       "errors": []
     }
@@ -73,56 +58,46 @@
     {
       "name": "pascual-saude-mobile",
       "scores": {
-        "performance": 0.71,
-        "accessibility": 0.96,
+        "performance": 0.91,
+        "accessibility": 1,
         "seo": 1
       },
       "metrics": {
-        "first-contentful-paint": 2861.5687,
-        "largest-contentful-paint": 6611.5687,
-        "total-blocking-time": 135,
+        "first-contentful-paint": 930.7616,
+        "largest-contentful-paint": 2824.1423999999997,
+        "total-blocking-time": 247.0000000000001,
         "cumulative-layout-shift": 0
       },
       "failed": [
         {
-          "id": "first-contentful-paint",
-          "title": "First Contentful Paint",
-          "score": 0.54
-        },
-        {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.08
-        },
-        {
-          "id": "speed-index",
-          "title": "Speed Index",
-          "score": 0.95
+          "score": 0.82
         },
         {
           "id": "total-blocking-time",
           "title": "Total Blocking Time",
-          "score": 0.96
+          "score": 0.84
         },
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "score": 0.84
+          "score": 0.86
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "score": 0.56
+          "score": 0.97
         },
         {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
           "score": 0
         },
         {
           "id": "unused-css-rules",
           "title": "Reduce unused CSS",
-          "score": 0
+          "score": 0.5
         },
         {
           "id": "unused-javascript",
@@ -133,11 +108,6 @@
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
           "score": 0
-        },
-        {
-          "id": "document-latency-insight",
-          "title": "Document request latency",
-          "score": 0.5
         },
         {
           "id": "image-delivery-insight",
@@ -159,36 +129,26 @@
     {
       "name": "pascual-saude-desktop",
       "scores": {
-        "performance": 0.97,
-        "accessibility": 0.96,
+        "performance": 1,
+        "accessibility": 1,
         "seo": 1
       },
       "metrics": {
-        "first-contentful-paint": 581.1855,
-        "largest-contentful-paint": 1301.1855,
+        "first-contentful-paint": 256.7871,
+        "largest-contentful-paint": 614.18065,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0.004080170097360193
+        "cumulative-layout-shift": 0
       },
       "failed": [
         {
-          "id": "first-contentful-paint",
-          "title": "First Contentful Paint",
-          "score": 0.99
-        },
-        {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.87
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0
+          "score": 0.99
         },
         {
           "id": "unused-css-rules",
           "title": "Reduce unused CSS",
-          "score": 0
+          "score": 0.5
         },
         {
           "id": "unused-javascript",
@@ -201,14 +161,9 @@
           "score": 0
         },
         {
-          "id": "document-latency-insight",
-          "title": "Document request latency",
-          "score": 0.5
-        },
-        {
           "id": "image-delivery-insight",
           "title": "Improve image delivery",
-          "score": 0
+          "score": 0.5
         },
         {
           "id": "network-dependency-tree-insight",
@@ -225,51 +180,36 @@
     {
       "name": "podology-brasil-mobile",
       "scores": {
-        "performance": 0.65,
-        "accessibility": 0.96,
+        "performance": 0.94,
+        "accessibility": 1,
         "seo": 1
       },
       "metrics": {
-        "first-contentful-paint": 2862.9165000000003,
-        "largest-contentful-paint": 6612.916499999999,
-        "total-blocking-time": 303,
+        "first-contentful-paint": 925.7264,
+        "largest-contentful-paint": 2823.5896000000002,
+        "total-blocking-time": 154.00000000000045,
         "cumulative-layout-shift": 0
       },
       "failed": [
         {
-          "id": "first-contentful-paint",
-          "title": "First Contentful Paint",
-          "score": 0.54
-        },
-        {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.08
-        },
-        {
-          "id": "speed-index",
-          "title": "Speed Index",
-          "score": 0.95
+          "score": 0.82
         },
         {
           "id": "total-blocking-time",
           "title": "Total Blocking Time",
-          "score": 0.78
+          "score": 0.94
         },
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "score": 0.71
+          "score": 0.83
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "score": 0.57
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0
+          "score": 0.97
         },
         {
           "id": "unused-css-rules",
@@ -285,11 +225,6 @@
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
           "score": 0
-        },
-        {
-          "id": "document-latency-insight",
-          "title": "Document request latency",
-          "score": 0.5
         },
         {
           "id": "image-delivery-insight",
@@ -311,31 +246,21 @@
     {
       "name": "podology-brasil-desktop",
       "scores": {
-        "performance": 0.97,
-        "accessibility": 0.96,
+        "performance": 1,
+        "accessibility": 1,
         "seo": 1
       },
       "metrics": {
-        "first-contentful-paint": 573.9944,
-        "largest-contentful-paint": 1253.9944,
+        "first-contentful-paint": 272.8089,
+        "largest-contentful-paint": 670.21335,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0
       },
       "failed": [
         {
-          "id": "first-contentful-paint",
-          "title": "First Contentful Paint",
-          "score": 0.99
-        },
-        {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.88
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0
+          "score": 0.99
         },
         {
           "id": "unused-css-rules",
@@ -353,14 +278,9 @@
           "score": 0
         },
         {
-          "id": "document-latency-insight",
-          "title": "Document request latency",
-          "score": 0.5
-        },
-        {
           "id": "image-delivery-insight",
           "title": "Improve image delivery",
-          "score": 0.5
+          "score": 0
         },
         {
           "id": "network-dependency-tree-insight",
@@ -377,51 +297,36 @@
     {
       "name": "raiz-token-mobile",
       "scores": {
-        "performance": 0.63,
-        "accessibility": 0.96,
+        "performance": 0.93,
+        "accessibility": 1,
         "seo": 1
       },
       "metrics": {
-        "first-contentful-paint": 2868.1681,
-        "largest-contentful-paint": 6468.168100000001,
-        "total-blocking-time": 385.5,
+        "first-contentful-paint": 963.5737999999999,
+        "largest-contentful-paint": 2803.3607,
+        "total-blocking-time": 184.2130999999997,
         "cumulative-layout-shift": 0
       },
       "failed": [
         {
-          "id": "first-contentful-paint",
-          "title": "First Contentful Paint",
-          "score": 0.54
-        },
-        {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.09
-        },
-        {
-          "id": "speed-index",
-          "title": "Speed Index",
-          "score": 0.95
+          "score": 0.83
         },
         {
           "id": "total-blocking-time",
           "title": "Total Blocking Time",
-          "score": 0.69
+          "score": 0.91
         },
         {
           "id": "max-potential-fid",
           "title": "Max Potential First Input Delay",
-          "score": 0.18
+          "score": 0.88
         },
         {
           "id": "interactive",
           "title": "Time to Interactive",
-          "score": 0.58
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0
+          "score": 0.97
         },
         {
           "id": "unused-css-rules",
@@ -437,11 +342,6 @@
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
           "score": 0
-        },
-        {
-          "id": "document-latency-insight",
-          "title": "Document request latency",
-          "score": 0.5
         },
         {
           "id": "network-dependency-tree-insight",
@@ -458,36 +358,26 @@
     {
       "name": "raiz-token-desktop",
       "scores": {
-        "performance": 0.97,
-        "accessibility": 0.96,
+        "performance": 1,
+        "accessibility": 1,
         "seo": 1
       },
       "metrics": {
-        "first-contentful-paint": 569.2254,
-        "largest-contentful-paint": 1209.2254,
-        "total-blocking-time": 0,
+        "first-contentful-paint": 259.6342,
+        "largest-contentful-paint": 621.4513,
+        "total-blocking-time": 10,
         "cumulative-layout-shift": 0
       },
       "failed": [
         {
-          "id": "first-contentful-paint",
-          "title": "First Contentful Paint",
-          "score": 0.99
-        },
-        {
           "id": "largest-contentful-paint",
           "title": "Largest Contentful Paint",
-          "score": 0.89
-        },
-        {
-          "id": "color-contrast",
-          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
-          "score": 0
+          "score": 0.99
         },
         {
           "id": "unused-css-rules",
           "title": "Reduce unused CSS",
-          "score": 0
+          "score": 0.5
         },
         {
           "id": "unused-javascript",
@@ -498,11 +388,6 @@
           "id": "cache-insight",
           "title": "Use efficient cache lifetimes",
           "score": 0
-        },
-        {
-          "id": "document-latency-insight",
-          "title": "Document request latency",
-          "score": 0.5
         },
         {
           "id": "network-dependency-tree-insight",
@@ -517,7 +402,13 @@
       ]
     }
   ],
-  "productionApproved": false,
+  "productionApproved": true,
   "indexationRequested": false,
-  "initialRankingObtained": false
+  "initialRankingObtained": true,
+  "priorGateFailures": [],
+  "phase": "Technical approval before production deployment",
+  "releaseCodeCommit": "145c4554e6be1304946382bc9f323228b3024313",
+  "productionPublished": false,
+  "gscStatus": "Authenticated UI checked; query baseline retained in private delivery files.",
+  "capturedAt": "2026-12-28T17:38:34.746156+00:00"
 }
