@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import {
   applySeoMeta,
   createJsonLdScript,
   restoreDefaultSeoMeta,
+  useSeoEffect,
 } from "../lib/seoMeta";
 import "../styles/sites-editorial.css";
 import { agencySeo } from "../data/marketingNiteroiSeoContent.js";
@@ -109,7 +110,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
   const [selectedFormat, setSelectedFormat] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: metaTitle,
       description: metaDescription,
@@ -117,13 +118,14 @@ export default function CriacaoDeSitesNiteroiPriority() {
       ogImage: "https://www.coutsolutions.com.br/logo.svg",
     });
 
-    document.querySelector<HTMLScriptElement>('#seo-static-route-schema')?.remove();
+
 
     const cleanupJsonLd = createJsonLdScript(
       "json-ld-criacao-sites-niteroi-experience",
       {
         "@context": "https://schema.org",
         "@graph": [
+          { '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: metaTitle, description: metaDescription, inLanguage: 'pt-BR', isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' } },
           {
             "@type": "Service",
             "@id": `${canonicalUrl}#service`,

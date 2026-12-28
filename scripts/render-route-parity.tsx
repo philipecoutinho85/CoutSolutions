@@ -25,11 +25,15 @@ import Editorial from '../src/pages/EditorialArticleRoute';
 import CaseRaizToken from '../src/pages/CaseRaizToken';
 import CasePascualSaude from '../src/pages/CasePascualSaude';
 import CasePodologyBrasil from '../src/pages/CasePodologyBrasil';
+import MarketingNiteroi from '../src/pages/MarketingNiteroi';
+import CriacaoDeSitesNiteroi from '../src/pages/CriacaoDeSitesNiteroiPriority';
 import Cases from '../src/pages/Cases';
 import CaseLeadOrigin from '../src/pages/CaseLeadOrigin';
 import CaseLandingCrm from '../src/pages/CaseLandingCrm';
 
 const routes: Record<string, [ComponentType, string]> = {
+  '/agencia-de-marketing-em-niteroi': [MarketingNiteroi, 'MarketingNiteroi'],
+  '/criacao-de-sites-em-niteroi': [CriacaoDeSitesNiteroi, 'CriacaoDeSitesNiteroiPriority'],
   '/insights': [Insights, 'Insights'],
   '/cases': [Cases, 'Cases'],
   '/cases/raiz-token': [CaseRaizToken, 'CaseRaizToken'],
@@ -112,6 +116,17 @@ for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   // The existing route CSS is included before JS to keep the fallback readable.
   const styles = [...new Set(cssFor(`src/pages/${moduleName}.tsx`))].filter(file => !original.includes(`href="/${file}"`));
   original = original.replace('</head>', () => styles.map(file => `    <link rel="stylesheet" href="/${file}" />\n`).join('') + '</head>');
+  // Start fetching the selected lazy route while HTML is parsed, avoiding a
+  // main-bundle -> route -> shared-component waterfall on mobile.
+  const routeFiles = new Set<string>();
+  function preloadRoute(key: string) {
+    const entry = manifest[key];
+    if (!entry || routeFiles.has(entry.file)) return;
+    routeFiles.add(entry.file);
+    for (const imported of entry.imports ?? []) preloadRoute(imported);
+  }
+  preloadRoute(`src/pages/${moduleName}.tsx`);
+  for (const file of routeFiles) if (!original.includes(`href="/${file}"`)) original = original.replace('</head>', `<link rel="modulepreload" href="/${file}" crossorigin /></head>`);
   // The page's initial content is now derived from the actual React component.
   original = original.replace(root, () => `<${wrapper} id="seo-static-content" class="flex flex-1 flex-col internal-page-main">${html}</${wrapper}>`);
   // Motion-only reveals must stay readable without JavaScript.

@@ -27,5 +27,16 @@ html = replaceRequired(html, /<meta name="twitter:description" content=".*?"\s*\
 html = replaceRequired(html, /<html(?![^>]*\bcout-astra-active\b)([^>]*)>/s, '<html class="cout-astra-active"$1>', 'classe da experiência');
 html = replaceRequired(html, /<div id="root"><\/div>/s, `<div id="root"><div class="js">${astraHomeMarkup}</div></div>`, 'conteúdo estático');
 
+// Home is loaded lazily by React; its styles must still be present without JS.
+const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+const homeCss = new Set();
+function includeStyles(key) {
+  const entry = manifest[key];
+  if (!entry) return;
+  for (const css of entry.css ?? []) homeCss.add(css);
+  for (const imported of entry.imports ?? []) includeStyles(imported);
+}
+includeStyles('src/pages/Home.tsx');
+for (const css of homeCss) if (!html.includes(`href="/${css}"`)) html = html.replace('</head>', `<link rel="stylesheet" href="/${css}" /></head>`);
 await writeFile(outputPath, html, 'utf8');
 console.log(`Generated complete static homepage experience: ${outputPath}`);

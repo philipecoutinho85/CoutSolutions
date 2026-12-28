@@ -6,7 +6,7 @@ import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
 import RequiredLeadCapture from './components/RequiredLeadCapture';
 import Layout from './components/Layout';
-import Home from './pages/Home';
+const Home = lazy(() => import('./pages/Home'));
 
 const ToolsRoute = lazy(() => import('./tools/ToolsRoute'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -60,7 +60,7 @@ function App() {
         <Route path="/ferramentas/gerador-utm" element={<LazyRoute><ToolsRoute utm /></LazyRoute>} />
         <Route path="/ferramentas/simulador-inside-sales" element={<LazyRoute><ToolsRoute insideSales /></LazyRoute>} />
         <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route index element={<LazyRoute><Home /></LazyRoute>} />
           <Route path="*" element={<LazyRoute><NotFound /></LazyRoute>} />
           <Route path="sobre-a-cout-solutions" element={<LazyRoute><AboutCoutSolutions /></LazyRoute>} />
           <Route path="autor/philipe-coutinho" element={<LazyRoute><PhilipeCoutinhoAuthor /></LazyRoute>} />

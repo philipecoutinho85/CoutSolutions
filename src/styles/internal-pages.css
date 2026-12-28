@@ -661,3 +661,6 @@
     font-size: clamp(2.2rem,10vw,3.65rem) !important;
   }
 }
+
+/* Accessible foreground for the existing pink footer CTA. */
+.internal-footer .internal-footer-cta > a { color: #050505 !important; }
