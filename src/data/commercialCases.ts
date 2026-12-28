@@ -29,7 +29,7 @@ export const commercialCases = [
     otherSlug: 'raiz-token', otherName: 'Raiz Token'
   },
   {
-    logo: '/cases/raiz-token-logo.png',
+    logo: '/cases/raiz-token-logo.webp',
     slug: 'raiz-token', name: 'Raiz Token', sector: 'Portal de crowdfunding',
     url: 'https://raiztoken.com.br/', status: 'Portal de crowdfunding',
     title: 'Raiz Token: portal de crowdfunding',
