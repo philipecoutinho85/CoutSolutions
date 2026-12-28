@@ -1,0 +1,356 @@
+[
+  {
+    "width": 375,
+    "slug": "pascual-saude",
+    "h1": [
+      "Pascual Saúde: site de saúde ocupacional"
+    ],
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 753
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "text": "Início"
+      },
+      {
+        "href": "/cases",
+        "text": "Cases"
+      },
+      {
+        "href": "https://pascualsaude.com.br/",
+        "text": "Visitar site do projeto  (abre em nova aba)"
+      },
+      {
+        "href": "/criacao-de-sites-em-niteroi",
+        "text": "criação de sites em Niterói"
+      },
+      {
+        "href": "/agencia-de-marketing-em-niteroi",
+        "text": "agência de marketing digital em Niterói"
+      },
+      {
+        "href": "/#contact",
+        "text": "Conversar sobre meu projeto "
+      },
+      {
+        "href": "/cases",
+        "text": "← Todos os cases"
+      },
+      {
+        "href": "/cases/podology-brasil",
+        "text": "Conhecer Podology Brasil "
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:3101/cases/pascual-saude-logo.png",
+        "duration": 390.6000000014901,
+        "transferSize": 32700
+      }
+    ],
+    "keyboard": true,
+    "violations": [],
+    "passes": 14,
+    "errors": []
+  },
+  {
+    "width": 375,
+    "slug": "podology-brasil",
+    "h1": [
+      "Podology Brasil: site de podologia em Niterói"
+    ],
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 768
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "text": "Início"
+      },
+      {
+        "href": "/cases",
+        "text": "Cases"
+      },
+      {
+        "href": "https://podology.com.br/",
+        "text": "Visitar site do projeto  (abre em nova aba)"
+      },
+      {
+        "href": "/criacao-de-sites-em-niteroi",
+        "text": "criação de sites em Niterói"
+      },
+      {
+        "href": "/agencia-de-marketing-em-niteroi",
+        "text": "agência de marketing digital em Niterói"
+      },
+      {
+        "href": "/#contact",
+        "text": "Conversar sobre meu projeto "
+      },
+      {
+        "href": "/cases",
+        "text": "← Todos os cases"
+      },
+      {
+        "href": "/cases/raiz-token",
+        "text": "Conhecer Raiz Token "
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:3101/cases/podology-brasil-logo.png",
+        "duration": 148.29999999701977,
+        "transferSize": 23846
+      }
+    ],
+    "keyboard": true,
+    "violations": [],
+    "passes": 14,
+    "errors": []
+  },
+  {
+    "width": 375,
+    "slug": "raiz-token",
+    "h1": [
+      "Raiz Token: portal de crowdfunding"
+    ],
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 589
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "text": "Início"
+      },
+      {
+        "href": "/cases",
+        "text": "Cases"
+      },
+      {
+        "href": "https://raiztoken.com.br/",
+        "text": "Visitar site do projeto  (abre em nova aba)"
+      },
+      {
+        "href": "/criacao-de-sites-em-niteroi",
+        "text": "criação de sites em Niterói"
+      },
+      {
+        "href": "/agencia-de-marketing-em-niteroi",
+        "text": "agência de marketing digital em Niterói"
+      },
+      {
+        "href": "/#contact",
+        "text": "Conversar sobre meu projeto "
+      },
+      {
+        "href": "/cases",
+        "text": "← Todos os cases"
+      },
+      {
+        "href": "/cases/pascual-saude",
+        "text": "Conhecer Pascual Saúde "
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:3101/cases/raiz-token-logo.png",
+        "duration": 203.29999999701977,
+        "transferSize": 312622
+      }
+    ],
+    "keyboard": true,
+    "violations": [],
+    "passes": 14,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "slug": "pascual-saude",
+    "h1": [
+      "Pascual Saúde: site de saúde ocupacional"
+    ],
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 753
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "text": "Início"
+      },
+      {
+        "href": "/cases",
+        "text": "Cases"
+      },
+      {
+        "href": "https://pascualsaude.com.br/",
+        "text": "Visitar site do projeto  (abre em nova aba)"
+      },
+      {
+        "href": "/criacao-de-sites-em-niteroi",
+        "text": "criação de sites em Niterói"
+      },
+      {
+        "href": "/agencia-de-marketing-em-niteroi",
+        "text": "agência de marketing digital em Niterói"
+      },
+      {
+        "href": "/#contact",
+        "text": "Conversar sobre meu projeto "
+      },
+      {
+        "href": "/cases",
+        "text": "← Todos os cases"
+      },
+      {
+        "href": "/cases/podology-brasil",
+        "text": "Conhecer Podology Brasil "
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:3101/cases/pascual-saude-logo.png",
+        "duration": 382.4000000022352,
+        "transferSize": 32700
+      }
+    ],
+    "keyboard": true,
+    "violations": [],
+    "passes": 14,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "slug": "podology-brasil",
+    "h1": [
+      "Podology Brasil: site de podologia em Niterói"
+    ],
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 768
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "text": "Início"
+      },
+      {
+        "href": "/cases",
+        "text": "Cases"
+      },
+      {
+        "href": "https://podology.com.br/",
+        "text": "Visitar site do projeto  (abre em nova aba)"
+      },
+      {
+        "href": "/criacao-de-sites-em-niteroi",
+        "text": "criação de sites em Niterói"
+      },
+      {
+        "href": "/agencia-de-marketing-em-niteroi",
+        "text": "agência de marketing digital em Niterói"
+      },
+      {
+        "href": "/#contact",
+        "text": "Conversar sobre meu projeto "
+      },
+      {
+        "href": "/cases",
+        "text": "← Todos os cases"
+      },
+      {
+        "href": "/cases/raiz-token",
+        "text": "Conhecer Raiz Token "
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:3101/cases/podology-brasil-logo.png",
+        "duration": 395.70000000298023,
+        "transferSize": 23846
+      }
+    ],
+    "keyboard": true,
+    "violations": [],
+    "passes": 14,
+    "errors": []
+  },
+  {
+    "width": 1366,
+    "slug": "raiz-token",
+    "h1": [
+      "Raiz Token: portal de crowdfunding"
+    ],
+    "overflow": false,
+    "images": [
+      {
+        "complete": true,
+        "naturalWidth": 589
+      }
+    ],
+    "links": [
+      {
+        "href": "/",
+        "text": "Início"
+      },
+      {
+        "href": "/cases",
+        "text": "Cases"
+      },
+      {
+        "href": "https://raiztoken.com.br/",
+        "text": "Visitar site do projeto  (abre em nova aba)"
+      },
+      {
+        "href": "/criacao-de-sites-em-niteroi",
+        "text": "criação de sites em Niterói"
+      },
+      {
+        "href": "/agencia-de-marketing-em-niteroi",
+        "text": "agência de marketing digital em Niterói"
+      },
+      {
+        "href": "/#contact",
+        "text": "Conversar sobre meu projeto "
+      },
+      {
+        "href": "/cases",
+        "text": "← Todos os cases"
+      },
+      {
+        "href": "/cases/pascual-saude",
+        "text": "Conhecer Pascual Saúde "
+      }
+    ],
+    "resources": [
+      {
+        "name": "http://127.0.0.1:3101/cases/raiz-token-logo.png",
+        "duration": 556.8999999985099,
+        "transferSize": 312622
+      }
+    ],
+    "keyboard": true,
+    "violations": [],
+    "passes": 14,
+    "errors": []
+  }
+]
