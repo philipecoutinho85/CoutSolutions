@@ -1,0 +1,433 @@
+{
+  "capturedAt": "2026-12-28T13:10:21.878066+00:00",
+  "requestedUrl": "https://pascualsaude.com.br/",
+  "finalUrl": "https://pascualsaude.com.br/",
+  "status": 200,
+  "headers": {
+    "server": "envoy",
+    "date": "Mon, 28 Dec 2026 13:10:20 GMT",
+    "content-type": "text/html; charset=UTF-8",
+    "x-powered-by": "PHP/7.3.33",
+    "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+    "cache-control": "no-store, no-cache, must-revalidate",
+    "pragma": "no-cache",
+    "link": "<https://pascualsaude.com.br/wp-json/>; rel=\"https://api.w.org/\", <https://pascualsaude.com.br/wp-json/wp/v2/pages/115>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://pascualsaude.com.br/>; rel=shortlink",
+    "x-cache": "MISS",
+    "lw-x-id": "82101c25f9fd72a414da7502d6dabf53.11735450-90.96.190.236:53881@dinesh8190",
+    "x-envoy-upstream-service-time": "3575",
+    "connection": "close",
+    "transfer-encoding": "chunked"
+  },
+  "headings": [
+    {
+      "tag": "title",
+      "text": "Pascual Saúde – Medicina Ocupacional | Niterói-RJ"
+    },
+    {
+      "tag": "h2",
+      "text": "A EMPRESA"
+    },
+    {
+      "tag": "h1",
+      "text": "Pascual Rio Saúde Ocupacional"
+    },
+    {
+      "tag": "h2",
+      "text": "O QUE FAZEMOS"
+    },
+    {
+      "tag": "h2",
+      "text": "DEMISSIONAL"
+    },
+    {
+      "tag": "h2",
+      "text": "Saúde Ocupacional"
+    },
+    {
+      "tag": "h2",
+      "text": "PCMSO "
+    },
+    {
+      "tag": "h2",
+      "text": "Segurança do Trabalho"
+    },
+    {
+      "tag": "h2",
+      "text": "AUDIOMETRIA"
+    },
+    {
+      "tag": "h2",
+      "text": "TREINAMENTO"
+    },
+    {
+      "tag": "h2",
+      "text": "DÚVIDAS"
+    },
+    {
+      "tag": "h2",
+      "text": "CONTATO"
+    },
+    {
+      "tag": "h2",
+      "text": "Recesso de fim de ano"
+    }
+  ],
+  "metadata": [
+    {
+      "tag": "meta",
+      "charset": "UTF-8"
+    },
+    {
+      "tag": "meta",
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1"
+    },
+    {
+      "tag": "link",
+      "rel": "profile",
+      "href": "http://gmpg.org/xfn/11"
+    },
+    {
+      "tag": "meta",
+      "name": "robots",
+      "content": "max-image-preview:large"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "application/rss+xml",
+      "title": "Feed para Pascual Saúde - Medicina Ocupacional | Niterói-RJ »",
+      "href": "https://pascualsaude.com.br/feed/"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "application/rss+xml",
+      "title": "Feed de comentários para Pascual Saúde - Medicina Ocupacional | Niterói-RJ »",
+      "href": "https://pascualsaude.com.br/comments/feed/"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "wp-block-library-css",
+      "href": "https://pascualsaude.com.br/wp-includes/css/dist/block-library/style.min.css?ver=6.7.12",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "contact-form-7-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/contact-form-7/includes/css/styles.css?ver=5.4.1",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "hello-elementor-css",
+      "href": "https://pascualsaude.com.br/wp-content/themes/hello-elementor/style.min.css?ver=2.3.1",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "hello-elementor-theme-style-css",
+      "href": "https://pascualsaude.com.br/wp-content/themes/hello-elementor/theme.min.css?ver=2.3.1",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.11.0",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-animations-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/animations/animations.min.css?ver=3.2.3",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-frontend-legacy-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/css/frontend-legacy.min.css?ver=3.2.3",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-frontend-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=3.2.3",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-606-css",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/elementor/css/post-606.css?ver=1738528444",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-pro-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor-pro/assets/css/frontend.min.css?ver=3.2.2",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "font-awesome-5-all-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/all.min.css?ver=3.2.3",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "font-awesome-4-shim-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/v4-shims.min.css?ver=3.2.3",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-global-css",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/elementor/css/global.css?ver=1738528773",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-115-css",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/elementor/css/post-115.css?ver=1798066628",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-30-css",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/elementor/css/post-30.css?ver=1748313817",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "happy-icons-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=2.24.0",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "font-awesome-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css?ver=4.7.0",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-239-css",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/elementor/css/post-239.css?ver=1796342057",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-174-css",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/elementor/css/post-174.css?ver=1798066941",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "happy-elementor-addons-174-css",
+      "href": "http://pascualsaude.com.br/wp-content/uploads/happyaddons/css/ha-174.css?ver=2.24.0.1604233243",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "google-fonts-1-css",
+      "href": "https://fonts.googleapis.com/css?family=Roboto%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRoboto+Slab%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&display=auto&ver=6.7.12",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-shared-0-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.1",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-fa-regular-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/regular.min.css?ver=5.15.1",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-fa-solid-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.1",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-shared-1-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=2.24.0",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-happy-icons-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=2.24.0",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "type": "text/css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/smart-slider-3/Public/SmartSlider3/Application/Frontend/Assets/dist/smartslider.min.css?ver=821e0c40",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "https://api.w.org/",
+      "href": "https://pascualsaude.com.br/wp-json/"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "title": "JSON",
+      "type": "application/json",
+      "href": "https://pascualsaude.com.br/wp-json/wp/v2/pages/115"
+    },
+    {
+      "tag": "link",
+      "rel": "EditURI",
+      "type": "application/rsd+xml",
+      "title": "RSD",
+      "href": "https://pascualsaude.com.br/xmlrpc.php?rsd"
+    },
+    {
+      "tag": "meta",
+      "name": "generator",
+      "content": "WordPress 6.7.12"
+    },
+    {
+      "tag": "link",
+      "rel": "canonical",
+      "href": "https://pascualsaude.com.br/"
+    },
+    {
+      "tag": "link",
+      "rel": "shortlink",
+      "href": "https://pascualsaude.com.br/"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "title": "oEmbed (JSON)",
+      "type": "application/json+oembed",
+      "href": "https://pascualsaude.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpascualsaude.com.br%2F"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "title": "oEmbed (XML)",
+      "type": "text/xml+oembed",
+      "href": "https://pascualsaude.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpascualsaude.com.br%2F&format=xml"
+    },
+    {
+      "tag": "link",
+      "rel": "icon",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/2020/11/cropped-icon-32x32.png",
+      "sizes": "32x32"
+    },
+    {
+      "tag": "link",
+      "rel": "icon",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/2020/11/cropped-icon-192x192.png",
+      "sizes": "192x192"
+    },
+    {
+      "tag": "link",
+      "rel": "apple-touch-icon",
+      "href": "https://pascualsaude.com.br/wp-content/uploads/2020/11/cropped-icon-180x180.png"
+    },
+    {
+      "tag": "meta",
+      "name": "msapplication-TileImage",
+      "content": "https://pascualsaude.com.br/wp-content/uploads/2020/11/cropped-icon-270x270.png"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "dashicons-css",
+      "href": "https://pascualsaude.com.br/wp-includes/css/dashicons.min.css?ver=6.7.12",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "nf-display-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/ninja-forms/assets/css/display-opinions-light.css?ver=6.7.12",
+      "type": "text/css",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "nf-font-awesome-css",
+      "href": "https://pascualsaude.com.br/wp-content/plugins/ninja-forms/assets/css/font-awesome.min.css?ver=6.7.12",
+      "type": "text/css",
+      "media": "all"
+    }
+  ],
+  "coutLinks": [
+    {
+      "href": "https://coutsolutions.com.br/",
+      "rel": null,
+      "target": null,
+      "text": "DESENVOLVIDO PELA"
+    },
+    {
+      "href": "https://coutsolutions.com.br/",
+      "rel": null,
+      "target": null,
+      "text": "COUT SOLUTIONS"
+    }
+  ]
+}

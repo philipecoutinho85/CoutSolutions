@@ -172,6 +172,9 @@
     }
   ],
   "rewrites": [
+    { "source": "/cases/raiz-token", "destination": "/cases/raiz-token/index.html" },
+    { "source": "/cases/pascual-saude", "destination": "/cases/pascual-saude/index.html" },
+    { "source": "/cases/podology-brasil", "destination": "/cases/podology-brasil/index.html" },
     { "source": "/ferramentas", "destination": "/ferramentas/index.html" },
     { "source": "/ferramentas/calculadora-cac", "destination": "/ferramentas/calculadora-cac/index.html" },
     { "source": "/ferramentas/calculadora-funil-de-vendas", "destination": "/ferramentas/calculadora-funil-de-vendas/index.html" },

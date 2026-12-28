@@ -84,7 +84,7 @@ assert.equal((solutions.match(/class="cs-slide-scope"/g) || []).length, 4, 'Entr
 const sitesHtml = await readFile('dist/criacao-de-sites-em-niteroi/index.html', 'utf8');
 const sitesMain = sitesHtml.match(/<main id="seo-static-content"[\s\S]*?<\/main>/)?.[0];
 assert.ok(sitesMain, 'Conteúdo estático de criação de sites ausente');
-assert.match(sitesMain, /<h1[^>]*>Criação de sites em Niterói com estratégia, SEO e conversão<\/h1>/);
+assert.equal(sitesMain.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), 'Criação de sites em Niterói com estratégia, SEO e conversão', 'H1 da página de sites deve preservar o texto exato, inclusive quando contém spans');
 assert.equal(count(sitesMain, /<h1\b/g), 1);
 assert.ok(sitesHtml.includes('<link rel="canonical" href="https://www.coutsolutions.com.br/criacao-de-sites-em-niteroi"'));
 for (const route of ['/agencia-de-marketing-em-niteroi', '/insights/quanto-custa-criar-site-profissional-niteroi']) {

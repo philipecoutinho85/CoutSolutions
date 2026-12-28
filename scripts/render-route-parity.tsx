@@ -1,4 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { newsletterMarkup } from '../public/newsletter-capture-markup.js';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import type { ComponentType } from 'react';
@@ -22,13 +23,23 @@ import LocalSeo from '../src/pages/SeoNiteroi';
 import LocalTraffic from '../src/pages/TrafegoPagoNiteroi';
 import Insights from '../src/pages/Insights';
 import Editorial from '../src/pages/EditorialArticleRoute';
+import CaseRaizToken from '../src/pages/CaseRaizToken';
+import CasePascualSaude from '../src/pages/CasePascualSaude';
+import CasePodologyBrasil from '../src/pages/CasePodologyBrasil';
+import MarketingNiteroi from '../src/pages/MarketingNiteroi';
+import CriacaoDeSitesNiteroi from '../src/pages/CriacaoDeSitesNiteroiPriority';
 import Cases from '../src/pages/Cases';
 import CaseLeadOrigin from '../src/pages/CaseLeadOrigin';
 import CaseLandingCrm from '../src/pages/CaseLandingCrm';
 
 const routes: Record<string, [ComponentType, string]> = {
+  '/agencia-de-marketing-em-niteroi': [MarketingNiteroi, 'MarketingNiteroi'],
+  '/criacao-de-sites-em-niteroi': [CriacaoDeSitesNiteroi, 'CriacaoDeSitesNiteroiPriority'],
   '/insights': [Insights, 'Insights'],
   '/cases': [Cases, 'Cases'],
+  '/cases/raiz-token': [CaseRaizToken, 'CaseRaizToken'],
+  '/cases/pascual-saude': [CasePascualSaude, 'CasePascualSaude'],
+  '/cases/podology-brasil': [CasePodologyBrasil, 'CasePodologyBrasil'],
   '/cases/funil-digital-rastreamento-origem': [CaseLeadOrigin, 'CaseLeadOrigin'],
   '/cases/landing-page-integrada-crm': [CaseLandingCrm, 'CaseLandingCrm'],
   '/sobre-a-cout-solutions': [About, 'AboutCoutSolutions'],
@@ -76,11 +87,34 @@ const faqOnly = process.argv.includes("--faq-only");
 const faqFailures: string[] = [];
 for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   const path = `dist${route}/index.html`;
-  let original = await readFile(path, 'utf8');
+  // New commercial cases reuse the established shell; content, metadata and graph
+  // are rendered below from the same component used by the browser.
+  const commercial = ['/cases/pascual-saude', '/cases/podology-brasil', '/cases/raiz-token'].includes(route);
+  let original = commercial
+    ? (await readFile('dist/cases/landing-page-integrada-crm/index.html', 'utf8')).replaceAll('/cases/landing-page-integrada-crm', route)
+    : await readFile(path, 'utf8');
+  if (commercial) await mkdir(`dist${route}`, { recursive: true });
   const renderPage = () => renderToStaticMarkup(
     <StaticRouter location={route}><Routes><Route path={route.startsWith('/insights/') ? '/insights/:id' : route} element={<Page />} /></Routes></StaticRouter>
   );
-  const { html, meta, schema } = captureSeoSnapshot(renderPage);
+  const { html: renderedHtml, meta, schema } = captureSeoSnapshot(renderPage);
+  let html = renderedHtml;
+  // The existing newsletter script replaces this CTA after loading. Use its
+  // exact shared markup initially, while leaving its submit handler untouched.
+  if (route.startsWith('/insights/')) {
+    const heading = 'Precisa transformar análise em decisão?';
+    const at = html.indexOf(heading);
+    if (at !== -1) {
+      const start = html.lastIndexOf('<section', at);
+      const end = html.indexOf('</section>', at) + '</section>'.length;
+      if (start < 0 || end < at) throw new Error(`Newsletter target missing: ${route}`);
+      const title = plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? 'Insight Cout Solutions');
+      const style = 'margin-top:32px;border:1px solid rgba(253,54,97,.28);background:linear-gradient(135deg,#020617 0%,#0f172a 58%,#111827 100%);border-radius:24px;padding:28px;color:#fff;box-shadow:0 24px 70px rgba(15,23,42,.16)';
+      // Without JS the form must not fall back to GET and expose personal data.
+      const markup = newsletterMarkup(title, route).replace('<button type="submit"', '<button type="submit" disabled');
+      html = html.slice(0, start) + `<section id="cout-newsletter-capture" aria-labelledby="cout-newsletter-capture-title" style="${style}">${markup}</section>` + html.slice(end);
+    }
+  }
   const graph = schema as { '@graph'?: { '@type': string, mainEntity?: { name: string, acceptedAnswer: { text: string } }[] }[], '@type': string, mainEntity?: {name: string, acceptedAnswer: {text: string}}[] };
   const faqs = (graph['@graph'] ?? [graph]).filter(node => node['@type'] === 'FAQPage').flatMap(node => node.mainEntity ?? []);
   if (faqs.length) {
@@ -100,6 +134,17 @@ for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   // The existing route CSS is included before JS to keep the fallback readable.
   const styles = [...new Set(cssFor(`src/pages/${moduleName}.tsx`))].filter(file => !original.includes(`href="/${file}"`));
   original = original.replace('</head>', () => styles.map(file => `    <link rel="stylesheet" href="/${file}" />\n`).join('') + '</head>');
+  // Start fetching the selected lazy route while HTML is parsed, avoiding a
+  // main-bundle -> route -> shared-component waterfall on mobile.
+  const routeFiles = new Set<string>();
+  function preloadRoute(key: string) {
+    const entry = manifest[key];
+    if (!entry || routeFiles.has(entry.file)) return;
+    routeFiles.add(entry.file);
+    for (const imported of entry.imports ?? []) preloadRoute(imported);
+  }
+  preloadRoute(`src/pages/${moduleName}.tsx`);
+  for (const file of routeFiles) if (!original.includes(`href="/${file}"`)) original = original.replace('</head>', `<link rel="modulepreload" href="/${file}" crossorigin /></head>`);
   // The page's initial content is now derived from the actual React component.
   original = original.replace(root, () => `<${wrapper} id="seo-static-content" class="flex flex-1 flex-col internal-page-main">${html}</${wrapper}>`);
   // Motion-only reveals must stay readable without JavaScript.

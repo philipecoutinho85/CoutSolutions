@@ -121,7 +121,7 @@ export default function Layout() {
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-white">Seu próximo desafio digital precisa de uma visão integrada?</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-zinc-400">Estratégia, experiência, marketing, tecnologia, dados e automação conectados ao mesmo objetivo de negócio.</p>
             </div>
-            <Link to="/#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-7 py-4 text-sm font-semibold text-white transition-all hover:bg-white hover:text-slate-950">Conversar com a Cout Solutions <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/#contact" className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-[#fd3661] px-7 py-4 text-sm font-semibold text-[#050505] transition-all hover:bg-white hover:text-slate-950">Conversar com a Cout Solutions <ArrowRight className="h-4 w-4" /></Link>
           </div>}
 
           <div className="grid gap-12 lg:grid-cols-4">
@@ -162,8 +162,8 @@ export default function Layout() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-7 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
-            <div><p>© 2026 Cout Solutions. Todos os direitos reservados.</p><p className="mt-1 uppercase tracking-[0.16em] text-zinc-500">Marca registrada no INPI</p></div>
+          <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-7 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
+            <div><p>© 2026 Cout Solutions. Todos os direitos reservados.</p><p className="mt-1 uppercase tracking-[0.16em] text-zinc-400">Marca registrada no INPI</p></div>
             <div className="flex gap-6"><Link to="/privacy" className="hover:text-[#fd3661]">Privacidade</Link><Link to="/terms" className="hover:text-[#fd3661]">Termos</Link><Link to="/cookies" className="hover:text-[#fd3661]">Cookies</Link></div>
           </div>
         </div>

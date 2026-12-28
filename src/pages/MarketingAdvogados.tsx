@@ -1,3 +1,9 @@
+import '../styles/marketing-advogados-ux-flat.css'
+import '../styles/marketing-advogados-faq-contrast.css'
+import '../styles/marketing-advogados-final-cta.css'
+import '../styles/marketing-advogados-compliance.css'
+import '../styles/marketing-advogados-diferenca-perceptivel.css'
+import '../styles/marketing-advogados-motion.css'
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {

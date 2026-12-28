@@ -6,7 +6,7 @@ import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoRouteOverrides from './components/SeoRouteOverrides';
 import RequiredLeadCapture from './components/RequiredLeadCapture';
 import Layout from './components/Layout';
-import Home from './pages/Home';
+const Home = lazy(() => import('./pages/Home'));
 
 const ToolsRoute = lazy(() => import('./tools/ToolsRoute'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -20,6 +20,9 @@ const AboutCoutSolutions = lazy(() => import('./pages/AboutCoutSolutions'));
 const PhilipeCoutinhoAuthor = lazy(() => import('./pages/PhilipeCoutinhoAuthor'));
 const Cases = lazy(() => import('./pages/Cases'));
 const CaseLeadOrigin = lazy(() => import('./pages/CaseLeadOrigin'));
+const CaseRaizToken = lazy(() => import('./pages/CaseRaizToken'));
+const CasePascualSaude = lazy(() => import('./pages/CasePascualSaude'));
+const CasePodologyBrasil = lazy(() => import('./pages/CasePodologyBrasil'));
 const CaseLandingCrm = lazy(() => import('./pages/CaseLandingCrm'));
 const CriacaoDeSitesNiteroi = lazy(() => import('./pages/CriacaoDeSitesNiteroiPriority'));
 const SeoNiteroi = lazy(() => import('./pages/SeoNiteroi'));
@@ -57,12 +60,15 @@ function App() {
         <Route path="/ferramentas/gerador-utm" element={<LazyRoute><ToolsRoute utm /></LazyRoute>} />
         <Route path="/ferramentas/simulador-inside-sales" element={<LazyRoute><ToolsRoute insideSales /></LazyRoute>} />
         <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route index element={<LazyRoute><Home /></LazyRoute>} />
           <Route path="*" element={<LazyRoute><NotFound /></LazyRoute>} />
           <Route path="sobre-a-cout-solutions" element={<LazyRoute><AboutCoutSolutions /></LazyRoute>} />
           <Route path="autor/philipe-coutinho" element={<LazyRoute><PhilipeCoutinhoAuthor /></LazyRoute>} />
           <Route path="cases" element={<LazyRoute><Cases /></LazyRoute>} />
           <Route path="cases/funil-digital-rastreamento-origem" element={<LazyRoute><CaseLeadOrigin /></LazyRoute>} />
+          <Route path="cases/raiz-token" element={<LazyRoute><CaseRaizToken /></LazyRoute>} />
+          <Route path="cases/pascual-saude" element={<LazyRoute><CasePascualSaude /></LazyRoute>} />
+          <Route path="cases/podology-brasil" element={<LazyRoute><CasePodologyBrasil /></LazyRoute>} />
           <Route path="cases/landing-page-integrada-crm" element={<LazyRoute><CaseLandingCrm /></LazyRoute>} />
           <Route path="insights" element={<LazyRoute><Insights /></LazyRoute>} />
           <Route path="insights/:id" element={<LazyRoute><EditorialArticleRoute /></LazyRoute>} />

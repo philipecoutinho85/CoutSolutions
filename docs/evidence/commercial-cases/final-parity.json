@@ -1,0 +1,98 @@
+[
+  {
+    "width": 375,
+    "slug": "pascual-saude",
+    "equal": true,
+    "fields": [
+      "title",
+      "description",
+      "canonical",
+      "h1",
+      "article text",
+      "route schema",
+      "og:image"
+    ],
+    "canonical": "https://www.coutsolutions.com.br/cases/pascual-saude",
+    "ogImage": "https://www.coutsolutions.com.br/cases/pascual-saude-logo.png"
+  },
+  {
+    "width": 375,
+    "slug": "podology-brasil",
+    "equal": true,
+    "fields": [
+      "title",
+      "description",
+      "canonical",
+      "h1",
+      "article text",
+      "route schema",
+      "og:image"
+    ],
+    "canonical": "https://www.coutsolutions.com.br/cases/podology-brasil",
+    "ogImage": "https://www.coutsolutions.com.br/cases/podology-brasil-logo.png"
+  },
+  {
+    "width": 375,
+    "slug": "raiz-token",
+    "equal": true,
+    "fields": [
+      "title",
+      "description",
+      "canonical",
+      "h1",
+      "article text",
+      "route schema",
+      "og:image"
+    ],
+    "canonical": "https://www.coutsolutions.com.br/cases/raiz-token",
+    "ogImage": "https://www.coutsolutions.com.br/logo.svg"
+  },
+  {
+    "width": 1366,
+    "slug": "pascual-saude",
+    "equal": true,
+    "fields": [
+      "title",
+      "description",
+      "canonical",
+      "h1",
+      "article text",
+      "route schema",
+      "og:image"
+    ],
+    "canonical": "https://www.coutsolutions.com.br/cases/pascual-saude",
+    "ogImage": "https://www.coutsolutions.com.br/cases/pascual-saude-logo.png"
+  },
+  {
+    "width": 1366,
+    "slug": "podology-brasil",
+    "equal": true,
+    "fields": [
+      "title",
+      "description",
+      "canonical",
+      "h1",
+      "article text",
+      "route schema",
+      "og:image"
+    ],
+    "canonical": "https://www.coutsolutions.com.br/cases/podology-brasil",
+    "ogImage": "https://www.coutsolutions.com.br/cases/podology-brasil-logo.png"
+  },
+  {
+    "width": 1366,
+    "slug": "raiz-token",
+    "equal": true,
+    "fields": [
+      "title",
+      "description",
+      "canonical",
+      "h1",
+      "article text",
+      "route schema",
+      "og:image"
+    ],
+    "canonical": "https://www.coutsolutions.com.br/cases/raiz-token",
+    "ogImage": "https://www.coutsolutions.com.br/logo.svg"
+  }
+]

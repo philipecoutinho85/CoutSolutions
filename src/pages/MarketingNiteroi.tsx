@@ -1,3 +1,12 @@
+import '../styles/marketing-niteroi-hollywood.css'
+import '../styles/marketing-niteroi-final-polish.css'
+import '../styles/marketing-niteroi-context-explain.css'
+import '../styles/marketing-niteroi-diagnostic-fullwidth.css'
+import '../styles/marketing-niteroi-mobile-spacing.css'
+import '../styles/marketing-niteroi-faq-readability.css'
+import '../styles/marketing-niteroi-origin-number-circles.css'
+import '../styles/marketing-niteroi-desktop-alignment.css'
+import '../styles/marketing-niteroi-governance-light.css'
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import MarketingBrandPortal from '../components/MarketingBrandPortal';
@@ -14,7 +23,7 @@ import {
   TrendingUp,
   Workflow,
 } from 'lucide-react';
-import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta } from '../lib/seoMeta';
+import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 import { agencySeo } from '../data/marketingNiteroiSeoContent.js';
 
 const canonicalUrl = 'https://www.coutsolutions.com.br/agencia-de-marketing-em-niteroi';
@@ -97,7 +106,7 @@ export default function MarketingNiteroi() {
 
   useEffect(() => initializeMarketingSectionMotion(), []);
 
-  useEffect(() => {
+  useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: metaTitle,
       description: metaDescription,
@@ -106,11 +115,12 @@ export default function MarketingNiteroi() {
     });
 
     // Remova o Schema inicial antes de criar o equivalente React: evita duplicidade de FAQPage/ProfessionalService e dados obsoletos após navegação SPA.
-    document.querySelector<HTMLScriptElement>('#seo-static-route-schema')?.remove();
+    // createJsonLdScript replaces the initial route graph in the browser.
 
     const cleanupJsonLd = createJsonLdScript('json-ld-marketing-niteroi-experience', {
       '@context': 'https://schema.org',
       '@graph': [
+          { '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: metaTitle, description: metaDescription, inLanguage: 'pt-BR', isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' } },
         {
           '@type': 'ProfessionalService',
           '@id': `${canonicalUrl}#professional-service`,

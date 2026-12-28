@@ -1,0 +1,429 @@
+{
+  "baselineCommit": "91c2fca",
+  "implementationCommit": "6397047",
+  "sitemapUrls": 54,
+  "widths": [
+    375,
+    1366
+  ],
+  "candidateChecks": 108,
+  "baselineComparisons": 102,
+  "gateFailures": [],
+  "similarityRegressions": [],
+  "newCases": [
+    {
+      "path": "/cases/pascual-saude",
+      "width": 375,
+      "similarity": 99.72067039106145,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/podology-brasil",
+      "width": 375,
+      "similarity": 99.7229916897507,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/raiz-token",
+      "width": 375,
+      "similarity": 99.73958333333333,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/pascual-saude",
+      "width": 1366,
+      "similarity": 99.72067039106145,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/podology-brasil",
+      "width": 1366,
+      "similarity": 99.7229916897507,
+      "status": 200,
+      "errors": []
+    },
+    {
+      "path": "/cases/raiz-token",
+      "width": 1366,
+      "similarity": 99.73958333333333,
+      "status": 200,
+      "errors": []
+    }
+  ],
+  "performance": [
+    {
+      "name": "pascual-saude-mobile",
+      "scores": {
+        "performance": 0.91,
+        "accessibility": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 930.7616,
+        "largest-contentful-paint": 2824.1423999999997,
+        "total-blocking-time": 247.0000000000001,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.82
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.84
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.86
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.97
+        },
+        {
+          "id": "mainthread-work-breakdown",
+          "title": "Minimize main-thread work",
+          "score": 0
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0.5
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "pascual-saude-desktop",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 256.7871,
+        "largest-contentful-paint": 614.18065,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.99
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0.5
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "podology-brasil-mobile",
+      "scores": {
+        "performance": 0.94,
+        "accessibility": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 925.7264,
+        "largest-contentful-paint": 2823.5896000000002,
+        "total-blocking-time": 154.00000000000045,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.82
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.94
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.83
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.97
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "podology-brasil-desktop",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 272.8089,
+        "largest-contentful-paint": 670.21335,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.99
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "raiz-token-mobile",
+      "scores": {
+        "performance": 0.93,
+        "accessibility": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 963.5737999999999,
+        "largest-contentful-paint": 2803.3607,
+        "total-blocking-time": 184.2130999999997,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.83
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.91
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.88
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.97
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "name": "raiz-token-desktop",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first-contentful-paint": 259.6342,
+        "largest-contentful-paint": 621.4513,
+        "total-blocking-time": 10,
+        "cumulative-layout-shift": 0
+      },
+      "failed": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.99
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0.5
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0
+        }
+      ]
+    }
+  ],
+  "productionApproved": true,
+  "indexationRequested": false,
+  "initialRankingObtained": true,
+  "priorGateFailures": [
+    "375 /agencia-de-marketing-em-niteroi audit floor 71.77121771217712",
+    "375 /criacao-de-sites-em-niteroi audit floor 80.60200668896321",
+    "after 375 /insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia similarity 96.60574412532637",
+    "after 375 /insights/o-poder-do-marketing-digital similarity 96.55172413793103",
+    "after 375 /insights/futuro-do-seo-em-niteroi similarity 96.95550351288057",
+    "after 375 /insights/ia-para-pequenos-negocios similarity 96.875",
+    "after 375 /insights/inteligencia-artificial-nos-negocios similarity 96.65379665379665",
+    "1366 /agencia-de-marketing-em-niteroi audit floor 71.77121771217712",
+    "1366 /criacao-de-sites-em-niteroi audit floor 80.60200668896321",
+    "after 1366 /insights/marketing-de-referencia-saiba-como-planejar-a-sua-estrategia similarity 96.60574412532637",
+    "after 1366 /insights/o-poder-do-marketing-digital similarity 96.55172413793103",
+    "after 1366 /insights/futuro-do-seo-em-niteroi similarity 96.95550351288057",
+    "after 1366 /insights/ia-para-pequenos-negocios similarity 96.875",
+    "after 1366 /insights/inteligencia-artificial-nos-negocios similarity 96.65379665379665"
+  ],
+  "phase": "Technical approval before production deployment",
+  "releaseCodeCommit": "145c4554e6be1304946382bc9f323228b3024313",
+  "productionPublished": false,
+  "gscStatus": "Authenticated UI checked; query baseline retained in private delivery files.",
+  "capturedAt": "2026-12-28T17:38:34.746156+00:00"
+}
