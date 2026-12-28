@@ -1,0 +1,484 @@
+{
+  "capturedAt": "2026-12-28T13:10:26.299552+00:00",
+  "requestedUrl": "https://podology.com.br/",
+  "finalUrl": "https://podology.com.br/",
+  "status": 200,
+  "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "link": "<https://podology.com.br/>; rel=shortlink",
+    "date": "Mon, 28 Dec 2026 13:10:25 GMT",
+    "server": "envoy",
+    "alt-svc": "h3=\":443\"; ma=2592000, h3-29=\":443\"; ma=2592000",
+    "x-envoy-upstream-service-time": "2730",
+    "connection": "close",
+    "transfer-encoding": "chunked"
+  },
+  "headings": [
+    {
+      "tag": "title",
+      "text": "Podologia Niterói-RJ | PODOLOGY BRASIL"
+    },
+    {
+      "tag": "h2",
+      "text": "Experiência e Qualidade em prol da sua Saúde."
+    },
+    {
+      "tag": "h2",
+      "text": "4.180"
+    },
+    {
+      "tag": "h2",
+      "text": "Clientes Satisfeitos"
+    },
+    {
+      "tag": "h2",
+      "text": "4.187"
+    },
+    {
+      "tag": "h2",
+      "text": "Atendimentos Realizados"
+    },
+    {
+      "tag": "h2",
+      "text": "7"
+    },
+    {
+      "tag": "h2",
+      "text": "Equipe"
+    },
+    {
+      "tag": "h2",
+      "text": "Muito além da questão estética. Cuidar dos pés regularmente é algo fundamental para a saúde e bem-estar de todo o nosso corpo."
+    },
+    {
+      "tag": "h2",
+      "text": "Perguntas Frequentes"
+    },
+    {
+      "tag": "h2",
+      "text": "Espaço"
+    },
+    {
+      "tag": "h2",
+      "text": "Cada detalhe foi pensado em prol do seu conforto e bem estar."
+    },
+    {
+      "tag": "h2",
+      "text": "Ambiente Diferenciado"
+    },
+    {
+      "tag": "h2",
+      "text": "Referências no mercado"
+    },
+    {
+      "tag": "h2",
+      "text": "Produtos que  você só encontra na Podology  Brasil"
+    },
+    {
+      "tag": "h2",
+      "text": "Produtos"
+    },
+    {
+      "tag": "h2",
+      "text": "Blog"
+    },
+    {
+      "tag": "h2",
+      "text": "Notícias para o seu Bem Estar"
+    },
+    {
+      "tag": "h2",
+      "text": "Blog do Pé"
+    },
+    {
+      "tag": "h2",
+      "text": "Entre em contato conosco"
+    },
+    {
+      "tag": "h2",
+      "text": "Matriz"
+    },
+    {
+      "tag": "h2",
+      "text": "Contato: 3587-2999 / 99373-7020"
+    },
+    {
+      "tag": "h2",
+      "text": "Filial"
+    },
+    {
+      "tag": "h2",
+      "text": "Contato:  2611-9189 / 2611-8205 / 98663-0088"
+    },
+    {
+      "tag": "h2",
+      "text": "Filial"
+    },
+    {
+      "tag": "h2",
+      "text": "Contato:  (21) 3587-6225 / 97706-2832 "
+    },
+    {
+      "tag": "title",
+      "text": "Join.chat"
+    }
+  ],
+  "metadata": [
+    {
+      "tag": "meta",
+      "charset": "UTF-8"
+    },
+    {
+      "tag": "link",
+      "rel": "dns-prefetch",
+      "href": "//s.w.org"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "application/rss+xml",
+      "title": "Feed para Podologia Niterói-RJ | PODOLOGY BRASIL »",
+      "href": "https://podology.com.br/feed/"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "application/rss+xml",
+      "title": "Feed de comentários para Podologia Niterói-RJ | PODOLOGY BRASIL »",
+      "href": "https://podology.com.br/comments/feed/"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "font-awesome-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css?ver=4.7.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "vegas-css",
+      "href": "https://podology.com.br/wp-content/plugins/slide-addon-for-elementer/assets/css/vegas.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "flexslider-css",
+      "href": "https://podology.com.br/wp-content/plugins/slide-addon-for-elementer/assets/css/flexslider.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "slide-animate-css",
+      "href": "https://podology.com.br/wp-content/plugins/slide-addon-for-elementer/assets/css/animate.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "slide-addon-for-elementor-style-css",
+      "href": "https://podology.com.br/wp-content/plugins/slide-addon-for-elementer/assets/css/slide-addon-for-elementor-style.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "wp-block-library-css",
+      "href": "https://podology.com.br/wp-includes/css/dist/block-library/style.min.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "happy-icons-css",
+      "href": "https://podology.com.br/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=2.14.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-frontend-legacy-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/css/frontend-legacy.min.css?ver=3.0.5",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-frontend-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=3.0.5",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "happy-elementor-addons-396-css",
+      "href": "https://podology.com.br/wp-content/uploads/happyaddons/cache/happy-396.css?ver=2.14.0.1595286082",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "twentytwenty-style-css",
+      "href": "https://podology.com.br/wp-content/themes/twentytwenty/style.css?ver=1.2",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "twentytwenty-print-style-css",
+      "href": "https://podology.com.br/wp-content/themes/twentytwenty/print.css?ver=1.2",
+      "media": "print"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.9.1",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-animations-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/lib/animations/animations.min.css?ver=3.0.5",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-8-css",
+      "href": "https://podology.com.br/wp-content/uploads/elementor/css/post-8.css?ver=1599335795",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-pro-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor-pro/assets/css/frontend.min.css?ver=3.0.3",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-global-css",
+      "href": "https://podology.com.br/wp-content/uploads/elementor/css/global.css?ver=1599335798",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-post-117-css",
+      "href": "https://podology.com.br/wp-content/uploads/elementor/css/post-117.css?ver=1719882863",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "magnific-popup-css",
+      "href": "https://podology.com.br/wp-content/plugins/happy-elementor-addons/assets/vendor/magnific-popup/magnific-popup.css?ver=2.14.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "happy-elementor-addons-117-css",
+      "href": "https://podology.com.br/wp-content/uploads/happyaddons/cache/happy-117.css?ver=2.14.0.1595286082",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "joinchat-css",
+      "href": "https://podology.com.br/wp-content/plugins/creame-whatsapp-me/public/css/joinchat.min.css?ver=4.1.15",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "wpgmp-frontend_css-css",
+      "href": "https://podology.com.br/wp-content/plugins/wp-google-map-plugin/assets/css/frontend.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "google-fonts-1-css",
+      "href": "https://fonts.googleapis.com/css?family=Roboto%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CRoboto+Slab%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CMontserrat%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CPoppins%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7COverpass%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic%7CNunito%3A100%2C100italic%2C200%2C200italic%2C300%2C300italic%2C400%2C400italic%2C500%2C500italic%2C600%2C600italic%2C700%2C700italic%2C800%2C800italic%2C900%2C900italic&ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-shared-0-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.12.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-fa-solid-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.12.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-shared-1-css",
+      "href": "https://podology.com.br/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=2.14.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-happy-icons-css",
+      "href": "https://podology.com.br/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=2.14.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "elementor-icons-fa-brands-css",
+      "href": "https://podology.com.br/wp-content/plugins/elementor/assets/lib/font-awesome/css/brands.min.css?ver=5.12.0",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "https://api.w.org/",
+      "href": "https://podology.com.br/wp-json/"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "application/json",
+      "href": "https://podology.com.br/wp-json/wp/v2/pages/396"
+    },
+    {
+      "tag": "link",
+      "rel": "EditURI",
+      "type": "application/rsd+xml",
+      "title": "RSD",
+      "href": "https://podology.com.br/xmlrpc.php?rsd"
+    },
+    {
+      "tag": "link",
+      "rel": "wlwmanifest",
+      "type": "application/wlwmanifest+xml",
+      "href": "https://podology.com.br/wp-includes/wlwmanifest.xml"
+    },
+    {
+      "tag": "meta",
+      "name": "generator",
+      "content": "WordPress 5.5.25"
+    },
+    {
+      "tag": "link",
+      "rel": "canonical",
+      "href": "https://podology.com.br/"
+    },
+    {
+      "tag": "link",
+      "rel": "shortlink",
+      "href": "https://podology.com.br/"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "application/json+oembed",
+      "href": "https://podology.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpodology.com.br%2F"
+    },
+    {
+      "tag": "link",
+      "rel": "alternate",
+      "type": "text/xml+oembed",
+      "href": "https://podology.com.br/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpodology.com.br%2F&format=xml"
+    },
+    {
+      "tag": "meta",
+      "property": "og:title",
+      "content": "Podologia Niterói-RJ | PODOLOGY BRASIL"
+    },
+    {
+      "tag": "meta",
+      "property": "og:locale",
+      "content": "pt_BR"
+    },
+    {
+      "tag": "meta",
+      "property": "og:type",
+      "content": "website"
+    },
+    {
+      "tag": "meta",
+      "property": "og:url",
+      "content": "https://podology.com.br/"
+    },
+    {
+      "tag": "meta",
+      "property": "og:site_name",
+      "content": "Podologia Niterói-RJ | PODOLOGY BRASIL"
+    },
+    {
+      "tag": "meta",
+      "property": "og:description",
+      "content": ""
+    },
+    {
+      "tag": "link",
+      "rel": "icon",
+      "href": "https://podology.com.br/wp-content/uploads/2020/07/favicon.png",
+      "sizes": "32x32"
+    },
+    {
+      "tag": "link",
+      "rel": "icon",
+      "href": "https://podology.com.br/wp-content/uploads/2020/07/favicon.png",
+      "sizes": "192x192"
+    },
+    {
+      "tag": "link",
+      "rel": "apple-touch-icon",
+      "href": "https://podology.com.br/wp-content/uploads/2020/07/favicon.png"
+    },
+    {
+      "tag": "meta",
+      "name": "msapplication-TileImage",
+      "content": "https://podology.com.br/wp-content/uploads/2020/07/favicon.png"
+    },
+    {
+      "tag": "meta",
+      "name": "viewport",
+      "content": "width=device-width, initial-scale=1.0, viewport-fit=cover"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "dashicons-css",
+      "href": "https://podology.com.br/wp-includes/css/dashicons.min.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "nf-display-css",
+      "href": "https://podology.com.br/wp-content/plugins/ninja-forms/assets/css/display-opinions-light.css?ver=5.5.25",
+      "media": "all"
+    },
+    {
+      "tag": "link",
+      "rel": "stylesheet",
+      "id": "nf-font-awesome-css",
+      "href": "https://podology.com.br/wp-content/plugins/ninja-forms/assets/css/font-awesome.min.css?ver=5.5.25",
+      "media": "all"
+    }
+  ],
+  "coutLinks": [
+    {
+      "href": "https://coutsolutions.com.br",
+      "rel": null,
+      "target": null,
+      "text": "Desenvolvido Especialmente pela ❤ cout solutions​"
+    }
+  ]
+}

@@ -28,9 +28,9 @@ async function serve(directory) {
   return {server,url:'http://127.0.0.1:'+server.address().port};
 }
 const paths=Array.from((await readFile(join(candidateDist,'sitemap.xml'),'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname);
-if(paths.length!==51 || new Set(paths).size!==51) throw Error('Expected 51 unique sitemap paths; got '+paths.length);
+if(paths.length!==54 || new Set(paths).size!==54) throw Error('Expected 54 unique sitemap paths; got '+paths.length);
 const isParity=p=>p!=='/'&&!priorityPaths.includes(p)&&!p.startsWith('/ferramentas')&&p!=='/insights/quanto-custa-agencia-de-marketing-niteroi';
-if(paths.filter(isParity).length!==41) throw Error('Expected 41 parity routes');
+if(paths.filter(isParity).length!==44) throw Error('Expected 44 parity routes');
 const tokenize=s=>s.normalize('NFKC').toLocaleLowerCase('pt-BR').match(/[\p{L}\p{N}]+/gu)||[];
 function similarity(source,rendered){
   const a=tokenize(source), b=tokenize(rendered);
@@ -39,7 +39,7 @@ function similarity(source,rendered){
   let found=0; for(let i=0;i<total;i++) if(candidates.has(a.slice(i,i+5).join(' '))) found++;
   return 100*found/total;
 }
-const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
 await mkdir(out,{recursive:true});
 const results=[], failures=[];
 const check=(ok,label)=>{if(!ok)failures.push(label)};
@@ -92,6 +92,7 @@ async function capture(base, width, path, stage){
   const label=stage+' '+width+' '+path;
   const opts={viewport:{width,height:812},deviceScaleFactor:1};
   const rawContext=await browser.newContext({...opts,javaScriptEnabled:false});
+  await rawContext.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.fulfill({status:204,body:''}));
   const raw=await rawContext.newPage();
   let ctx;
   try{
@@ -142,7 +143,7 @@ try{
    for(const path of paths){
      try{
        let before;
-       if(base&&(protectedPaths.includes(path)||path.startsWith('/cases')||faqRoutes.has(path)))before=await capture(base.url,width,path,'before');
+       if(base&&!['/cases/pascual-saude','/cases/podology-brasil','/cases/raiz-token'].includes(path))before=await capture(base.url,width,path,'before');
        const after=await capture(cand.url,width,path,'after');
        if(before&&protectedPaths.includes(path))for(const mode of ['initial','final'])for(const field of ['title','h1','canonical','description'])check(JSON.stringify(before[mode][field])===JSON.stringify(after[mode][field]),width+' '+path+' protected '+mode+' '+field);
        if(priorityPaths.includes(path)){const floor=path===priorityPaths[0]?78:91;check(after.similarity>=floor,width+' '+path+' audit floor '+after.similarity);if(before)check(after.similarity>=before.similarity-0.000001,width+' '+path+' similarity regression '+before.similarity+' -> '+after.similarity);}
@@ -152,4 +153,4 @@ try{
 }finally{await browser.close();cand.server.close();base?.server.close();}
 await writeFile(join(out,'results.json'),JSON.stringify({results,failures},null,2));
 console.log(JSON.stringify({tests:results.filter(r=>r.stage==='after').length,failures,similarities:results.filter(r=>r.stage==='after'&&isParity(r.path)).map(r=>[r.width,r.path,r.similarity])}));
-if(failures.length||results.filter(r=>r.stage==='after').length!==102)process.exitCode=1;
+if(failures.length||results.filter(r=>r.stage==='after').length!==108)process.exitCode=1;

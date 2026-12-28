@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import type { ComponentType } from 'react';
@@ -22,6 +22,9 @@ import LocalSeo from '../src/pages/SeoNiteroi';
 import LocalTraffic from '../src/pages/TrafegoPagoNiteroi';
 import Insights from '../src/pages/Insights';
 import Editorial from '../src/pages/EditorialArticleRoute';
+import CaseRaizToken from '../src/pages/CaseRaizToken';
+import CasePascualSaude from '../src/pages/CasePascualSaude';
+import CasePodologyBrasil from '../src/pages/CasePodologyBrasil';
 import Cases from '../src/pages/Cases';
 import CaseLeadOrigin from '../src/pages/CaseLeadOrigin';
 import CaseLandingCrm from '../src/pages/CaseLandingCrm';
@@ -29,6 +32,9 @@ import CaseLandingCrm from '../src/pages/CaseLandingCrm';
 const routes: Record<string, [ComponentType, string]> = {
   '/insights': [Insights, 'Insights'],
   '/cases': [Cases, 'Cases'],
+  '/cases/raiz-token': [CaseRaizToken, 'CaseRaizToken'],
+  '/cases/pascual-saude': [CasePascualSaude, 'CasePascualSaude'],
+  '/cases/podology-brasil': [CasePodologyBrasil, 'CasePodologyBrasil'],
   '/cases/funil-digital-rastreamento-origem': [CaseLeadOrigin, 'CaseLeadOrigin'],
   '/cases/landing-page-integrada-crm': [CaseLandingCrm, 'CaseLandingCrm'],
   '/sobre-a-cout-solutions': [About, 'AboutCoutSolutions'],
@@ -76,7 +82,13 @@ const faqOnly = process.argv.includes("--faq-only");
 const faqFailures: string[] = [];
 for (const [route, [Page, moduleName]] of Object.entries(routes)) {
   const path = `dist${route}/index.html`;
-  let original = await readFile(path, 'utf8');
+  // New commercial cases reuse the established shell; content, metadata and graph
+  // are rendered below from the same component used by the browser.
+  const commercial = ['/cases/pascual-saude', '/cases/podology-brasil', '/cases/raiz-token'].includes(route);
+  let original = commercial
+    ? (await readFile('dist/cases/landing-page-integrada-crm/index.html', 'utf8')).replaceAll('/cases/landing-page-integrada-crm', route)
+    : await readFile(path, 'utf8');
+  if (commercial) await mkdir(`dist${route}`, { recursive: true });
   const renderPage = () => renderToStaticMarkup(
     <StaticRouter location={route}><Routes><Route path={route.startsWith('/insights/') ? '/insights/:id' : route} element={<Page />} /></Routes></StaticRouter>
   );

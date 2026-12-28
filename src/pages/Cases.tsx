@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, LockKeyhole, Route, Workflow } from 'lucide-react';
+import { commercialCases } from '../data/commercialCases';
 import ConceptCases from '../components/ConceptCases';
 import { applySeoMeta, createJsonLdScript, restoreDefaultSeoMeta, useSeoEffect } from '../lib/seoMeta';
 
-const cases = [
+const cases: {title:string; description:string; path:string; icon:typeof Workflow; image?:string; imageAlt?:string; tags:string[]}[] = [
+  ...commercialCases.map(p => ({title:p.name, description:p.intro + ' ' + p.status + '.', path:'/cases/'+p.slug, icon:Workflow, image:p.logo || undefined, imageAlt:'Logotipo de '+p.name, tags:[p.sector, p.status]})),
   {
     title: 'Funil digital com rastreamento de origem e roteamento de leads',
     description: 'Estrutura de captação com jornadas distintas, payload padronizado, parâmetros de origem, automação e envio organizado para planilha e CRM.',
@@ -28,9 +30,9 @@ export default function Cases() {
   useSeoEffect(() => {
     const cleanupSeo = applySeoMeta({
       title: 'Cases de Sites, Automação e Integração | Cout Solutions',
-      description: 'Conheça cases anonimizados da Cout Solutions com desafios, arquitetura, entregas verificáveis e limites claros, sem métricas ou resultados inventados.',
+      description: 'Conheça projetos reais da Cout Solutions: Pascual Saúde, Podology Brasil, Raiz Token e cases de sites, automação e integração, com autoria e escopo documentados.',
       canonicalUrl,
-      ogImage: ''
+      ogImage: 'https://www.coutsolutions.com.br/logo.svg'
     });
 
     const cleanupJsonLd = createJsonLdScript('json-ld-cases-index', {
@@ -41,7 +43,7 @@ export default function Cases() {
               '@id': `${canonicalUrl}#webpage`,
               url: canonicalUrl,
               name: 'Cases da Cout Solutions',
-              description: 'Cases anonimizados sobre sites, automação, rastreamento e integração de leads.',
+              description: 'Projetos identificados e cases anonimizados de sites, automação e integração.',
               inLanguage: 'pt-BR',
               isPartOf: { '@id': 'https://www.coutsolutions.com.br/#website' },
               mainEntity: {
@@ -72,21 +74,21 @@ export default function Cases() {
             <h1 className="mt-7 max-w-5xl text-4xl sm:text-5xl lg:text-7xl">Do problema à arquitetura. Da arquitetura à entrega.</h1>
           </div>
           <div>
-            <p className="text-lg leading-relaxed text-zinc-400">Os projetos foram anonimizados para preservar informações comerciais. Cada case explica desafio, raciocínio, arquitetura, entregas e limites sem inventar métricas ou resultados.</p>
-            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed"><LockKeyhole className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="text-zinc-400">Representações visuais conceituais são identificadas explicitamente. O que é real, anonimizado ou conceitual permanece separado.</p></div>
+            <p className="text-lg leading-relaxed text-zinc-400">Pascual Saúde e Podology Brasil apresentam sites para negócios de saúde em Niterói. A Raiz Token amplia o portfólio com um portal de crowdfunding. Os projetos de automação e CRM preservam informações comerciais por meio de anonimização.</p>
+            <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed"><LockKeyhole className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="text-zinc-400">Os projetos identificados usam logotipos com divulgação autorizada. Imagens conceituais dos demais cases são identificadas em suas páginas.</p></div>
           </div>
         </div>
       </section>
 
       <section id="real-cases" className="mx-auto max-w-7xl scroll-mt-28 px-6 py-16 lg:px-10 lg:py-24" aria-labelledby="real-cases-title">
-        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Cases reais anonimizados</span><h2 id="real-cases-title" className="mt-4 text-3xl sm:text-5xl">Execução documentada.</h2></div><p className="max-w-xl text-sm leading-relaxed text-zinc-500">A prova não está em uma frase de efeito. Está na forma como o problema foi estruturado e na capacidade de mostrar o que realmente foi entregue.</p></div>
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"><div><span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#fd3661]">Projetos reais e execução documentada</span><h2 id="real-cases-title" className="mt-4 text-3xl sm:text-5xl">Execução documentada.</h2></div><p className="max-w-xl text-sm leading-relaxed text-zinc-500">A prova não está em uma frase de efeito. Está na forma como o problema foi estruturado e na capacidade de mostrar o que realmente foi entregue.</p></div>
 
         <div className="grid gap-6 lg:grid-cols-2">
           {cases.map((item, index) => {
             const Icon = item.icon;
             return (
               <Link key={item.path} to={item.path} className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] transition-all hover:-translate-y-1 hover:border-[#fd3661]/45 hover:bg-white/[0.045]">
-                {item.image && <div className="aspect-[3/2] overflow-hidden bg-white/[0.03]"><img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" /></div>}
+                {item.image && <div className="aspect-[3/2] overflow-hidden bg-white/[0.03]"><img src={item.image} alt={item.imageAlt} width="720" height="480" loading="lazy" decoding="async" className={`h-full w-full transition-transform duration-500 group-hover:scale-[1.02] ${item.image?.endsWith("-logo.png") ? "object-contain bg-white p-10" : "object-cover"}`} /></div>}
                 <div className="flex h-full flex-col p-8">
                   <div className="flex items-center justify-between"><div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#fd3661]/35 bg-[#fd3661]/10 text-[#fd3661]"><Icon className="h-6 w-6" /></div><span className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">0{index + 1}</span></div>
                   <h3 className="mt-7 text-3xl leading-tight transition-colors group-hover:text-[#fd3661]">{item.title}</h3>
