@@ -172,6 +172,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/cases/too-clean", "destination": "/cases/too-clean/index.html" },
+    { "source": "/cases/casa-niteroi", "destination": "/cases/casa-niteroi/index.html" },
     { "source": "/cases/raiz-token", "destination": "/cases/raiz-token/index.html" },
     { "source": "/cases/pascual-saude", "destination": "/cases/pascual-saude/index.html" },
     { "source": "/cases/podology-brasil", "destination": "/cases/podology-brasil/index.html" },
