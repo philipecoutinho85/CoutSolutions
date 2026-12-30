@@ -55,10 +55,10 @@ html.cout-astra-active #solucoes .cs-slide-actions {
 }
 html.cout-astra-active #solucoes .cs-slide-link {
   grid-row:1; align-self:start; justify-self:start; margin:0; padding:8px 14px; border:1px solid #ff6688; border-radius:5px;
-  background:#fd3661; color:#111214; font-size:16px; font-weight:600; min-height:48px; gap:12px; transition:background .2s;
+  background:#c51f48; color:#fff; font-size:16px; font-weight:600; min-height:48px; gap:12px; transition:background .2s;
 }
 html.cout-astra-active #solucoes .cs-slide-link .arrow { color:inherit; }
-html.cout-astra-active #solucoes .cs-slide-link:hover { color:#111214; background:#ff7896; }
+html.cout-astra-active #solucoes .cs-slide-link:hover { color:#fff; background:#d32950; }
 html.cout-astra-active #solucoes .cs-solution-details { display:contents; }
 html.cout-astra-active #solucoes .cs-solution-details summary {
   grid-row:1; grid-column:2; display:flex; align-items:center; justify-content:space-between; gap:12px;
