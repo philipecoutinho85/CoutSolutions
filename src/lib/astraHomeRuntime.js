@@ -65,6 +65,46 @@ export function initAstraHome(scope, onContact) {
     return id;
   };
 
+  // Native horizontal scrolling leaves every original card/link in the HTML.
+  // Controls progressively enhance the same track without loading or cloning cases.
+  const portfolioTrack = q('#portfolio-track');
+  const portfolioControls = q('.real-cases-controls');
+  const portfolioPrev = q('.real-cases-prev');
+  const portfolioNext = q('.real-cases-next');
+  if (portfolioTrack && portfolioControls && portfolioPrev && portfolioNext) {
+    function updatePortfolioControls() {
+      const end = Math.max(0, portfolioTrack.scrollWidth - portfolioTrack.clientWidth);
+      portfolioControls.hidden = end < 2;
+      portfolioPrev.setAttribute('aria-disabled', String(portfolioTrack.scrollLeft <= 2));
+      portfolioNext.setAttribute('aria-disabled', String(portfolioTrack.scrollLeft >= end - 2));
+    }
+    function movePortfolio(direction) {
+      const cards = portfolioTrack.querySelectorAll('.real-case-card');
+      if (cards.length < 2) return;
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      portfolioTrack.scrollBy({ left: step * direction, behavior: paused || reduced.matches ? 'instant' : 'smooth' });
+    }
+    on(portfolioPrev, 'click', () => {
+      if (portfolioPrev.getAttribute('aria-disabled') !== 'true') movePortfolio(-1);
+    });
+    on(portfolioNext, 'click', () => {
+      if (portfolioNext.getAttribute('aria-disabled') !== 'true') movePortfolio(1);
+    });
+    on(portfolioTrack, 'scroll', updatePortfolioControls, { passive: true });
+    on(window, 'resize', updatePortfolioControls, { passive: true });
+    on(portfolioTrack, 'keydown', (event) => {
+      if (event.target !== portfolioTrack || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        movePortfolio(event.key === 'ArrowLeft' ? -1 : 1);
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault();
+        portfolioTrack.scrollTo({ left: event.key === 'Home' ? 0 : portfolioTrack.scrollWidth, behavior: 'instant' });
+      }
+    });
+    updatePortfolioControls();
+  }
+
   const portalBackdrop = q('.portal-backdrop');
   const sourceImage = q('.portal-backdrop img');
   const portalPlane = q('.portal-image-plane');
