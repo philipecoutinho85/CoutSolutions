@@ -110,3 +110,56 @@ html.cout-astra-active #solucoes :is(button,a,summary):focus-visible { outline:2
 html.cout-astra-active #solucoes .cs-deck-footer { align-items:center; }
 html.cout-astra-active #solucoes .cs-deck-controls button { width:44px;height:44px;border-color:#74757a; }
 @media(max-width:760px){html.cout-astra-active #solucoes .cs-deck-footer{flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;}html.cout-astra-active #solucoes .cs-deck-controls{margin-left:auto;}}
+
+/* Premium motion: interaction only, with no new assets or layout changes. */
+html.cout-astra-active #solucoes .cs-deck-tab {
+  transition:color .24s ease,background-color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+html.cout-astra-active #solucoes .cs-symbol-tab,
+html.cout-astra-active #solucoes .cs-symbol-flow {
+  transition:color .28s ease,transform .42s cubic-bezier(.2,.75,.25,1);
+  transform-origin:center;
+}
+html.cout-astra-active #solucoes .cs-flow-icon {
+  transition:color .28s ease,background-color .3s ease,border-color .3s ease,box-shadow .4s ease,transform .42s cubic-bezier(.2,.75,.25,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  html.cout-astra-active #solucoes .cs-deck-tab:hover {
+    border-color:#ff6688;
+    background-color:#30252a;
+  }
+  html.cout-astra-active #solucoes .cs-deck-tab:hover .cs-symbol-tab {
+    color:#ff6688;
+    transform:translateY(-2px) scale(1.12);
+  }
+  html.cout-astra-active #solucoes .cs-slide-deliverables li:hover .cs-flow-icon {
+    color:#ff6688;
+    background-color:#2c1c23;
+    border-color:#ff6688;
+    box-shadow:0 8px 24px #fd36611c,inset 0 0 0 3px #fd366111;
+    transform:translateY(-4px);
+  }
+  html.cout-astra-active #solucoes .cs-slide-deliverables li:hover .cs-symbol-flow {
+    color:#ff6688;
+    transform:scale(1.1);
+  }
+}
+html.cout-astra-active #solucoes .cs-deck-tab:focus-visible .cs-symbol-tab {
+  color:#ff6688;
+  transform:translateY(-2px) scale(1.12);
+}
+/* A short, ordered reveal when a solution is selected, including touch devices. */
+html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]) .cs-symbol-flow {
+  animation:coutSolutionGlyphIn .48s cubic-bezier(.2,.75,.25,1) both;
+}
+html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]) .cs-slide-deliverables li:nth-child(2) .cs-symbol-flow { animation-delay:.065s; }
+html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]) .cs-slide-deliverables li:nth-child(3) .cs-symbol-flow { animation-delay:.13s; }
+@keyframes coutSolutionGlyphIn {
+  from { opacity:.6; translate:0 5px; }
+  to { opacity:1; translate:0 0; }
+}
+/* Respect both the browser preference and Cout Solutions' motion control. */
+@media (prefers-reduced-motion:reduce) {
+  html.cout-astra-active #solucoes :is(.cs-deck-tab,.cs-flow-icon,.cs-symbol-tab,.cs-symbol-flow) { transition:none!important; animation:none!important; transform:none!important; translate:none!important; }
+}
+html.cout-astra-active .no-motion #solucoes :is(.cs-deck-tab,.cs-flow-icon,.cs-symbol-tab,.cs-symbol-flow) { transition:none!important; animation:none!important; transform:none!important; translate:none!important; }
