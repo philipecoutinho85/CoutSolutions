@@ -28,7 +28,7 @@ const cases: {title:string; description:string; path:string; icon:typeof Workflo
 export default function Cases() {
   const [filter, setFilter] = useState('Todos');
   const filters = ['Todos', 'Sites', 'E-commerce', 'Portal de crowdfunding', 'Automação e CRM'];
-  const visibleCases = cases.filter(item => filter === 'Todos' || (filter === 'Automação e CRM' ? item.tags.includes('CRM') || item.tags.includes('API') : filter === 'Sites' ? item.tags.includes('Site institucional') || item.tags.includes('Criação de site') : item.tags.includes(filter)));
+  const visibleCases = cases.filter(item => filter === 'Todos' || (filter === 'Automação e CRM' ? item.tags.some(tag => /CRM|API/.test(tag)) : filter === 'Sites' ? item.tags.some(tag => /site/i.test(tag)) : item.tags.includes(filter)));
   const canonicalUrl = 'https://www.coutsolutions.com.br/cases';
 
   useSeoEffect(() => {
@@ -78,7 +78,7 @@ export default function Cases() {
             <h1 className="mt-7 max-w-5xl text-4xl sm:text-5xl lg:text-7xl">Do problema à arquitetura. Da arquitetura à entrega.</h1>
           </div>
           <div>
-            <p className="text-lg leading-relaxed text-zinc-400">Pascual Saúde e Podology Brasil apresentam sites para negócios de saúde em Niterói. A Raiz Token apresenta um portal de crowdfunding e a Casa Niterói, um e-commerce de mobiliário. A Too Clean integra o portfólio de criação de sites para serviços. Os projetos de automação e CRM preservam informações comerciais por meio de anonimização.</p>
+            <p className="text-lg leading-relaxed text-zinc-400">Pascual Saúde e Podology Brasil apresentam sites para negócios de saúde em Niterói. A Raiz Token apresenta um portal de crowdfunding e a Casa Niterói, um e-commerce de mobiliário. A Too Clean integra o portfólio de criação de sites para serviços. Wagner Moraes integra o portfólio com site e comunicação visual; Fernandes Lopes, com site e CRM; e Natalie Barbosa Advocacia, com criação de site. Os demais projetos de automação e CRM preservam informações comerciais por meio de anonimização.</p>
             <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm leading-relaxed"><LockKeyhole className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><p className="text-zinc-400">Os projetos identificados usam logotipos com divulgação autorizada. Imagens conceituais dos demais cases são identificadas em suas páginas.</p></div>
           </div>
         </div>

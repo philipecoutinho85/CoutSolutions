@@ -69,6 +69,68 @@ export const commercialCases = [
     credit: 'Desenvolvimento realizado pela Cout Solutions. A identidade visual da marca integra este portfólio com autorização.',
     takeaway: '',
     otherSlug: 'casa-niteroi', otherName: 'Casa Niterói'
+  },
+  {
+      "slug": "wagner-moraes",
+      "name": "Wagner Moraes",
+      "sector": "Cirurgia plástica",
+      "status": "Criação de site e comunicação visual",
+      "title": "Wagner Moraes: site e comunicação visual",
+      "description": "Projeto de site e comunicação visual para Wagner Moraes, cirurgião plástico, desenvolvido pela Cout Solutions.",
+      "intro": "Desenvolvimento do site e da comunicação visual para Wagner Moraes, cirurgião plástico.",
+      "context": "O projeto de Wagner Moraes faz parte da atuação da Cout Solutions na área de saúde, com entrega de site e comunicação visual.",
+      "observed": [
+          "Desenvolvimento do site.",
+          "Comunicação visual."
+      ],
+      "scope": "Criação de site e comunicação visual para o profissional de cirurgia plástica.",
+      "takeaway": "O escopo integra a presença digital e a comunicação visual do profissional.",
+      "otherSlug": "pascual-saude",
+      "otherName": "Pascual Saúde",
+      "logo": "/cases/wagner-moraes-logo.webp",
+      "url": undefined,
+      "credit": "Desenvolvimento realizado pela Cout Solutions; escopo informado pelo responsável pelo projeto e logotipo original fornecido para o portfólio."
+  },
+  {
+      "slug": "fernandes-lopes",
+      "name": "Fernandes Lopes",
+      "sector": "Advocacia e administração",
+      "status": "Criação de site e CRM",
+      "title": "Fernandes Lopes: site e CRM para advocacia",
+      "description": "Desenvolvimento de site e sistema CRM para o escritório Fernandes Lopes Advocacia & Administração pela Cout Solutions.",
+      "intro": "Desenvolvimento do site e do sistema CRM do escritório Fernandes Lopes Advocacia & Administração.",
+      "context": "O projeto para o escritório de advocacia reuniu duas frentes de desenvolvimento: o site e o sistema CRM.",
+      "observed": [
+          "Desenvolvimento do site do escritório.",
+          "Desenvolvimento do sistema CRM."
+      ],
+      "scope": "Criação de site e desenvolvimento de CRM para o escritório de advocacia.",
+      "takeaway": "O projeto demonstra a atuação da Cout Solutions tanto na presença digital quanto no desenvolvimento de sistemas.",
+      "otherSlug": "natalie-barbosa",
+      "otherName": "Natalie Barbosa Advocacia",
+      "logo": "/cases/fernandes-lopes-logo.webp",
+      "url": undefined,
+      "credit": "Desenvolvimento realizado pela Cout Solutions; escopo informado pelo responsável pelo projeto e logotipo original fornecido para o portfólio."
+  },
+  {
+      "slug": "natalie-barbosa",
+      "name": "Natalie Barbosa Advocacia",
+      "sector": "Advocacia e consultoria jurídica",
+      "status": "Criação de site",
+      "title": "Natalie Barbosa Advocacia: desenvolvimento de site",
+      "description": "Projeto de criação de site para Natalie Barbosa Advocacia e Consultoria Jurídica desenvolvido pela Cout Solutions.",
+      "intro": "Desenvolvimento do site para Natalie Barbosa Advocacia e Consultoria Jurídica.",
+      "context": "O projeto integra o portfólio de desenvolvimento web da Cout Solutions para o segmento jurídico.",
+      "observed": [
+          "Desenvolvimento do site."
+      ],
+      "scope": "Criação de site para Natalie Barbosa Advocacia e Consultoria Jurídica.",
+      "takeaway": "O trabalho foi voltado à presença digital do escritório.",
+      "otherSlug": "fernandes-lopes",
+      "otherName": "Fernandes Lopes",
+      "logo": "/cases/natalie-barbosa-logo.webp",
+      "url": undefined,
+      "credit": "Desenvolvimento realizado pela Cout Solutions; escopo informado pelo responsável pelo projeto e logotipo original fornecido para o portfólio."
   }
 ];
 export type CommercialCase = typeof commercialCases[number];
