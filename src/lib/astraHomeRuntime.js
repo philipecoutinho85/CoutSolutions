@@ -126,7 +126,7 @@ export function initAstraHome(scope, onContact) {
   const surfaceLight = document.createElement('div');
   surfaceLight.className = 'portal-surface-light';
   portalMap.append(surfaceLight);
-  (portalPlane || portalBackdrop)?.append(portalMap);
+  if (!hero.classList.contains('beyond-hero')) (portalPlane || portalBackdrop)?.append(portalMap);
 
   function requestTick() {
     if (!raf && !document.hidden && !destroyed) raf = nextFrame(tick);
@@ -136,7 +136,7 @@ export function initAstraHome(scope, onContact) {
     if (destroyed) return;
     vh = innerHeight;
     heroH = hero.offsetHeight;
-    if (portalBackdrop && portalPlane) {
+    if (portalBackdrop && portalPlane && !hero.classList.contains('beyond-hero')) {
       const width = portalBackdrop.clientWidth;
       const compactRoom = mobile.matches || width / portalBackdrop.clientHeight <= 1.4;
       const planeWidth = compactRoom ? width : Math.max(width, portalBackdrop.clientHeight * 2);
@@ -167,8 +167,8 @@ export function initAstraHome(scope, onContact) {
     scope.classList.toggle('no-motion', paused);
     motionButton.setAttribute('aria-pressed', String(paused));
     motionButton.setAttribute('aria-label', reduced.matches
-      ? 'Animações desativadas pela preferência do sistema'
-      : paused ? 'Ativar animações' : 'Pausar animações');
+      ? 'Movimento reduzido (animações desativadas pela preferência do sistema)'
+      : paused ? 'Ativar movimento' : 'Pausar movimento');
     const icon = q('.state-icon');
     const text = q('.state-text');
     if (icon) icon.textContent = paused ? '▷' : 'Ⅱ';
