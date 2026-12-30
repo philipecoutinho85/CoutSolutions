@@ -172,6 +172,9 @@
     }
   ],
   "rewrites": [
+    { "source": "/cases/wagner-moraes", "destination": "/cases/wagner-moraes/index.html" },
+    { "source": "/cases/fernandes-lopes", "destination": "/cases/fernandes-lopes/index.html" },
+    { "source": "/cases/natalie-barbosa", "destination": "/cases/natalie-barbosa/index.html" },
     { "source": "/cases/too-clean", "destination": "/cases/too-clean/index.html" },
     { "source": "/cases/casa-niteroi", "destination": "/cases/casa-niteroi/index.html" },
     { "source": "/cases/raiz-token", "destination": "/cases/raiz-token/index.html" },
