@@ -1,0 +1,97 @@
+/* Compact horizontal portfolio, home only. All real projects remain in DOM. */
+html.cout-astra-active .real-cases {
+  padding-block: clamp(48px, 5.5vw, 80px);
+}
+html.cout-astra-active .real-cases .real-cases-intro { margin-bottom: 24px; }
+html.cout-astra-active .real-cases-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+html.cout-astra-active .real-cases-controls[hidden] { display: none; }
+html.cout-astra-active .real-cases-controls button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: #f5f5f2;
+  background: #171719;
+  border: 1px solid #74747a;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  transition: background .2s, border-color .2s;
+}
+html.cout-astra-active .real-cases-controls button:hover:not([aria-disabled="true"]) {
+  background: #2a1b20;
+  border-color: #fd3661;
+}
+html.cout-astra-active .real-cases-controls button[aria-disabled="true"] {
+  opacity: .48;
+  cursor: default;
+}
+html.cout-astra-active .real-cases-controls button:focus-visible,
+html.cout-astra-active .portfolio-track:focus-visible {
+  outline: 2px solid #ff8da5;
+  outline-offset: 3px;
+}
+html.cout-astra-active .real-cases .portfolio-track {
+  --portfolio-gap: 14px;
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--portfolio-gap)) / 4);
+  gap: var(--portfolio-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #77777e #151517;
+  padding: 5px 5px 14px;
+  align-items: stretch;
+  min-width: 0;
+}
+html.cout-astra-active .portfolio-track .real-case-card {
+  scroll-snap-align: start;
+  min-width: 0;
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 0;
+  background: #111113;
+  transition: border-color .2s, background .2s;
+}
+html.cout-astra-active .portfolio-track .real-case-card:before { display: none; }
+html.cout-astra-active .portfolio-track .real-case-card:hover {
+  transform: none;
+  border-color: #fd3661;
+  background: #18181a;
+}
+html.cout-astra-active .portfolio-track .real-case-logo {
+  height: 88px;
+  padding: 10px;
+  margin-bottom: 13px;
+  border-radius: 6px;
+}
+html.cout-astra-active .portfolio-track .real-case-top { margin-bottom: 7px; }
+html.cout-astra-active .portfolio-track .real-case-type { font-size: 11px; color: #d9c6cc; letter-spacing: .02em; text-transform: none; }
+html.cout-astra-active .portfolio-track .real-case-card h3 { font-size: clamp(21px, 1.8vw, 27px); line-height: 1.14; }
+html.cout-astra-active .portfolio-track .real-case-block { margin-top: 10px; padding-top: 10px; }
+html.cout-astra-active .portfolio-track .real-case-block p { font-size: 13px; line-height: 1.5; color: #c9c9cd; }
+html.cout-astra-active .portfolio-track .real-case-cta { min-height: 44px; padding-top: 11px; font-size: 13px; }
+html.cout-astra-active .real-cases .real-cases-all { margin-top: 22px; }
+@media (max-width: 1100px) {
+  html.cout-astra-active .real-cases .portfolio-track { grid-auto-columns: calc((100% - 2 * var(--portfolio-gap)) / 3); }
+}
+@media (max-width: 800px) {
+  html.cout-astra-active .real-cases .portfolio-track { grid-auto-columns: calc((100% - var(--portfolio-gap)) / 2); }
+}
+@media (max-width: 600px) {
+  html.cout-astra-active .real-cases .portfolio-track { grid-auto-columns: 83%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.cout-astra-active .real-cases-controls button,
+  html.cout-astra-active .portfolio-track .real-case-card { transition: none; }
+}
