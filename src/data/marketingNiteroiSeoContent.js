@@ -9,6 +9,7 @@ export const agencySeo = {
     '@type': 'PostalAddress',
     streetAddress: 'Rua Otávio Carneiro, 100 – Sala 1106 – Icaraí',
     addressLocality: 'Niterói',
+    postalCode: '24230-191',
     addressRegion: 'RJ',
     addressCountry: 'BR',
   },
