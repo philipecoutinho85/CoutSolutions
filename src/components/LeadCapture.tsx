@@ -244,7 +244,7 @@ export default function LeadCapture() {
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[110] flex items-end justify-center bg-slate-950/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
           role="presentation"
           onMouseDown={(event) => {
             if (event.currentTarget === event.target) closeModal();
@@ -280,26 +280,26 @@ export default function LeadCapture() {
                 </button>
               </div>
             ) : (
-              <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
-                <div className="bg-slate-950 px-6 py-10 text-white sm:px-10 sm:py-12">
+              <div className="grid lg:grid-cols-[0.75fr_1.25fr]">
+                <div className="bg-slate-950 px-6 py-6 pr-14 text-white sm:px-8 sm:py-8">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#fd3661]/15 px-3 py-1.5 text-xs font-black uppercase tracking-[0.18em] text-[#fd3661]">
                     <Mail className="h-4 w-4" /> Diagnóstico inicial
                   </span>
-                  <h2 id="lead-capture-title" className="mt-6 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+                  <h2 id="lead-capture-title" className="mt-3 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
                     Conte o que sua empresa precisa melhorar
                   </h2>
                   <p className="mt-5 leading-relaxed text-slate-300">
-                    Informe o objetivo principal. A Cout Solutions usará esses dados para entender o contexto antes do primeiro contato.
+                    Conte seu objetivo. Vamos avaliar o contexto antes do primeiro contato.
                   </p>
-                  <div className="mt-8 space-y-4 text-sm text-slate-300">
+                  <div className="mt-6 hidden space-y-3 text-sm text-slate-300 lg:block">
                     <div className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Site, SEO, tráfego, automação e IA avaliados conforme a necessidade.</span></div>
                     <div className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Origem da visita registrada para medir quais canais geram oportunidades reais.</span></div>
                     <div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#fd3661]" /><span>Dados usados exclusivamente para atendimento e comunicação sobre a solicitação.</span></div>
                   </div>
                 </div>
 
-                <form data-lead-form="true" data-analytics-ignore="true" onSubmit={handleSubmit} className="space-y-5 px-6 py-10 sm:px-10 sm:py-12 [&_label.growth-check>span]:!text-slate-700 dark:[&_label.growth-check>span]:!text-slate-300 [&_a[href=&quot;/privacy&quot;]]:!text-slate-700 dark:[&_a[href=&quot;/privacy&quot;]]:!text-slate-300">
-                  <div className="grid gap-5 sm:grid-cols-2">
+                <form data-lead-form="true" data-analytics-ignore="true" onSubmit={handleSubmit} className="space-y-3 px-6 py-6 sm:px-8 sm:py-8 [&_label.growth-check>span]:!text-slate-700 dark:[&_label.growth-check>span]:!text-slate-300 [&_a[href=&quot;/privacy&quot;]]:!text-slate-700 dark:[&_a[href=&quot;/privacy&quot;]]:!text-slate-300">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     <label className="flex flex-col gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
                       Nome
                       <input required autoComplete="name" value={form.name} onChange={(event) => updateField('name', event.target.value)} className="h-12 rounded-xl border border-slate-200 bg-white px-4 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Seu nome" />
@@ -324,7 +324,7 @@ export default function LeadCapture() {
 
                   <label className="flex flex-col gap-2 text-sm font-bold text-slate-800 dark:text-slate-200">
                     Contexto do projeto
-                    <textarea required aria-required="true" rows={4} value={form.message} onChange={(event) => updateField('message', event.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Ex.: quero aumentar os contatos vindos do Google e melhorar o site no celular." />
+                    <textarea required aria-required="true" rows={2} value={form.message} onChange={(event) => updateField('message', event.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-normal outline-none transition focus:border-[#fd3661] focus:ring-4 focus:ring-[#fd3661]/10 dark:border-slate-800 dark:bg-slate-900" placeholder="Ex.: quero aumentar os contatos vindos do Google e melhorar o site no celular." />
                   </label>
 
                   <label className="hidden" aria-hidden="true">
@@ -337,7 +337,7 @@ export default function LeadCapture() {
                     <span>Autorizo o contato da Cout Solutions sobre esta solicitação e confirmo que li a <a href="/privacy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">política de privacidade (abre em nova aba)</a>.</span>
                   </label>
 
-                  <JourneyConsent />
+                  <details className="rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-800"><summary className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-300">Preferências opcionais de mensuração</summary><div className="mt-3 space-y-3"><JourneyConsent /></div></details>
                   {status === 'error' && (
                     <div className="space-y-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-950 dark:bg-red-950/40 dark:text-red-300">
                       <p role="alert" className="font-semibold">{errorMessage}</p>
