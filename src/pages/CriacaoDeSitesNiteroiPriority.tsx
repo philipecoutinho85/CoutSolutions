@@ -1,3 +1,4 @@
+import CommercialProofStrip from '../components/CommercialProofStrip';
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -209,6 +210,7 @@ export default function CriacaoDeSitesNiteroiPriority() {
           />
         </div>
       </section>
+      <CommercialProofStrip />
 
       <section
         className="se-section se-dark"

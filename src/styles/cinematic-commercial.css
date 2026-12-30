@@ -1,0 +1,96 @@
+/* Commercial preview: retain the original cinematic scene, use clear,
+   immediately visible content and editorial layout instead of decorative UI. */
+html.cout-astra-active .hero .hero-copy{padding-top:clamp(145px,22vh,245px)}
+html.cout-astra-active .hero h1{font-size:clamp(40px,4.05vw,72px);letter-spacing:-.045em}
+html.cout-astra-active .hero .hero-intro{animation:none;opacity:1;transform:none}
+html.cout-astra-active .hero-sub{max-width:430px;margin-top:16px;color:#f2f2f2}
+html.cout-astra-active .hero-offer{display:block;color:#fff;margin-top:10px;font-weight:550}
+html.cout-astra-active .hero-actions{gap:20px;align-items:center}
+html.cout-astra-active .hero-project-link{display:inline-flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid #ffffff80;color:#fff;font-size:13px}
+html.cout-astra-active .hero-project-link span{color:#ff7694}
+html.cout-astra-active .hero-shade{background:linear-gradient(90deg,#030405e8 0%,#030405a6 34%,#03040514 67%),linear-gradient(0deg,#050505,transparent 18%)}
+html.cout-astra-active .commercial-service-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #5d5d62;margin:40px 0 52px}
+html.cout-astra-active .commercial-service-index a{display:flex;flex-direction:column;gap:8px;padding:24px 24px 24px 0;border-bottom:1px solid #3a3a40;min-width:0;transition:background .2s,padding .2s}
+html.cout-astra-active .commercial-service-index a strong{font-size:clamp(18px,1.65vw,27px);letter-spacing:-.04em;font-weight:520}
+html.cout-astra-active .commercial-service-index a span{display:flex;gap:12px;justify-content:space-between;color:#c2c2c8;font-size:14px;line-height:1.55}
+html.cout-astra-active .commercial-service-index a b{color:#ff7896;font-size:20px;font-weight:400}
+html.cout-astra-active .commercial-service-index a:hover{background:#111113;padding-left:10px}
+html.cout-astra-active :is(.commercial-service-index a,.hero-project-link,.method-flow a):focus-visible{outline:2px solid #ff8ba6;outline-offset:4px}
+html.cout-astra-active .real-cases{padding-block:clamp(64px,7vw,112px);background:#080808}
+html.cout-astra-active .real-cases-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;border-top:1px solid #45454a}
+html.cout-astra-active .real-case-card{padding:28px 0 32px;min-height:0;border:0;border-bottom:1px solid #45454a;border-radius:0;background:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:24px;align-content:center;transition:background .2s}
+html.cout-astra-active .real-case-card:before{display:none}
+html.cout-astra-active .real-case-card:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:320px;column-gap:54px}
+html.cout-astra-active .real-case-card:hover{background:#101012;transform:none}
+html.cout-astra-active .real-case-logo{grid-column:1;grid-row:1/5;height:100%;max-height:230px;min-height:150px;padding:22px;object-fit:contain;border-radius:2px;margin:0;background:#f6f6f4;align-self:center}
+html.cout-astra-active .real-case-card:first-child .real-case-logo{min-height:245px;max-height:320px;padding:50px}
+html.cout-astra-active .real-case-card h3{font-size:clamp(25px,2.3vw,41px)}
+html.cout-astra-active .real-case-card:first-child h3{font-size:clamp(38px,4vw,64px)}
+html.cout-astra-active .real-case-block{margin-top:12px;padding-top:0;border:0}
+html.cout-astra-active .real-case-block p{color:#c8c8ce;font-size:14px}
+html.cout-astra-active .real-case-top{margin-bottom:8px}
+html.cout-astra-active .real-case-cta{padding-top:15px}
+html.cout-astra-active .case{height:88svh;min-height:640px}
+html.cout-astra-active .case-stage{height:88svh;min-height:640px}
+html.cout-astra-active .commercial-method{position:relative;background:radial-gradient(ellipse at 90% 5%,#33101b 0%,#09090b 53%,#080808 85%);padding-block:clamp(65px,8vw,118px);border-block:1px solid #303036}
+html.cout-astra-active .method-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:end}
+html.cout-astra-active .method-intro h2{font-size:clamp(36px,5vw,80px);font-weight:440;line-height:1;letter-spacing:-.055em;margin-top:18px}
+html.cout-astra-active .method-intro h2 span{color:#fd3661}
+html.cout-astra-active .method-intro>p{color:#d0cfd2;line-height:1.7;max-width:450px;font-size:17px}
+html.cout-astra-active .method-flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding:0;margin:60px 0 34px}
+html.cout-astra-active .method-flow li{position:relative;padding-top:20px;border-top:2px solid #fd3661}
+html.cout-astra-active .method-flow li:before{content:"";position:absolute;top:-6px;width:10px;height:10px;background:#fd3661;border-radius:50%;box-shadow:0 0 18px #fd3661}
+html.cout-astra-active .method-flow strong{font-size:22px;font-weight:510}
+html.cout-astra-active .method-flow p{color:#c4c3c8;line-height:1.6;font-size:14px;margin-top:10px}
+html.cout-astra-active .method-flow+.action{border-color:#fd3661}
+html.cout-astra-active #insights .cs-reading-layout{grid-template-columns:minmax(0,1fr);gap:32px}
+html.cout-astra-active #insights .cs-reading-intro{display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
+html.cout-astra-active #insights .cs-reading-intro h2{max-width:850px}
+html.cout-astra-active #insights .cs-reading-list{display:grid;grid-template-columns:1.25fr 1fr;gap:0 28px;border-top:0}
+html.cout-astra-active #insights .cs-reading-entry{border-top:1px solid #55555a}
+html.cout-astra-active #insights .cs-reading-entry:first-child{grid-row:span 2;background:linear-gradient(0deg,#0a0a0bec 5%,#0a0a0b55 100%),url('/images/articles/art-01-medicao-oportunidades.webp') center/cover;display:flex}
+html.cout-astra-active #insights .cs-reading-entry:first-child .cs-reading-link{width:100%;align-items:end;padding:100px 26px 28px;min-height:360px}
+html.cout-astra-active #insights .cs-reading-entry:first-child h3{font-size:clamp(28px,3vw,47px)}
+html.cout-astra-active #insights .cs-reading-entry:first-child .cs-reading-category,html.cout-astra-active #insights .cs-reading-entry:first-child .cs-reading-summary{color:#eee}
+html.cout-astra-active .js .reveal{opacity:1;transform:none}
+html.cout-astra-active .js .reveal.visible{transition:none}
+@media(max-width:900px){
+ html.cout-astra-active .commercial-service-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.cout-astra-active .real-cases-grid{grid-template-columns:1fr}
+ html.cout-astra-active .real-case-card:first-child{grid-column:auto;grid-template-columns:1fr 1fr;min-height:0;gap:20px}
+ html.cout-astra-active .real-case-card:first-child .real-case-logo{min-height:180px;padding:24px}
+ html.cout-astra-active .method-intro{grid-template-columns:1fr;gap:24px}
+ html.cout-astra-active .method-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ html.cout-astra-active .hero .hero-copy{padding-top:100px}
+ html.cout-astra-active .hero h1{font-size:clamp(31px,8.5vw,50px)}
+ html.cout-astra-active .hero-sub{font-size:14px;max-width:345px;margin-top:10px}
+ html.cout-astra-active .hero-offer{margin-top:7px}
+ html.cout-astra-active .hero .hero-actions{bottom:58px;gap:4px;flex-direction:column;align-items:stretch}
+ html.cout-astra-active .hero .hero-actions .action.primary{max-width:none}
+ html.cout-astra-active .hero-project-link{align-self:center;min-height:36px;font-size:12px}
+ html.cout-astra-active .hero .hero-footer{bottom:14px}
+ html.cout-astra-active .hero .hero-shade{background:linear-gradient(180deg,#050505 0%,#050505ed 31%,#05050545 58%,#050505 99%)}
+ html.cout-astra-active .commercial-service-index{margin:30px 0;column-gap:16px}
+ html.cout-astra-active .commercial-service-index a{padding:16px 0}
+ html.cout-astra-active .commercial-service-index a strong{font-size:21px}
+ html.cout-astra-active .commercial-service-index a span{font-size:12px}
+ html.cout-astra-active .real-case-card,html.cout-astra-active .real-case-card:first-child{grid-template-columns:minmax(100px,.75fr) minmax(0,1.25fr);column-gap:14px;padding:22px 0;row-gap:0}
+ html.cout-astra-active .real-case-card h3,html.cout-astra-active .real-case-card:first-child h3{font-size:25px}
+ html.cout-astra-active .real-case-logo,html.cout-astra-active .real-case-card:first-child .real-case-logo{min-height:110px;max-height:160px;padding:10px}
+ html.cout-astra-active .real-case-block p{font-size:13px}
+ html.cout-astra-active .real-case-type{font-size:10px;letter-spacing:.045em}
+ html.cout-astra-active .case,html.cout-astra-active .case-stage{height:80svh;min-height:590px}
+ html.cout-astra-active .method-flow{gap:22px;margin-top:36px}
+ html.cout-astra-active .method-flow strong{font-size:19px}
+ html.cout-astra-active #insights .cs-reading-intro{display:block}
+ html.cout-astra-active #insights .cs-reading-list{grid-template-columns:1fr;gap:0}
+ html.cout-astra-active #insights .cs-reading-entry:first-child{grid-row:auto}
+ html.cout-astra-active #insights .cs-reading-entry:first-child .cs-reading-link{min-height:280px;padding:70px 18px 20px}
+}
+@media(max-width:760px) and (max-height:660px){html.cout-astra-active .hero,html.cout-astra-active .hero .hero-stage{min-height:650px}}
+@media(prefers-reduced-motion:reduce){html.cout-astra-active .commercial-service-index a,html.cout-astra-active .real-case-card{transition:none}}
+/* Keep the marketing message legible over the original photographic wall. */
+@media(min-width:761px){html.cout-astra-active .hero .hero-shade{background:linear-gradient(90deg,#030405f5 0%,#030405d6 32%,#03040566 46%,#03040500 68%),linear-gradient(0deg,#050505,transparent 16%)}html.cout-astra-active .hero-sub{max-width:390px}html.cout-astra-active .hero .hero-copy{padding-top:clamp(150px,22vh,245px)}}
+@media(max-width:760px){html.cout-astra-active .motion-button{width:44px;height:44px;display:grid;place-items:center;padding:0;bottom:12px;right:16px}html.cout-astra-active .motion-button .state-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html.cout-astra-active .motion-button .state-icon{font-size:18px}html.cout-astra-active .hero .hero-shade{background:linear-gradient(180deg,#050505 0%,#050505ed 31%,#05050545 58%,#050505 99%)}}

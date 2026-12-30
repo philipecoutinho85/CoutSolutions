@@ -9,8 +9,16 @@ import { initializeMarketingNiteroiContextAccordion } from './lib/marketingNiter
 initializeAnalytics()
 initializeMarketingNiteroiContextAccordion()
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+// Preserve the already visible prerender while the priority page chunk downloads.
+const route = window.location.pathname.replace(/\/$/, '') || '/'
+const preload = route === '/' ? import('./pages/Home')
+  : route === '/criacao-de-sites-em-niteroi' ? import('./pages/CriacaoDeSitesNiteroiPriority')
+  : route === '/agencia-de-marketing-em-niteroi' ? import('./pages/MarketingNiteroi')
+  : Promise.resolve()
+
+function mount() {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode><App /></React.StrictMode>,
+  )
+}
+void preload.then(mount, mount)

@@ -1,3 +1,4 @@
+import CommercialProofStrip from '../components/CommercialProofStrip';
 import '../styles/marketing-niteroi-hollywood.css'
 import '../styles/marketing-niteroi-final-polish.css'
 import '../styles/marketing-niteroi-context-explain.css'
@@ -207,6 +208,7 @@ export default function MarketingNiteroi() {
         </div>
         <div className="mn-hero-footer"><span>Scroll to explore</span><i /><span>01 — 08</span></div>
       </section>
+      <CommercialProofStrip />
 
       <section className="mn-context" id="contexto">
         <div className="mn-context-number" aria-hidden="true">01</div>
