@@ -417,6 +417,44 @@ export function initAstraHome(scope, onContact) {
       selectService(next, true);
     });
   });
+  // Delivery icons are genuine, keyboard-operable controls, not decorative hover targets.
+  // Reuse the existing indexable descriptions; do not introduce duplicate static copy.
+  servicePanels.forEach((panel) => {
+    const list = panel.querySelector('.cs-slide-deliverables');
+    const descriptions = Array.from(panel.querySelectorAll('.cs-details-list li p'));
+    const items = Array.from(list?.children || []);
+    if (!list || items.length !== descriptions.length) return;
+    const detail = document.createElement('div');
+    detail.className = 'cs-delivery-preview';
+    detail.id = panel.id + '-delivery-preview';
+    detail.setAttribute('role', 'status');
+    detail.setAttribute('aria-live', 'polite');
+    detail.hidden = true;
+    list.after(detail);
+    const buttons = items.map((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'cs-delivery-button';
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-controls', detail.id);
+      while (item.firstChild) button.append(item.firstChild);
+      item.append(button);
+      on(button, 'click', () => {
+        const open = button.getAttribute('aria-pressed') !== 'true';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        button.setAttribute('aria-pressed', String(open));
+        detail.hidden = !open;
+        detail.textContent = open ? descriptions[index].textContent.trim() : '';
+        measure();
+      });
+      return button;
+    });
+    // Restore the original markup for React effect cleanup/reinitialization.
+    removers.push(() => {
+      buttons.forEach((button) => button.replaceWith(...button.childNodes));
+      detail.remove();
+    });
+  });
   if (servicePrev) on(servicePrev, 'click', () => selectService(activeService - 1));
   if (serviceNext) on(serviceNext, 'click', () => selectService(activeService + 1));
   if (deck && serviceTabs.length === servicePanels.length) selectService(0);

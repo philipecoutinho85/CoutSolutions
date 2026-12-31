@@ -110,3 +110,123 @@ html.cout-astra-active #solucoes :is(button,a,summary):focus-visible { outline:2
 html.cout-astra-active #solucoes .cs-deck-footer { align-items:center; }
 html.cout-astra-active #solucoes .cs-deck-controls button { width:44px;height:44px;border-color:#74757a; }
 @media(max-width:760px){html.cout-astra-active #solucoes .cs-deck-footer{flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;}html.cout-astra-active #solucoes .cs-deck-controls{margin-left:auto;}}
+
+/* Premium motion: interaction only, with no new assets or layout changes. */
+html.cout-astra-active #solucoes .cs-deck-tab {
+  transition:color .24s ease,background-color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+html.cout-astra-active #solucoes .cs-symbol-tab,
+html.cout-astra-active #solucoes .cs-symbol-flow {
+  transition:color .28s ease,transform .42s cubic-bezier(.2,.75,.25,1);
+  transform-origin:center;
+}
+html.cout-astra-active #solucoes .cs-flow-icon {
+  transition:color .28s ease,background-color .3s ease,border-color .3s ease,box-shadow .4s ease,transform .42s cubic-bezier(.2,.75,.25,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  html.cout-astra-active #solucoes .cs-deck-tab:hover {
+    border-color:#ff6688;
+    background-color:#30252a;
+  }
+  html.cout-astra-active #solucoes .cs-deck-tab:hover .cs-symbol-tab {
+    color:#ff6688;
+    transform:translateY(-2px) scale(1.12);
+  }
+  html.cout-astra-active #solucoes .cs-slide-deliverables li:hover .cs-flow-icon {
+    color:#ff6688;
+    background-color:#2c1c23;
+    border-color:#ff6688;
+    box-shadow:0 8px 24px #fd36611c,inset 0 0 0 3px #fd366111;
+    transform:translateY(-4px);
+  }
+  html.cout-astra-active #solucoes .cs-slide-deliverables li:hover .cs-symbol-flow {
+    color:#ff6688;
+    transform:scale(1.1);
+  }
+}
+html.cout-astra-active #solucoes .cs-deck-tab:focus-visible .cs-symbol-tab {
+  color:#ff6688;
+  transform:translateY(-2px) scale(1.12);
+}
+/* A short, ordered reveal when a solution is selected, including touch devices. */
+html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]) .cs-symbol-flow {
+  animation:coutSolutionGlyphIn .48s cubic-bezier(.2,.75,.25,1) both;
+}
+html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]) .cs-slide-deliverables li:nth-child(2) .cs-symbol-flow { animation-delay:.065s; }
+html.cout-astra-active #solucoes .cs-deck-slide:not([hidden]) .cs-slide-deliverables li:nth-child(3) .cs-symbol-flow { animation-delay:.13s; }
+@keyframes coutSolutionGlyphIn {
+  from { opacity:.6; translate:0 5px; }
+  to { opacity:1; translate:0 0; }
+}
+/* Respect both the browser preference and Cout Solutions' motion control. */
+@media (prefers-reduced-motion:reduce) {
+  html.cout-astra-active #solucoes :is(.cs-deck-tab,.cs-flow-icon,.cs-symbol-tab,.cs-symbol-flow) { transition:none!important; animation:none!important; transform:none!important; translate:none!important; }
+}
+html.cout-astra-active .no-motion #solucoes :is(.cs-deck-tab,.cs-flow-icon,.cs-symbol-tab,.cs-symbol-flow) { transition:none!important; animation:none!important; transform:none!important; translate:none!important; }
+
+/* Immersive delivery explorer: touch, mouse and keyboard share the same active state. */
+html.cout-astra-active #solucoes .cs-delivery-button {
+  appearance:none; border:0; background:none; color:inherit; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; width:100%; min-width:0; min-height:44px; padding:0;
+  font:inherit; text-align:center; touch-action:manipulation;
+  border-radius:6px; -webkit-tap-highlight-color:transparent;
+}
+html.cout-astra-active #solucoes .cs-delivery-button .cs-flow-icon { position:relative; }
+html.cout-astra-active #solucoes .cs-delivery-button .cs-flow-icon::after {
+  content:""; position:absolute; inset:-5px; border:1px solid #ff6688;
+  opacity:0; border-radius:inherit; pointer-events:none;
+}
+html.cout-astra-active #solucoes .cs-delivery-button[aria-pressed=true] .cs-flow-icon,
+html.cout-astra-active #solucoes .cs-delivery-button:focus-visible .cs-flow-icon {
+  color:#ff6688; background:#2c1c23; border-color:#ff6688;
+  box-shadow:0 8px 24px #fd366126,inset 0 0 0 3px #fd366111;
+}
+html.cout-astra-active #solucoes .cs-delivery-button[aria-pressed=true] .cs-symbol-flow,
+html.cout-astra-active #solucoes .cs-delivery-button:focus-visible .cs-symbol-flow {
+  color:#ff6688; transform:scale(1.1);
+}
+html.cout-astra-active #solucoes .cs-delivery-button[aria-pressed=true] .cs-flow-icon {
+  animation:coutDeliveryPress .55s cubic-bezier(.22,.8,.28,1) both;
+}
+html.cout-astra-active #solucoes .cs-delivery-button[aria-pressed=true] .cs-flow-icon::after {
+  animation:coutDeliverySignal .65s ease-out both;
+}
+html.cout-astra-active #solucoes .cs-delivery-button:active .cs-flow-icon {
+  transform:scale(.92);
+}
+html.cout-astra-active #solucoes .cs-deck-tab:active .cs-symbol-tab { transform:scale(.92);color:#ff6688; }
+html.cout-astra-active #solucoes .cs-delivery-preview {
+  margin-top:10px; padding:12px 16px; border-left:2px solid #fd3661;
+  background:#222326; color:#f5f5f2; font-size:16px; line-height:1.55;
+  border-radius:0 5px 5px 0;
+}
+html.cout-astra-active #solucoes .cs-delivery-preview:not([hidden]) {
+  animation:coutDeliveryDetailIn .35s cubic-bezier(.2,.75,.25,1) both;
+}
+html.cout-astra-active #solucoes .cs-delivery-preview[hidden] { display:none; }
+@keyframes coutDeliveryPress {
+  0% { scale:.92; }
+  55% { scale:1.12; }
+  100% { scale:1; }
+}
+@keyframes coutDeliverySignal {
+  from { opacity:.6; transform:scale(.95); }
+  to { opacity:0; transform:scale(1.26); }
+}
+@keyframes coutDeliveryDetailIn {
+  from { opacity:0; transform:translateY(4px); }
+  to { opacity:1; transform:none; }
+}
+@media (max-width:760px) {
+  html.cout-astra-active #solucoes .cs-delivery-preview { font-size:15px;padding:10px 12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.cout-astra-active #solucoes :is(.cs-delivery-button .cs-flow-icon,.cs-delivery-preview) { animation:none!important;transition:none!important;transform:none!important;scale:none!important; }
+}
+html.cout-astra-active .no-motion #solucoes :is(.cs-delivery-button .cs-flow-icon,.cs-delivery-preview) { animation:none!important;transition:none!important;transform:none!important;scale:none!important; }
+
+@media (prefers-reduced-motion:reduce) {
+  html.cout-astra-active #solucoes .cs-delivery-button .cs-flow-icon::after { animation:none!important; }
+}
+html.cout-astra-active .no-motion #solucoes .cs-delivery-button .cs-flow-icon::after { animation:none!important; }
