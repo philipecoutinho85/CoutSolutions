@@ -178,3 +178,5 @@ html.cout-astra-active #sobre .institutional .arrow{color:var(--light-red)}
  html.cout-astra-active .light-feature-logo img{height:82px;max-height:82px}
  html.cout-astra-active #sobre .earth-composition{width:min(100%,300px)}
 }
+/* Isolate the existing globe silhouette from the source image's black canvas. */
+html.cout-astra-active #sobre .earth-surface .earth-image{mask-image:radial-gradient(circle closest-side,#000 86%,transparent 94%);-webkit-mask-image:radial-gradient(circle closest-side,#000 86%,transparent 94%)}
