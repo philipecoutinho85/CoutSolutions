@@ -1,0 +1,180 @@
+/* Cout Solutions | Light editorial direction, preview only.
+   Original layout, accessible brand accents, no added external assets. */
+html.cout-astra-active{
+ --light-ink:#1e2832;--light-muted:#505d68;--light-red:#bf2048;--light-border:#dadde0;--light-paper:#f6f7f6;
+}
+html.cout-astra-active body,html.cout-astra-active #root>div:first-of-type{background:#fff;color:var(--light-ink)}
+html.cout-astra-active .cout-astra-experience{color-scheme:light;color:var(--light-ink)}
+html.cout-astra-active .header,html.cout-astra-active .header.scrolled{background:#fffffffa;border-bottom:1px solid #e2e4e5;color:var(--light-ink);box-shadow:0 5px 26px #24334008}
+html.cout-astra-active .header-row{height:76px;gap:20px}
+html.cout-astra-active .brand span{color:#202c36}
+html.cout-astra-active .desktop-nav{gap:clamp(14px,2vw,30px)}
+html.cout-astra-active .desktop-nav a{color:#4f5964;font-size:14px;font-weight:550}
+html.cout-astra-active .desktop-nav a:hover,html.cout-astra-active .desktop-nav a[aria-current]{color:var(--light-red)}
+html.cout-astra-active .header .action,html.cout-astra-active .hero .hero-actions .action.primary,html.cout-astra-active .contact-v2 .contact-cta{background:var(--light-red);border:1px solid var(--light-red);color:#fff;font-weight:650;border-radius:8px;box-shadow:0 6px 16px #bf20481a}
+html.cout-astra-active .header .action:hover,html.cout-astra-active .hero .hero-actions .action.primary:hover,html.cout-astra-active .contact-v2 .contact-cta:hover{background:#a71b3d;color:#fff;border-color:#a71b3d}
+html.cout-astra-active .header .action .arrow,html.cout-astra-active .hero .hero-actions .action.primary .arrow,html.cout-astra-active .contact-v2 .contact-cta .arrow{color:#fff}
+html.cout-astra-active .chapter-rail{display:none}
+html.cout-astra-active .motion-button{background:#fff;color:var(--light-ink);border-color:#b4bac1;box-shadow:0 3px 14px #24334018}
+html.cout-astra-active .hero,html.cout-astra-active .hero .hero-stage{min-height:0;height:auto;max-height:none;overflow:visible;position:relative;background:radial-gradient(ellipse at 85% 0%,#f3ecee 0%,transparent 53%),#f7f8f7;color:var(--light-ink)}
+html.cout-astra-active .hero .hero-stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(30px,5vw,84px);padding:clamp(122px,12vw,180px) var(--pad) 40px;max-width:1600px;margin:auto}
+html.cout-astra-active .hero .portal-scene{display:none}
+html.cout-astra-active .hero .hero-copy{position:relative;display:block;width:100%;max-width:none;height:auto;padding:0;transform:none;pointer-events:auto;margin:0}
+html.cout-astra-active .hero .hero-intro{opacity:1;animation:none;transform:none}
+html.cout-astra-active .hero .eyebrow{color:var(--light-red);font-size:12px;font-weight:650;letter-spacing:.12em;margin-bottom:24px}
+html.cout-astra-active .hero h1{color:var(--light-ink);font-size:clamp(46px,5.9vw,88px);font-weight:650;line-height:.99;letter-spacing:-.058em;max-width:none}
+html.cout-astra-active .hero h1 .accent{color:var(--light-red)}
+html.cout-astra-active .hero .hero-sub{color:var(--light-muted);font-size:clamp(18px,1.5vw,22px);line-height:1.6;margin-top:24px}
+html.cout-astra-active .hero-actions{margin-top:28px}
+html.cout-astra-active .hero-footer{position:relative;inset:auto;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--light-muted);font-size:13px;border-top:1px solid #d9dee0;padding:14px 0 0;transform:none;opacity:1}
+html.cout-astra-active .hero-footer .hero-location,html.cout-astra-active .hero-footer .hero-location strong{color:var(--light-muted);padding:0}
+html.cout-astra-active .cout-light-showcase{background:#fff;border:1px solid #e2e3e4;border-radius:20px;box-shadow:0 22px 54px #2b354a0c;padding:clamp(22px,3vw,38px);position:relative;z-index:3;min-width:0}
+html.cout-astra-active .light-project-label{font-size:12px;color:var(--light-red);font-weight:650;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+html.cout-astra-active .light-showcase-heading h2{font-size:clamp(24px,2.25vw,34px);line-height:1.14;font-weight:650;color:var(--light-ink);letter-spacing:-.035em;margin:0 0 20px}
+html.cout-astra-active .light-feature-project{display:block;background:#f4f7f4;border:1px solid #d9e2de;border-radius:12px;padding:16px;transition:box-shadow .25s,border-color .25s}
+html.cout-astra-active .light-feature-logo{height:100px;display:grid;place-items:center}
+html.cout-astra-active .light-feature-logo img{width:100%;height:100%;max-width:260px;object-fit:contain}
+html.cout-astra-active .light-feature-copy{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:end;margin-top:12px}
+html.cout-astra-active .light-feature-copy>span:first-child{grid-column:1/-1;color:var(--light-muted);font-size:13px}
+html.cout-astra-active .light-feature-copy strong{font-size:21px;font-weight:650}
+html.cout-astra-active .light-project-arrow{color:var(--light-red);font-size:23px}
+html.cout-astra-active .light-project-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+html.cout-astra-active .light-project-pair>a{border:1px solid #dedfe1;border-radius:10px;padding:12px;display:grid;gap:3px;min-width:0;transition:box-shadow .25s,border-color .25s}
+html.cout-astra-active .light-project-pair img{width:100%;height:54px;object-fit:contain;margin-bottom:6px}
+html.cout-astra-active .light-project-pair strong{font-size:15px;font-weight:650;color:var(--light-ink)}
+html.cout-astra-active .light-project-pair span{font-size:13px;color:var(--light-muted)}
+html.cout-astra-active .light-feature-project:hover,html.cout-astra-active .light-project-pair>a:hover{border-color:var(--light-red);box-shadow:0 3px 12px #bf204818}
+html.cout-astra-active .light-all-projects{display:flex;justify-content:space-between;align-items:center;color:var(--light-red);font-weight:650;font-size:14px;min-height:44px;margin-top:10px}
+html.cout-astra-active :is(#solucoes,#sobre,#insights,#contato,.real-cases){padding-block:clamp(56px,6.8vw,100px);border-top:1px solid #e0e3e5;color:var(--light-ink)}
+html.cout-astra-active :is(#solucoes,#sobre,#insights,#contato,.real-cases) .eyebrow{color:var(--light-red);font-weight:650}
+html.cout-astra-active :is(#solucoes,#sobre,#insights,#contato,.real-cases) .chapter{color:#59636c}
+html.cout-astra-active #solucoes.solutions-studio{background:#fff;color:var(--light-ink);color-scheme:light;border-color:#dfe2e4}
+html.cout-astra-active #solucoes .cs-deck-heading h2{color:var(--light-ink);font-size:clamp(34px,4vw,58px);font-weight:650}
+html.cout-astra-active #solucoes .cs-deck-heading>p,html.cout-astra-active #solucoes .cs-scope-label,html.cout-astra-active #solucoes .cs-deck-signoff{color:var(--light-muted)}
+html.cout-astra-active #solucoes .cs-deck-tab{background:#f8f9f9;color:var(--light-ink);border-color:#cfd4d8;border-radius:10px}
+html.cout-astra-active #solucoes .cs-deck-tab[aria-selected=true],html.cout-astra-active #solucoes .cs-deck-tab:hover{background:#fff1f4;color:var(--light-red);border-color:#bf2048;box-shadow:inset 0 -3px #bf2048}
+html.cout-astra-active #solucoes .cs-deck-tab[aria-selected=true] .cs-symbol,html.cout-astra-active #solucoes .cs-deck-tab:hover .cs-symbol-tab,html.cout-astra-active #solucoes .cs-deck-tab:focus-visible .cs-symbol-tab{color:var(--light-red)}
+html.cout-astra-active #solucoes .cs-slide-deliverables{background:#f6f7f7;border-color:#d8dce0;border-radius:14px}
+html.cout-astra-active #solucoes .cs-flow-icon{background:white;border-color:#bfc6cc;color:var(--light-ink)}
+html.cout-astra-active #solucoes .cs-slide-deliverables strong{color:var(--light-ink);font-weight:600}
+html.cout-astra-active #solucoes .cs-slide-deliverables li:hover .cs-flow-icon,html.cout-astra-active #solucoes .cs-delivery-button[aria-pressed=true] .cs-flow-icon,html.cout-astra-active #solucoes .cs-delivery-button:focus-visible .cs-flow-icon{color:var(--light-red);background:#fff0f3;border-color:var(--light-red)}
+html.cout-astra-active #solucoes .cs-slide-deliverables li:hover .cs-symbol-flow,html.cout-astra-active #solucoes .cs-delivery-button[aria-pressed=true] .cs-symbol-flow,html.cout-astra-active #solucoes .cs-delivery-button:focus-visible .cs-symbol-flow{color:var(--light-red)}
+html.cout-astra-active #solucoes .cs-delivery-preview{background:#fff1f4;color:var(--light-ink)}
+html.cout-astra-active #solucoes .cs-solution-details summary{background:#fff;color:var(--light-ink);border-color:#abb4bc;border-radius:8px}
+html.cout-astra-active #solucoes .cs-slide-link{border-radius:8px}
+html.cout-astra-active #solucoes .cs-details-body,html.cout-astra-active #solucoes .cs-details-list{border-color:#d4d9dc}
+html.cout-astra-active #solucoes .cs-slide-top h3{color:var(--light-red)}
+html.cout-astra-active #solucoes .cs-slide-kicker,html.cout-astra-active #solucoes .cs-slide-description,html.cout-astra-active #solucoes .cs-details-list p{color:var(--light-muted)}
+html.cout-astra-active #solucoes .cs-slide-copy h4,html.cout-astra-active #solucoes .cs-details-list strong{color:var(--light-ink)}
+html.cout-astra-active #solucoes .cs-deck-footer{border-color:#dde0e2}
+html.cout-astra-active #solucoes .cs-deck-current{color:var(--light-muted)}
+html.cout-astra-active #solucoes .cs-deck-controls button{color:var(--light-ink);border-color:#b4bac0;background:#fff}
+html.cout-astra-active #solucoes :is(button,a,summary):focus-visible{outline-color:var(--light-red)}
+/* Concept becomes a contained, shorter visual study instead of a full-screen interlude. */
+html.cout-astra-active #cases.case{height:auto;min-height:0;padding:clamp(42px,5vw,72px) var(--pad);background:#f0f2f2;overflow:hidden}
+html.cout-astra-active #cases .case-stage{position:relative;top:auto;height:clamp(420px,37vw,530px);min-height:0;max-width:calc(1600px - 2 * var(--pad));margin:auto;border-radius:20px;overflow:hidden;background:#050505}
+html.cout-astra-active #cases .case-copy{padding:46px clamp(24px,4vw,64px);transform:none!important}
+html.cout-astra-active #cases h2{font-size:clamp(39px,4vw,59px);font-weight:550;margin-top:18px;line-height:1.06}
+html.cout-astra-active #cases .case-copy>p:not(.eyebrow){font-size:16px;margin-top:16px;color:#d4d4d6}
+html.cout-astra-active #cases .case-copy .action{margin-top:20px;color:#fff;border-color:#ccd0d3;border-radius:8px;background:#1a1b1e}
+html.cout-astra-active #cases .case-bottom{left:clamp(24px,4vw,64px);right:clamp(24px,4vw,64px);bottom:24px;padding-top:14px}
+html.cout-astra-active .real-cases{background:#fff;border-top:0}
+html.cout-astra-active .real-cases:before{display:none}
+html.cout-astra-active .real-cases-intro h2{color:var(--light-ink);font-size:clamp(34px,4vw,58px);font-weight:650}
+html.cout-astra-active .real-cases-intro h2 span{color:var(--light-ink)}
+html.cout-astra-active .real-cases-intro-copy{color:var(--light-muted);font-size:16px}
+html.cout-astra-active .portfolio-track .real-case-card{background:#fff;border:1px solid #d8dde0;border-radius:14px;box-shadow:0 3px 15px #1e283208;padding:18px}
+html.cout-astra-active .portfolio-track .real-case-card:hover{background:#fff6f7;border-color:var(--light-red)}
+html.cout-astra-active .portfolio-track .real-case-logo{background:#f6f7f7}
+html.cout-astra-active .portfolio-track .real-case-type,html.cout-astra-active .portfolio-track .real-case-block p{color:var(--light-muted)}
+html.cout-astra-active .portfolio-track .real-case-card h3{color:var(--light-ink);font-weight:650}
+html.cout-astra-active .portfolio-track .real-case-block{border-color:#e0e3e5}
+html.cout-astra-active .portfolio-track .real-case-cta{color:var(--light-red);font-weight:600}
+html.cout-astra-active .real-cases-controls button{background:white;color:var(--light-ink);border-color:#a9b3bc}
+html.cout-astra-active .real-cases-controls button:hover:not([aria-disabled=true]){background:#fff1f4;color:var(--light-red)}
+html.cout-astra-active .real-cases .portfolio-track{scrollbar-color:#969fa7 #eef0f1}
+html.cout-astra-active .real-cases-all .action{background:#fff;color:var(--light-red);border:1px solid var(--light-red);border-radius:8px;font-weight:600}
+html.cout-astra-active #sobre.about{background:#eef4f3}
+html.cout-astra-active #sobre .about-layout{min-height:0}
+html.cout-astra-active #sobre h2{color:var(--light-ink);font-size:clamp(35px,4vw,60px);font-weight:650;margin-top:20px}
+html.cout-astra-active #sobre h2 span{color:#365f60}
+html.cout-astra-active #sobre .manifesto,html.cout-astra-active #sobre .byline{color:var(--light-muted);font-size:16px}
+html.cout-astra-active #sobre .earth-composition{max-width:480px;justify-self:center}
+html.cout-astra-active #sobre .earth-caption{color:var(--light-ink)}
+html.cout-astra-active #sobre .institutional{color:var(--light-ink);background:#fff;border-color:#c8d0d1;box-shadow:0 6px 20px #183a3a0b}
+html.cout-astra-active #sobre .institutional .label{color:var(--light-ink)}
+html.cout-astra-active #sobre .institutional .small{color:var(--light-muted)}
+html.cout-astra-active #insights.cs-reading-room{background:#fff;color:var(--light-ink);color-scheme:light;border-color:#dce1e2}
+html.cout-astra-active #insights .cs-reading-intro h2{color:var(--light-ink);font-weight:650;font-size:clamp(34px,4vw,58px)}
+html.cout-astra-active #insights .cs-reading-intro h2 span{color:#52616d}
+html.cout-astra-active #insights .cs-reading-archive{color:var(--light-red);font-weight:650}
+html.cout-astra-active #insights .cs-reading-list,html.cout-astra-active #insights .cs-reading-entry{border-color:#d5dbe0}
+html.cout-astra-active #insights .cs-reading-copy h3{color:var(--light-ink);font-weight:600}
+html.cout-astra-active #insights .cs-reading-category,html.cout-astra-active #insights .cs-reading-summary{color:var(--light-muted)}
+html.cout-astra-active #insights .cs-reading-link:hover{background:#f5f6f6}
+html.cout-astra-active #insights .cs-reading-arrow{color:var(--light-red)}
+html.cout-astra-active #contato.contact-v2{background:#f9eef0;color:var(--light-ink)}
+html.cout-astra-active #contato.contact-v2:before{display:none}
+html.cout-astra-active #contato.contact-v2 h2{color:var(--light-ink);font-weight:650;font-size:clamp(40px,5vw,72px)}
+html.cout-astra-active #contato.contact-v2 h2 span{color:var(--light-red)}
+html.cout-astra-active #contato.contact-v2 .contact-invitation h3{color:var(--light-ink);font-weight:650}
+html.cout-astra-active #contato.contact-v2 .contact-invitation p,html.cout-astra-active #contato .contact-baseline,html.cout-astra-active #contato .contact-disciplines{color:var(--light-muted)}
+html.cout-astra-active #contato .contact-baseline{border-color:#dcd0d4}
+html.cout-astra-active .footer{background:#fff;color:var(--light-ink);padding-block:26px 65px}
+html.cout-astra-active .footer-row{border-color:#d4dbe0;color:var(--light-muted);font-size:13px}
+html.cout-astra-active .footer :is(.prototype,.footer-line,.footer-links a){color:var(--light-muted)}
+html.cout-astra-active .footer a:hover{color:var(--light-red)}
+html.cout-astra-active .mobile-menu{background:#fff;color:var(--light-ink)}
+html.cout-astra-active .mobile-menu>a{color:var(--light-ink);border-color:#d9dee0}
+html.cout-astra-active .mobile-menu .action{background:var(--light-red);color:#fff;border-radius:8px}
+html.cout-astra-active .mobile-menu p,html.cout-astra-active .mobile-menu small{color:var(--light-muted)}
+html.cout-astra-active .menu-toggle i{background:var(--light-ink)}
+html.cout-astra-active :is(.header,.hero,.real-cases,.about,.insights,.contact,.footer) :is(a,button):focus-visible{outline:2px solid var(--light-red);outline-offset:3px}
+@media(max-width:1100px) and (min-width:761px){html.cout-astra-active .header .desktop-nav{gap:12px}html.cout-astra-active .desktop-nav a{font-size:12px}html.cout-astra-active .header .action{padding-inline:10px;gap:8px}html.cout-astra-active .header-row{gap:12px}}
+@media(max-width:760px){
+ html.cout-astra-active .header-row{height:72px}
+ html.cout-astra-active .hero .hero-stage{grid-template-columns:1fr;gap:28px;padding:104px var(--pad) 24px}
+ html.cout-astra-active .hero h1{font-size:clamp(43px,10vw,66px);max-width:100%;line-height:1.02}
+ html.cout-astra-active .hero .hero-sub{font-size:17px;margin-top:18px}
+ html.cout-astra-active .hero .hero-actions{margin-top:24px}
+ html.cout-astra-active .hero-footer{display:none}
+ html.cout-astra-active .cout-light-showcase{padding:20px;border-radius:16px}
+ html.cout-astra-active .light-feature-logo{height:82px}
+ html.cout-astra-active .light-showcase-heading h2{font-size:26px}
+ html.cout-astra-active .light-project-pair strong{font-size:14px}
+ html.cout-astra-active #cases .case-stage{height:490px;min-height:0}
+ html.cout-astra-active #cases .case-copy{padding:28px 22px}
+ html.cout-astra-active #cases .case-image{inset:30% -22% 0 -44%}
+ html.cout-astra-active #cases .case-shade{background:linear-gradient(180deg,#050505 0%,#050505c9 36%,transparent 69%,#050505 100%)}
+ html.cout-astra-active #cases .case-bottom{bottom:16px;left:22px;right:22px}
+ html.cout-astra-active #cases .case-counter{display:none}
+ html.cout-astra-active #sobre .about-layout{gap:18px}
+ html.cout-astra-active #sobre .earth-composition{max-width:310px;margin-top:0}
+ html.cout-astra-active #sobre .institutional{min-width:0;width:100%}
+ html.cout-astra-active #contato.contact-v2 .contact-invitation{padding-left:0;border:0}
+}
+@media(prefers-reduced-motion:reduce){html.cout-astra-active .cout-light-showcase a{transition:none}}
+@media(max-width:760px){
+ html.cout-astra-active .hero-footer{display:flex;align-items:center;gap:12px}
+ html.cout-astra-active .hero-footer .hero-location{font-size:10px;letter-spacing:.02em}
+ html.cout-astra-active .hero-footer .scroll-cue{font-size:12px}
+}
+/* Correct the constrained image frame and remove old immersive positioning. */
+html.cout-astra-active .light-feature-logo{display:flex;align-items:center;justify-content:center;overflow:hidden}
+html.cout-astra-active .light-feature-logo img{display:block;width:min(240px,100%);height:100px;max-height:100px;object-fit:contain}
+html.cout-astra-active .hero .scroll-cue,html.cout-astra-active .hero .scroll-cue span{color:#505d68;opacity:1}
+html.cout-astra-active .hero .scroll-cue i{border-color:#81909a}
+html.cout-astra-active #sobre .earth-composition{width:min(100%,480px);height:auto;aspect-ratio:1}
+html.cout-astra-active #sobre .earth-surface{position:absolute;inset:0}
+html.cout-astra-active #sobre .earth-surface .earth-image{display:block;visibility:visible!important;opacity:1;position:absolute;inset:8%;mix-blend-mode:normal;mask-image:none}
+html.cout-astra-active #sobre .earth-image img{display:block;width:100%;height:100%;object-fit:contain}
+html.cout-astra-active #sobre :is(.earth-globe-canvas,.earth-globe-network){display:none}
+html.cout-astra-active #sobre .earth-caption{bottom:0;right:4%;color:#35565a}
+html.cout-astra-active #sobre .institutional .arrow{color:var(--light-red)}
+@media(max-width:760px){
+ html.cout-astra-active .hero .hero-actions{position:static;inset:auto;margin:24px 0 0;justify-content:flex-start}
+ html.cout-astra-active .hero .hero-actions .action.primary{max-width:none;width:100%;font-size:15px}
+ html.cout-astra-active .hero .hero-footer{position:relative;inset:auto;bottom:auto}
+ html.cout-astra-active .light-feature-logo img{height:82px;max-height:82px}
+ html.cout-astra-active #sobre .earth-composition{width:min(100%,300px)}
+}
